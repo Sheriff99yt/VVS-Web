@@ -661,6 +661,16 @@ export function appendIrStatements(
   const emitComments = options?.emitUnsupportedComments !== false;
   for (const stmt of statements) {
     options?.onBeforeNode?.(stmt.sourceGraphNodeId, printCtx.indent);
+    // Declarators/targets and loop headers share one authored statement. Their
+    // comments belong before that statement, never at file scope or inside syntax.
+    if (stmt.kind === 'DeclarationGroup' || (stmt.kind === 'BindingGroup' && stmt.form === 'javascript-declaration')) {
+      for (const child of stmt.body) options?.onBeforeNode?.(child.sourceGraphNodeId, printCtx.indent);
+    } else if (stmt.kind === 'BindingGroup' && stmt.form === 'python-assignment-chain') {
+      for (const target of stmt.targets) options?.onBeforeNode?.(target.sourceGraphNodeId, printCtx.indent);
+    } else if (stmt.kind === 'ForLoop') {
+      if (stmt.header) for (const child of [stmt.header.initializer, stmt.header.update]) options?.onBeforeNode?.(child.sourceGraphNodeId, printCtx.indent);
+      if (stmt.range) options?.onBeforeNode?.(stmt.range.indexNodeId, printCtx.indent);
+    }
     if (stmt.kind === 'ModuleImport') {
       appendModuleImportStatement(sink, stmt, printCtx, emitComments);
     } else if (stmt.kind === 'ArrayPush' || NESTED_BODY_KINDS.has(stmt.kind)) {

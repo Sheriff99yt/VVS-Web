@@ -17,7 +17,7 @@ export function appendUserCommentLine(
   const prefix = commentPrefixFromPack(ctx);
   sink.appendTagged({
     nodeId: comment.sourceGraphNodeId,
-    text: `${indent}${prefix}${text}`,
+    text: text.split(/\r\n|[\n\r\u0085\u2028\u2029]/u).map(line => `${indent}${prefix}${line}`).join('\n'),
   });
 }
 

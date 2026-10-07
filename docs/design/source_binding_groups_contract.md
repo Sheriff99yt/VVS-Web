@@ -50,3 +50,7 @@ Package4450/web1412, API/lint99, canonical disk goldens/extraction, both builds 
 ## Lexical edit closure (October 8, 2026)
 
 The [lexical edit packet](source_binding_lexical_edits.md) adds actual execution-derived scope/name/binding lookup, atomic rename preparation and inspector rejection/recovery. Groups trigger semantic checks during lowering even when their body has no native-expression node. Legal JS shadowing and Python repeated assignment targets remain valid; saved capture/duplicate/identifier mutations block generation. Package4462/web1432, API/lint99, both builds, canonical goldens/extraction and both artifact lifecycle matrices pass. Native197 exact retained inputs are rechecked; no fixture execution. Remaining membership/comments/domain and wider-language/project scope is unchanged.
+
+## Structured child comment ownership (October 8, 2026)
+
+The [comment packet](structured_comment_ownership_batch.md) collects JS declarator/Python target IDs and emits attached comment boxes before the group, with lexical indentation and per-line prefixes. Actual grouping/order and Python single evaluation remain unchanged. Three source/disk JS fixtures verify multiline/nested/multiple-function source comments, independent native syntax, sealed persistence and comment-only reimport conflicts; both artifact browser matrices now exercise imported comments. Membership/split/merge, exact inline/trailing and pure-expression placement, broader source trivia, domains and complete language/project scope remain open.

@@ -46,6 +46,13 @@ function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocume
   if (parameters.some(parameter => typeof parameter.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(parameter.id)) || new Set(parameters.map(parameter => parameter.id)).size !== parameters.length) fail('PARAMETER_ID');
   if (definition.inputs.some(pin => pin.type !== 'execution') || Object.keys(definition.inlineValues ?? {}).length) fail('DEFAULT_OR_INLINE');
   if (new Set(doc.nodes.map(node => node.id)).size !== doc.nodes.length || new Set(doc.edges.map(edge => edge.id)).size !== doc.edges.length) fail('DUPLICATE_ID');
+  const comments = doc.nodes.filter(node => node.type === 'vvs_comment_node');
+  for (const comment of comments) if (comment.data.kindId !== undefined || comment.data.graphBinding
+    || comment.data.inputs.length || comment.data.outputs.length || Object.keys(comment.data.inlineValues ?? {}).length
+    || doc.edges.some(edge => edge.source === comment.id || edge.target === comment.id)) fail('COMMENT_EXECUTABLE');
+  // Decorative comment boxes do not participate in native execution/value ownership.
+  // Keep every executable node/edge in the strict reader and never mutate the saved graph.
+  if (comments.length) doc = { ...doc, nodes: doc.nodes.filter(node => node.type !== 'vvs_comment_node') };
   const entries = doc.nodes.filter(node => node.data.kindId === 'function_entry');
   if (entries.length !== 1) fail('ENTRY');
   const entry = entries[0];

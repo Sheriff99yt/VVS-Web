@@ -18,6 +18,28 @@ function fixture(language: NativeScalarLanguage, type: string, parameters: { nam
   return JSON.parse(JSON.stringify({ definition, doc })) as { definition: VVSNodeData; doc: GraphDocument };
 }
 
+for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`native comments are decorative while disguised executable ownership still rejects ${language}`, () => {
+  const type = language === 'rust' ? 'i32' : 'int';
+  const original = fixture(language, type, [{ name: 'value', type, mutable: language !== 'rust' }]);
+  const expected = analyzeNativeScalarFunctionGraph(original.definition, original.doc, language);
+  const comment = { id: 'note', type: 'vvs_comment_node', position: { x: 0, y: 0 }, data: { label: 'Comment', category: 'Comment', inputs: [], outputs: [], inlineValues: {}, properties: { commentText: 'explanation', commentMemberIds: ['return'] } } };
+  original.doc.nodes.push(comment);
+  const before = JSON.stringify(original);
+  expect(analyzeNativeScalarFunctionGraph(original.definition, original.doc, language)).toEqual(expected);
+  expect(JSON.stringify(original)).toBe(before);
+  for (const mutation of ['kind', 'binding', 'input', 'output', 'inline', 'edge', 'duplicate']) {
+    const changed = structuredClone(original), note = changed.doc.nodes.at(-1)!;
+    if (mutation === 'kind') note.data.kindId = 'var_define';
+    if (mutation === 'binding') note.data.graphBinding = { kind: 'variable_ref', symbolId: 'hidden' };
+    if (mutation === 'input') note.data.inputs.push({ id: 'in', label: '', type: 'execution' });
+    if (mutation === 'output') note.data.outputs.push({ id: 'out', label: '', type: 'data_number' });
+    if (mutation === 'inline') note.data.inlineValues.hidden = 1;
+    if (mutation === 'edge') changed.doc.edges.push({ ...changed.doc.edges[0], id: 'comment-edge', target: note.id });
+    if (mutation === 'duplicate') note.id = 'entry';
+    expect(() => analyzeNativeScalarFunctionGraph(changed.definition, changed.doc, language), mutation).toThrow('NATIVE_SCALAR_FUNCTION_GRAPH_');
+  }
+});
+
 for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const item of cases[language]) {
   if ('unsupported' in item && item.unsupported || item.id === 'mutable-parameter') continue;
   test(`native identity/empty saved function ${language}/${item.id}`, () => {

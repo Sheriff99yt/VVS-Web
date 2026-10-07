@@ -87,7 +87,15 @@ export function collectIrEmitNodeIds(parts: {
           walkStatements(stmt.catchBody);
           if (stmt.finallyBody) walkStatements(stmt.finallyBody);
           break;
+        case 'BindingGroup':
+          walkStatements(stmt.body);
+          if (stmt.form === 'python-assignment-chain') for (const target of stmt.targets) ids.add(target.sourceGraphNodeId);
+          break;
         case 'ForLoop':
+          if (stmt.header) walkStatements([stmt.header.initializer, stmt.header.update]);
+          if (stmt.range) ids.add(stmt.range.indexNodeId);
+          walkStatements(stmt.body);
+          break;
         case 'ForEach':
         case 'WhileLoop':
         case 'ScopeBlock':

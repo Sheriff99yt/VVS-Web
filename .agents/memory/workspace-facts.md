@@ -1,3 +1,9 @@
+## Structured comment ownership checkpoint (October 8, 2026)
+
+- Group children and loop header/index comments retain lexical ownership; every physical line uses its pack prefix. Native C++/Rust/GDScript accepts validated decorative boxes while rejecting disguised executable nodes/edges. JS multiline comment-only reimport survives block-to-line printing. See [current state](../../docs/current_state.md) and [packet](../../docs/design/structured_comment_ownership_batch.md).
+- Package4476/web1441, API/lint99, canonical output, both builds and both artifact lifecycle matrices pass. Native203:6 fresh generated/uncommented contrasts,197 exact retained; no fixture execution. Focused9 Code-panel/single-file lint adds independent CPython evidence. Wider historical failures remain unresolved; full eight-language goal active.
+- Paths: lower/userComments.ts, emit/userComments.ts and sinkStatements.ts; nativeScalarFunctionGraphs decorative projection; three binding-comment graph fixtures. Remaining: source trivia for other adapters, expression/inline/trailing ownership, directives, terminal/lexical/group/domain/project scope and authoritative Verse access. All runners terminal at closure.
+
 ## Binding lexical edit checkpoint (October 8, 2026)
 
 - JS block/Python function-wide group name checks now preserve actual binding identities, Unicode domains, legal shadowing and repeated targets. Rename rejects before history/index writes; lowering checks groups without native expressions. See [current state](../../docs/current_state.md) and [lexical packet](../../docs/design/source_binding_lexical_edits.md).

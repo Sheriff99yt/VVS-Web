@@ -4,7 +4,7 @@ from playwright.sync_api import expect
 
 def verify_binding_groups(browser, base_url):
     sources = {
-        'javascript': 'function chain(a) { let first = Number(a), second = first + 1; first += second; return first; }',
+        'javascript': 'function chain(a) { /* reviewed\nbinding notes */ let first = Number(a), /* second target */ second = first + 1; first += second; return first; }',
         'python': 'def chain(a):\n    first = second = float(a)\n    return first + second\n',
     }
     for language, source in sources.items():
@@ -34,6 +34,9 @@ def verify_binding_groups(browser, base_url):
         welcome.get_by_role('button', name='Close', exact=True).click()
         code = page.locator('.cm-content').first
         expect(code).to_contain_text('first', timeout=30000)
+        if language == 'javascript':
+            expect(code).to_contain_text('// binding notes', timeout=30000)
+            expect(code).to_contain_text('// second target', timeout=30000)
         saved = page.evaluate("language => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === language && Object.values(p.documents).some(d => d.nodes.some(n => n.data.kindId === 'source_binding_group')))", language)
         project_id = saved['projectId']
         fn = saved['functions'][0]

@@ -262,6 +262,22 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const kind of 
 const admittedGroupSource = 'int grouped(int a) { auto first = a, second = first + 1; second = second + a; return second; }\n';
 fixtures.cpp.push({ id: 'inferred-admission-browser-group-original', source: admittedGroupSource, valid: true });
 fixtures.cpp.push({ id: 'inferred-admission-browser-group-incoming', source: admittedGroupSource.replace('first + 1', 'first + 2'), valid: true });
+// Graph-authored comment payloads must remain inert at every physical line.
+for (const language of ['cpp', 'rust', 'gdscript'] as const) {
+  const source = nativeScalarSourceFixtures[language], fileName = `comment.${{ cpp: 'cpp', rust: 'rs', gdscript: 'gd' }[language]}`;
+  const review = await reviewNativeScalarImportGraph(source, language, fileName);
+  if (!review.snapshot) throw new Error(JSON.stringify(review.diagnostics));
+  const project = normalizeProjectSnapshot(JSON.parse(JSON.stringify(review.snapshot)))!;
+  const doc = Object.values(project.documents).find(doc => doc.nodes.some(node => node.data.kindId === 'flow_return'))!;
+  const target = doc.nodes.find(node => node.data.kindId === 'flow_return')!;
+  const payload = language === 'rust' ? 'let missing = MISSING_BINDING;' : language === 'gdscript' ? 'return MISSING_BINDING' : 'return MISSING_BINDING;';
+  doc.nodes.push({ id: 'native-comment', type: 'vvs_comment_node', position: { x: 0, y: -100 }, data: { label: 'Comment', category: 'Comment', inputs: [], outputs: [], inlineValues: {}, properties: { commentText: `comment witness\r\n${payload}\u2028closing note`, commentMemberIds: [target.id] } } });
+  const output = emitProjectLikeCodePanel(project), generated = output.files[0].content, prefix = language === 'gdscript' ? '# ' : '// ';
+  if (!output.sourceMap['native-comment']?.length || !generated.includes(prefix + payload)) throw new Error('NATIVE_COMMENT_OWNERSHIP');
+  const commentRange = output.sourceMap['native-comment'][0], targetRange = output.sourceMap[target.id]?.[0];
+  if (!targetRange || commentRange.endLine >= targetRange.startLine || generated.split('\n').slice(commentRange.startLine - 1, commentRange.endLine).some(line => !line.startsWith('    '))) throw new Error('NATIVE_COMMENT_LEXICAL_PLACEMENT');
+  fixtures[language].push({ id: 'author-comment-multiline-generated', source: generated, valid: true }, { id: 'author-comment-uncommented-payload-invalid', source: generated.replace(prefix + payload, payload), valid: false });
+}
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));
 const compiler = Bun.spawn(['python', '-X', 'utf8', 'tools/validate_native_source_graphs.py', ...(retry ? [retry] : [])], { stdout: 'inherit', stderr: 'inherit' });

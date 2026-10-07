@@ -28,7 +28,7 @@ export function normalizedImportSyntax(source: string): string {
 
 /** Re-import must account for supported comments as well as executable syntax. */
 function normalizedReimportSyntax(source: string): string {
-  return JSON.stringify([normalizedImportSyntax(source), (parseJavaScript(source, 'module').comments ?? []).map(comment => comment.value.trim())]);
+  return JSON.stringify([normalizedImportSyntax(source), (parseJavaScript(source, 'module').comments ?? []).flatMap(comment => comment.value.split(/\r\n|[\n\r\u0085\u2028\u2029]/u).map(line => line.trim()).filter(Boolean))]);
 }
 
 /** Public coordinator: analyzer, registry schema, fidelity ownership, full-file parse and persistence gates. */

@@ -1,0 +1,5 @@
+[
+  { "id": "multiline-child", "source": "function chain(a) { /* reviewed\nbinding notes */ const first = Number(a), /* child\nreturn MissingBinding; */ second = first + 1; return second; }", "texts": ["reviewed\nbinding notes", "child\nreturn MissingBinding;"] },
+  { "id": "nested-child", "source": "function chain(a) { const outer = Number(a); if (outer > 0) { const first = outer + 1, /* nested child */ second = first + 2; return second; } return outer; }", "texts": ["nested child"] },
+  { "id": "multiple-functions", "source": "function left(a) { const first = Number(a), /* left child */ second = first + 1; return second; } function right(a) { const first = Number(a), /* right child */ second = first + 2; return second; }", "texts": ["left child", "right child"] }
+]

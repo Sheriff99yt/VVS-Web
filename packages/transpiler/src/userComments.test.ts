@@ -65,6 +65,18 @@ const edges: GraphEdge[] = [
   },
 ];
 
+for (const language of ['javascript', 'python', 'csharp', 'go', 'cpp', 'rust', 'gdscript', 'verse'] as const) test(`every physical author comment line is inert and source-mapped ${language}`, () => {
+  const nodes = baseNodes();
+  nodes[0].data.properties!.commentText = 'first\r\nMISSING_BINDING;\rthird\u0085fourth\u2028fifth\u2029sixth';
+  const input = { moduleName: 'Main', extendsType: '', targetLanguage: language, variables: [{ id: 'var-score', name: 'Score', type: 'data_number' as const, defaultValue: 0, classId: 'main' }], projectEvents: [], functions: [], nodes, edges, tabId: 'main', classes: [{ id: 'main', name: 'Main', containerId: 'main' }], activeClassId: 'main' };
+  const result = transpileGraph(input), content = result.files[0].content;
+  const range = result.sourceMap['comment-1'][0], lines = content.split('\n').slice(range.startLine - 1, range.endLine);
+  const prefix = ['python', 'gdscript', 'verse'].includes(language) ? '#' : '//';
+  expect(lines).toHaveLength(6);
+  expect(lines.every(line => line.trimStart().startsWith(prefix))).toBe(true);
+  expect(content.split('\n').filter((_, index) => index < range.startLine - 1 || index >= range.endLine).join('\n')).toBe(transpileGraph({ ...input, emitUserComments: false }).files[0].content);
+});
+
 describe('user comments (U68/U69)', () => {
   test('emits pack comment before wrapped member; no (x) marker', () => {
     const code =
