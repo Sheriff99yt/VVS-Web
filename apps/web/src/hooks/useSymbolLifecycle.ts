@@ -36,7 +36,7 @@ import {
 } from '@vvs/graph-types';
 import { openGraphContainerTab } from '@/lib/graphTabs';
 import { editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
-import { reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
+import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
 
 export function useSymbolLifecycle() {
   const {
@@ -548,6 +548,8 @@ export function useSymbolLifecycle() {
       ? transactNativeScalarDeclarationGroup({ variables, functions, documents }, groupId, { ...(localEdit.authoredType !== undefined ? { authoredType: localEdit.authoredType } : {}), ...(localEdit.mutable !== undefined ? { mutable: localEdit.mutable } : {}) })
       : transactNativeScalarLocal({ variables, functions, documents }, declarationId, localEdit);
     if (!modeEdit && typeof groupId === 'string' && (localEdit.authoredType !== undefined || localEdit.mutable !== undefined) && localEdit.name !== undefined) next = transactNativeScalarLocal({ ...next, functions }, declarationId, { name: localEdit.name });
+    const bodyId = Object.entries(next.documents).find(([, doc]) => doc.nodes.some(node => node.id === declarationId))?.[0];
+    if (bodyId) next = reconcileNativeInferenceDocumentEdit({ ...next, functions }, bodyId);
     recordSymbolHistory('Edit native local declaration');
     setVariables(next.variables);
     applyDocuments(next.documents, { preserveHistory: true, viewTabId: activeGraphTab, selectedNodeId: selection.type === 'node' ? selection.id ?? undefined : undefined });
@@ -556,7 +558,9 @@ export function useSymbolLifecycle() {
   const updateNativeScalarGroup = useCallback((groupId: string, edit: NativeScalarGroupEdit | NativeScalarDeclarationModeEdit) => {
     const documents = getDocuments();
     if (!documents) throw new Error('NATIVE_SCALAR_GROUP_TRANSACTION_DOCUMENTS');
-    const next = 'declarationMode' in edit ? transactNativeScalarDeclarationMode({ variables, functions, documents }, groupId, edit) : transactNativeScalarDeclarationGroup({ variables, functions, documents }, groupId, edit);
+    let next = 'declarationMode' in edit ? transactNativeScalarDeclarationMode({ variables, functions, documents }, groupId, edit) : transactNativeScalarDeclarationGroup({ variables, functions, documents }, groupId, edit);
+    const bodyId = Object.entries(next.documents).find(([, doc]) => doc.nodes.some(node => node.id === groupId))?.[0];
+    if (bodyId) next = reconcileNativeInferenceDocumentEdit({ ...next, functions }, bodyId);
     recordSymbolHistory('Edit native declaration group');
     setVariables(next.variables);
     applyDocuments(next.documents, { preserveHistory: true, viewTabId: activeGraphTab, selectedNodeId: selection.type === 'node' ? selection.id ?? undefined : undefined });

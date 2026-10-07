@@ -1,5 +1,7 @@
 'use client';
 
+import { nativeInferenceEditRequiresProject, reconcileNativeInferenceDocumentEdit } from '@vvs/graph-types';
+
 import React, { useEffect, useRef, useCallback } from 'react';
 import { NodeChange, EdgeChange, applyNodeChanges } from '@xyflow/react';
 import { useGraphState } from '@/hooks/useGraphState';
@@ -190,6 +192,26 @@ export function GraphWorkspaceHost({
     tabSyncApiRef.current?.commitTabDocumentForHistory(tabId, nextNodes, nextEdges);
   }, []);
 
+  const graphEditRequiresProject = useCallback((nextNodes: VVSNode[], nextEdges: VVSEdge[]) => {
+    const tabId = activeGraphTabRef.current;
+    const before = tabSyncApiRef.current?.getAllDocuments()[tabId];
+    return !!before && nativeInferenceEditRequiresProject(before, { ...before, nodes: nextNodes, edges: nextEdges });
+  }, [activeGraphTabRef]);
+
+  const reconcileGraphEdit = useCallback((nextNodes: VVSNode[], nextEdges: VVSEdge[]) => {
+    const tabId = activeGraphTabRef.current;
+    const documents = tabSyncApiRef.current?.getAllDocuments();
+    if (!documents?.[tabId]) return { nodes: nextNodes, edges: nextEdges };
+    markCurrentTabDirty();
+    const next = reconcileNativeInferenceDocumentEdit({ variables: variablesRef.current, functions: functionsRef.current,
+      documents: { ...documents, [tabId]: { ...documents[tabId], nodes: nextNodes, edges: nextEdges } } }, tabId);
+    variablesRef.current = next.variables;
+    setVariables(next.variables);
+    const doc = next.documents[tabId];
+    tabSyncApiRef.current?.commitTabDocumentForHistory(tabId, doc.nodes as VVSNode[], doc.edges as VVSEdge[]);
+    return { nodes: doc.nodes as VVSNode[], edges: doc.edges as VVSEdge[] };
+  }, [activeGraphTabRef, variablesRef, functionsRef, markCurrentTabDirty, setVariables]);
+
   const {
     nodes,
     edges,
@@ -216,6 +238,8 @@ export function GraphWorkspaceHost({
     applyProjectSlice,
     ensureHistoryTab,
     commitTabDocument,
+    graphEditRequiresProject,
+    reconcileGraphEdit,
   });
 
   const getProjectCodegenDefaults = useCallback(
@@ -319,7 +343,7 @@ export function GraphWorkspaceHost({
 
   const onEdgesChange = useCallback(
     (changes: EdgeChange<VVSEdge>[]) => {
-      const isSignificant = changes.some((c) => c.type === 'add' || c.type === 'remove');
+      const isSignificant = changes.some((c) => c.type === 'add' || c.type === 'remove' || c.type === 'replace');
       onEdgesChangeBase(changes);
       if (isSignificant) markCurrentTabDirty();
     },

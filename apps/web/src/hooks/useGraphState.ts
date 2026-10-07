@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  applyNodeChanges,
+  applyEdgeChanges,
   useNodesState,
   useEdgesState,
   NodeChange,
@@ -35,6 +37,9 @@ import { markNavGraphEdit } from '@/lib/navActivityFlags';
 
 export interface UseGraphStateOptions {
   getActiveGraphTab?: () => string;
+  /** Semantic canvas mutations can update owned symbols within the same edit. */
+  reconcileGraphEdit?: (nodes: VVSNode[], edges: VVSEdge[]) => { nodes: VVSNode[]; edges: VVSEdge[] };
+  graphEditRequiresProject?: (nodes: VVSNode[], edges: VVSEdge[]) => boolean;
   /** Capture symbols + all documents for workspace undo entries. */
   getProjectSlice?: () => ProjectHistorySlice | null;
   /** Restore symbols + documents when undoing a project-backed entry. */
@@ -78,6 +83,9 @@ export function useGraphState(
   ensureHistoryTabRef.current = options.ensureHistoryTab;
   // eslint-disable-next-line react-hooks/refs
   commitTabDocumentRef.current = options.commitTabDocument;
+
+  const reconcileGraphEditRef = useLatestRef(options.reconcileGraphEdit);
+  const graphEditRequiresProjectRef = useLatestRef(options.graphEditRequiresProject);
 
   const pastRef = useRef<GraphHistorySnapshot[]>([]);
   const futureRef = useRef<GraphHistorySnapshot[]>([]);
@@ -184,6 +192,17 @@ export function useGraphState(
     [pushLeanSnapshot, pushProjectSnapshot]
   );
 
+  const commitGraphEdit = useCallback((label: string, nextNodes: VVSNode[], nextEdges: VVSEdge[]) => {
+    const project = graphEditRequiresProjectRef.current?.(nextNodes, nextEdges) ?? false;
+    commitEdit(label, () => {
+      const next = project && !isApplyingHistory()
+        ? reconcileGraphEditRef.current?.(nextNodes, nextEdges) ?? { nodes: nextNodes, edges: nextEdges }
+        : { nodes: nextNodes, edges: nextEdges };
+      nodesRef.current = next.nodes; edgesRef.current = next.edges;
+      setNodes(next.nodes); setEdges(next.edges);
+    }, project ? 'project' : 'lean');
+  }, [commitEdit, graphEditRequiresProjectRef, reconcileGraphEditRef, nodesRef, edgesRef, setNodes, setEdges]);
+
   /** @deprecated Prefer commitEdit — boolean API for legacy call sites. */
   const saveSnapshot = useCallback(
     (label = 'Edit graph'): boolean => {
@@ -254,13 +273,13 @@ export function useGraphState(
         const label = changes.some((c) => c.type === 'remove')
           ? 'Remove nodes'
           : 'Edit nodes';
-        commitEdit(label, () => onNodesChangeReactFlow(changes));
+        commitGraphEdit(label, applyNodeChanges(changes, nodesRef.current) as VVSNode[], edgesRef.current);
         return;
       }
 
       onNodesChangeReactFlow(changes);
     },
-    [onNodesChangeReactFlow, commitEdit]
+    [onNodesChangeReactFlow, commitEdit, commitGraphEdit, nodesRef, edgesRef]
   );
 
   const onEdgesChange = useCallback(
@@ -269,14 +288,14 @@ export function useGraphState(
         onEdgesChangeReactFlow(changes);
         return;
       }
-      const isSignificant = changes.some((c) => c.type === 'add' || c.type === 'remove');
+      const isSignificant = changes.some((c) => c.type === 'add' || c.type === 'remove' || c.type === 'replace');
       if (isSignificant) {
-        commitEdit('Edit wires', () => onEdgesChangeReactFlow(changes));
+        commitGraphEdit('Edit wires', nodesRef.current, applyEdgeChanges(changes, edgesRef.current) as VVSEdge[]);
         return;
       }
       onEdgesChangeReactFlow(changes);
     },
-    [onEdgesChangeReactFlow, commitEdit]
+    [onEdgesChangeReactFlow, commitGraphEdit, nodesRef, edgesRef]
   );
 
   const undo = useCallback((): GraphHistoryReveal | null => {
@@ -458,16 +477,16 @@ export function useGraphState(
 
   const setNodesWithHistory = useCallback(
     (updater: React.SetStateAction<VVSNode[]>, label = 'Edit graph') => {
-      commitEdit(label, () => setNodes(updater));
+      commitGraphEdit(label, typeof updater === 'function' ? updater(nodesRef.current) : updater, edgesRef.current);
     },
-    [commitEdit, setNodes]
+    [commitGraphEdit, nodesRef, edgesRef]
   );
 
   const setEdgesWithHistory = useCallback(
     (updater: React.SetStateAction<VVSEdge[]>, label = 'Edit wires') => {
-      commitEdit(label, () => setEdges(updater));
+      commitGraphEdit(label, nodesRef.current, typeof updater === 'function' ? updater(edgesRef.current) : updater);
     },
-    [commitEdit, setEdges]
+    [commitGraphEdit, nodesRef, edgesRef]
   );
 
   return {

@@ -8,7 +8,7 @@ import { nativeInferredGraphFixtures } from '../../../packages/source-import/tes
 import { nativeInferenceEditFixtures, nativeInferenceGroupEdits } from '../../../packages/source-import/test/nativeInferenceEditFixtures';
 import localCases from '../../../packages/source-import/test/native-local-source-cases.json';
 import { previewNativeScalarSourceGraphs } from '@vvs/source-import';
-import { reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, transactNativeScalarDeclarationGroup, editNativeScalarParameterType, editNativeScalarReturnType, normalizeProjectSnapshot } from '@vvs/graph-types';
+import { applyWireConnection, reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, transactNativeScalarDeclarationGroup, editNativeScalarParameterType, editNativeScalarReturnType, normalizeProjectSnapshot } from '@vvs/graph-types';
 import { emitProjectLikeCodePanel } from '../src/lib/emitProjectCode';
 configureNativeInventoryRuntime();
 const directory = join(import.meta.dir, '../../../scratch/native-source-graphs');
@@ -226,6 +226,35 @@ for (const kind of ['chain', 'mixed'] as const) {
     if (inferred.diagnostics.length) throw new Error(inferred.diagnostics.join(','));
     fixtures.cpp.push({ id: 'inference-edit-group-chain-generated', source: emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify({ ...project, ...signature, ...inferred })))!).files[0].content, valid: true });
   }
+}
+for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const kind of ['wire', 'typedLocal'] as const) {
+  const fixture = nativeInferenceEditFixtures[language];
+  const preview = await previewNativeScalarSourceGraphs(fixture[kind], language, { fileName: `edit-${kind}.${fixture.extension}`, entryPolicy: 'library', localStatements: true, inferredLocals: true });
+  if (!preview.snapshot || preview.diagnostics.length) throw new Error(JSON.stringify(preview.diagnostics));
+  let project = normalizeProjectSnapshot(JSON.parse(JSON.stringify(preview.snapshot)))!;
+  const definition = project.documents['main-graph'].nodes.find(node => node.data.kindId === 'function_implement')!;
+  const tabId = project.functions[0].id;
+  const first = project.documents[tabId].nodes.find(node => node.data.kindId === 'var_define' && node.data.properties?.name === 'first')!;
+  if (kind === 'typedLocal') {
+    const typed = transactNativeScalarLocal(project, first.id, { authoredType: 'bool' });
+    project = { ...project, ...reconcileNativeInferenceDocumentEdit({ ...project, ...typed }, tabId) };
+  }
+  const entry = project.documents[tabId].nodes.find(node => node.data.kindId === 'function_entry')!;
+  const flag = (definition.data.properties!.nativeParameters as { id: string; name: string }[]).find(param => param.name === 'flag')!;
+  const wire = applyWireConnection({ source: entry.id, sourceHandle: flag.id, target: first.id, targetHandle: 'value' }, project.documents[tabId].nodes, project.documents[tabId].edges, 'native-wire-edited');
+  if ('error' in wire) throw new Error(wire.error);
+  const edited = { ...project, documents: { ...project.documents, [tabId]: { ...project.documents[tabId], edges: wire.edges } } };
+  const reconciled = reconcileNativeInferenceDocumentEdit(edited, tabId);
+  if (reconciled.diagnostics.length) throw new Error(reconciled.diagnostics.join(','));
+  const next = { ...edited, ...reconciled };
+  const signature = transactNativeScalarSignature(next, definition.id, editNativeScalarReturnType(definition.data, 'bool'));
+  const final = { ...next, ...signature, ...reconcileNativeInferenceDocumentEdit({ ...next, ...signature }, tabId) };
+  const path = join(directory, `${language}.inference-edit-${kind}.vvs.json`);
+  writeFileSync(path, JSON.stringify(final, null, 2) + '\n');
+  const output = emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(readFileSync(path, 'utf8')))!);
+  writeFileSync(join(directory, `${language}.inference-edit-${kind}.code-panel.json`), JSON.stringify(output, null, 2) + '\n');
+  if (output.files.length !== 1) throw new Error('Missing wire/local edited Code-panel output');
+  fixtures[language].push({ id: `inference-edit-${kind}-original`, source: fixture[kind], valid: true }, { id: `inference-edit-${kind}-typed-original`, source: fixture[`${kind}Typed`], valid: true }, { id: `inference-edit-${kind}-generated`, source: output.files[0].content, valid: true }, { id: `inference-edit-${kind}-typed-incoming`, source: fixture[`${kind}Typed`].replaceAll('first', 'incomingFirst'), valid: true });
 }
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));

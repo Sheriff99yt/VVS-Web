@@ -441,6 +441,7 @@ export function useGraphTabSync({
           tabMeta?.name ?? 'Graph',
           codegenDefaults
         );
+      if (tabId === prevTabRef.current) { nodesRef.current = nextNodes; edgesRef.current = nextEdges; }
       documentsRef.current.set(tabId, {
         nodes: clearNodeSelectionFlags(structuredClone(nextNodes)),
         edges: clearEdgeSelectionFlags(structuredClone(nextEdges)),
@@ -448,7 +449,7 @@ export function useGraphTabSync({
       });
       notifyMetadata();
     },
-    [openTabs, getProjectCodegenDefaults, notifyMetadata]
+    [openTabs, getProjectCodegenDefaults, notifyMetadata, nodesRef, edgesRef]
   );
 
   return {

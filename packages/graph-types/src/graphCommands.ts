@@ -1,3 +1,5 @@
+import { nativeScalarInferenceSpelling, nativeScalarLocalBinding } from './nativeScalarLocalBindings';
+import type { NativeScalarLanguage } from './nativeScalarContracts';
 import type { GraphNode, GraphEdge } from './nodes';
 import type { PinType } from './pins';
 import type { TypeRef } from './typeRef';
@@ -124,7 +126,16 @@ export function evaluateWireConnection(
     return { ok: false, reason: 'incompatible_channel' };
   }
 
-  if (!pinsAreCompatible(source.pinType, target.pinType, source.typeRef, target.typeRef)) {
+  let inferredInitializer = false;
+  const language = targetNode.data.properties?.nativeLocalLanguage as NativeScalarLanguage;
+  if (connection.targetHandle === 'value' && targetNode.data.properties?.nativeInferenceMode
+    && nativeScalarInferenceSpelling(targetNode.data.properties.nativeInferenceMode, language) !== undefined
+    && ['data_number', 'data_boolean'].includes(source.pinType)
+    && (!source.typeRef || source.typeRef.kind === 'builtin' && source.typeRef.id === source.pinType)) {
+    try { nativeScalarLocalBinding(targetNode, language, String(targetNode.data.properties.nativeOwnerId)); inferredInitializer = true; }
+    catch { /* A malformed declaration does not loosen connection rules. */ }
+  }
+  if (!inferredInitializer && !pinsAreCompatible(source.pinType, target.pinType, source.typeRef, target.typeRef)) {
     return { ok: false, reason: 'incompatible_type' };
   }
 

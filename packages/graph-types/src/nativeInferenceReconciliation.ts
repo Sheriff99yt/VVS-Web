@@ -128,3 +128,30 @@ export function transactNativeScalarExpressionProperty<TDocument extends GraphDo
   edited.data.properties = { ...edited.data.properties, [key]: value };
   return reconcileNativeScalarInferences({ ...input, documents }, definition.id);
 }
+
+
+/** User-authored semantic edits only. Layout, selection, hydration and history
+ * restoration must not repair persisted documents or create symbol history. */
+export function nativeInferenceEditRequiresProject(before: GraphDocument, after: GraphDocument): boolean {
+  if (![...before.nodes, ...after.nodes].some(node => ['cpp-auto', 'rust-let', 'gdscript-inferred'].includes(String(node.data.properties?.nativeInferenceMode)))) return false;
+  const shape = (doc: GraphDocument) => JSON.stringify({
+    nodes: doc.nodes.map(node => ({ id: node.id, data: node.data })).sort((a, b) => a.id.localeCompare(b.id)),
+    edges: doc.edges.map(edge => ({ id: edge.id, source: edge.source, target: edge.target, sourceHandle: edge.sourceHandle, targetHandle: edge.targetHandle, data: edge.data })).sort((a, b) => a.id.localeCompare(b.id)),
+  });
+  return shape(before) !== shape(after);
+}
+
+/** Resolve only the edited body through its actual entry and function tab. */
+export function reconcileNativeInferenceDocumentEdit<TDocument extends GraphDocument>(input: {
+  variables: VariableSymbol[]; functions: FunctionSymbol[]; documents: Record<string, TDocument>;
+}, tabId: string) {
+  const unchanged = (diagnostics: string[] = []) => ({ variables: input.variables, documents: input.documents, diagnostics });
+  const doc = input.documents[tabId];
+  if (!doc?.nodes.some(node => ['cpp-auto', 'rust-let', 'gdscript-inferred'].includes(String(node.data.properties?.nativeInferenceMode)))) return unchanged();
+  const entries = doc.nodes.filter(node => node.data.kindId === 'function_entry');
+  const ownerId = entries[0]?.data.graphBinding?.symbolId;
+  const owners = input.functions.filter(fn => fn.id === ownerId && fn.overloads.length === 1 && (fn.overloads[0].graphTabId ?? fn.id) === tabId);
+  const definitions = Object.values(input.documents).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'function_implement' && node.data.graphBinding?.symbolId === ownerId);
+  if (entries.length !== 1 || owners.length !== 1 || definitions.length !== 1) return unchanged(['NATIVE_INFERENCE_DOCUMENT_OWNER']);
+  return reconcileNativeScalarInferences(input, definitions[0].id);
+}
