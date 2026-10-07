@@ -8,7 +8,7 @@ def verify_native_inference_edits(browser, base_url):
     cases = json.loads((Path(__file__).resolve().parents[3] / 'packages/source-import/test/native-inference-edit-cases.json').read_text(encoding='utf-8'))
     for language, fixture in cases.items():
         for kind in ['chain', 'expression', 'literal', 'wire', 'typedLocal']:
-            source = fixture[kind + 'Typed']
+            source = fixture[kind]
             file_name = 'inference-' + kind + '.' + fixture['extension']
             context = browser.new_context()
             page = context.new_page()
@@ -37,6 +37,8 @@ def verify_native_inference_edits(browser, base_url):
                 definition = next(node for node in saved['documents']['main-graph']['nodes'] if node['data'].get('graphBinding', {}).get('symbolId') == fn['id'])
                 body = saved['documents'][fn['id']]
                 declarations = [node for node in body['nodes'] if node['data']['kindId'] == 'var_define']
+                assert all(bool(node['data']['properties'].get('nativeInferenceMode')) == (kind != 'typedLocal' or node['data']['properties']['name'] != 'first') for node in declarations)
+                expect(code).to_contain_text('auto ' if language == 'cpp' else 'let ' if language == 'rust' else ':=', timeout=30000)
 
                 def fit():
                     page.get_by_role('button', name='View', exact=True).click()

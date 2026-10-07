@@ -10,9 +10,9 @@
     "implementedSubsetRows": 25,
     "unimplementedRows": 135,
     "deferredRows": 0,
-    "examples": 91,
-    "supportedExamples": 68,
-    "featureGaps": 11,
+    "examples": 95,
+    "supportedExamples": 70,
+    "featureGaps": 13,
     "safetyGuards": 10,
     "contextDependencies": 2
   },
@@ -168,7 +168,7 @@
         "Resource/engine name resolution and full native value/binding/source ownership contracts",
         "Resource/project/host context, constructors/classes/signals and wider composed graph/browser fixtures remain required"
       ],
-      "localObservation": "October 7: bounded native deduction now includes semantic canvas wire edits, typed-local/group changes and project history. Package 4371/web 1348, native Code-panel 175 inputs (24 fresh/151 exact retained), production/Pages fifteen-case inference lifecycle matrices and established local/group workflows pass. Source worker inference stays disabled; full forward/default/deferred constraints, Godot exact inferred-type proof and wider controls/types/effects/projects remain open. Canonical evidence: docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
+      "localObservation": "October 7: verified initialized scalar inferred source now passes worker/sealed review, direct production/Pages imports, deduction/edit/history/reload and reimport. Package4393/web1367, native Code-panel197 (22 fresh/175 exact retained), fifteen-case matrices and local/group workflows pass. Full forward/default/deferred constraints, Godot exact inferred-type observations and wider controls/types/effects/projects remain required. See docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
       "verification": "native-scalar-library-source-graphs21; sealed-acceptance; production-and-Pages-browser-import-acceptance-and-reimport",
       "adapterBatch": "MP-10"
     },
@@ -204,7 +204,7 @@
         "Ownership/borrow/lifetime/trait and macro source/context contracts remain unmodeled",
         "Trusted Cargo/build/macro context, wider project dependencies/types/ownership and composed graph/browser fixtures remain required"
       ],
-      "localObservation": "October 7: bounded native deduction now includes semantic canvas wire edits, typed-local/group changes and project history. Package 4371/web 1348, native Code-panel 175 inputs (24 fresh/151 exact retained), production/Pages fifteen-case inference lifecycle matrices and established local/group workflows pass. Source worker inference stays disabled; full forward/default/deferred constraints, Godot exact inferred-type proof and wider controls/types/effects/projects remain open. Canonical evidence: docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
+      "localObservation": "October 7: verified initialized scalar inferred source now passes worker/sealed review, direct production/Pages imports, deduction/edit/history/reload and reimport. Package4393/web1367, native Code-panel197 (22 fresh/175 exact retained), fifteen-case matrices and local/group workflows pass. Full forward/default/deferred constraints, Godot exact inferred-type observations and wider controls/types/effects/projects remain required. See docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
       "verification": "native-scalar-library-source-graphs21; sealed-acceptance; production-and-Pages-browser-import-acceptance-and-reimport",
       "adapterBatch": "MP-11"
     },
@@ -239,7 +239,7 @@
         "Full compilation flags/includes/preprocessor context and native binding identity remain required",
         "Templates/overloads/lifetimes/value categories, source-vs-expanded macros and wider project/class/browser integration remain open"
       ],
-      "localObservation": "October 7: bounded native deduction now includes semantic canvas wire edits, typed-local/group changes and project history. Package 4371/web 1348, native Code-panel 175 inputs (24 fresh/151 exact retained), production/Pages fifteen-case inference lifecycle matrices and established local/group workflows pass. Source worker inference stays disabled; full forward/default/deferred constraints, Godot exact inferred-type proof and wider controls/types/effects/projects remain open. Canonical evidence: docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
+      "localObservation": "October 7: verified initialized scalar inferred source now passes worker/sealed review, direct production/Pages imports, deduction/edit/history/reload and reimport. Package4393/web1367, native Code-panel197 (22 fresh/175 exact retained), fifteen-case matrices and local/group workflows pass. Full forward/default/deferred constraints, Godot exact inferred-type observations and wider controls/types/effects/projects remain required. See docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
       "verification": "native-scalar-library-source-graphs21; sealed-acceptance; production-and-Pages-browser-import-acceptance-and-reimport",
       "adapterBatch": "MP-12"
     },
@@ -541,7 +541,8 @@
         "js-windows-lines",
         "js-local-identity",
         "js-distinct-local-scopes",
-        "js-class-local"
+        "js-class-local",
+        "js-inferred-binding-chain"
       ],
       "projectEvidence": [],
       "prerequisites": [
@@ -1439,7 +1440,8 @@
       "exampleIds": [
         "py-branch-initialization",
         "py-local-identity",
-        "py-local-assignment"
+        "py-local-assignment",
+        "py-inferred-binding-chain"
       ],
       "projectEvidence": [],
       "prerequisites": [
@@ -9232,6 +9234,94 @@
       "nativeValidator": "CPython 3.11 ast.parse/compile without executing source",
       "readiness": "needs-contract",
       "resolution": "Nested paths, default/namespace/re-exports, Python packages and other adapters"
+    },
+    {
+      "id": "js-inferred-binding-chain",
+      "language": "javascript",
+      "source": "function chain(a) { const converted = Number(a); let first = converted + 1; const second = first * 2; first += second; return first; }",
+      "expected": "supported",
+      "roadmapId": "u93-scoped-locals",
+      "reason": "Ordered inferred bindings retain explicit conversion, unknown runtime values and reassignment",
+      "profileId": "javascript-ES2022",
+      "languageVersion": "ES2022",
+      "context": "library",
+      "status": "test-backed-example",
+      "featureIds": [
+        "locals"
+      ],
+      "diagnostic": "",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing"
+    },
+    {
+      "id": "py-inferred-binding-chain",
+      "language": "python",
+      "source": "def chain(a):\n    converted = float(a)\n    first = converted + 1.0\n    second = first * 2.0\n    first = first + second\n    return first\n",
+      "expected": "supported",
+      "roadmapId": "u93-scoped-locals",
+      "reason": "Ordered assignment bindings retain explicit conversion and native assignment timing",
+      "profileId": "python-3.11",
+      "languageVersion": "3.11",
+      "context": "library",
+      "status": "test-backed-example",
+      "featureIds": [
+        "locals"
+      ],
+      "diagnostic": "",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source"
+    },
+    {
+      "id": "js-ordered-multiple-declarators",
+      "language": "javascript",
+      "source": "function chain(a) { const first = Number(a), second = first + 1; return second; }",
+      "expected": "gap",
+      "roadmapId": "u93-scoped-locals",
+      "reason": "A shared declaration owner must preserve ordered initializer bindings and lexical declaration timing",
+      "profileId": "javascript-ES2022",
+      "languageVersion": "ES2022",
+      "context": "library",
+      "status": "feature-gap",
+      "featureIds": [
+        "locals"
+      ],
+      "diagnostic": "Function contains unsupported syntax or expression",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing",
+      "readiness": "needs-contract",
+      "resolution": "Represent one authored let/const declaration owner with ordered child bindings and initializer references; preserve lexical declaration timing and reject forward reads before adding group editing/reimport"
+    },
+    {
+      "id": "py-chained-assignment-owner",
+      "language": "python",
+      "source": "def chain(a):\n    first = second = float(a)\n    return first + second\n",
+      "expected": "gap",
+      "roadmapId": "u93-scoped-locals",
+      "reason": "One RHS must remain one evaluation with ordered multiple assignment targets; splitting or duplicating Conversion changes ownership",
+      "profileId": "python-3.11",
+      "languageVersion": "3.11",
+      "context": "library",
+      "status": "feature-gap",
+      "featureIds": [
+        "locals"
+      ],
+      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source",
+      "readiness": "needs-contract",
+      "resolution": "Represent one RHS evaluation and ordered assignment targets under one source owner; preserve binding/assignment order, effects, mutation and reimport without duplicating the RHS"
     }
   ],
   "boundaries": [

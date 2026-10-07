@@ -154,7 +154,7 @@
         "Resource/engine name resolution and full native value/binding/source ownership contracts",
         "Resource/project/host context, constructors/classes/signals and wider composed graph/browser fixtures remain required"
       ],
-      "localObservation": "October 7: bounded native deduction now includes semantic canvas wire edits, typed-local/group changes and project history. Package 4371/web 1348, native Code-panel 175 inputs (24 fresh/151 exact retained), production/Pages fifteen-case inference lifecycle matrices and established local/group workflows pass. Source worker inference stays disabled; full forward/default/deferred constraints, Godot exact inferred-type proof and wider controls/types/effects/projects remain open. Canonical evidence: docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
+      "localObservation": "October 7: verified initialized scalar inferred source now passes worker/sealed review, direct production/Pages imports, deduction/edit/history/reload and reimport. Package4393/web1367, native Code-panel197 (22 fresh/175 exact retained), fifteen-case matrices and local/group workflows pass. Full forward/default/deferred constraints, Godot exact inferred-type observations and wider controls/types/effects/projects remain required. See docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
       "verification": "native-scalar-library-source-graphs21; sealed-acceptance; production-and-Pages-browser-import-acceptance-and-reimport",
       "adapterBatch": "MP-10"
     },
@@ -190,7 +190,7 @@
         "Ownership/borrow/lifetime/trait and macro source/context contracts remain unmodeled",
         "Trusted Cargo/build/macro context, wider project dependencies/types/ownership and composed graph/browser fixtures remain required"
       ],
-      "localObservation": "October 7: bounded native deduction now includes semantic canvas wire edits, typed-local/group changes and project history. Package 4371/web 1348, native Code-panel 175 inputs (24 fresh/151 exact retained), production/Pages fifteen-case inference lifecycle matrices and established local/group workflows pass. Source worker inference stays disabled; full forward/default/deferred constraints, Godot exact inferred-type proof and wider controls/types/effects/projects remain open. Canonical evidence: docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
+      "localObservation": "October 7: verified initialized scalar inferred source now passes worker/sealed review, direct production/Pages imports, deduction/edit/history/reload and reimport. Package4393/web1367, native Code-panel197 (22 fresh/175 exact retained), fifteen-case matrices and local/group workflows pass. Full forward/default/deferred constraints, Godot exact inferred-type observations and wider controls/types/effects/projects remain required. See docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
       "verification": "native-scalar-library-source-graphs21; sealed-acceptance; production-and-Pages-browser-import-acceptance-and-reimport",
       "adapterBatch": "MP-11"
     },
@@ -225,7 +225,7 @@
         "Full compilation flags/includes/preprocessor context and native binding identity remain required",
         "Templates/overloads/lifetimes/value categories, source-vs-expanded macros and wider project/class/browser integration remain open"
       ],
-      "localObservation": "October 7: bounded native deduction now includes semantic canvas wire edits, typed-local/group changes and project history. Package 4371/web 1348, native Code-panel 175 inputs (24 fresh/151 exact retained), production/Pages fifteen-case inference lifecycle matrices and established local/group workflows pass. Source worker inference stays disabled; full forward/default/deferred constraints, Godot exact inferred-type proof and wider controls/types/effects/projects remain open. Canonical evidence: docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
+      "localObservation": "October 7: verified initialized scalar inferred source now passes worker/sealed review, direct production/Pages imports, deduction/edit/history/reload and reimport. Package4393/web1367, native Code-panel197 (22 fresh/175 exact retained), fifteen-case matrices and local/group workflows pass. Full forward/default/deferred constraints, Godot exact inferred-type observations and wider controls/types/effects/projects remain required. See docs/current_state.md and docs/design/native_inferred_initialization_batch.md. No fixture execution or full-language completion claim.",
       "verification": "native-scalar-library-source-graphs21; sealed-acceptance; production-and-Pages-browser-import-acceptance-and-reimport",
       "adapterBatch": "MP-12"
     },
@@ -812,6 +812,20 @@
       "featureId": "modules",
       "readiness": "needs-contract",
       "resolution": "Nested paths, default/namespace/re-exports, Python packages and other adapters"
+    },
+    {
+      "exampleId": "js-ordered-multiple-declarators",
+      "kind": "feature-gap",
+      "featureId": "locals",
+      "readiness": "needs-contract",
+      "resolution": "Represent one authored let/const declaration owner with ordered child bindings and initializer references; preserve lexical declaration timing and reject forward reads before adding group editing/reimport"
+    },
+    {
+      "exampleId": "py-chained-assignment-owner",
+      "kind": "feature-gap",
+      "featureId": "locals",
+      "readiness": "needs-contract",
+      "resolution": "Represent one RHS evaluation and ordered assignment targets under one source owner; preserve binding/assignment order, effects, mutation and reimport without duplicating the RHS"
     }
   ],
   "batches": [

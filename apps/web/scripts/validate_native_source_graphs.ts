@@ -145,8 +145,11 @@ const groupIncoming = await acceptSourceImportReview(groupIncomingReview, groupI
 fixtures.cpp.push({ id: 'group-body-incoming', source: emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(groupIncoming)))!).files[0].content, valid: true });
 fixtures.cpp.push({ id: 'group-body-readonly-invalid', source: groupedBodySource.replace('int first', 'const int first'), valid: false });
 for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const fixture of nativeInferredGraphFixtures[language]) {
-  const preview = await previewNativeScalarSourceGraphs(fixture.source, language, { fileName: 'inferred.' + { cpp: 'cpp', rust: 'rs', gdscript: 'gd' }[language], entryPolicy: 'library', runtimeExpressions: true, localStatements: true, groupedDeclarations: true, inferredLocals: true });
+  const preview = await reviewNativeScalarImportGraph(fixture.source, language, 'inferred.' + { cpp: 'cpp', rust: 'rs', gdscript: 'gd' }[language]);
   if (!preview.snapshot || preview.diagnostics.length) throw new Error(JSON.stringify(preview.diagnostics));
+  await acceptSourceImportReview(preview, fixture.source, 'inferred.' + { cpp: 'cpp', rust: 'rs', gdscript: 'gd' }[language], false, 'library');
+  fixtures[language].push({ id: `inferred-admission-${fixture.id}-original`, source: fixture.source, valid: true });
+  fixtures[language].push({ id: `inferred-admission-${fixture.id}-incoming`, source: fixture.source.replaceAll('probe', 'incomingProbe'), valid: true });
   const path = join(directory, `${language}.inferred-${fixture.id}.vvs.json`);
   writeFileSync(path, JSON.stringify(preview.snapshot, null, 2) + '\n');
   const project = normalizeProjectSnapshot(JSON.parse(readFileSync(path, 'utf8')))!;
@@ -256,6 +259,9 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const kind of 
   if (output.files.length !== 1) throw new Error('Missing wire/local edited Code-panel output');
   fixtures[language].push({ id: `inference-edit-${kind}-original`, source: fixture[kind], valid: true }, { id: `inference-edit-${kind}-typed-original`, source: fixture[`${kind}Typed`], valid: true }, { id: `inference-edit-${kind}-generated`, source: output.files[0].content, valid: true }, { id: `inference-edit-${kind}-typed-incoming`, source: fixture[`${kind}Typed`].replaceAll('first', 'incomingFirst'), valid: true });
 }
+const admittedGroupSource = 'int grouped(int a) { auto first = a, second = first + 1; second = second + a; return second; }\n';
+fixtures.cpp.push({ id: 'inferred-admission-browser-group-original', source: admittedGroupSource, valid: true });
+fixtures.cpp.push({ id: 'inferred-admission-browser-group-incoming', source: admittedGroupSource.replace('first + 1', 'first + 2'), valid: true });
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));
 const compiler = Bun.spawn(['python', '-X', 'utf8', 'tools/validate_native_source_graphs.py', ...(retry ? [retry] : [])], { stdout: 'inherit', stderr: 'inherit' });

@@ -4,6 +4,7 @@ import type { WorkerGraphReview, WorkerNativeScalarPreview } from './sourceImpor
 import { configureNativeInventoryRuntime } from '../../../../packages/source-import/test/nativeInventoryRuntime';
 import { nativeScalarSourceFixtures } from '../../../../packages/source-import/test/nativeScalarSourceFixtures';
 import { nativeRuntimeSourceFixtures } from '../../../../packages/source-import/test/nativeRuntimeSourceFixtures';
+import { nativeInferredGraphFixtures } from '../../../../packages/source-import/test/nativeInferredGraphFixtures';
 import localCases from '../../../../packages/source-import/test/native-local-source-cases.json';
 configureNativeInventoryRuntime();
 test('C++ group worker preview and single-use receipt retain visible group ownership', async () => {
@@ -56,4 +57,19 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`native worker
   const recent = service({ id: 8, kind: 'preview', language: 'javascript', source: 'function sample(){ return 1; }' });
   expect(await old).toMatchObject({ ok: false, error: 'IMPORT_SUPERSEDED' });
   expect((await recent).ok).toBe(true);
+});
+
+for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const fixture of nativeInferredGraphFixtures[language]) test(`inferred worker preview and exact receipt ${language}/${fixture.id}`, async () => {
+  const service = createSourceImportWorkerService();
+  const config = { language, source: fixture.source, fileName: `inferred.${{ cpp: 'cpp', rust: 'rs', gdscript: 'gd' }[language]}`, mapStart: false, entryPolicy: 'library' as const };
+  const preview = (await service({ ...config, id: 1, kind: 'preview' }) as { result: WorkerNativeScalarPreview }).result;
+  expect(preview.regions[0].kind).toBe('candidate'); expect('snapshot' in preview).toBe(false); expect('receipt' in preview).toBe(false);
+  const reviewed = (await service({ ...config, id: 2, kind: 'review', regionIndex: 0 }) as { result: WorkerGraphReview }).result;
+  expect(reviewed.diagnostics).toEqual([]);
+  expect(Object.values(reviewed.snapshot!.documents).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'var_define').every(node => !!node.data.properties?.nativeInferenceMode)).toBe(true);
+  const stale = structuredClone(reviewed.snapshot!); stale.variables[0].name = 'foreign';
+  expect(await service({ ...config, id: 3, kind: 'accept', receipt: reviewed.receipt, snapshotJson: JSON.stringify(stale) })).toMatchObject({ ok: false, error: 'STALE_REVIEW' });
+  expect(await service({ ...config, id: 4, kind: 'accept', receipt: reviewed.receipt, snapshotJson: JSON.stringify(reviewed.snapshot), source: fixture.source + ' ' })).toMatchObject({ ok: false });
+  expect(await service({ ...config, id: 5, kind: 'accept', receipt: reviewed.receipt, snapshotJson: JSON.stringify(reviewed.snapshot) })).toMatchObject({ ok: true });
+  expect(await service({ ...config, id: 6, kind: 'accept', receipt: reviewed.receipt, snapshotJson: JSON.stringify(reviewed.snapshot) })).toMatchObject({ ok: false, error: 'STALE_REVIEW' });
 });

@@ -5,7 +5,7 @@ from playwright.sync_api import expect
 
 def verify_native_group_imports(browser, base_url):
     for language in ['cpp']:
-        source = 'int grouped(int a) { int first = a, second = first + 1; second = second + a; return second; }\n'
+        source = 'int grouped(int a) { auto first = a, second = first + 1; second = second + a; return second; }\n'
         file_name = 'grouped.cpp'
         context = browser.new_context()
         page = context.new_page()
@@ -30,6 +30,7 @@ def verify_native_group_imports(browser, base_url):
         expect(code).to_contain_text('first + 1', timeout=30000)
         saved = page.evaluate("language => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === language)", language)
         assert len(saved['functions']) == 1 and len(saved['variables']) == 2
+        assert any(n['data'].get('properties', {}).get('nativeInferenceMode') == 'cpp-auto' for d in saved['documents'].values() for n in d['nodes'] if n['data']['kindId'] == 'native_declaration_group')
         project_id = saved['projectId']
         fn = next(fn for fn in saved['functions'] if fn['name'] == 'grouped')
         definition = next(node for node in saved['documents']['main-graph']['nodes'] if node['data'].get('graphBinding', {}).get('symbolId') == fn['id'])

@@ -1,3 +1,9 @@
+## Native inference admission checkpoint (October 7, 2026)
+
+- Direct authored inferred source now passes native worker/sealed admission in the verified C++/Rust/GDScript scalar subset. Current evidence: [current state](../../docs/current_state.md) and [inference packet](../../docs/design/native_inferred_initialization_batch.md).
+- All affected gates pass: package 4393/web 1367, native 197 (22 fresh/175 exact retained), both artifact builds and direct inferred/local/group lifecycle matrices. No source execution; broader historical failures remain unresolved.
+- Continue shared ordered binding/assignment ownership and inference edits/constraints across all eight languages. Full scope is active; Verse validator/host access remains unresolved.
+
 ## Native inferred wire edits and project history (October 7, 2026)
 
 C++/Rust/GDScript semantic canvas edits now reconcile the edited native function and capture project history when inferred bindings may change. Real initializer rewiring and typed-local/group edits update dependent declarations, variable/typeRef mirrors, references and edge metadata together. The active document commits before notification; layout and selection avoid inference history, and hydration/undo/redo restore authored snapshots without automatic repair. Supported numeric/Boolean sources can replace an inferred initializer across domains; typed targets retain compatibility rules and incompatible Return/body wires remain blocking.

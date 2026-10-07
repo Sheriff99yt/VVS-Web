@@ -1093,6 +1093,54 @@
       "readiness": "requires-reviewed-semantic-contract",
       "reusable": "file-owned function containers and project folder transactions",
       "prerequisite": "External signatures, nested paths, default/namespace/re-exports and additional language adapters"
+    },
+    {
+      "id": "js-inferred-binding-chain",
+      "language": "javascript",
+      "status": "supported",
+      "roadmapId": "u93-scoped-locals",
+      "source": "function chain(a) { const converted = Number(a); let first = converted + 1; const second = first * 2; first += second; return first; }",
+      "reason": "Ordered inferred bindings retain explicit conversion, unknown runtime values and reassignment",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
+      "reusable": "var_define, variable_get, var_set, scoped symbols",
+      "prerequisite": "Lexical scope/definite assignment and language-specific dynamic numeric/value contracts"
+    },
+    {
+      "id": "py-inferred-binding-chain",
+      "language": "python",
+      "status": "supported",
+      "roadmapId": "u93-scoped-locals",
+      "source": "def chain(a):\n    converted = float(a)\n    first = converted + 1.0\n    second = first * 2.0\n    first = first + second\n    return first\n",
+      "reason": "Ordered assignment bindings retain explicit conversion and native assignment timing",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
+      "reusable": "var_define, variable_get, var_set, scoped symbols",
+      "prerequisite": "Lexical scope/definite assignment and language-specific dynamic numeric/value contracts"
+    },
+    {
+      "id": "js-ordered-multiple-declarators",
+      "language": "javascript",
+      "status": "gap",
+      "roadmapId": "u93-scoped-locals",
+      "source": "function chain(a) { const first = Number(a), second = first + 1; return second; }",
+      "reason": "A shared declaration owner must preserve ordered initializer bindings and lexical declaration timing",
+      "diagnostic": "Function contains unsupported syntax or expression",
+      "readiness": "requires-reviewed-semantic-contract",
+      "reusable": "var_define, variable_get, var_set, scoped symbols",
+      "prerequisite": "Lexical scope/definite assignment and language-specific dynamic numeric/value contracts"
+    },
+    {
+      "id": "py-chained-assignment-owner",
+      "language": "python",
+      "status": "gap",
+      "roadmapId": "u93-scoped-locals",
+      "source": "def chain(a):\n    first = second = float(a)\n    return first + second\n",
+      "reason": "One RHS must remain one evaluation with ordered multiple assignment targets; splitting or duplicating Conversion changes ownership",
+      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
+      "readiness": "requires-reviewed-semantic-contract",
+      "reusable": "var_define, variable_get, var_set, scoped symbols",
+      "prerequisite": "Lexical scope/definite assignment and language-specific dynamic numeric/value contracts"
     }
   ]
 }
