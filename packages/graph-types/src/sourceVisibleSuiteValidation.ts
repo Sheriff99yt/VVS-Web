@@ -25,14 +25,19 @@ export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnos
   const diagnostics: Diagnostic[] = [];
   for (const [homeId, home] of Object.entries(input.documents)) {
     const language = home.metadata?.targetLanguage ?? input.targetLanguage;
+    if (home.metadata?.pythonSuiteVersion !== undefined && (home.metadata.pythonSuiteVersion !== 1 || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_SUITE_VERSION', message: 'Python document suites require version 1 and their Python target.', tabId: homeId });
     if (language !== 'python' && language !== 'gdscript') continue;
+    if (home.metadata?.pythonSuiteVersion === 1) for (const node of home.nodes) {
+      if ((node.data.kindId === 'function_entry' || node.data.kindId === 'event_define') && !firstStatements(home, node.id, 'exec_out').length) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_BODY_REQUIRED', message: 'A versioned Python body requires a visible statement; place Pass for an empty body.', tabId: homeId, nodeId: node.id });
+    }
     for (const owner of home.nodes) {
       const p = owner.data.properties;
-      if (owner.data.kindId !== 'function_implement' || (p?.sourceBodyLanguage !== language && p?.nativeSignatureLanguage !== language)) continue;
+      if (owner.data.kindId !== 'function_implement') continue;
       const fn = input.functions.find(fn => fn.id === defineNodeSymbolId(owner));
       const overload = fn?.overloads.find(overload => overload.id === (owner.data.graphBinding?.overloadId ?? p?.overloadId)) ?? fn?.overloads[0];
       const tabId = overload?.graphTabId ?? fn?.id;
       const body = tabId ? input.documents[tabId] : undefined;
+      if (p?.sourceBodyLanguage !== language && p?.nativeSignatureLanguage !== language && !(language === 'python' && body?.metadata?.pythonSuiteVersion === 1)) continue;
       const entry = body?.nodes.find(node => node.data.kindId === 'function_entry');
       const error = (nodeId: string, code: string, message: string, location = tabId ?? homeId) => diagnostics.push({ level: 'error', source: 'semantic', code, message, nodeId, tabId: location });
       if (!body || !entry || !firstStatements(body, entry.id, 'exec_out').length) {

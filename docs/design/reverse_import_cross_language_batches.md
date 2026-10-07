@@ -1,3 +1,9 @@
+## Current document creation scope (October 8, 2026)
+
+New Python function tabs create a connected visible Pass; current imported examples carry the visible-suite version. Deletion/reload stays blocking without repair. See [the creation packet](python_document_suite_creation.md) and [exact validation evidence](../current_state.md).
+
+The user's current-model decision supersedes older legacy migration backlog notes below: update projects/examples; legacy compatibility is not required. Next batch covers current class/On ownership, atomic fresh control-body creation, retargeting and remaining strict placeholder removal. All other independent native/eight-language requirements remain active; inventory counts are unchanged.
+
 ## Verified Pass placement and Python class body guards (October 8, 2026)
 
 ## Verified source-owned visible suites (October 8, 2026)

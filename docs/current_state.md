@@ -1,3 +1,13 @@
+## Current Python document creation and example contract (October 8, 2026)
+
+The [creation packet](design/python_document_suite_creation.md) adds connected visible Pass defaults to new Python function tabs and versions current imported documents. Deleted required bodies stay blocking after reload, including when a disconnected Return scaffold remains. Active-tab lowering preserves document metadata and validates actual bodies before emission. No new load-time migration or compatibility fallback was added; examples were updated in place.
+
+User scope decision supersedes older migration backlog notes below: legacy project/example compatibility is not required. Update current projects/examples instead. Existing historical implementation records remain evidence, not new compatibility requirements.
+
+Final affected validation: 4,565 package tests (146 files,29,182 assertions), 1,486 web tests (99 files,10,221 assertions), production/Pages builds and two focused class workflows per artifact passed. Native 221 exact matching inputs were retained with zero fresh inputs. Initial API types, lint (99 existing warnings), goldens and canonical extraction passed and were retained. The initial deletion test exposed skipped preflight after the only Pass was removed; preserving metadata and using it to trigger validation fixed that shared boundary. The final browser-only cleanup replaced the legacy upgrade exercise with current imported-document version assertions; its focused Pages retry passed, with preceding production evidence retained. No fixture programs execute. These focused checks do not certify historical broader failures.
+
+Next: current-model class/On ownership, atomic fresh control-body authoring, retargeting and strict remaining unversioned placeholders, updating affected examples together. Independent native class/signature/type/result/control/lexical/domain/effect/project/dependency contracts and authoritative Verse access remain open. Feedback100:77 supported/23 unresolved, foundational25/135 and uncertified bidirectional120 are unchanged; the full eight-language goal remains incomplete.
+
 ## Verified Pass placement and Python class body guards (October 8, 2026)
 
 ## Verified source-owned visible suites (October 8, 2026)

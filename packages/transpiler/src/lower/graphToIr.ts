@@ -1463,8 +1463,8 @@ function appendWaitStdlibImports(
 }
 
 export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
-  const rawDocuments = { ...(ctx.documents ?? {}), [ctx.tabId ?? 'main']: { nodes: ctx.nodes ?? [], edges: ctx.edges } };
-  if (Object.values(rawDocuments).some(doc => doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
+  const rawDocuments = { ...(ctx.documents ?? {}), [ctx.tabId ?? 'main']: { ...ctx.documents?.[ctx.tabId ?? 'main'], nodes: ctx.nodes ?? [], edges: ctx.edges } };
+  if (Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
     const errors = validateControlFlowSemantics({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }
@@ -1577,11 +1577,16 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
   const functionBodies = buildFunctionBodies(documents, functions, lowerCtx);
   if (ctx.targetLanguage === 'python' || ctx.targetLanguage === 'gdscript') {
     for (const document of Object.values(rawDocuments)) for (const owner of document.nodes) {
-      if (owner.data.kindId !== 'function_implement' || (owner.data.properties?.sourceBodyLanguage !== ctx.targetLanguage && owner.data.properties?.nativeSignatureLanguage !== ctx.targetLanguage)) continue;
+      if (owner.data.kindId !== 'function_implement') continue;
       const fn = functions.find(fn => fn.id === defineNodeSymbolId(owner));
       const overload = fn?.overloads.find(overload => overload.id === (owner.data.graphBinding?.overloadId ?? owner.data.properties?.overloadId)) ?? fn?.overloads[0];
+      if (owner.data.properties?.sourceBodyLanguage !== ctx.targetLanguage && owner.data.properties?.nativeSignatureLanguage !== ctx.targetLanguage && !(ctx.targetLanguage === 'python' && documents?.[overload?.graphTabId ?? fn?.id ?? '']?.metadata?.pythonSuiteVersion === 1)) continue;
       assertVisibleSuite(functionBodies[overload?.graphTabId ?? fn?.id ?? ''], owner.id);
     }
+  }
+  if (ctx.targetLanguage === 'python' && rawDocuments[ctx.tabId ?? 'main']?.metadata?.pythonSuiteVersion === 1) {
+    for (const handler of eventHandlers) assertVisibleSuite(handler.body, handler.sourceGraphNodeId);
+    for (const member of memberBuild.members) if (member.kind === 'EventDecl' && member.handlerSourceGraphNodeId) assertVisibleSuite(member.body, member.handlerSourceGraphNodeId);
   }
   // Imports on the member chain emit in order via members — only keep orphans in ir.imports.
   // Flow / conditional Import Module nodes emit inside statement bodies — never hoist them.

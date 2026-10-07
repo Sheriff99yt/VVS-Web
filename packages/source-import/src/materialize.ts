@@ -383,5 +383,6 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
     const node: GraphNode = { id: `${options.containerId ? containerId + '-' : ''}import-node-${++serial}`, type: 'vvs_comment_node', position: { x: target.node.position.x, y: target.node.position.y - 80 }, data: { label: 'Comment', category: 'Comment', inputs: [], outputs: [], inlineValues: {}, properties: { commentText: comment.text, commentMemberIds: [target.node.id], sourceOrigin: { ...comment, sourceSha256: plan.sourceSha256 } } } };
     target.doc.nodes.push(node);
   }
+  if (plan.context.language === 'python') for (const doc of Object.values(snapshot.documents)) doc.metadata = { ...doc.metadata!, pythonSuiteVersion: 1 };
   return snapshot;
 }

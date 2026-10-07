@@ -4957,7 +4957,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -5064,7 +5065,8 @@
         "metadata": {
           "moduleName": "done",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -5313,7 +5315,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -6439,7 +6442,8 @@
         "metadata": {
           "moduleName": "choose",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -6676,7 +6680,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -7129,7 +7134,8 @@
         "metadata": {
           "moduleName": "bind",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -7367,7 +7373,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -8088,7 +8095,8 @@
         "metadata": {
           "moduleName": "walk",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -8711,7 +8719,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -8830,7 +8839,8 @@
         "metadata": {
           "moduleName": "__init__",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-2": {
@@ -8949,7 +8959,8 @@
         "metadata": {
           "moduleName": "reset",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-3": {
@@ -9056,7 +9067,8 @@
         "metadata": {
           "moduleName": "done",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },

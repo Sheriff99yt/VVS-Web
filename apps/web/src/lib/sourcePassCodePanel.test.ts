@@ -4,6 +4,7 @@ import cases from '../../../../packages/source-import/test/source-pass-cases.jso
 import saved from '../../../../packages/source-import/test/source-pass-graphs.fixture.json';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
 import { createRerouteNode } from './graphWiring';
+import { createFunctionGraph } from './graphDefaults';
 
 for (const fixture of cases) test(`disk Pass owns its actual Code-panel line ${fixture.id}`, () => {
   const project = normalizeProjectSnapshot(structuredClone(saved[fixture.id as keyof typeof saved]))!;
@@ -126,4 +127,21 @@ test('source-owned composed nested suite cannot replace removed statements with 
   expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('SOURCE_SUITE_REQUIRED');
   doc.edges = originalEdges;
   expect(emitProjectLikeCodePanel(project)).toEqual(original);
+});
+
+test('new Python function tabs have visible default Pass and reload cannot recreate a deleted default', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-empty']))!;
+  const fn = project.functions[0];
+  const home = project.documents['main-graph'];
+  for (const node of home.nodes) { delete node.data.properties?.nativeSignatureLanguage; delete node.data.properties?.nativeParameters; delete node.data.properties?.sourceImport; delete node.data.properties?.sourceOrigin; }
+  project.documents[fn.id] = createFunctionGraph(fn.name, { targetLanguage: 'python' }, { tabId: fn.id, functions: project.functions });
+  const pass = project.documents[fn.id].nodes.find(node => node.data.kindId === 'source_pass')!;
+  expect(pass).toBeDefined();
+  const emitted = emitProjectLikeCodePanel(project);
+  expect(emitted.sourceMap[pass.id]).toHaveLength(1);
+  expect(emitted.files[0].content).toContain('pass');
+  const doc = project.documents[fn.id]; doc.nodes = doc.nodes.filter(node => node.id !== pass.id); doc.edges = [];
+  const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!;
+  expect(reloaded.documents[fn.id].nodes.some(node => node.data.kindId === 'source_pass')).toBe(false);
+  expect(() => emitProjectLikeCodePanel(reloaded)).toThrow('PYTHON_BODY_REQUIRED');
 });

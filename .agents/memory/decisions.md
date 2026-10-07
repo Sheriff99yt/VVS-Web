@@ -1,5 +1,11 @@
 # Locked Decisions
 
+## Current project/example contracts (October 8, 2026)
+
+- User direction: legacy project/example compatibility is not required; update projects and examples to the current model.
+- Do not introduce load-time repair or compatibility branches for old examples. Required statement deletion stays blocking on reload.
+- Preserve current native semantics, saved-state/reimport checks and the full eight-language objective. See [batch policy](../../docs/agentic_batch_workflow.md).
+
 Choices agents must not undo without explicit user approval.
 
 ## Batched agentic delivery (October 6, 2026)

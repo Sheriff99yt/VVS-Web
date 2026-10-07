@@ -80,3 +80,7 @@ Ordered binding source prerequisites use focused `binding-group-browser,binding-
 Python class Pass repairs use explicit `class-pass-browser,class-pass-pages-browser` stages. They cover empty/interleaved class source import, sole-body deletion blocking, atomic node/wire Undo/Redo/recovery, persistence/reload and unchanged reimport. Restore the production artifact when Pages replaced it; changed bundles require their builds. Retain matching unchanged native/golden evidence, and do not promote these two focused workflows into broader group/import suite certification. See [the class Pass packet](design/python_class_pass_ownership.md).
 
 The focused class Pass workflows also cover inspector placement changes, invalid scope saved reload/recovery, actual execution-chain reconnection and both reimport choices. Keep generic placeholder/version migration and other native contexts separate; see [the placement/body guard packet](design/pass_placement_and_body_guard_batch.md).
+
+## Current project and example contracts
+
+Reverse-import delivery updates project/example fixtures to the current visible graph contract. Legacy project/example compatibility is not a required delivery scope. Do not add load-time repair or preservation branches for old examples; update them instead. Deleted required statements remain blocking and must never be recreated during reload. This does not remove independent native semantics, current saved-state/reimport checks, or any of the eight-language completion requirements.

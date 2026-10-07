@@ -372,7 +372,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -577,7 +578,8 @@
         "metadata": {
           "moduleName": "collect",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-2": {
@@ -1026,7 +1028,8 @@
         "metadata": {
           "moduleName": "use",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },

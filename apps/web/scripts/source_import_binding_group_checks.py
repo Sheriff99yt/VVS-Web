@@ -189,25 +189,8 @@ def verify_explicit_pass(browser, base_url, classes_only=False):
         assert len(passes) == expected_passes
         assert passes[0]['data']['properties']['sourcePassLanguage'] == language
         if file_name in ('emptyclass.py', 'members.py'):
-            # Exercise a real old saved import through the browser's load path.
-            page.evaluate("""id => {
-                const key = 'vvs_project_' + id, legacy = JSON.parse(localStorage.getItem(key));
-                for (const node of Object.values(legacy.documents).flatMap(doc => doc.nodes)) {
-                    delete node.data.properties?.sourceClassOwnershipVersion;
-                    delete node.data.properties?.sourceClassLanguage;
-                    delete node.data.properties?.sourceBodyLanguage;
-                }
-                localStorage.setItem(key, JSON.stringify(legacy));
-            }""", project_id)
-            page.reload(wait_until='networkidle')
-            expect(code).to_contain_text('pass', timeout=30000)
-            expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
-            page.keyboard.press('Control+s')
-            page.wait_for_function("""id => {
-                const nodes = Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).flatMap(doc => doc.nodes);
-                return nodes.some(node => node.data.kindId === 'class_define' && node.data.properties.sourceClassOwnershipVersion === 1 && node.data.properties.sourceClassLanguage === 'python')
-                    && nodes.filter(node => node.data.kindId === 'function_implement').every(node => node.data.properties.sourceBodyLanguage === 'python');
-            }""", arg=project_id)
+            # Verify the current imported document contract; examples are updated in place.
+            assert all(doc.get('metadata', {}).get('pythonSuiteVersion') == 1 for doc in project['documents'].values())
             if file_name == 'members.py':
                 valid_saved = page.evaluate("id => JSON.parse(localStorage.getItem('vvs_project_' + id))", project_id)
                 page.evaluate("""id => {

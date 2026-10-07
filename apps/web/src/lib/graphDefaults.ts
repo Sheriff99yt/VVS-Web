@@ -1,5 +1,5 @@
 import { VVSNode, VVSEdge } from '@/types/graph';
-import { codegenMetadataSeed, PROJECT_MAP_CONTAINER_NAME, type ProjectCodegenDefaults, type FunctionSymbol } from '@vvs/graph-types';
+import { initializePythonDocumentSuites, codegenMetadataSeed, PROJECT_MAP_CONTAINER_NAME, type ProjectCodegenDefaults, type FunctionSymbol } from '@vvs/graph-types';
 import { applyFunctionEntryBinding, applyFunctionReturnBinding } from './functionHelpers';
 
 export type GraphTabMetadata = import('@vvs/graph-types').GraphTabMetadata;
@@ -60,6 +60,7 @@ export function createFunctionGraph(
   options?: { tabId?: string; functions?: FunctionSymbol[] }
 ): GraphDocument {
   let data: VVSNode['data'] = {
+    kindId: 'function_entry',
     label: name,
     category: 'Events',
     inputs: [],
@@ -122,7 +123,7 @@ export function createFunctionGraph(
     });
   }
 
-  return withDefaultMetadata(
+  return initializePythonDocumentSuites(withDefaultMetadata(
     {
       nodes,
       edges: [],
@@ -130,7 +131,7 @@ export function createFunctionGraph(
     'function',
     name,
     codegenDefaults
-  );
+  ), codegenDefaults?.targetLanguage ?? 'javascript');
 }
 
 export function createDefaultGraphForTab(

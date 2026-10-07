@@ -9551,7 +9551,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -10062,7 +10063,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -10308,7 +10310,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -10932,7 +10935,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -11165,7 +11169,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -11566,7 +11571,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -11812,7 +11818,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -12218,7 +12225,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -12464,7 +12472,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -12947,7 +12956,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -13193,7 +13203,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -13640,7 +13651,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -13886,7 +13898,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -14398,7 +14411,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
@@ -14644,7 +14658,8 @@
           "compilationUnit": {
             "version": 1,
             "entryPolicy": "library"
-          }
+          },
+          "pythonSuiteVersion": 1
         }
       },
       "python-function-1": {
@@ -15335,7 +15350,8 @@
         "metadata": {
           "moduleName": "chain",
           "extendsType": "",
-          "description": ""
+          "description": "",
+          "pythonSuiteVersion": 1
         }
       }
     },
