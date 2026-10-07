@@ -50,7 +50,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
   if (!fileFunction) {
     const classNode = spawn(home, 'class_define', 0, 0, plan);
     classNode.data.label = `Declare ${cls.name}`;
-    classNode.data.properties = { ...classNode.data.properties, symbolId: cls.id, classId: cls.id, name: cls.name, extendsType: plan.extendsType ?? '', visibility: plan.classVisibility ?? 'public', sourceImport: provenance, ...(plan.classPasses?.length ? { sourceClassLanguage: 'python' } : {}) };
+    classNode.data.properties = { ...classNode.data.properties, symbolId: cls.id, classId: cls.id, name: cls.name, extendsType: plan.extendsType ?? '', visibility: plan.classVisibility ?? 'public', sourceImport: provenance, ...(plan.context.language === 'python' ? { sourceClassLanguage: 'python' } : {}) };
     previousMember = classNode;
   }
   if (plan.packageClause) {
@@ -362,12 +362,13 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
       }
       body = methodBody;
     }
-    if (signatureOwner && plan.classPasses?.length) signatureOwner.data.properties = { ...signatureOwner.data.properties, sourceBodyLanguage: 'python' };
+    if (signatureOwner && plan.context.language === 'python' && !fileFunction) signatureOwner.data.properties = { ...signatureOwner.data.properties, sourceBodyLanguage: 'python' };
     statement(method.body, entry, 'exec_out', isEntry ? 400 : 0);
   }
   const memberKinds = new Set(['class_define', 'function_define', 'function_implement', 'event_member_define', 'source_directive', 'source_package', 'vvs.project.import_module']);
   const members = home.nodes.filter(node => memberKinds.has(node.data.kindId ?? '') || node.data.kindId === 'source_pass' && node.data.properties?.sourcePassPlacement === 'class' || (node.data.kindId === 'var_define' && !snapshot.variables.find(variable => variable.id === node.data.properties?.symbolId)?.graphTabId));
   members.sort((a, b) => Number((a.data.properties?.sourceOrigin as { start?: number })?.start ?? 0) - Number((b.data.properties?.sourceOrigin as { start?: number })?.start ?? 0));
+  if (plan.classPasses?.length) members.forEach((node, index) => { node.position = { x: index * 260, y: 0 }; });
   const memberIds = new Set(members.map(node => node.id));
   home.edges = home.edges.filter(edge => !(memberIds.has(edge.source) && memberIds.has(edge.target) && edge.data?.pinType === 'execution'));
   for (let i = 1; i < members.length; i++) wire(home, members[i - 1], 'exec_out', members[i], 'exec_in', 'execution');

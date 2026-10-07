@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { normalizeProjectSnapshot } from '@vvs/graph-types';
+import { editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-types';
 import cases from '../../../../packages/source-import/test/source-pass-cases.json';
 import saved from '../../../../packages/source-import/test/source-pass-graphs.fixture.json';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
@@ -50,4 +50,25 @@ test('Python empty class saved deletion blocks canonical output after reload', (
   for (const node of home.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
   const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!;
   expect(() => emitProjectLikeCodePanel(reloaded)).toThrow('PYTHON_CLASS_BODY_REQUIRED');
+});
+
+
+test('Pass placement edits block/save/reload and recover actual Code-panel ownership', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class-empty']))!;
+  const home = project.documents['main-graph'], pass = home.nodes.find(node => node.data.kindId === 'source_pass')!;
+  const original = emitProjectLikeCodePanel(project);
+  project.documents['main-graph'] = editSourcePassPlacement(home, pass.id, 'python', 'main-graph', { placement: 'body' }, project.classes);
+  const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!;
+  expect(() => emitProjectLikeCodePanel(reloaded)).toThrow('SOURCE_PASS_PLACEMENT');
+  reloaded.documents['main-graph'] = editSourcePassPlacement(reloaded.documents['main-graph'], pass.id, 'python', 'main-graph', { placement: 'class', ownerClassId: project.classes[0].id }, project.classes);
+  for (const node of Object.values(reloaded.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  const result = emitProjectLikeCodePanel(reloaded);
+  expect(result.files).toEqual(original.files); expect(result.sourceMap[pass.id]).toHaveLength(1);
+});
+
+for (const id of ['py-class-members', 'py-class-composed'] as const) test(`Class Pass and methods have distinct ordered canvas positions ${id}`, () => {
+  const home = saved[id].documents['main-graph'];
+  const members = home.nodes.filter(node => ['class_define', 'source_pass', 'function_implement'].includes(node.data.kindId));
+  expect(new Set(members.map(node => `${node.position.x}:${node.position.y}`)).size).toBe(members.length);
+  expect(members.every(node => node.position.y === 0)).toBe(true);
 });

@@ -8268,7 +8268,8 @@
                   "end": 141,
                   "mappingId": "python.class",
                   "mappingVersion": 1
-                }
+                },
+                "sourceClassLanguage": "python"
               }
             }
           },
@@ -8409,7 +8410,8 @@
                 "graphTabId": "python-function-1",
                 "isStatic": false,
                 "isExported": false,
-                "role": "constructor"
+                "role": "constructor",
+                "sourceBodyLanguage": "python"
               },
               "linkKind": "call_function",
               "linkedGraphId": "python-function-1",
@@ -8508,7 +8510,8 @@
                 "graphTabId": "python-function-2",
                 "isStatic": false,
                 "isExported": false,
-                "role": "function"
+                "role": "function",
+                "sourceBodyLanguage": "python"
               },
               "linkKind": "call_function",
               "linkedGraphId": "python-function-2",
@@ -8607,7 +8610,8 @@
                 "graphTabId": "python-function-3",
                 "isStatic": false,
                 "isExported": false,
-                "role": "function"
+                "role": "function",
+                "sourceBodyLanguage": "python"
               },
               "linkKind": "call_function",
               "linkedGraphId": "python-function-3",

@@ -35,7 +35,7 @@ import {
   type ClassSymbol,
 } from '@vvs/graph-types';
 import { openGraphContainerTab } from '@/lib/graphTabs';
-import { editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
+import { editSourcePassPlacement, type SourcePassPlacementEdit, editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
 import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
 
 export function useSymbolLifecycle() {
@@ -374,6 +374,14 @@ export function useSymbolLifecycle() {
     [variables, functions, targetLanguage, setVariables, getDocuments, applyDocuments, recordSymbolHistory]
   );
 
+  const updateSourcePassPlacement = useCallback((nodeId: string, edit: SourcePassPlacementEdit) => {
+    const documents = getDocuments(), document = documents?.[activeGraphTab];
+    if (!documents || !document) return;
+    const next = editSourcePassPlacement(document, nodeId, targetLanguage, activeGraphTab, edit, classes);
+    recordSymbolHistory('Edit Pass placement');
+    applyDocuments({ ...documents, [activeGraphTab]: next }, { preserveHistory: true, selectedNodeId: nodeId });
+  }, [activeGraphTab, getDocuments, targetLanguage, classes, recordSymbolHistory, applyDocuments]);
+
   const updateSourceReturn = useCallback((nodeId: string, edit: SourceReturnEdit) => {
     const documents = getDocuments(), document = documents?.[activeGraphTab];
     if (!documents || !document) return;
@@ -590,6 +598,7 @@ export function useSymbolLifecycle() {
     getUsageSummary,
     renameVariable,
     updateSourceReturn,
+    updateSourcePassPlacement,
     updateSourceDeclarationGroup,
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,

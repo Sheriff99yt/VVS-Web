@@ -68,3 +68,5 @@ export * from './nativeInferenceReconciliation';
 export * from './sourceBindingGroups';
 export * from './sourceReturnForms';
 export * from './sourceBindingLexicalValidation';
+
+export * from './sourcePassPlacement';

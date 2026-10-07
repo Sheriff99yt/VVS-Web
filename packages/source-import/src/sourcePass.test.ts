@@ -162,3 +162,27 @@ test('Comment-only Python field declarations cannot supply a missing class body'
   expect(analyzeProject(project).diagnostics.some(item => item.code === 'PYTHON_CLASS_BODY_REQUIRED')).toBe(true);
   expect(() => transpileProject({ ...project, projectEvents: project.events })).toThrow('PYTHON_CLASS_BODY_REQUIRED');
 });
+
+test('Python class imports without class-level Pass guard every new method body', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class']))!;
+  const definitions = Object.values(project.documents).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'function_implement');
+  expect(definitions).toHaveLength(2);
+  expect(definitions.every(node => node.data.properties?.sourceBodyLanguage === 'python')).toBe(true);
+  for (const fn of project.functions) {
+    const changed = structuredClone(project), doc = changed.documents[fn.id];
+    doc.nodes = doc.nodes.filter(node => node.data.kindId === 'function_entry'); doc.edges = [];
+    for (const node of Object.values(changed.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+    const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(changed)))!;
+    expect(analyzeProject(reloaded).diagnostics.some(item => item.code === 'PYTHON_BODY_REQUIRED')).toBe(true);
+    expect(() => transpileProject({ ...reloaded, projectEvents: reloaded.events })).toThrow('PYTHON_BODY_REQUIRED');
+  }
+});
+
+test('Python class imports without class-level Pass guard removed members', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class']))!;
+  const home = project.documents['main-graph'];
+  home.nodes = home.nodes.filter(node => node.data.kindId === 'class_define'); home.edges = [];
+  for (const node of home.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  expect(analyzeProject(project).diagnostics.some(item => item.code === 'PYTHON_CLASS_BODY_REQUIRED')).toBe(true);
+  expect(() => transpileProject({ ...project, projectEvents: project.events })).toThrow();
+});

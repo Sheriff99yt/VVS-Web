@@ -1,3 +1,9 @@
+## Pass placement/body guard checkpoint (October 8, 2026)
+
+- Native Pass inspector edits body/class placement and actual Python class owner through pure transactions/project history without rewiring or dropping payloads. All new Python class imports guard class/method bodies even without class-level Pass. Class-Pass members now have distinct ordered positions. See [current state](../../docs/current_state.md) and [packet](../../docs/design/pass_placement_and_body_guard_batch.md).
+- Package4546/web1480, API/lint99, canonical outputs, both builds and two expanded class workflows per artifact pass. Browser scope Undo/Redo, invalid saved reload/recovery, actual reconnect and both reimport choices pass; fresh CPython AST/compile and exact retained native221, no fixture execution. Feedback100:77/23, foundational25/135 and bidirectional120 unchanged; broader failures stay separate. All jobs terminal.
+- Next: persistent generic body migration boundary + creation/load + strict empty-body emit together; no reinsertion after deletion. Older saved imports without markers, generic/structured placeholders, native class/receiver/default/signature/type/control/lexical/domain/effect/projects and Verse remain full-goal requirements.
+
 ## Python class Pass checkpoint (October 8, 2026)
 
 - Class-body Pass owns an actual ordered Python class chain and member-indented spans; IR24 adds Pass members without saved-schema migration. Four sealed examples, provenance-free/persistence/reimport and independent CPython AST/compile evidence pass. New class-Pass plans guard sole class/method bodies; comment-only fields do not count. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_class_pass_ownership.md).

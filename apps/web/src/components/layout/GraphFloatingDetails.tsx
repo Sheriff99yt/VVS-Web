@@ -1,5 +1,6 @@
 'use client';
 import { SourceBindingGroupPanel, SourceBindingChildPanel } from './RightSidebar/SourceBindingGroupPanel';
+import { SourcePassPanel } from './RightSidebar/SourcePassPanel';
 import { SourceReturnPanel } from './RightSidebar/SourceReturnPanel';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -121,6 +122,7 @@ function GraphFloatingDetailsPanel() {
   const {
     renameVariable,
     updateSourceReturn,
+    updateSourcePassPlacement,
     updateSourceDeclarationGroup,
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,
@@ -766,6 +768,10 @@ function GraphFloatingDetailsPanel() {
 
       {selection.type === 'node' && nodeData && selectedNodeId && (
         <>
+          <SourcePassPanel data={nodeData.data} language={targetLanguage} tabId={activeGraphTab} classes={classes} activeClassId={activeClassId} onChange={edit => {
+            try { updateSourcePassPlacement(selectedNodeId, edit); setLocalStyleError(null); }
+            catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+          }} />
           <SourceReturnPanel data={nodeData.data} language={targetLanguage} onChange={edit => {
             try { updateSourceReturn(selectedNodeId, edit); setLocalStyleError(null); }
             catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
