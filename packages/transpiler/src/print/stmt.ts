@@ -220,6 +220,26 @@ export function createStmtPrinters(
       return { text: `${ctx.indent}// switch`, expressionSpans: [] };
     },
 
+    BindingGroup: (stmt, ctx) => {
+      if (stmt.kind !== 'BindingGroup') return null;
+      if (stmt.form === 'javascript-declaration') {
+        if (ctx.family !== 'javascript' || stmt.body.length < 2 || stmt.body.some(child => !child.initializer || child.declarationKind !== stmt.declarationKind)) throw new Error('SOURCE_BINDING_GROUP_JAVASCRIPT');
+        const declarators = mergeArgs(stmt.body.map(child => {
+          const rendered = printFromTemplate(ctx, 'SourceDeclarator', { name: child.name, value: printExpr(child.initializer!, ctx) }, { noIndent: true });
+          return { text: rendered.text, spans: [{ nodeId: child.sourceGraphNodeId, start: 0, end: rendered.text.length }, ...rendered.expressionSpans] };
+        }));
+        return printFromTemplate(ctx, 'SourceDeclarationGroup', { keyword: stmt.declarationKind, declarators });
+      }
+      if (ctx.family !== 'python' || stmt.targets.length < 2) throw new Error('SOURCE_BINDING_GROUP_PYTHON');
+      let text = ''; const spans: { nodeId: string; start: number; end: number }[] = [];
+      for (const target of stmt.targets) {
+        const printed = printFromTemplate(ctx, 'SourceAssignmentTarget', { name: target.name }, { noIndent: true });
+        spans.push({ nodeId: target.sourceGraphNodeId, start: text.length, end: text.length + target.name.length });
+        text += printed.text;
+      }
+      return printFromTemplate(ctx, 'SourceAssignmentChain', { targets: { text, spans }, value: printExpr(stmt.value, ctx) });
+    },
+
     DeclarationGroup: (stmt, ctx) => {
       if (stmt.kind !== 'DeclarationGroup') return null;
       if (stmt.nativeLanguage === 'cpp') {

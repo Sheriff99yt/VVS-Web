@@ -2549,6 +2549,60 @@
       ]
     },
     {
+      "kindId": "source_binding_group",
+      "kindVersion": 1,
+      "category": "Variables",
+      "title": "Binding Group",
+      "semantics": "binding.group",
+      "inputs": [
+        {
+          "id": "exec_in",
+          "label": "",
+          "type": "execution"
+        },
+        {
+          "id": "value",
+          "label": "Shared value",
+          "type": "data_any",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "bindings_exec",
+          "label": "Bindings",
+          "type": "execution"
+        },
+        {
+          "id": "exec_out",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "propertySchema": [
+        {
+          "key": "bindingForm",
+          "type": "enum",
+          "label": "Binding form",
+          "enumValues": [
+            "javascript-declaration",
+            "python-assignment-chain"
+          ],
+          "default": "javascript-declaration"
+        },
+        {
+          "key": "declarationKind",
+          "type": "enum",
+          "label": "Declaration kind",
+          "enumValues": [
+            "let",
+            "const"
+          ],
+          "default": "let"
+        }
+      ]
+    },
+    {
       "kindId": "csharp_declaration_group",
       "kindVersion": 1,
       "category": "Variables",

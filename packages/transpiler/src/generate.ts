@@ -389,7 +389,7 @@ export function emitMergedHomeGraphModules(filePath: string, classIrs: IrModule[
       if (stmt.kind === 'IfBranch') {
         collectWaitIds(stmt.trueBody);
         collectWaitIds(stmt.falseBody);
-      } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup') {
+      } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup' || stmt.kind === 'BindingGroup') {
         collectWaitIds(stmt.body);
       } else if (stmt.kind === 'Switch') {
         for (const c of stmt.cases) collectWaitIds(c.body);

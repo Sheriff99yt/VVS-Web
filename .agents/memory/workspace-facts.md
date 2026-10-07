@@ -1,3 +1,9 @@
+## Visible binding group foundation checkpoint (October 7, 2026)
+
+- Opt-in JS/Python group materialization, graph readers, IR22/packs and pure JS keyword transaction now pass saved/native AST/Code-panel checks. Public acceptance stays gated; full goal remains active. See [current state](../../docs/current_state.md) and [binding RFC](../../docs/design/source_binding_groups_contract.md).
+- Package4423/web1385, API/lint99, goldens/extraction, both builds and focused rejection browser checks pass; native197 retained exactly. No fixture execution. Next: inspectors/type/effect reconciliation, composed fixtures, comment fidelity, history/persistence/reimport.
+- Paths: graph-types/sourceBindingGroups.ts; source-import/test/source-binding-group-graphs.fixture.json; IR22 BindingGroup; JS/Python Source* pack templates. No live validation job remains after batch closure.
+
 ## Ordered source binding prerequisite checkpoint (October 7, 2026)
 
 - JS ordered declarators and Python single-RHS target chains have transient source plans and precise atomic graph-review rejection. Full graph/IR/edit/reimport ownership remains required; see [current state](../../docs/current_state.md) and [contract](../../docs/design/source_binding_groups_contract.md).

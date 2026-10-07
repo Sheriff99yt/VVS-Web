@@ -19,6 +19,12 @@
     }
   },
   "templates": {
+    "SourceDeclarator": {
+      "quasi": "{name} = {value}"
+    },
+    "SourceDeclarationGroup": {
+      "quasi": "{keyword} {declarators};"
+    },
     "Print": {
       "quasi": "console.log({value});"
     },

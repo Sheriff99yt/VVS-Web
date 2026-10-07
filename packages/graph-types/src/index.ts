@@ -64,3 +64,5 @@ export * from './nativeScalarDeclarationModes';
 export * from './nativeRustConstantContext';
 
 export * from './nativeInferenceReconciliation';
+
+export * from './sourceBindingGroups';

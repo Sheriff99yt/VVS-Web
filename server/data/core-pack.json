@@ -487,7 +487,21 @@
         }
       ],
       "outputs": [],
-      "propertySchema": [{ "key": "nativeReturnStyle", "label": "Return spelling", "type": "enum", "default": "explicit", "enumValues": ["explicit", "rust-tail"], "when": { "nativeReturnLanguage": "rust" } }]
+      "propertySchema": [
+        {
+          "key": "nativeReturnStyle",
+          "label": "Return spelling",
+          "type": "enum",
+          "default": "explicit",
+          "enumValues": [
+            "explicit",
+            "rust-tail"
+          ],
+          "when": {
+            "nativeReturnLanguage": "rust"
+          }
+        }
+      ]
     },
     {
       "kindId": "flow_break",
@@ -2090,7 +2104,10 @@
             "go-integer",
             "go-float",
             "go-number",
-            "csharp-integer", "csharp-bool", "native-integer", "native-bool"
+            "csharp-integer",
+            "csharp-bool",
+            "native-integer",
+            "native-bool"
           ]
         },
         {
@@ -2368,7 +2385,10 @@
             "go-integer",
             "go-float",
             "go-number",
-            "csharp-integer", "csharp-bool", "native-integer", "native-bool"
+            "csharp-integer",
+            "csharp-bool",
+            "native-integer",
+            "native-bool"
           ],
           "description": "Number requires numeric input evidence; unknown retains native dynamic dispatch."
         },
@@ -2398,7 +2418,27 @@
             "ushort",
             "long",
             "ulong",
-            "char", "bool", "unsigned int", "signed char", "unsigned char", "unsigned short", "unsigned long", "long long", "unsigned long long", "i8", "u8", "i16", "u16", "i32", "u32", "i64", "u64", "i128", "u128", "isize", "usize"
+            "char",
+            "bool",
+            "unsigned int",
+            "signed char",
+            "unsigned char",
+            "unsigned short",
+            "unsigned long",
+            "long long",
+            "unsigned long long",
+            "i8",
+            "u8",
+            "i16",
+            "u16",
+            "i32",
+            "u32",
+            "i64",
+            "u64",
+            "i128",
+            "u128",
+            "isize",
+            "usize"
           ],
           "when": {
             "nativeLanguage": [
@@ -2509,6 +2549,60 @@
       ]
     },
     {
+      "kindId": "source_binding_group",
+      "kindVersion": 1,
+      "category": "Variables",
+      "title": "Binding Group",
+      "semantics": "binding.group",
+      "inputs": [
+        {
+          "id": "exec_in",
+          "label": "",
+          "type": "execution"
+        },
+        {
+          "id": "value",
+          "label": "Shared value",
+          "type": "data_any",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "id": "bindings_exec",
+          "label": "Bindings",
+          "type": "execution"
+        },
+        {
+          "id": "exec_out",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "propertySchema": [
+        {
+          "key": "bindingForm",
+          "type": "enum",
+          "label": "Binding form",
+          "enumValues": [
+            "javascript-declaration",
+            "python-assignment-chain"
+          ],
+          "default": "javascript-declaration"
+        },
+        {
+          "key": "declarationKind",
+          "type": "enum",
+          "label": "Declaration kind",
+          "enumValues": [
+            "let",
+            "const"
+          ],
+          "default": "let"
+        }
+      ]
+    },
+    {
       "kindId": "csharp_declaration_group",
       "kindVersion": 1,
       "category": "Variables",
@@ -2560,6 +2654,46 @@
             "const"
           ],
           "default": "typed"
+        }
+      ]
+    },
+    {
+      "kindId": "native_declaration_group",
+      "kindVersion": 1,
+      "category": "Variables",
+      "title": "Native Declaration Group",
+      "semantics": "declaration.group",
+      "inputs": [
+        {
+          "id": "exec_in",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "declarations_exec",
+          "label": "Declarators",
+          "type": "execution"
+        },
+        {
+          "id": "exec_out",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "propertySchema": [
+        {
+          "key": "nativeAuthoredType",
+          "type": "string",
+          "label": "Native type",
+          "default": "int"
+        },
+        {
+          "key": "nativeMutable",
+          "type": "boolean",
+          "label": "Mutable",
+          "default": true
         }
       ]
     }

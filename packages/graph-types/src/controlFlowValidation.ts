@@ -9,6 +9,7 @@ import type { AnalyzeProjectInput } from './analyze';
 import type { Diagnostic } from './diagnostic';
 import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings } from './nativeExpressions';
 import { nativeScalarLocalBinding } from './nativeScalarLocalBindings';
+import { sourceBindingGroup } from './sourceBindingGroups';
 import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 
 /** Native comparison/update variants and structured counted-header ownership. */
@@ -259,6 +260,15 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
         if (edges.length !== 1 || child?.data.kindId !== kind || doc.edges.some(edge => edge.source === child?.id && edge.data?.pinType === 'execution')) error('FOR_HEADER_INVALID', 'Each header connection must contain exactly one visible local Declare or Set node.');
       }
     }
+    if (node.data.kindId === 'source_binding_group') {
+      try { sourceBindingGroup(doc, node.id, language, input.variables); }
+      catch (failure) { error('SOURCE_BINDING_GROUP_INVALID', failure instanceof Error ? failure.message : String(failure)); }
+    }
+    if (properties.sourceBindingOwner === true && !doc.nodes.some(owner => owner.id === properties.groupOwnerId && owner.data.kindId === 'source_binding_group')) error('SOURCE_BINDING_GROUP_INVALID', 'Missing visible binding owner.');
+    if (properties.groupOwnerId && doc.nodes.some(owner => owner.id === properties.groupOwnerId && owner.data.kindId === 'source_binding_group')) {
+      try { sourceBindingGroup(doc, String(properties.groupOwnerId), language, input.variables); }
+      catch (failure) { error('SOURCE_BINDING_GROUP_INVALID', failure instanceof Error ? failure.message : String(failure)); }
+    }
     if (node.data.kindId === 'native_declaration_group') {
       try { nativeScalarDeclarationGroup(doc, node.id, language as 'cpp', String(node.data.properties?.nativeOwnerId)); }
       catch { error('NATIVE_CPP_GROUP_OWNER', 'A C++ declaration group needs its actual ordered declaration children and native owner.'); }
@@ -321,6 +331,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     // Reviewed C# bodies have a native expression/statement walker which checks
     // assignment with short-circuit reachability. The generic recursive read scan
     // treats every operand as eager and must not contradict that native gate.
+    const ownedBindings = doc.nodes.some(node => node.data.kindId === 'source_binding_group');
     const nativeCSharpBody = language === 'csharp' && doc.nodes.some(node => node.data.kindId === 'function_entry' && node.data.properties?.nativeSignatureLanguage === 'csharp') && input.functions.some(fn => fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === tabId) && Object.values(input.documents).some(document => document.nodes.some(node => node.data.kindId === 'function_implement' && node.data.properties?.nativeSignatureLanguage === 'csharp' && (node.data.graphBinding?.symbolId ?? node.data.properties?.symbolId) === fn.id)));
     const exec = (id: string, handle: string) => doc.edges.filter(edge => edge.source === id && edge.sourceHandle === handle && edge.data?.pinType === 'execution').map(edge => edge.target);
     const report = (id: string, code: string, message: string) => diagnostics.push({ level: 'error', source: 'semantic', code, message, tabId, nodeId: id });
@@ -338,7 +349,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
           const source = byId.get(edge.source);
           const variableId = String(source?.data.graphBinding?.symbolId ?? source?.data.properties?.symbolId ?? '');
           const variable = input.variables?.find(variable => variable.id === variableId);
-          if (!nativeCSharpBody && source?.data.kindId === 'variable_get' && variable?.graphTabId && (language === 'go' || language === 'csharp' || source.data.properties?.sourceOrigin) && !initialized.has(variableId)) report(source.id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate every read on this execution path.');
+          if (!nativeCSharpBody && source?.data.kindId === 'variable_get' && variable?.graphTabId && (language === 'go' || language === 'csharp' || ownedBindings || source.data.properties?.sourceOrigin) && !initialized.has(variableId)) report(source.id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate every read on this execution path.');
           reads(edge.source, seen);
         }
       };
@@ -358,8 +369,8 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
         return undefined;
       }
       if (kind === 'flow_return') return undefined;
-      if (kind === 'csharp_declaration_group' || kind === 'native_declaration_group') {
-        for (const child of exec(id, 'declarations_exec')) {
+      if (kind === 'csharp_declaration_group' || kind === 'native_declaration_group' || kind === 'source_binding_group') {
+        for (const child of exec(id, kind === 'source_binding_group' ? 'bindings_exec' : 'declarations_exec')) {
           const result = walk(child, initialized, loop, declared);
           if (!result) return undefined;
           initialized = result;

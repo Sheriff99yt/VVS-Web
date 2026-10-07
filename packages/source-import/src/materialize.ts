@@ -9,7 +9,7 @@ import { ImportFailure, IMPORT_LIMITS, type ClassImportPlan, type ExpressionPlan
 import { assertEagerExpressionCalls } from './expressionEvaluation';
 
 /** Transactional deterministic builder. Only typed plans, never parser AST or editor state. */
-export function materializeImportPlan(plan: ClassImportPlan, options: { containerId?: string; classId?: string; functions?: FunctionSymbol[]; variables?: ProjectSnapshot['variables'] } = {}): ProjectSnapshot {
+export function materializeImportPlan(plan: ClassImportPlan, options: { containerId?: string; classId?: string; functions?: FunctionSymbol[]; variables?: ProjectSnapshot['variables']; sourceBindingGroups?: boolean } = {}): ProjectSnapshot {
   const snapshot = createEmptyProjectSnapshot();
   const containerId = options.containerId ?? MAIN_GRAPH_CONTAINER_ID;
   const classId = options.classId ?? MAIN_CLASS_ID;
@@ -108,10 +108,12 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
     }
     let column = 0;
     const pendingCalls: GraphNode[] = [];
+    let sourceGroupOwner: string | undefined;
     const loops = new Map<number, GraphNode>();
     function connectExecution(from: GraphNode, output: string, target: GraphNode): void {
       let previous = from, handle = output;
       for (const call of pendingCalls.splice(0)) {
+        if (sourceGroupOwner) call.data.properties = { ...call.data.properties, groupOwnerId: sourceGroupOwner, sourceBindingOwner: true };
         wire(body, previous, handle, call, 'exec_in', 'execution'); previous = call; handle = 'exec_out';
       }
       if (previous !== target) wire(body, previous, handle, target, 'exec_in', 'execution');
@@ -191,7 +193,24 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
     let csharpScopeOwner: string | undefined;
     let csharpGroupOwner: string | undefined;
     function statement(value: StatementPlan, from: GraphNode, output: string, row: number): GraphNode {
-      if (value.kind === 'binding-group') throw new ImportFailure('SOURCE_BINDING_GROUP_MAPPING_REQUIRED', 'Ordered binding groups require their visible graph mapping before acceptance.', value);
+      if (value.kind === 'binding-group') {
+        if (!options.sourceBindingGroups) throw new ImportFailure('SOURCE_BINDING_GROUP_MAPPING_REQUIRED', 'Ordered binding groups require their visible graph mapping before acceptance.', value);
+        if ((value.form === 'javascript-declaration' ? 'javascript' : 'python') !== plan.context.language) throw new ImportFailure('GROUP_LANGUAGE', 'Binding groups require their authored language.', value);
+        const group = spawn(body, 'source_binding_group', (++column) * 240, row, value);
+        group.data.properties = { ...group.data.properties, bindingForm: value.form, ...(value.form === 'javascript-declaration' ? { declarationKind: value.declarationKind } : {}) };
+        if (value.form === 'javascript-declaration') group.data.inputs = group.data.inputs.filter(pin => pin.type === 'execution');
+        else expression(value.value, group, 'value', row);
+        connectExecution(from, output, group);
+        const prior = sourceGroupOwner; sourceGroupOwner = group.id;
+        let previous = group, handle = 'bindings_exec';
+        if (value.form === 'javascript-declaration') for (const item of value.declarations) {
+          previous = statement({ ...item, kind: 'declare' }, previous, handle, row + 240); handle = 'exec_out';
+        } else for (const target of value.targets) {
+          previous = statement(target.kind === 'declare' ? { ...target, kind: 'declare-uninitialized' } : { ...target, kind: 'assign', operator: '=' }, previous, handle, row + 240); handle = 'exec_out';
+        }
+        sourceGroupOwner = prior;
+        return group;
+      }
       if (value.kind === 'declaration-group') {
         if (plan.context.language !== 'csharp') throw new ImportFailure('GROUP_LANGUAGE', 'This declaration group requires its native C# contract.', value);
         const group = spawn(body, 'csharp_declaration_group', (++column) * 240, row, value);
@@ -237,7 +256,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
       }
       if (value.kind === 'declare' || value.kind === 'declare-uninitialized') {
         const initializer = value.kind === 'declare' ? value.value : undefined;
-        if (!initializer && plan.context.language !== 'csharp') throw new ImportFailure('LOCAL_INITIALIZER_LANGUAGE', 'Uninitialized declarations require their C# mapping.', value);
+        if (!initializer && plan.context.language !== 'csharp' && !(plan.context.language === 'python' && sourceGroupOwner)) throw new ImportFailure('LOCAL_INITIALIZER_LANGUAGE', 'Uninitialized declarations require their C# mapping.', value);
         const types = { number: 'data_number', string: 'data_string', boolean: 'data_boolean', unknown: 'data_any' } as const;
         const variable = { kind: 'variable' as const, id: value.local.id, name: value.local.name, type: types[value.local.valueType], classId: cls.id, binding: 'instance' as const, visibility: 'private' as const, graphTabId: isEntry ? containerId : method.id, flags: { readonly: value.local.declarationKind === 'const' } };
         snapshot.variables.push(variable);
@@ -245,6 +264,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
         declaration.data.label = `Declare ${variable.name}`;
         if (value.local.nestedScope) Object.assign(variable, { scopedNodeId: csharpScopeOwner ?? declaration.id });
         if (csharpScopeOwner) declaration.data.properties = { ...declaration.data.properties, scopeOwnerId: csharpScopeOwner };
+        if (sourceGroupOwner) declaration.data.properties = { ...declaration.data.properties, groupOwnerId: sourceGroupOwner, sourceBindingOwner: true };
         if (csharpGroupOwner) declaration.data.properties = { ...declaration.data.properties, groupOwnerId: csharpGroupOwner };
         declaration.data.properties = { ...declaration.data.properties, symbolId: variable.id, name: variable.name, type: variable.type, hasInitializer: !!initializer, declarationKind: value.local.declarationKind, isConst: value.local.declarationKind === 'const', numberDomain: value.local.numberDomain, ...(value.local.nativeLocalStyle ? { nativeLocalStyle: value.local.nativeLocalStyle, nativeType: value.local.nativeType } : {}) };
         if (value.local.nativeLocalStyle) declaration.data.inputs = declaration.data.inputs.map(pin => pin.id === 'value' ? { ...pin, type: variable.type, required: true } : pin);
@@ -266,6 +286,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
         if (!variable) throw new ImportFailure('LOCAL_CLOSURE', 'Assignment needs its local declaration.', value);
         const assign = spawn(body, 'variable_set', (++column) * 240, row, value);
         assign.data.label = `Set ${variable.name}`;
+        if (sourceGroupOwner) { assign.data.properties = { ...assign.data.properties, groupOwnerId: sourceGroupOwner, sourceBindingOwner: true }; assign.data.inputs = assign.data.inputs.filter(pin => pin.type === 'execution'); }
         assign.data.graphBinding = { kind: 'variable_ref', symbolId: variable.id };
         assign.data.properties = { ...assign.data.properties, symbolId: variable.id, name: variable.name, variableName: variable.name, assignmentOperator: value.operator ?? '=', prefix: value.prefix ?? false };
         if (plan.context.language === 'go' || plan.context.language === 'csharp') assign.data.inputs = assign.data.inputs.map(pin => pin.id === 'val' ? { ...pin, type: variable.type, required: !!value.value } : pin);

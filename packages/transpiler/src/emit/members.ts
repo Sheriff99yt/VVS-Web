@@ -127,7 +127,7 @@ function walkIrStatements(stmts: IrStatement[] | undefined, visit: (s: IrStateme
     if (stmt.kind === 'IfBranch') {
       walkIrStatements(stmt.trueBody, visit);
       walkIrStatements(stmt.falseBody, visit);
-    } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup') {
+    } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup' || stmt.kind === 'BindingGroup') {
       walkIrStatements(stmt.body, visit);
     } else if (stmt.kind === 'Switch') {
       for (const c of stmt.cases) walkIrStatements(c.body, visit);

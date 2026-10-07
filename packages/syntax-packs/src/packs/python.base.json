@@ -18,6 +18,12 @@
     }
   },
   "templates": {
+    "SourceAssignmentTarget": {
+      "quasi": "{name} = "
+    },
+    "SourceAssignmentChain": {
+      "quasi": "{targets}{value}"
+    },
     "Print": {
       "quasi": "print({value})"
     },

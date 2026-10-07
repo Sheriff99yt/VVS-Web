@@ -1,7 +1,7 @@
 import type { GraphNode, GraphEdge, ProjectEventDefinition, ClassSymbol, FunctionSymbol, TargetLanguage } from '@vvs/graph-types';
 import { isModifierInteractive } from '@vvs/language-profiles';
 import { MAIN_CLASS_ID, MAIN_GRAPH_CONTAINER_ID } from '@vvs/graph-types';
-import { nativeScalarDeclarationGroup } from '@vvs/graph-types';
+import { nativeScalarDeclarationGroup, sourceBindingGroup, defineNodeSymbolId } from '@vvs/graph-types';
 import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings, validateControlFlowSemantics } from '@vvs/graph-types';
 import { buildExecutionOrder, findAllExecutionHeads } from '../analyze/graphOrder';
 import { getInputKind, inputTempVarName } from '../inputHelpers';
@@ -527,6 +527,7 @@ const CONTROL_FLOW_KINDS = new Set([
   'flow_sequence',
   'csharp_scope',
   'csharp_declaration_group',
+  'source_binding_group',
   'native_declaration_group',
   'flow_try',
 ]);
@@ -677,6 +678,7 @@ function stmtKindForNode(node: GraphNode): IrStmtKind | null {
   if (kindId === 'flow_switch') return 'Switch';
   if (kindId === 'flow_sequence') return 'Sequence';
   if (kindId === 'csharp_scope') return 'ScopeBlock';
+  if (kindId === 'source_binding_group') return 'BindingGroup';
   if (kindId === 'csharp_declaration_group' || kindId === 'native_declaration_group') return 'DeclarationGroup';
   if (kindId === 'flow_try') return 'Try';
   if (kindId === 'yield_stmt') return 'Yield';
@@ -1047,6 +1049,14 @@ function lowerStatement(
     };
   }
 
+  if (kindId === 'source_binding_group') {
+    const group = sourceBindingGroup({ nodes, edges }, node.id, String(ctx.targetLanguage), ctx.variables);
+    if (group.form === 'python-assignment-chain') return { kind: 'BindingGroup', sourceGraphNodeId: node.id, form: group.form, body: [], value: resolvePinValueExpr(node, 'value', ctx, 0), targets: group.targets.map(target => ({ sourceGraphNodeId: target.id, symbolId: String(target.data.kindId === 'var_define' ? defineNodeSymbolId(target) : target.data.graphBinding?.symbolId ?? target.data.properties?.symbolId), name: getVariableName(target.data)!, role: target.data.kindId === 'var_define' ? 'declare' as const : 'assign' as const })) };
+    const body = buildIrStatements(group.chain.map(member => member.id), ctx, new Set());
+    if (body.length !== group.targets.length || body.some(statement => statement.kind !== 'DeclareLocal')) throw new Error('SOURCE_BINDING_GROUP_BODY');
+    return { kind: 'BindingGroup', sourceGraphNodeId: node.id, form: group.form, declarationKind: group.declarationKind, body: body as import('../ir/types').IrDeclareLocal[] };
+  }
+
   if (kindId === 'native_declaration_group') {
     const group = nativeScalarDeclarationGroup({ nodes, edges }, node.id, 'cpp', String(node.data.properties?.nativeOwnerId));
     const body = buildIrStatements(followExecFromHandle(node.id, 'declarations_exec', nodes, edges), ctx, new Set());
@@ -1350,7 +1360,7 @@ function collectAwaitWaits(stmts: IrStatement[], out: IrAwaitWait[]): void {
       collectAwaitWaits(stmt.tryBody, out);
       collectAwaitWaits(stmt.catchBody, out);
       if (stmt.finallyBody) collectAwaitWaits(stmt.finallyBody, out);
-    } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup') {
+    } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup' || stmt.kind === 'BindingGroup') {
       collectAwaitWaits(stmt.body, out);
     } else if (stmt.kind === 'Switch') {
       for (const c of stmt.cases) collectAwaitWaits(c.body, out);
@@ -1582,7 +1592,7 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
         collectFlowImportIds(stmt.tryBody);
         collectFlowImportIds(stmt.catchBody);
         if (stmt.finallyBody) collectFlowImportIds(stmt.finallyBody);
-      } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup') {
+      } else if (stmt.kind === 'ForLoop' || stmt.kind === 'ForEach' || stmt.kind === 'WhileLoop' || stmt.kind === 'ScopeBlock' || stmt.kind === 'DeclarationGroup' || stmt.kind === 'BindingGroup') {
         collectFlowImportIds(stmt.body);
       } else if (stmt.kind === 'Switch') {
         for (const c of stmt.cases) collectFlowImportIds(c.body);

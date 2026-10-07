@@ -9,7 +9,7 @@ import type {
 } from '@vvs/graph-types';
 
 /** Structured IR schema version (semver major). */
-export const IR_VERSION = 21;
+export const IR_VERSION = 22;
 
 export type IrStmtKind =
   | 'DeclareLocal'
@@ -23,6 +23,7 @@ export type IrStmtKind =
   | 'Sequence'
   | 'ScopeBlock'
   | 'DeclarationGroup'
+  | 'BindingGroup'
   | 'Print'
   | 'Return'
   | 'LanguageDirective'
@@ -296,6 +297,12 @@ export type IrDeclarationGroup = IrBase & {
 } & ({ nativeLanguage: 'cpp'; nativeType: import('@vvs/graph-types').NativeScalarSignatureType; nativeAuthoredType: string; nativeInferenceMode?: 'cpp-auto' }
   | { nativeLanguage?: undefined; nativeType: import('@vvs/graph-types').CSharpIntegerType; nativeAuthoredType?: undefined });
 
+/** Authored group ownership; Python evaluates its sole RHS before ordered targets. */
+export type IrBindingGroup = IrBase & { kind: 'BindingGroup' } & (
+  { form: 'javascript-declaration'; declarationKind: 'let' | 'const'; body: IrDeclareLocal[] } |
+  { form: 'python-assignment-chain'; value: IrExpr; body: []; targets: { sourceGraphNodeId: string; symbolId: string; name: string; role: 'declare' | 'assign' }[] }
+);
+
 export interface IrDispatchEvent extends IrBase {
   kind: 'DispatchEvent';
   handlerName: string;
@@ -423,6 +430,7 @@ export type IrStructuredStatement =
   | IrSequence
   | IrScopeBlock
   | IrDeclarationGroup
+  | IrBindingGroup
   | IrPrint
   | IrReturn
   | IrLanguageDirective

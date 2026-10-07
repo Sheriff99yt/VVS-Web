@@ -1,3 +1,7 @@
+## Visible binding group foundation (October 7, 2026)
+
+JS ordered declarators/Python one-RHS target chains now have opt-in visible graph owners, saved readers, IR22, pack printing/spans and a pure JS keyword transaction. Nine saved fixtures and canonical Code-panel/native AST comparisons pass; package4,423/web1,385, API/lint, both builds, goldens/extraction and focused rejection browser checks pass, with native197 retained exactly. Public acceptance stays gated pending inspectors/type/effect reconciliation, wider composed fixtures, history/persistence and conflict-aware reimport. Both roadmap gaps and the full eight-language objective remain open. See [the binding contract](source_binding_groups_contract.md) and current-state evidence.
+
 ## Ordered binding source prerequisite (October 7, 2026)
 
 JavaScript multiple-declarator and Python one-RHS chained-assignment source plans now preserve binding order/identity and scope guards. Package 4,411/web 1,376, API/lint, both builds and focused rejection workflows pass. Graph admission remains atomically blocked; visible ownership, structured IR/packs/spans, editing and persistence/reimport are the next dependency packet. The two roadmap gaps remain unresolved and the full eight-language goal stays active. See [the source/graph contract](source_binding_groups_contract.md) and the latest current-state evidence.
