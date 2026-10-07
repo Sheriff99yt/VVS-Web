@@ -145,7 +145,7 @@ test('C# declaration-style edits preserve inferred width and readonly ownership 
 for (const spec of CSHARP_LOCAL_GRAPHS) test(`C# native local graph prints authored declarations and survives reload: ${spec.id}`, () => {
   const graph = csharpLocalGraph(spec);
   const result = transpileGraph(graph); const code = result.files[0].content;
-  expect(IR_VERSION).toBe(23);
+  expect(IR_VERSION).toBe(24);
   expect(code).toContain(spec.constant ? 'const ' : 'int @First =');
   if (spec.chain) { expect(code).toContain('var Second = @First;'); expect(code).toContain('Third = Second;'); expect(code).toContain('return Third;'); }
   else expect(code).toContain('return @First;');

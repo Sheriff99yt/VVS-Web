@@ -63,6 +63,7 @@ export interface ClassImportPlan extends MappingEvidence {
   imports?: (MappingEvidence & { modulePath: string; names: string[]; bindings: { local: string; functionId: string; arity: number }[] })[];
   directives?: (MappingEvidence & { value: string })[];
   comments?: (MappingEvidence & { text: string })[];
+  classPasses?: MappingEvidence[];
   fields?: (MappingEvidence & { id: string; name: string; isStatic: boolean; value?: ExpressionPlan; valueType: ValueType })[];
   methods: MethodPlan[]; dependencies: DependencyObligation[];
   entryPolicy?: 'program' | 'library';

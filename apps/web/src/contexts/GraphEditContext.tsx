@@ -16,6 +16,7 @@ export interface GraphEditContextValue {
   setEdges: React.Dispatch<React.SetStateAction<VVSEdge[]>>;
   setNodesWithHistory: React.Dispatch<React.SetStateAction<VVSNode[]>>;
   setEdgesWithHistory: React.Dispatch<React.SetStateAction<VVSEdge[]>>;
+  setGraphWithHistory: ReturnType<typeof import('@/hooks/useGraphState').useGraphState>['setGraphWithHistory'];
   undo: () => GraphHistoryReveal | null;
   redo: () => GraphHistoryReveal | null;
   canUndo: boolean;

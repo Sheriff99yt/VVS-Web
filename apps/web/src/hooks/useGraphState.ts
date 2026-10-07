@@ -498,6 +498,7 @@ export function useGraphState(
     setEdges,
     setNodesWithHistory,
     setEdgesWithHistory,
+    setGraphWithHistory: commitGraphEdit,
     saveSnapshot,
     saveProjectSnapshot,
     undo,

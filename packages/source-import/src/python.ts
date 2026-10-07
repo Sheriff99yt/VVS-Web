@@ -299,8 +299,10 @@ export function planPythonClass(preview: SourceImportPreview, fileName: string, 
   const cls = units[0], parts = cls && children(cls);
   if (units.length !== 1 || cls.name !== 'ClassDefinition' || parts.length !== 3 || parts[1].name !== 'VariableName') throw new ImportFailure('PYTHON_CLASS', 'Only one plain class with resolved instance methods is supported.');
   const text = (node: SyntaxNode) => preview.source.slice(node.from, node.to);
-  const methods = children(parts[2]).filter(node => node.name !== ':');
-  if (!methods.length || methods.some(node => node.name !== 'FunctionDefinition')) throw new ImportFailure('PYTHON_CLASS_MEMBER', 'Class attributes, decorators and alternate members need explicit mappings.');
+  const members = children(parts[2]).filter(node => node.name !== ':');
+  const methods = members.filter(node => node.name === 'FunctionDefinition');
+  const classPasses = members.filter(node => node.name === 'PassStatement').map(evidence);
+  if (!members.length || members.some(node => !['FunctionDefinition', 'PassStatement'].includes(node.name))) throw new ImportFailure('PYTHON_CLASS_MEMBER', 'Class attributes, decorators and alternate members need explicit mappings.');
   const signatures = new Map<string, PythonSignature>();
   const fields: NonNullable<ClassImportPlan['fields']> = [];
   methods.forEach((method, index) => {
@@ -318,7 +320,7 @@ export function planPythonClass(preview: SourceImportPreview, fileName: string, 
     }
   });
   const plans = methods.map((_, index) => planPythonFunction(preview, fileName, entryPolicy, mapStart, index, new Map(), { units: methods, fields, methods: signatures }));
-  return { ...plans[0], ...evidence(cls), mappingId: 'python.class', name: text(parts[1]), selectedSource: preview.source, start: 0, end: preview.source.length, unitKind: undefined, fields, methods: plans.flatMap(plan => plan.methods), dependencies: plans.flatMap(plan => plan.dependencies) };
+  return { version: 1, context: { language: 'python', version: '3.11', sourceMode: 'module', environment: 'none' }, fileName, source: preview.source, sourceSha256: preview.sourceSha256, entryPolicy: 'library', ...evidence(cls), ...(classPasses.length ? { classPasses } : {}), mappingId: 'python.class', name: text(parts[1]), selectedSource: preview.source, start: 0, end: preview.source.length, unitKind: undefined, fields, methods: plans.flatMap(plan => plan.methods), dependencies: plans.flatMap(plan => plan.dependencies) };
 }
 
 /** Independent generated-tree shape comparison; generated declaration comments are trivia. */

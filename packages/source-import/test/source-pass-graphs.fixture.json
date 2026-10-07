@@ -6168,5 +6168,2816 @@
         "name": "pass"
       }
     ]
+  },
+  "py-class-empty": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "Empty",
+      "extendsType": "",
+      "description": "Imported from pass.py"
+    },
+    "variables": [],
+    "events": [],
+    "functions": [],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "Empty"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "class_define",
+              "kindVersion": 1,
+              "label": "Declare Empty",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 22,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1,
+                  "sourceSha256": "8c401f3c1fdf7a4379f2e660b2312e4aae23a069167b5b2b65d6ed66c53604bb"
+                },
+                "symbolId": "main-class",
+                "classId": "main-class",
+                "name": "Empty",
+                "extendsType": "",
+                "visibility": "public",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "pass.py",
+                  "source": "class Empty:\n    pass\n",
+                  "sourceSha256": "8c401f3c1fdf7a4379f2e660b2312e4aae23a069167b5b2b65d6ed66c53604bb",
+                  "start": 0,
+                  "end": 22,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1
+                },
+                "sourceClassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 17,
+                  "end": 21,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "8c401f3c1fdf7a4379f2e660b2312e4aae23a069167b5b2b65d6ed66c53604bb"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Empty",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "main-class",
+        "name": "Empty",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": false
+      },
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "main-class",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "Empty"
+      }
+    ]
+  },
+  "py-class-passes": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "Quiet",
+      "extendsType": "",
+      "description": "Imported from pass.py"
+    },
+    "variables": [],
+    "events": [],
+    "functions": [],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "Quiet"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "class_define",
+              "kindVersion": 1,
+              "label": "Declare Quiet",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 31,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1,
+                  "sourceSha256": "04c13dc153b1bb9ef55e75e9a1eb5a44f5b8e5f931776c0df2dd2f4551418949"
+                },
+                "symbolId": "main-class",
+                "classId": "main-class",
+                "name": "Quiet",
+                "extendsType": "",
+                "visibility": "public",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "pass.py",
+                  "source": "class Quiet:\n    pass\n    pass\n",
+                  "sourceSha256": "04c13dc153b1bb9ef55e75e9a1eb5a44f5b8e5f931776c0df2dd2f4551418949",
+                  "start": 0,
+                  "end": 31,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1
+                },
+                "sourceClassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 17,
+                  "end": 21,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "04c13dc153b1bb9ef55e75e9a1eb5a44f5b8e5f931776c0df2dd2f4551418949"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          },
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 30,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "04c13dc153b1bb9ef55e75e9a1eb5a44f5b8e5f931776c0df2dd2f4551418949"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-2-import-node-3",
+            "source": "import-node-2",
+            "target": "import-node-3",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Quiet",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "main-class",
+        "name": "Quiet",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": false
+      },
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "main-class",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "Quiet"
+      }
+    ]
+  },
+  "py-class-members": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "Ordered",
+      "extendsType": "",
+      "description": "Imported from pass.py"
+    },
+    "variables": [],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "python-function-1",
+        "name": "first",
+        "classId": "main-class",
+        "binding": "instance",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [],
+            "returnType": "data_any",
+            "graphTabId": "python-function-1"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "python-function-2",
+        "name": "second",
+        "classId": "main-class",
+        "binding": "instance",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [],
+            "returnType": "data_any",
+            "graphTabId": "python-function-2"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "Ordered"
+      },
+      {
+        "id": "python-function-1",
+        "type": "function",
+        "name": "Function: first"
+      },
+      {
+        "id": "python-function-2",
+        "type": "function",
+        "name": "Function: second"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "class_define",
+              "kindVersion": 1,
+              "label": "Declare Ordered",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 143,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "symbolId": "main-class",
+                "classId": "main-class",
+                "name": "Ordered",
+                "extendsType": "",
+                "visibility": "public",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "pass.py",
+                  "source": "class Ordered:\n    pass\n    def first(self):\n        pass\n        return\n    pass\n    def second(self):\n        pass\n        return 2\n    pass\n",
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b",
+                  "start": 0,
+                  "end": 143,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1
+                },
+                "sourceClassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 19,
+                  "end": 23,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          },
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 77,
+                  "end": 81,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 138,
+                  "end": 142,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 28,
+                  "end": 73,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "symbolId": "python-function-1",
+                "name": "first",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define first",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 28,
+                  "end": 73,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "symbolId": "python-function-1",
+                "name": "first",
+                "graphTabId": "python-function-1",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "sourceBodyLanguage": "python"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1040,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 86,
+                  "end": 134,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "symbolId": "python-function-2",
+                "name": "second",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-2",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-2",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1280,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define second",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 86,
+                  "end": 134,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "symbolId": "python-function-2",
+                "name": "second",
+                "graphTabId": "python-function-2",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "sourceBodyLanguage": "python"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-2",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-2",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-2-import-node-5",
+            "source": "import-node-2",
+            "target": "import-node-5",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-5-import-node-6",
+            "source": "import-node-5",
+            "target": "import-node-6",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-6-import-node-3",
+            "source": "import-node-6",
+            "target": "import-node-3",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-3-import-node-10",
+            "source": "import-node-3",
+            "target": "import-node-10",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-10-import-node-11",
+            "source": "import-node-10",
+            "target": "import-node-11",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-11-import-node-4",
+            "source": "import-node-11",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Ordered",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "python-function-1": {
+        "nodes": [
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "first",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 28,
+                  "end": 73,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "name": "first",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 53,
+                  "end": 57,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "sourcePassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 66,
+                  "end": 72,
+                  "mappingId": "python.ReturnStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "sourceReturnForm": "bare",
+                "sourceReturnLanguage": "python",
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-7-import-node-8",
+            "source": "import-node-7",
+            "target": "import-node-8",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-8-import-node-9",
+            "source": "import-node-8",
+            "target": "import-node-9",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "first",
+          "extendsType": "",
+          "description": ""
+        }
+      },
+      "python-function-2": {
+        "nodes": [
+          {
+            "id": "import-node-12",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "second",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 86,
+                  "end": 134,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "functionId": "python-function-2",
+                "symbolId": "python-function-2",
+                "name": "second",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-2",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-13",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 112,
+                  "end": 116,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "sourcePassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-14",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {
+                "return_val": 2
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 125,
+                  "end": 133,
+                  "mappingId": "python.ReturnStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "646e3395b03f5f4de74a8fd1acfe81ec36706d96d93401422c257bdd4b45d05b"
+                },
+                "functionId": "python-function-2",
+                "symbolId": "python-function-2",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-2",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-12-import-node-13",
+            "source": "import-node-12",
+            "target": "import-node-13",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-13-import-node-14",
+            "source": "import-node-13",
+            "target": "import-node-14",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "second",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "main-class",
+        "name": "Ordered",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": false
+      },
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "main-class",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "Ordered"
+      }
+    ]
+  },
+  "py-class-composed": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "Walk",
+      "extendsType": "",
+      "description": "Imported from pass.py"
+    },
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-50",
+        "name": "first",
+        "type": "data_number",
+        "typeRef": {
+          "kind": "builtin",
+          "id": "data_number"
+        },
+        "binding": "instance",
+        "visibility": "private",
+        "classId": "main-class",
+        "graphTabId": "python-function-1"
+      },
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-58",
+        "name": "second",
+        "type": "data_number",
+        "typeRef": {
+          "kind": "builtin",
+          "id": "data_number"
+        },
+        "binding": "instance",
+        "visibility": "private",
+        "classId": "main-class",
+        "graphTabId": "python-function-1"
+      },
+      {
+        "kind": "variable",
+        "id": "python-function-1-range-77",
+        "name": "index",
+        "type": "data_number",
+        "typeRef": {
+          "kind": "builtin",
+          "id": "data_number"
+        },
+        "binding": "instance",
+        "visibility": "private",
+        "classId": "main-class",
+        "graphTabId": "python-function-1",
+        "scopedNodeId": "import-node-10"
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "python-function-1",
+        "name": "total",
+        "classId": "main-class",
+        "binding": "instance",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [],
+            "returnType": "data_any",
+            "graphTabId": "python-function-1"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "Walk"
+      },
+      {
+        "id": "python-function-1",
+        "type": "function",
+        "name": "Function: total"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "class_define",
+              "kindVersion": 1,
+              "label": "Declare Walk",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 238,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "main-class",
+                "classId": "main-class",
+                "name": "Walk",
+                "extendsType": "",
+                "visibility": "public",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "pass.py",
+                  "source": "class Walk:\n    pass\n    def total(self):\n        first = second = 0\n        for index in range(4):\n            pass\n            if index == 2:\n                pass\n            first = first + index\n        return first + second\n    pass\n",
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c",
+                  "start": 0,
+                  "end": 238,
+                  "mappingId": "python.class",
+                  "mappingVersion": 1
+                },
+                "sourceClassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 16,
+                  "end": 20,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          },
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 233,
+                  "end": 237,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "sourcePassLanguage": "python",
+                "sourcePassPlacement": "class",
+                "ownerClassId": "main-class"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare total",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 25,
+                  "end": 229,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1",
+                "name": "total",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define total",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 25,
+                  "end": 229,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1",
+                "name": "total",
+                "graphTabId": "python-function-1",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "sourceBodyLanguage": "python"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-2-import-node-4",
+            "source": "import-node-2",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-4-import-node-5",
+            "source": "import-node-4",
+            "target": "import-node-5",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-5-import-node-3",
+            "source": "import-node-5",
+            "target": "import-node-3",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Walk",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "python-function-1": {
+        "nodes": [
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "total",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 25,
+                  "end": 229,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "name": "total",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_binding_group",
+              "kindVersion": 1,
+              "label": "Binding Group",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Shared value",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "bindings_exec",
+                  "label": "Bindings",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {
+                "value": 0
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 50,
+                  "end": 68,
+                  "mappingId": "python.AssignStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "bindingForm": "python-assignment-chain"
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 50,
+                  "end": 55,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "groupOwnerId": "import-node-7",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-50",
+                "name": "first",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false,
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 58,
+                  "end": 64,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "groupOwnerId": "import-node-7",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-58",
+                "name": "second",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false,
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_for",
+              "kindVersion": 1,
+              "label": "For Loop",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "first",
+                  "label": "First",
+                  "type": "data_number"
+                },
+                {
+                  "id": "last",
+                  "label": "Last",
+                  "type": "data_number"
+                },
+                {
+                  "id": "condition",
+                  "label": "Condition",
+                  "type": "data_boolean"
+                },
+                {
+                  "id": "step",
+                  "label": "Step",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "body_exec",
+                  "label": "Body",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "index",
+                  "label": "Index",
+                  "type": "data_number"
+                },
+                {
+                  "id": "init_exec",
+                  "label": "Initializer",
+                  "type": "execution"
+                },
+                {
+                  "id": "update_exec",
+                  "label": "Update",
+                  "type": "execution"
+                },
+                {
+                  "id": "condition_exec",
+                  "label": "Condition evaluation",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {
+                "first": 4
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 77,
+                  "end": 199,
+                  "mappingId": "python.ForStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "headerMode": "python-range",
+                "rangeArgumentCount": 1
+              }
+            }
+          },
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1200,
+              "y": 120
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare Variable",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 81,
+                  "end": 86,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-range-77",
+                "name": "index",
+                "type": "data_number",
+                "numberDomain": "python-integer",
+                "declarationKind": "loop-index"
+              }
+            }
+          },
+          {
+            "id": "import-node-12",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1440,
+              "y": 480
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 112,
+                  "end": 116,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "sourcePassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-13",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1680,
+              "y": 480
+            },
+            "data": {
+              "kindId": "flow_branch",
+              "kindVersion": 1,
+              "label": "Branch",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "condition",
+                  "label": "Condition",
+                  "type": "data_boolean"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "true_exec",
+                  "label": "True",
+                  "type": "execution"
+                },
+                {
+                  "id": "false_exec",
+                  "label": "False",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "After",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 129,
+                  "end": 165,
+                  "mappingId": "python.IfStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                }
+              }
+            }
+          },
+          {
+            "id": "import-node-14",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1920,
+              "y": 640
+            },
+            "data": {
+              "kindId": "expr_compare",
+              "kindVersion": 1,
+              "label": "Comparison",
+              "category": "Logic",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_any"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {
+                "b": 2
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 132,
+                  "end": 142,
+                  "mappingId": "python.BinaryExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "operator": "==",
+                "comparisonMode": "number"
+              }
+            }
+          },
+          {
+            "id": "import-node-15",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2160,
+              "y": 800
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get index",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 132,
+                  "end": 137,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-range-77",
+                "name": "index",
+                "variableName": "index"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-range-77"
+              },
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "import-node-16",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2400,
+              "y": 480
+            },
+            "data": {
+              "kindId": "source_pass",
+              "kindVersion": 1,
+              "label": "Pass",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 160,
+                  "end": 164,
+                  "mappingId": "python.PassStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "sourcePassLanguage": "python"
+              }
+            }
+          },
+          {
+            "id": "import-node-17",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2640,
+              "y": 480
+            },
+            "data": {
+              "kindId": "variable_set",
+              "kindVersion": 1,
+              "label": "Set first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "New Value",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 177,
+                  "end": 198,
+                  "mappingId": "python.AssignStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-local-50",
+                "name": "first",
+                "variableName": "first",
+                "assignmentOperator": "=",
+                "prefix": false
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-50"
+              },
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "import-node-18",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2880,
+              "y": 640
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 185,
+                  "end": 198,
+                  "mappingId": "python.BinaryExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-19",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 3120,
+              "y": 800
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get first",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 185,
+                  "end": 190,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-local-50",
+                "name": "first",
+                "variableName": "first"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-50"
+              },
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "import-node-20",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 3360,
+              "y": 800
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get index",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 193,
+                  "end": 198,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-range-77",
+                "name": "index",
+                "variableName": "index"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-range-77"
+              },
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "import-node-21",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 3600,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 207,
+                  "end": 228,
+                  "mappingId": "python.ReturnStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-22",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 3840,
+              "y": 160
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 214,
+                  "end": 228,
+                  "mappingId": "python.BinaryExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-23",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 4080,
+              "y": 320
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get first",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 214,
+                  "end": 219,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-local-50",
+                "name": "first",
+                "variableName": "first"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-50"
+              },
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "import-node-24",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 4320,
+              "y": 320
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get second",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 222,
+                  "end": 228,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cb1c369a45fc34662890124ab1f23c315fbdb7e8a865363893a1292c37ee196c"
+                },
+                "symbolId": "python-function-1-local-58",
+                "name": "second",
+                "variableName": "second"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-58"
+              },
+              "linkKind": "variable_ref"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-6-import-node-7",
+            "source": "import-node-6",
+            "target": "import-node-7",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-7-import-node-8",
+            "source": "import-node-7",
+            "target": "import-node-8",
+            "sourceHandle": "bindings_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-8-import-node-9",
+            "source": "import-node-8",
+            "target": "import-node-9",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-7-import-node-10",
+            "source": "import-node-7",
+            "target": "import-node-10",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-10-import-node-11",
+            "source": "import-node-10",
+            "target": "import-node-11",
+            "sourceHandle": "init_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-10-import-node-12",
+            "source": "import-node-10",
+            "target": "import-node-12",
+            "sourceHandle": "body_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-15-import-node-14",
+            "source": "import-node-15",
+            "target": "import-node-14",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-7-import-node-14-import-node-13",
+            "source": "import-node-14",
+            "target": "import-node-13",
+            "sourceHandle": "result",
+            "targetHandle": "condition",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "import-edge-8-import-node-12-import-node-13",
+            "source": "import-node-12",
+            "target": "import-node-13",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-9-import-node-13-import-node-16",
+            "source": "import-node-13",
+            "target": "import-node-16",
+            "sourceHandle": "true_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-10-import-node-19-import-node-18",
+            "source": "import-node-19",
+            "target": "import-node-18",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-11-import-node-20-import-node-18",
+            "source": "import-node-20",
+            "target": "import-node-18",
+            "sourceHandle": "val",
+            "targetHandle": "b",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-12-import-node-18-import-node-17",
+            "source": "import-node-18",
+            "target": "import-node-17",
+            "sourceHandle": "result",
+            "targetHandle": "val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-13-import-node-13-import-node-17",
+            "source": "import-node-13",
+            "target": "import-node-17",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-14-import-node-23-import-node-22",
+            "source": "import-node-23",
+            "target": "import-node-22",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-15-import-node-24-import-node-22",
+            "source": "import-node-24",
+            "target": "import-node-22",
+            "sourceHandle": "val",
+            "targetHandle": "b",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-16-import-node-22-import-node-21",
+            "source": "import-node-22",
+            "target": "import-node-21",
+            "sourceHandle": "result",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-17-import-node-10-import-node-21",
+            "source": "import-node-10",
+            "target": "import-node-21",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "total",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "main-class",
+        "name": "Walk",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": false
+      },
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "main-class",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "Walk"
+      }
+    ]
   }
 }

@@ -15,6 +15,7 @@ import {
 } from '@vvs/graph-types';
 
 export type ClassMemberDeclKind =
+  | 'pass'
   | 'class'
   | 'variable'
   | 'function'
@@ -63,6 +64,8 @@ function memberKindFromNode(node: GraphNode): ClassMemberDeclKind | undefined {
       return 'package';
     case 'source_directive':
       return 'directive';
+    case 'source_pass':
+      return node.data.properties?.sourcePassPlacement === 'class' ? 'pass' : undefined;
     case 'class_define':
       return 'class';
     case 'var_define':

@@ -145,14 +145,22 @@ def verify_binding_groups(browser, base_url):
     verify_return_forms(browser, base_url)
 
 
-def verify_explicit_pass(browser, base_url):
+def verify_class_pass(browser, base_url):
+    verify_explicit_pass(browser, base_url, classes_only=True)
+
+
+def verify_explicit_pass(browser, base_url, classes_only=False):
     for language, source, file_name, expected_passes in [
         ('python', 'def empty():\n    pass\n', 'pass.py', 1),
+        ('python', 'class Empty:\n    pass\n', 'emptyclass.py', 1),
+        ('python', 'class Ordered:\n    pass\n    def first(self):\n        pass\n        return\n    pass\n    def second(self):\n        pass\n        return 2\n    pass\n', 'members.py', 5),
         ('gdscript', 'func empty() -> void:\n    pass\n', 'pass.gd', 1),
         ('gdscript', 'func walk(a: int) -> int:\n    pass\n    var total: int = a + 1\n    pass\n    total = total + a\n    pass\n    return total\n', 'sequence.gd', 3),
         ('gdscript', 'func natural(a: int) -> void:\n    pass\n    var total: int = a\n    total = total + 1\n    pass\n', 'natural.gd', 2),
         ('gdscript', 'func done() -> void:\n    pass\n    pass\n    return\n', 'bare.gd', 2),
     ]:
+        if classes_only and file_name not in ['emptyclass.py', 'members.py']:
+            continue
         context = browser.new_context()
         page = context.new_page()
         errors = []
@@ -180,6 +188,21 @@ def verify_explicit_pass(browser, base_url):
         passes = [node for doc in project['documents'].values() for node in doc['nodes'] if node['data'].get('kindId') == 'source_pass']
         assert len(passes) == expected_passes
         assert passes[0]['data']['properties']['sourcePassLanguage'] == language
+        if file_name == 'emptyclass.py':
+            page.get_by_role('button', name='View', exact=True).click()
+            page.get_by_role('button', name='Zoom to fit all', exact=True).click()
+            page.evaluate("() => new Promise(resolve => { let stable=0, prior='', frames=0; const tick=()=>{ const next=document.querySelector('.react-flow__viewport')?.style.transform || ''; stable=next===prior?stable+1:0; prior=next; if(stable>=6 || ++frames>300) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); })")
+            page.locator('.react-flow__node[data-id="' + passes[0]['id'] + '"]').click()
+            page.keyboard.press('Delete')
+            expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+            expect(page.get_by_role('alert').filter(has_text='PYTHON_CLASS_BODY_REQUIRED')).to_be_visible()
+            page.keyboard.press('Control+z')
+            expect(code).to_contain_text('pass', timeout=30000)
+            expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+            page.keyboard.press('Control+Shift+z')
+            expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+            page.keyboard.press('Control+z')
+            expect(code).to_contain_text('pass', timeout=30000)
         page.keyboard.press('Control+s')
         page.reload(wait_until='networkidle')
         expect(code).to_contain_text('pass', timeout=30000)

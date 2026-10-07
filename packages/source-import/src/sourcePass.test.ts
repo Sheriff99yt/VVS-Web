@@ -95,3 +95,70 @@ for (const source of [
   const review = await reviewNativeScalarImportGraph(source, 'gdscript', 'pass.gd');
   expect(review.snapshot).toBeUndefined(); expect(review.diagnostics.length).toBeGreaterThan(0);
 });
+
+for (const id of ['py-class-empty', 'py-class-members'] as const) test(`Python class Pass actual ownership guards ${id}`, () => {
+  const original = normalizeProjectSnapshot(structuredClone(saved[id]))!;
+  for (const mutation of ['placement', 'erase-placement', 'owner', 'class-language', 'retarget', 'input', 'inline', 'binding', 'disconnect', 'fanout', 'cycle', 'move-body', 'delete']) {
+    const project = structuredClone(original), home = project.documents['main-graph'];
+    const pass = home.nodes.find(node => node.data.kindId === 'source_pass')!;
+    if (mutation === 'placement') pass.data.properties!.sourcePassPlacement = 'file';
+    if (mutation === 'erase-placement') { delete pass.data.properties!.sourcePassPlacement; delete pass.data.properties!.ownerClassId; }
+    if (mutation === 'owner') pass.data.properties!.ownerClassId = 'foreign';
+    if (mutation === 'class-language') home.nodes[0].data.properties!.sourceClassLanguage = 'gdscript';
+    if (mutation === 'retarget') { project.targetLanguage = 'gdscript'; home.metadata!.targetLanguage = 'gdscript'; }
+    if (mutation === 'input') pass.data.inputs.push({ id: 'value', label: 'Value', type: 'data_any' });
+    if (mutation === 'inline') pass.data.inlineValues.value = 'hidden';
+    if (mutation === 'binding') pass.data.graphBinding = { kind: 'variable_ref', symbolId: 'hidden' };
+    if (mutation === 'disconnect') home.edges = home.edges.filter(edge => edge.target !== pass.id);
+    if (mutation === 'fanout') home.edges.push({ ...home.edges.find(edge => edge.target === pass.id)!, id: 'duplicate' });
+    if (mutation === 'cycle') home.edges.push({ id: 'cycle', source: pass.id, sourceHandle: 'exec_out', target: pass.id, targetHandle: 'exec_in', data: { pinType: 'execution' } });
+    if (mutation === 'move-body') {
+      home.nodes = home.nodes.filter(node => node !== pass); home.edges = home.edges.filter(edge => edge.source !== pass.id && edge.target !== pass.id);
+      project.documents['foreign-body'] = { nodes: [pass], edges: [] };
+    }
+    if (mutation === 'delete') {
+      if (id !== 'py-class-empty') continue;
+      home.nodes = home.nodes.filter(node => node !== pass); home.edges = [];
+    }
+    for (const node of Object.values(project.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+    expect(analyzeProject(project).diagnostics.filter(item => item.level === 'error').length, mutation).toBeGreaterThan(0);
+    expect(() => transpileProject({ ...project, projectEvents: project.events }), mutation).toThrow();
+  }
+});
+
+test('Python imported class method deletion cannot inject replacement Pass', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class-members']))!;
+  const doc = project.documents[project.functions[0].id];
+  doc.nodes = doc.nodes.filter(node => node.data.kindId === 'function_entry'); doc.edges = [];
+  for (const node of Object.values(project.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  expect(analyzeProject(project).diagnostics.some(item => item.code === 'PYTHON_BODY_REQUIRED')).toBe(true);
+  expect(() => transpileProject({ ...project, projectEvents: project.events })).toThrow();
+});
+
+for (const id of ['py-class-passes', 'py-class-members', 'py-class-composed'] as const) test(`Python class Pass deletion and both reimport choices ${id}`, async () => {
+  const fixture = cases.find(item => item.id === id)!;
+  const project = normalizeProjectSnapshot(structuredClone(saved[id]))!;
+  const home = project.documents['main-graph'], pass = home.nodes.find(node => node.data.kindId === 'source_pass')!;
+  const incomingEdge = home.edges.find(edge => edge.target === pass.id)!, outgoing = home.edges.find(edge => edge.source === pass.id)!;
+  incomingEdge.target = outgoing.target; incomingEdge.targetHandle = outgoing.targetHandle;
+  home.nodes = home.nodes.filter(node => node !== pass); home.edges = home.edges.filter(edge => edge !== outgoing);
+  expect(analyzeProject(project).diagnostics.filter(item => item.level === 'error')).toEqual([]);
+  const incoming = fixture.source.replace(/class (\w+)/, 'class Incoming$1');
+  const review = await reviewSourceReimport(project, incoming, 'pass.py');
+  expect(review.diagnostics).toEqual([]); expect(review.conflicts).toHaveLength(1);
+  expect(() => acceptSourceReimport(review, project, incoming)).toThrow('REIMPORT_CONFLICT');
+  expect(acceptSourceReimport(review, project, incoming, 'keep-graph').documents).toEqual(project.documents);
+  const replaced = acceptSourceReimport(review, project, incoming, 'use-source');
+  expect(replaced.classes[0].name).toStartWith('Incoming');
+  expect(Object.values(replaced.documents).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'source_pass')).toHaveLength(fixture.count);
+});
+
+test('Comment-only Python field declarations cannot supply a missing class body', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class-empty']))!;
+  const home = project.documents['main-graph'], pass = home.nodes.find(node => node.data.kindId === 'source_pass')!;
+  const cls = project.classes[0];
+  project.variables.push({ kind: 'variable', id: 'field', name: 'field', classId: cls.id, binding: 'instance', visibility: 'public', type: 'data_number' });
+  pass.data = { kindId: 'var_define', label: 'Declare field', category: 'Variables', inputs: [{ id: 'exec_in', label: '', type: 'execution' }], outputs: [{ id: 'exec_out', label: '', type: 'execution' }], inlineValues: {}, properties: { symbolId: 'field', name: 'field', type: 'data_number', declarationOnly: true, hasInitializer: false } };
+  expect(analyzeProject(project).diagnostics.some(item => item.code === 'PYTHON_CLASS_BODY_REQUIRED')).toBe(true);
+  expect(() => transpileProject({ ...project, projectEvents: project.events })).toThrow('PYTHON_CLASS_BODY_REQUIRED');
+});

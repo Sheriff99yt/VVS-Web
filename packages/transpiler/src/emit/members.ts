@@ -919,6 +919,7 @@ export function appendIrMembersInOrder(
     if (nodeId) {
       // Match indent of the emitted construct (fields/methods are member-chain indented).
       const indent =
+        member.kind === 'Pass' ||
         member.kind === 'VariableDecl' ||
         member.kind === 'FunctionDecl' ||
         member.kind === 'EventDecl'
@@ -928,6 +929,13 @@ export function appendIrMembersInOrder(
     }
 
     switch (member.kind) {
+      case 'Pass': {
+        if (ir.targetLanguage !== 'python' || ir.activeClass?.isGlobalScope || !ir.members.some(member => member.kind === 'ClassDecl')) throw new Error('PASS_CLASS_OWNER');
+        hooks.onBeforeField?.();
+        const ctx = printContextForIr(ir, '');
+        const printed = printStatement(member, { ...ctx, indent: memberChainIndentFor(ctx) });
+        sink.appendTagged({ nodeId: member.sourceGraphNodeId, ...printed }); break;
+      }
       case 'PackageDecl': {
         if (ir.targetLanguage !== 'go' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(member.name)) throw new Error('NATIVE_PACKAGE_TARGET');
         const ctx = printContextForIr(ir, '', ir.environmentManifest);

@@ -9,7 +9,7 @@ import type {
 } from '@vvs/graph-types';
 
 /** Structured IR schema version (semver major). */
-export const IR_VERSION = 23;
+export const IR_VERSION = 24;
 
 export type IrStmtKind =
   | 'DeclareLocal'
@@ -473,6 +473,7 @@ export interface IrStartEvent {
 
 /** Canvas-ordered member declaration from define nodes on the class graph. */
 export type IrMemberDecl =
+  | IrPass
   | { kind: 'PackageDecl'; sourceGraphNodeId: string; name: string; wordBits?: import('@vvs/graph-types').GoWordBits }
   | IrLanguageDirective
   | {

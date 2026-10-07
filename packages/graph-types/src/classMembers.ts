@@ -14,6 +14,7 @@ import {
 import { classHomeGraphId } from './symbols';
 
 export type ClassMemberDeclKind =
+  | 'pass'
   | 'class'
   | 'variable'
   | 'function'
@@ -55,6 +56,8 @@ function isImportChainKind(kindId: string, linkKind?: string): boolean {
 function memberKindFromNode(node: GraphNode): ClassMemberDeclKind | undefined {
   const kindId = resolveNodeKindId(node.data);
   switch (kindId) {
+    case 'source_pass':
+      return node.data.properties?.sourcePassPlacement === 'class' ? 'pass' : undefined;
     case 'class_define':
       return 'class';
     case 'var_define':

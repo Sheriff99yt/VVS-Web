@@ -52,5 +52,29 @@
     "language": "gdscript",
     "source": "func quiet() -> void:\n    pass\n    pass\n",
     "count": 2
+  },
+  {
+    "id": "py-class-empty",
+    "language": "python",
+    "source": "class Empty:\n    pass\n",
+    "count": 1
+  },
+  {
+    "id": "py-class-passes",
+    "language": "python",
+    "source": "class Quiet:\n    pass\n    pass\n",
+    "count": 2
+  },
+  {
+    "id": "py-class-members",
+    "language": "python",
+    "source": "class Ordered:\n    pass\n    def first(self):\n        pass\n        return\n    pass\n    def second(self):\n        pass\n        return 2\n    pass\n",
+    "count": 5
+  },
+  {
+    "id": "py-class-composed",
+    "language": "python",
+    "source": "class Walk:\n    pass\n    def total(self):\n        first = second = 0\n        for index in range(4):\n            pass\n            if index == 2:\n                pass\n            first = first + index\n        return first + second\n    pass\n",
+    "count": 4
   }
 ]

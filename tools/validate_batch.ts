@@ -44,6 +44,7 @@ const steps: [string, string[]][] = [
   ['native-group-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--groups-only']],
   ['native-inference-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--inference-only']],
   ['native-local-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--locals-only']],
+  ['class-pass-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--class-pass-only']],
   ['binding-group-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--binding-groups-only']],
   ['csharp-browser', ['python', '-u', 'apps/web/scripts/verify-source-import-csharp.py']],
   ['strict-parse', ['bun', 'run', '--filter', '@vvs/syntax-packs', 'validate:parse', '--strict']],
@@ -53,6 +54,7 @@ const steps: [string, string[]][] = [
   ['native-runtime-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--runtime-only']],
   ['native-group-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--groups-only']],
   ['native-inference-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--inference-only']],
+  ['class-pass-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--class-pass-only']],
   ['binding-group-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--binding-groups-only']],
   ['native-local-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--locals-only']],
 ];
@@ -75,7 +77,7 @@ if (signatureRetry) steps.find(step => step[0] === 'native-signatures')![1].push
 if (selectedNames?.some(name => !steps.some(step => step[0] === name))) throw new Error('Unknown validation stage');
 // Pages overwrites .next with export/base-path configuration. A partial production
 // browser retry must restore the normal artifact before starting Next's server.
-if (selectedNames?.some(name => ['binding-group-browser', 'browser-import', 'csharp-browser', 'native-browser', 'native-runtime-browser', 'native-local-browser', 'native-group-browser', 'native-inference-browser'].includes(name)) && !selectedNames.includes('build')) {
+if (selectedNames?.some(name => ['class-pass-browser', 'binding-group-browser', 'browser-import', 'csharp-browser', 'native-browser', 'native-runtime-browser', 'native-local-browser', 'native-group-browser', 'native-inference-browser'].includes(name)) && !selectedNames.includes('build')) {
   const artifact = join(import.meta.dir, '../apps/web/.next/required-server-files.json');
   const config = existsSync(artifact) ? JSON.parse(readFileSync(artifact, 'utf8')).config : undefined;
   if (!config || config.output === 'export' || config.env?.NEXT_PUBLIC_SITE_BASE_PATH) {
@@ -89,6 +91,8 @@ const results = previous.filter(result => !selectedNames?.includes(result.name))
 // contracts or artifact preparation already failed. Only fresh selected gates
 // are prerequisites; retained historical failures describe different evidence.
 const prerequisites: Record<string, string[]> = {
+  'class-pass-browser': ['build', 'packages', 'web', 'source-import-types'],
+  'class-pass-pages-browser': ['pages-build', 'packages', 'web', 'source-import-types'],
   'binding-group-browser': ['build', 'packages', 'web', 'source-import-types'],
   'binding-group-pages-browser': ['pages-build', 'packages', 'web', 'source-import-types'],
   'native-signature-print': ['packages', 'source-import-types'],
@@ -118,7 +122,7 @@ const prerequisites: Record<string, string[]> = {
   'docs-artifacts': ['pages-build'],
 };
 const freshResults = new Map<string, number>();
-for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
+for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
   const failed = (prerequisites[name] ?? []).filter(required => freshResults.has(required) && freshResults.get(required) !== 0);
   if (failed.length) {
     writeFileSync(join(directory, `${name}.log`), `Skipped: failed batch prerequisites ${failed.join(', ')}.\n`);
@@ -132,7 +136,7 @@ for (const [name, command] of steps.filter(step => selectedNames ? selectedNames
   let server: ReturnType<typeof Bun.spawn> | undefined;
   let exitCode = 1;
   try {
-    if (name === 'binding-group-browser' || name === 'browser-import' || name === 'csharp-browser' || name === 'native-browser' || name === 'native-runtime-browser' || name === 'native-local-browser' || name === 'native-group-browser' || name === 'native-inference-browser') {
+    if (name === 'class-pass-browser' || name === 'binding-group-browser' || name === 'browser-import' || name === 'csharp-browser' || name === 'native-browser' || name === 'native-runtime-browser' || name === 'native-local-browser' || name === 'native-group-browser' || name === 'native-inference-browser') {
       writeFileSync(join(directory, 'browser-server.log'), '');
       server = Bun.spawn(['node', 'node_modules/next/dist/bin/next', 'start', '-p', '3137'], { cwd: join(import.meta.dir, '../apps/web'), stdout: Bun.file(join(directory, 'browser-server.log')), stderr: Bun.file(join(directory, 'browser-server.log')) });
       let ready = false;

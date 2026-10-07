@@ -221,6 +221,7 @@ export function GraphWorkspaceHost({
     setEdges,
     setNodesWithHistory: setNodesWithHistoryBase,
     setEdgesWithHistory: setEdgesWithHistoryBase,
+    setGraphWithHistory: setGraphWithHistoryBase,
     undo,
     redo,
     canUndo,
@@ -364,6 +365,14 @@ export function GraphWorkspaceHost({
       markCurrentTabDirty();
     },
     [setEdgesWithHistoryBase, markCurrentTabDirty]
+  );
+
+  const setGraphWithHistory = useCallback(
+    (label: string, nextNodes: VVSNode[], nextEdges: VVSEdge[]) => {
+      setGraphWithHistoryBase(label, nextNodes, nextEdges);
+      markCurrentTabDirty();
+    },
+    [setGraphWithHistoryBase, markCurrentTabDirty]
   );
 
   const tabSyncRef = useRef({
@@ -525,6 +534,7 @@ export function GraphWorkspaceHost({
       setEdges,
       setNodesWithHistory,
       setEdgesWithHistory,
+      setGraphWithHistory,
       undo,
       redo,
       canUndo,
@@ -545,6 +555,7 @@ export function GraphWorkspaceHost({
       setEdges,
       setNodesWithHistory,
       setEdgesWithHistory,
+      setGraphWithHistory,
       undo,
       redo,
       canUndo,

@@ -325,6 +325,7 @@ function GraphCanvasInner() {
     setEdges,
     setNodesWithHistory,
     setEdgesWithHistory,
+    setGraphWithHistory,
   } = useGraphEdit();
 
   const { getDocuments, patchAllDocuments, pushHistory } = useGraphWorkspace();
@@ -2007,23 +2008,17 @@ function GraphCanvasInner() {
     const selectedNodeIds = new Set(nodes.filter((node) => node.selected).map((node) => node.id));
     if (selectedEdgeIds.size === 0 && selectedNodeIds.size === 0) return;
 
-    setEdgesWithHistory((eds) =>
-      eds.filter(
-        (edge) =>
-          !selectedEdgeIds.has(edge.id) &&
-          !selectedNodeIds.has(edge.source) &&
-          !selectedNodeIds.has(edge.target)
-      )
+    const nextEdges = edges.filter(
+      (edge) => !selectedEdgeIds.has(edge.id) && !selectedNodeIds.has(edge.source) && !selectedNodeIds.has(edge.target)
     );
-    setNodesWithHistory((nds) =>
-      normalizeParenting(pruneCommentMembership(nds.filter((node) => !node.selected)))
-    );
+    const nextNodes = normalizeParenting(pruneCommentMembership(nodes.filter((node) => !node.selected)));
+    setGraphWithHistory('Delete selection', nextNodes, nextEdges);
     playAudioCue('delete');
     const parts: string[] = [];
     if (selectedNodeIds.size) parts.push(`${selectedNodeIds.size} node${selectedNodeIds.size === 1 ? '' : 's'}`);
     if (selectedEdgeIds.size) parts.push(`${selectedEdgeIds.size} wire${selectedEdgeIds.size === 1 ? '' : 's'}`);
     logActivity('other', `Deleted ${parts.join(' · ')}`, { group: ACTIVITY_GROUP.clipboard });
-  }, [nodes, edges, setNodesWithHistory, setEdgesWithHistory]);
+  }, [nodes, edges, setGraphWithHistory]);
 
   const handleDisconnectSelection = useCallback(() => {
     const selectedEdgeIds = new Set(edges.filter((edge) => edge.selected).map((edge) => edge.id));

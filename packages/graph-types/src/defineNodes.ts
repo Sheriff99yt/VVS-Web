@@ -51,7 +51,7 @@ export function isMemberDefineNode(node: GraphNode): boolean {
 
 export function isMemberChainNode(node: GraphNode): boolean {
   if (node.type !== 'vvs_standard_node') return false;
-  return isMemberChainKind(resolveNodeKindId(node.data));
+  return isMemberChainKind(resolveNodeKindId(node.data)) || resolveNodeKindId(node.data) === 'source_pass' && node.data.properties?.sourcePassPlacement === 'class';
 }
 
 export function defineNodeSymbolId(node: GraphNode): string | undefined {
@@ -207,6 +207,7 @@ export function collectMemberDefineNodeIds(
       return !cls || !symbolId || symbolId === cls.id;
     }
 
+    if (kindId === 'source_pass' && node.data.properties?.sourcePassPlacement === 'class') return !cls || node.data.properties?.ownerClassId === cls.id;
     if (!symbolId) return false;
 
     const matchesClass = (targetClsId?: string) => {

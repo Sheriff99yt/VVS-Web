@@ -1,3 +1,4 @@
+import { validateSourceClassPassOwnership } from './sourceClassPassValidation';
 import { CSHARP_ASSIGNMENT_OPERATORS } from './csharpLocalSemantics';
 import { validateCSharpSignatureBodies } from './csharpSignatureValidation';
 import { validateGoScalarBindings } from './goScalarValidation';
@@ -15,13 +16,13 @@ import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 
 /** Native comparison/update variants and structured counted-header ownership. */
 export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagnostic[] {
-  const diagnostics: Diagnostic[] = [...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
+  const diagnostics: Diagnostic[] = [...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
   const loopScopes = new Map<string, Set<string>>();
   for (const [tabId, doc] of Object.entries(input.documents)) for (const node of doc.nodes) {
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';
     const error = (code: string, message: string) => diagnostics.push({ level: 'error', source: 'semantic', code, message, tabId, nodeId: node.id });
     const properties = node.data.properties ?? {};
-    if (node.data.kindId === 'source_pass' || properties.sourcePassLanguage !== undefined) {
+    if (node.data.kindId === 'source_pass' || properties.sourcePassLanguage !== undefined || properties.sourcePassPlacement !== undefined) {
       if (node.data.kindId !== 'source_pass' || !['python', 'gdscript'].includes(language) || (properties.sourcePassLanguage !== undefined && properties.sourcePassLanguage !== language) || node.data.graphBinding || JSON.stringify(node.data.inputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['exec_in', 'execution']]) || JSON.stringify(node.data.outputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['exec_out', 'execution']]) || Object.keys(node.data.inlineValues ?? {}).length || doc.edges.some(edge => (edge.source === node.id && (edge.sourceHandle !== 'exec_out' || edge.data?.pinType !== 'execution')) || (edge.target === node.id && (edge.targetHandle !== 'exec_in' || edge.data?.pinType !== 'execution')))) error('SOURCE_PASS_INVALID', 'Pass requires a native Python/GDScript statement with execution-only ports and wires.');
     }
     if (properties.sourceReturnForm !== undefined || properties.sourceReturnLanguage !== undefined) {
@@ -34,7 +35,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     const signatureProblem = nativeSignatureProblem(node.data, language);
     if (signatureProblem) { error('NATIVE_SIGNATURE_INVALID', signatureProblem); continue; }
     const signature = nativeSignature(node.data);
-    if (language === 'python' && node.data.kindId === 'function_implement' && properties.nativeSignatureLanguage === 'python') {
+    if (language === 'python' && node.data.kindId === 'function_implement' && (properties.nativeSignatureLanguage === 'python' || properties.sourceBodyLanguage === 'python')) {
       const fn = input.functions.find(fn => fn.id === node.data.graphBinding?.symbolId);
       const overload = fn?.overloads.find(overload => overload.id === node.data.graphBinding?.overloadId) ?? fn?.overloads[0];
       const body = input.documents[overload?.graphTabId ?? fn?.id ?? ''];

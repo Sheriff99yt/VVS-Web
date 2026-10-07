@@ -157,6 +157,8 @@ function memberDeclFromEntry(
   documents?: Record<string, GraphDocument>
 ): IrMemberDecl | undefined {
   switch (entry.kind) {
+    case 'pass':
+      return { kind: 'Pass', sourceGraphNodeId: node.id };
     case 'package':
       return { kind: 'PackageDecl', sourceGraphNodeId: node.id, name: String(node.data.properties?.packageName ?? ''), ...(node.data.properties?.goWordBits ? { wordBits: Number(node.data.properties.goWordBits) as import('@vvs/graph-types').GoWordBits } : {}) };
     case 'directive':
@@ -362,6 +364,7 @@ function entriesFromOrderedIds(
     const node = nodeById.get(nodeId);
     if (!node) continue;
     const kindId = resolveNodeKindId(node.data);
+    if (kindId === 'source_pass' && node.data.properties?.sourcePassPlacement === 'class') { members.push({ kind: 'pass', nodeId }); continue; }
     if (kindId === 'source_package') { members.push({ kind: 'package', nodeId }); continue; }
     if (kindId === 'source_directive') {
       members.push({ kind: 'directive', nodeId });

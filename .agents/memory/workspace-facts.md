@@ -1,3 +1,9 @@
+## Python class Pass checkpoint (October 8, 2026)
+
+- Class-body Pass owns an actual ordered Python class chain and member-indented spans; IR24 adds Pass members without saved-schema migration. Four sealed examples, provenance-free/persistence/reimport and independent CPython AST/compile evidence pass. New class-Pass plans guard sole class/method bodies; comment-only fields do not count. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_class_pass_ownership.md).
+- Browser feedback exposed two-step Delete history; one atomic graph commit now restores both nodes/wires on Undo/Redo through GraphWorkspaceHost and the existing inference/project reconciliation. Fresh web1477/API/lint99/both builds/two focused class workflows per artifact pass; package4539/goldens/extraction retained from the initial batch, focused49/403 verifies final repairs. Native221 exact retained; no fixture execution. Broader expanded group and historical failures stay separate; all jobs terminal.
+- Next: generic empty-body placeholder migration, older Python class/method guard migration and authoring placement/owner edits. Full all-eight result/control/lexical/domain/effect/project/dependency/Verse scope active; feedback100:77/23, foundational25/135 and bidirectional120 unchanged.
+
 ## GDScript statement sequence checkpoint (October 8, 2026)
 
 - Native GDScript Pass sequences now preserve typed/inferred locals, assignment, explicit valued/bare Return and natural unit endings. Strict saved readers retain payload/flow/binding/type guards and no hidden terminal statements. See [current state](../../docs/current_state.md) and [batch](../../docs/design/source_pass_sequences_batch.md).

@@ -50,7 +50,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
   if (!fileFunction) {
     const classNode = spawn(home, 'class_define', 0, 0, plan);
     classNode.data.label = `Declare ${cls.name}`;
-    classNode.data.properties = { ...classNode.data.properties, symbolId: cls.id, classId: cls.id, name: cls.name, extendsType: plan.extendsType ?? '', visibility: plan.classVisibility ?? 'public', sourceImport: provenance };
+    classNode.data.properties = { ...classNode.data.properties, symbolId: cls.id, classId: cls.id, name: cls.name, extendsType: plan.extendsType ?? '', visibility: plan.classVisibility ?? 'public', sourceImport: provenance, ...(plan.classPasses?.length ? { sourceClassLanguage: 'python' } : {}) };
     previousMember = classNode;
   }
   if (plan.packageClause) {
@@ -67,6 +67,10 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
     const node = spawn(home, 'vvs.project.import_module', serial * 240, 0, imported);
     node.data.properties = { ...node.data.properties, modulePath: imported.modulePath, importStyle: imported.names.length ? 'from' : 'module', importNames: imported.names.join(', '), importBindings: imported.bindings, targetLanguages: 'javascript', sourceImport: provenance };
     if (previousMember) wire(home, previousMember, 'exec_out', node, 'exec_in', 'execution'); previousMember = node;
+  }
+  for (const pass of plan.classPasses ?? []) {
+    const node = spawn(home, 'source_pass', serial * 240, 0, pass);
+    node.data.properties = { ...node.data.properties, sourcePassLanguage: plan.context.language, sourcePassPlacement: 'class', ownerClassId: cls.id };
   }
   for (const field of plan.fields ?? []) {
     if (field.value && field.value.kind !== 'literal') throw new ImportFailure('FIELD_INITIALIZER', 'Only explicit literal field initializers are certified.', field);
@@ -358,10 +362,11 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
       }
       body = methodBody;
     }
+    if (signatureOwner && plan.classPasses?.length) signatureOwner.data.properties = { ...signatureOwner.data.properties, sourceBodyLanguage: 'python' };
     statement(method.body, entry, 'exec_out', isEntry ? 400 : 0);
   }
   const memberKinds = new Set(['class_define', 'function_define', 'function_implement', 'event_member_define', 'source_directive', 'source_package', 'vvs.project.import_module']);
-  const members = home.nodes.filter(node => memberKinds.has(node.data.kindId ?? '') || (node.data.kindId === 'var_define' && !snapshot.variables.find(variable => variable.id === node.data.properties?.symbolId)?.graphTabId));
+  const members = home.nodes.filter(node => memberKinds.has(node.data.kindId ?? '') || node.data.kindId === 'source_pass' && node.data.properties?.sourcePassPlacement === 'class' || (node.data.kindId === 'var_define' && !snapshot.variables.find(variable => variable.id === node.data.properties?.symbolId)?.graphTabId));
   members.sort((a, b) => Number((a.data.properties?.sourceOrigin as { start?: number })?.start ?? 0) - Number((b.data.properties?.sourceOrigin as { start?: number })?.start ?? 0));
   const memberIds = new Set(members.map(node => node.id));
   home.edges = home.edges.filter(edge => !(memberIds.has(edge.source) && memberIds.has(edge.target) && edge.data?.pinType === 'execution'));
