@@ -1,3 +1,9 @@
+## Return form lifecycle checkpoint (October 8, 2026)
+
+- JS/Python Return inspector/clear transactions preserve node variants and execution effects, reject unintended payload loss, persist incomplete value form with blocking generation and support atomic project history. Language/ports/presence guards survive provenance removal and signature refresh. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_return_form_edits.md).
+- Package4512/web1466, API/lint99, canonical output, both builds and six focused workflows per artifact pass; independent Acorn/CPython AST/compile checks fresh. Native206 exact retained inputs, no fixture execution. Focused5/52 pure tests verify wires; feedback100:77/23, foundational25/135 and bidirectional120 unchanged. All jobs terminal; historical broad failures remain open.
+- Next: shared explicit Pass/body ownership and generic placeholder migration (Python class-body Pass, GDScript statement sequences). Wider result/signature/type consistency, multiresult/control/lexical/domain/effect/projects and authoritative Verse access remain full-goal requirements.
+
 ## Explicit Pass checkpoint (October 8, 2026)
 
 - source_pass / IR23 owns native Python and GDScript Pass output. Python statement positions and ready GDScript single-unit bodies import visibly; sole-body deletion blocks instead of synthesizing a replacement. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_pass_and_return_forms_batch.md).

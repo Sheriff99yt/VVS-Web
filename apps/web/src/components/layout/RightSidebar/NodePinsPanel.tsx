@@ -36,6 +36,7 @@ function InlinePinField({
       <label className="flex items-center gap-2 text-[11px] text-zinc-300 cursor-pointer">
         <input
           type="checkbox"
+          aria-label={`Value for ${input.label || input.id}`}
           checked={Boolean(value)}
           onChange={(e) => onChange(e.target.checked)}
           className="accent-zinc-500 bg-zinc-900 border-zinc-800"
@@ -49,6 +50,7 @@ function InlinePinField({
     return (
       <input
         type="number"
+        aria-label={`Value for ${input.label || input.id}`}
         value={typeof value === 'number' ? value : 0}
         onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
         className="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-[11px] text-white focus:outline-none focus:border-zinc-600"
@@ -60,6 +62,7 @@ function InlinePinField({
     return (
       <input
         type="text"
+        aria-label={`Value for ${input.label || input.id}`}
         value={typeof value === 'string' ? value : String(value ?? '')}
         onChange={(e) => onChange(e.target.value)}
         className="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-[11px] text-white focus:outline-none focus:border-zinc-600"

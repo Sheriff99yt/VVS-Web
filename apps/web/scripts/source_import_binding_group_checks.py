@@ -1,5 +1,6 @@
 """Actual reviewed JS/Python group import, edit/history, persistence and reimport."""
 from playwright.sync_api import expect
+import re
 
 
 def verify_binding_groups(browser, base_url):
@@ -141,6 +142,7 @@ def verify_binding_groups(browser, base_url):
         context.close()
         print('Binding group lifecycle PASS: ' + language, flush=True)
     verify_explicit_pass(browser, base_url)
+    verify_return_forms(browser, base_url)
 
 
 def verify_explicit_pass(browser, base_url):
@@ -193,3 +195,101 @@ def verify_explicit_pass(browser, base_url):
         assert not errors, errors
         context.close()
         print('Explicit Pass lifecycle PASS: ' + language, flush=True)
+
+
+def verify_return_forms(browser, base_url):
+    for language, source, file_name in [
+        ('javascript', 'function done() { return; }', 'endings.js'),
+        ('python', 'def done():\n    return\n', 'endings.py'),
+    ]:
+        context = browser.new_context()
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(base_url + '/', wait_until='networkidle')
+        page.get_by_role('button', name='Import source…').first.click()
+        dialog = page.locator('dialog')
+        dialog.get_by_label('Language', exact=False).select_option(language)
+        dialog.locator('input[type=file]:not([multiple])').set_input_files({'name': file_name, 'mimeType': 'text/plain', 'buffer': source.encode('utf-8')})
+        dialog.get_by_role('button', name='Analyze source').click()
+        candidate = dialog.get_by_role('button', name='Mapping candidate', exact=False)
+        expect(candidate).to_be_visible(timeout=30000)
+        candidate.click()
+        dialog.get_by_label('Compilation unit').select_option('library')
+        dialog.get_by_role('button', name='Build and validate preview').click()
+        accept = dialog.get_by_role('button', name='Accept as new project')
+        expect(accept).to_be_enabled(timeout=30000)
+        accept.click()
+        page.wait_for_url('**/editor?**', wait_until='networkidle')
+        page.get_by_role('dialog').filter(has=page.locator('#graph-help-title')).get_by_role('button', name='Close', exact=True).click()
+        code = page.locator('.cm-content').first
+        expect(code).to_contain_text('return', timeout=30000)
+        project = page.evaluate("lang => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === lang && Object.values(p.documents).some(d => d.nodes.some(n => n.data.properties?.sourceReturnForm === 'bare')))", language)
+        project_id = project['projectId']
+        fn = project['functions'][0]
+        define = next(node for node in project['documents']['main-graph']['nodes'] if node['data'].get('properties', {}).get('symbolId') == fn['id'])
+        ret = next(node for node in project['documents'][fn['id']]['nodes'] if node['data'].get('kindId') == 'flow_return')
+
+        def fit():
+            page.get_by_role('button', name='View', exact=True).click()
+            page.get_by_role('button', name='Zoom to fit all', exact=True).click()
+            page.evaluate("() => new Promise(resolve => { let stable=0, prior='', frames=0; const tick=()=>{ const next=document.querySelector('.react-flow__viewport')?.style.transform || ''; stable=next===prior?stable+1:0; prior=next; if(stable>=6 || ++frames>300) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); })")
+
+        def select_return():
+            fit()
+            page.locator('.react-flow__node[data-id="' + ret['id'] + '"]').click()
+            page.locator('summary').filter(has_text=re.compile('^Return$')).click()
+
+        fit()
+        page.locator('.react-flow__node[data-id="' + define['id'] + '"]').dblclick()
+        select_return()
+        mode = page.get_by_label('Return form', exact=False)
+        blocked = page.get_by_role('alert').filter(has_text='Code generation blocked')
+        mode.select_option('value')
+        expect(blocked).to_be_visible(timeout=30000)
+        expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled()
+        page.keyboard.press('Control+s')
+        page.wait_for_function("args => JSON.parse(localStorage.getItem('vvs_project_' + args[0])).documents[args[1]].nodes.some(n => n.id === args[2] && n.data.properties.sourceReturnForm === 'value' && Object.keys(n.data.inlineValues).length === 0)", arg=[project_id, fn['id'], ret['id']])
+        page.reload(wait_until='networkidle')
+        expect(blocked).to_be_visible(timeout=30000)
+        select_return()
+        mode.select_option('bare')
+        expect(blocked).not_to_be_visible(timeout=30000)
+        page.keyboard.press('Control+z')
+        expect(blocked).to_be_visible(timeout=30000)
+        page.keyboard.press('Control+Shift+z')
+        expect(blocked).not_to_be_visible(timeout=30000)
+        mode.select_option('value')
+        field = page.get_by_role('textbox', name=re.compile('^Value for '))
+        field.fill('edited')
+        expect(code).to_contain_text('edited', timeout=30000)
+        expect(blocked).not_to_be_visible(timeout=30000)
+        mode.select_option('bare')
+        expect(page.get_by_role('alert').filter(has_text='Clear the return value')).to_be_visible(timeout=30000)
+        expect(mode).to_have_value('value')
+        expect(code).to_contain_text('edited')
+        page.get_by_role('button', name='Clear return value', exact=True).click()
+        expect(blocked).to_be_visible(timeout=30000)
+        mode.select_option('bare')
+        expect(blocked).not_to_be_visible(timeout=30000)
+        mode.select_option('value')
+        field.fill('edited')
+        page.keyboard.press('Control+s')
+        page.wait_for_function("args => JSON.parse(localStorage.getItem('vvs_project_' + args[0])).documents[args[1]].nodes.some(n => n.id === args[2] && Object.values(n.data.inlineValues).includes('edited'))", arg=[project_id, fn['id'], ret['id']])
+        page.reload(wait_until='networkidle')
+        expect(code).to_contain_text('edited', timeout=30000)
+        incoming = 'function done() { return 8; }' if language == 'javascript' else 'def done():\n    return 8\n'
+        for choice, expected in [('keep-graph', 'edited'), ('use-source', 'return 8')]:
+            page.get_by_role('button', name='File', exact=True).click()
+            page.get_by_role('button', name='Re-import source…', exact=True).click()
+            review = page.locator('dialog')
+            review.get_by_label('Imported file', exact=True).fill(file_name)
+            review.get_by_label('Updated source', exact=True).fill(incoming)
+            review.get_by_role('button', name='Compare source and graph').click()
+            expect(review.get_by_label('Resolve this file')).to_be_visible(timeout=30000)
+            review.get_by_label('Resolve this file').select_option(choice)
+            review.get_by_role('button', name='Apply reviewed re-import').click()
+            expect(code).to_contain_text(expected, timeout=30000)
+        assert not errors, errors
+        context.close()
+        print('Return form lifecycle PASS: ' + language, flush=True)

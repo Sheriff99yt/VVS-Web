@@ -35,7 +35,7 @@ import {
   type ClassSymbol,
 } from '@vvs/graph-types';
 import { openGraphContainerTab } from '@/lib/graphTabs';
-import { editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
+import { editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
 import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
 
 export function useSymbolLifecycle() {
@@ -374,6 +374,14 @@ export function useSymbolLifecycle() {
     [variables, functions, targetLanguage, setVariables, getDocuments, applyDocuments, recordSymbolHistory]
   );
 
+  const updateSourceReturn = useCallback((nodeId: string, edit: SourceReturnEdit) => {
+    const documents = getDocuments(), document = documents?.[activeGraphTab];
+    if (!documents || !document) return;
+    const next = editSourceReturn(document, nodeId, targetLanguage, edit, functions);
+    recordSymbolHistory('Edit Return form');
+    applyDocuments({ ...documents, [activeGraphTab]: next }, { preserveHistory: true, selectedNodeId: nodeId });
+  }, [activeGraphTab, getDocuments, targetLanguage, functions, recordSymbolHistory, applyDocuments]);
+
   const updateSourceDeclarationGroup = useCallback((nodeId: string, declarationKind: 'let' | 'const', selectedNodeId = nodeId) => {
     const documents = getDocuments(), document = documents?.[activeGraphTab];
     if (!documents || !document) return;
@@ -581,6 +589,7 @@ export function useSymbolLifecycle() {
     deleteSymbol,
     getUsageSummary,
     renameVariable,
+    updateSourceReturn,
     updateSourceDeclarationGroup,
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,

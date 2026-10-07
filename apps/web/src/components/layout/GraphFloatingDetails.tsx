@@ -1,5 +1,6 @@
 'use client';
 import { SourceBindingGroupPanel, SourceBindingChildPanel } from './RightSidebar/SourceBindingGroupPanel';
+import { SourceReturnPanel } from './RightSidebar/SourceReturnPanel';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
@@ -119,6 +120,7 @@ function GraphFloatingDetailsPanel() {
   const graphDocuments = useGraphDocuments();
   const {
     renameVariable,
+    updateSourceReturn,
     updateSourceDeclarationGroup,
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,
@@ -764,6 +766,10 @@ function GraphFloatingDetailsPanel() {
 
       {selection.type === 'node' && nodeData && selectedNodeId && (
         <>
+          <SourceReturnPanel data={nodeData.data} language={targetLanguage} onChange={edit => {
+            try { updateSourceReturn(selectedNodeId, edit); setLocalStyleError(null); }
+            catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+          }} />
           <SourceBindingGroupPanel data={nodeData.data} onModeChange={mode => {
             try { updateSourceDeclarationGroup(selectedNodeId, mode); setLocalStyleError(null); }
             catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
