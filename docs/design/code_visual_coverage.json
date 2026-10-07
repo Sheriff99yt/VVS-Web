@@ -9291,14 +9291,14 @@
       "featureIds": [
         "locals"
       ],
-      "diagnostic": "Function contains unsupported syntax or expression",
+      "diagnostic": "SOURCE_BINDING_GROUP_MAPPING_REQUIRED: Ordered binding groups require their visible graph mapping before acceptance.",
       "evidence": [
         "packages/source-import/src/expansion.test.ts",
         "apps/web/src/lib/sourceImportExpansion.test.ts"
       ],
       "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing",
       "readiness": "needs-contract",
-      "resolution": "Represent one authored let/const declaration owner with ordered child bindings and initializer references; preserve lexical declaration timing and reject forward reads before adding group editing/reimport"
+      "resolution": "Ordered let/const source plans, binding identities/spans and lexical guards now exist; visible group owner/children, structured IR/printing, editing and reimport remain required before graph admission"
     },
     {
       "id": "py-chained-assignment-owner",
@@ -9314,14 +9314,14 @@
       "featureIds": [
         "locals"
       ],
-      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
+      "diagnostic": "SOURCE_BINDING_GROUP_MAPPING_REQUIRED: Ordered binding groups require their visible graph mapping before acceptance.",
       "evidence": [
         "packages/source-import/src/expansion.test.ts",
         "apps/web/src/lib/sourceImportExpansion.test.ts"
       ],
       "nativeValidator": "CPython 3.11 ast.parse/compile without executing source",
       "readiness": "needs-contract",
-      "resolution": "Represent one RHS evaluation and ordered assignment targets under one source owner; preserve binding/assignment order, effects, mutation and reimport without duplicating the RHS"
+      "resolution": "One-RHS source plans with ordered fresh/existing/repeated targets now exist; single-evaluation visible graph/IR ownership, effect/alias semantics, target editing and reimport remain required before graph admission"
     }
   ],
   "boundaries": [

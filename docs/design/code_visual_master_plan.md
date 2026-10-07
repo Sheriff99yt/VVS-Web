@@ -1,3 +1,7 @@
+## Ordered binding source prerequisite (October 7, 2026)
+
+JavaScript multiple-declarator and Python one-RHS chained-assignment source plans now preserve binding order/identity and scope guards. Package 4,411/web 1,376, API/lint, both builds and focused rejection workflows pass. Graph admission remains atomically blocked; visible ownership, structured IR/packs/spans, editing and persistence/reimport are the next dependency packet. The two roadmap gaps remain unresolved and the full eight-language goal stays active. See [the source/graph contract](source_binding_groups_contract.md) and the latest current-state evidence.
+
 ## Native inferred-source admission and binding audit (October 7, 2026)
 
 The C++/Rust/GDScript worker and sealed reviewer now admit the verified initialized scalar inference subset directly from authored auto/unannotated let/:= source, including C++ auto groups. Registry, strict native graph analysis, structural source comparison, visible source ownership, normalized persistence and immutable review receipts remain required. Unsupported forward/default/deferred/dynamic contexts still reject atomically. Ten composed sealed fixtures and worker receipt/tampering tests cover chains, Boolean bindings, Rust shadowing/suffixed literals and C++ promotion/groups.

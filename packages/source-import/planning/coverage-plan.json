@@ -818,14 +818,14 @@
       "kind": "feature-gap",
       "featureId": "locals",
       "readiness": "needs-contract",
-      "resolution": "Represent one authored let/const declaration owner with ordered child bindings and initializer references; preserve lexical declaration timing and reject forward reads before adding group editing/reimport"
+      "resolution": "Ordered let/const source plans, binding identities/spans and lexical guards now exist; visible group owner/children, structured IR/printing, editing and reimport remain required before graph admission"
     },
     {
       "exampleId": "py-chained-assignment-owner",
       "kind": "feature-gap",
       "featureId": "locals",
       "readiness": "needs-contract",
-      "resolution": "Represent one RHS evaluation and ordered assignment targets under one source owner; preserve binding/assignment order, effects, mutation and reimport without duplicating the RHS"
+      "resolution": "One-RHS source plans with ordered fresh/existing/repeated targets now exist; single-evaluation visible graph/IR ownership, effect/alias semantics, target editing and reimport remain required before graph admission"
     }
   ],
   "batches": [

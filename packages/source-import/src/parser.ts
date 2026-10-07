@@ -102,9 +102,8 @@ function supportedStatement(statement: FunctionStatement): boolean {
       return true; // Existing round-trip policy allows harmless empty semicolons.
     case 'VariableDeclaration':
       return (statement.kind === 'let' || statement.kind === 'const') &&
-        statement.declarations.length === 1 &&
-        statement.declarations[0]?.id.type === 'Identifier' &&
-        supportedExpression(statement.declarations[0]?.init);
+        statement.declarations.length >= 1 && statement.declarations.length <= 32 &&
+        statement.declarations.every(declaration => declaration.id.type === 'Identifier' && supportedExpression(declaration.init));
     case 'ExpressionStatement': {
       const expression = statement.expression;
       if (expression.type === 'CallExpression') return supportedExpression(expression);

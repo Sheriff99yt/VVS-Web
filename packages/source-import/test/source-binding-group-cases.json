@@ -1,0 +1,99 @@
+{
+  "javascript": [
+    {
+      "id": "ordered-const",
+      "source": "function chain(a) { const first = Number(a), second = first + 1, third = second * 2; return third; }",
+      "names": [
+        "first",
+        "second",
+        "third"
+      ]
+    },
+    {
+      "id": "ordered-let-update",
+      "source": "function chain(a) { let first = Number(a), second = first + 1; first += second; return first; }",
+      "names": [
+        "first",
+        "second"
+      ]
+    },
+    {
+      "id": "nested-shadow",
+      "source": "function chain(a) { const first = Number(a); if (first > 0) { const first = 1, second = first + 2; return second; } return first; }",
+      "names": [
+        "first",
+        "second"
+      ]
+    },
+    {
+      "id": "resolved-call-initializer",
+      "source": "function chain(a) { const first = Number(chain(a)), second = first + 1; return second; }",
+      "names": [
+        "first",
+        "second"
+      ]
+    }
+  ],
+  "python": [
+    {
+      "id": "fresh-targets",
+      "source": "def chain(a):\n    first = second = float(a)\n    return first + second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "declare",
+        "declare"
+      ]
+    },
+    {
+      "id": "existing-and-new",
+      "source": "def chain(a):\n    first = 0.0\n    first = second = first + float(a)\n    return second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "assign",
+        "declare"
+      ]
+    },
+    {
+      "id": "repeated-target",
+      "source": "def chain(a):\n    first = first = float(a)\n    return first\n",
+      "names": [
+        "first",
+        "first"
+      ],
+      "roles": [
+        "declare",
+        "assign"
+      ]
+    },
+    {
+      "id": "shared-list-value",
+      "source": "def chain(a):\n    first = second = [a]\n    return second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "declare",
+        "declare"
+      ]
+    },
+    {
+      "id": "resolved-call-rhs",
+      "source": "def chain(a):\n    first = second = float(chain(a))\n    return second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "declare",
+        "declare"
+      ]
+    }
+  ]
+}

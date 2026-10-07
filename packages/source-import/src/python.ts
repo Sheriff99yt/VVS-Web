@@ -95,7 +95,7 @@ export function planPythonFunction(preview: SourceImportPreview, fileName: strin
   const collectBindings = (node: SyntaxNode): void => {
     const parts = children(node);
     if (node.name === 'ForStatement' && parts[1]?.name === 'VariableName') reservedLocals.add(text(parts[1]));
-    if (node.name === 'AssignStatement' && parts[0]?.name === 'VariableName') reservedLocals.add(text(parts[0]));
+    if (node.name === 'AssignStatement') for (let index = 0; index < parts.length - 1; index += 2) if (parts[index].name === 'VariableName') reservedLocals.add(text(parts[index]));
     for (const child of parts) collectBindings(child);
   };
   collectBindings(parts[3]);
@@ -235,6 +235,25 @@ export function planPythonFunction(preview: SourceImportPreview, fileName: strin
           locals.set(name, local); plans.push({ ...ev, kind: 'declare', local, value });
         }
         continue;
+      }
+      if (statement.name === 'AssignStatement') {
+        const targetNodes = parts.slice(0, -1).filter((_, index) => index % 2 === 0);
+        if (parts.length < 5 || parts.length > 65 || parts.length % 2 !== 1 || targetNodes.some(target => target.name !== 'VariableName') || parts.slice(0, -1).filter((_, index) => index % 2 === 1).some(operator => operator.name !== 'AssignOp' || text(operator) !== '=')) throw new ImportFailure('PYTHON_ASSIGNMENT_TARGETS', 'This assignment target form requires its own mapping.', ev);
+        const value = expression(parts[parts.length - 1]); // Before any target binds.
+        const targets: Extract<StatementPlan, { form: 'python-assignment-chain' }>['targets'] = [];
+        for (const target of targetNodes) {
+          const targetName = text(target), at = evidence(target);
+          if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(targetName) || (classContext && targetName === 'self') || parameters.some(parameter => parameter.name === targetName) || signatures?.has(targetName)) throw new ImportFailure('PYTHON_LOCAL_BINDING', 'Parameter/function shadowing needs a separate mapping.', at);
+          const prior = locals.get(targetName);
+          if (prior) {
+            if (prior.valueType !== value.valueType) throw new ImportFailure('PYTHON_LOCAL_TYPE_CHANGE', 'Changing local value types needs a reviewed mapping.', at);
+            targets.push({ ...at, kind: 'assign', localId: prior.id });
+          } else {
+            const local: LocalPlan = { ...at, id: `${scopeId}-local-${at.start}`, name: targetName, scopeId, valueType: value.valueType, declarationKind: 'assignment', ...(integer(value) ? { numberDomain: 'python-integer' as const } : {}) };
+            locals.set(targetName, local); targets.push({ ...at, kind: 'declare', local });
+          }
+        }
+        plans.push({ ...ev, kind: 'binding-group', form: 'python-assignment-chain', value, targets }); continue;
       }
       if (statement.name === 'ExpressionStatement' && parts.length === 1 && parts[0].name === 'CallExpression') {
         const call = expression(parts[0]);

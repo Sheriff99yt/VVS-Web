@@ -191,6 +191,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
     let csharpScopeOwner: string | undefined;
     let csharpGroupOwner: string | undefined;
     function statement(value: StatementPlan, from: GraphNode, output: string, row: number): GraphNode {
+      if (value.kind === 'binding-group') throw new ImportFailure('SOURCE_BINDING_GROUP_MAPPING_REQUIRED', 'Ordered binding groups require their visible graph mapping before acceptance.', value);
       if (value.kind === 'declaration-group') {
         if (plan.context.language !== 'csharp') throw new ImportFailure('GROUP_LANGUAGE', 'This declaration group requires its native C# contract.', value);
         const group = spawn(body, 'csharp_declaration_group', (++column) * 240, row, value);

@@ -195,13 +195,18 @@ function mapBlock(block: AstNode, scope: MappingScope, requireTerminal = true): 
       if (nested.loopStart === undefined) return fail('LOOP_TARGET_REQUIRED', 'Loop control requires its nearest enclosing loop.', node, scope);
       mapped.push({ ...ev, kind: node.type === 'BreakStatement' ? 'break' : 'continue', loopStart: nested.loopStart });
     } else if (node.type === 'VariableDeclaration') {
-      if (node.declarations?.length !== 1 || node.declarations[0]?.id.type !== 'Identifier' || !node.declarations[0].init || !['let', 'const'].includes(node.kind!)) return fail('LOCAL_DECLARATION_UNSUPPORTED', 'Use one initialized let/const binding; var hoisting and destructuring need separate mappings.', node, scope);
-      const declaration = node.declarations[0], name = declaration.id.name!;
-      if (declaredHere.has(name) || (nested.blockDepth === 0 && nested.parameters.has(name))) return fail('LOCAL_SHADOWING', 'Shadowed local/parameter bindings need explicit nested-scope support.', node, scope);
-      const value = mapExpression(declaration.init!, nested);
-      const local: LocalPlan = { ...ev, id: `${scope.scopeId}-local-${ev.start}`, name, scopeId: scope.scopeId, valueType: value.valueType, declarationKind: node.kind!, nestedScope: nested.blockDepth! > 0 };
-      declaredHere.add(name);
-      nested.locals!.set(name, local); mapped.push({ ...ev, kind: 'declare', local, value });
+      if (!node.declarations?.length || node.declarations.length > 32 || node.declarations.some(declaration => declaration.id.type !== 'Identifier' || !declaration.init) || !['let', 'const'].includes(node.kind!)) return fail('LOCAL_DECLARATION_UNSUPPORTED', 'Initialized let/const bindings are required; var hoisting and destructuring need separate mappings.', node, scope);
+      const declarations = node.declarations.map(declaration => {
+        const name = declaration.id.name!;
+        if (declaredHere.has(name) || (nested.blockDepth === 0 && nested.parameters.has(name))) return fail('LOCAL_SHADOWING', 'Shadowed local/parameter bindings need explicit nested-scope support.', declaration.id, scope);
+        const value = mapExpression(declaration.init!, nested);
+        const at = node.declarations!.length === 1 ? ev : { ...span(declaration.id, scope), end: span(declaration.init!, scope).end, mappingId: 'js.ordered-declarator', mappingVersion: 1 };
+        const local: LocalPlan = { ...at, id: `${scope.scopeId}-local-${at.start}`, name, scopeId: scope.scopeId, valueType: value.valueType, declarationKind: node.kind!, nestedScope: nested.blockDepth! > 0 };
+        declaredHere.add(name); nested.locals!.set(name, local);
+        return { ...at, local, value };
+      });
+      if (declarations.length === 1) mapped.push({ ...ev, kind: 'declare', ...declarations[0] });
+      else mapped.push({ ...ev, kind: 'binding-group', form: 'javascript-declaration', declarationKind: node.kind as 'let' | 'const', declarations });
     } else if (node.type === 'ExpressionStatement' && ['AssignmentExpression', 'UpdateExpression'].includes(node.expression?.type ?? '')) {
       mapped.push(mapAssignment(node.expression!, nested));
     } else if (node.type === 'WhileStatement') {

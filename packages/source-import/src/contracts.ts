@@ -26,6 +26,8 @@ export type StatementPlan = MappingEvidence & (
   { kind: 'directive'; value: string } |
   { kind: 'sequence'; statements: StatementPlan[] } |
   { kind: 'scope'; overflowContext: 'default' | 'checked' | 'unchecked'; body: StatementPlan } |
+  { kind: 'binding-group'; form: 'javascript-declaration'; declarationKind: 'let' | 'const'; declarations: (MappingEvidence & { local: LocalPlan; value: ExpressionPlan })[] } |
+  { kind: 'binding-group'; form: 'python-assignment-chain'; value: ExpressionPlan; targets: (MappingEvidence & ({ kind: 'declare'; local: LocalPlan } | { kind: 'assign'; localId: string }))[] } |
   { kind: 'declaration-group'; nativeType: import('@vvs/graph-types').CSharpIntegerType; groupStyle: 'typed' | 'const'; declarations: (MappingEvidence & ({ kind: 'declare'; local: LocalPlan; value: ExpressionPlan } | { kind: 'declare-uninitialized'; local: LocalPlan }))[] } |
   { kind: 'break'; loopStart: number } |
   { kind: 'continue'; loopStart: number } |
