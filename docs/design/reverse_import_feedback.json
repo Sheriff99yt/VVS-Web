@@ -53,12 +53,12 @@
     {
       "id": "py-visible-pass",
       "language": "python",
-      "status": "gap",
+      "status": "supported",
       "roadmapId": "u93-control-flow",
       "source": "def empty():\n    pass\n",
-      "reason": "An authored pass requires a visible statement mapping rather than a hidden emitter placeholder",
-      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
-      "readiness": "requires-reviewed-semantic-contract",
+      "reason": "Authored pass owns its visible statement and emitted source span",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
       "reusable": "flow_branch, flow_for, flow_while and structured lowering",
       "prerequisite": "Dynamic truthiness, Python definite assignment at joins, richer short-circuit/effect ownership and alternate loop syntax"
     },

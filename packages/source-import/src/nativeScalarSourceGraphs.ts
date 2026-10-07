@@ -98,6 +98,12 @@ export async function previewNativeScalarSourceGraphs(source: string, language: 
       }
       if (!statements.length || language === 'gdscript' && statements.length === 1 && statements[0].type === 'pass_statement') {
         if (!unit) reject('MISSING_VALUE_RETURN', signature.bodySpan);
+        if (language === 'gdscript' && statements.length) {
+          const definition = resolve('source_pass')!;
+          const pass: GraphNode = { id: `${id}-pass`, type: 'vvs_standard_node', position: { x: 600, y: 0 }, data: { ...nodeData('source_pass'), label: definition.title, category: definition.category, inputs: structuredClone(definition.inputs), outputs: structuredClone(definition.outputs), properties: { sourcePassLanguage: language, sourceOrigin: origin(span(statements[0])) } } };
+          body.nodes.push(pass);
+          body.edges.push({ id: `${id}-entry-pass`, source: entry.id, sourceHandle: 'exec_out', target: pass.id, targetHandle: 'exec_in', data: { pinType: 'execution' } });
+        }
         continue;
       }
       if (statements.length !== 1) reject('BODY_CONSTRUCTS', signature.bodySpan);

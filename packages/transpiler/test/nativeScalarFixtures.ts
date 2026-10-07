@@ -22,6 +22,10 @@ export function nativeScalarProjectFixture(language: NativeScalarLanguage): Proj
       body.nodes.push({ id: `${id}-return`, type: 'vvs_standard_node', position: { x: 300, y: 0 }, data: { ...data('flow_return'), inputs: [{ id: 'exec_in', label: '', type: 'execution' }, { id: 'val', label: 'Value', type: pin! }] } });
       body.edges.push({ id: `${id}-flow`, source: `${id}-entry`, sourceHandle: 'exec_out', target: `${id}-return`, targetHandle: 'exec_in', data: { pinType: 'execution' } }, { id: `${id}-value`, source: `${id}-entry`, sourceHandle: 'value', target: `${id}-return`, targetHandle: 'val', data: { pinType: pin! } });
     }
+    if (unit && language === 'gdscript') {
+      body.nodes.push({ id: `${id}-pass`, type: 'vvs_standard_node', position: { x: 300, y: 0 }, data: { ...data('source_pass'), label: 'Pass', inputs: [{ id: 'exec_in', label: '', type: 'execution' }], outputs: [{ id: 'exec_out', label: '', type: 'execution' }], properties: { sourcePassLanguage: language } } });
+      body.edges.push({ id: `${id}-pass-edge`, source: `${id}-entry`, sourceHandle: 'exec_out', target: `${id}-pass`, targetHandle: 'exec_in', data: { pinType: 'execution' } });
+    }
     snapshot.documents[id] = body;
     snapshot.openTabs.push({ id, type: 'function', name: fn.name });
   }

@@ -22,6 +22,7 @@ export type {
   IrModule,
   IrModuleImport,
   IrPrint,
+  IrPass,
   IrSequence,
   IrScopeBlock,
   IrDeclarationGroup,

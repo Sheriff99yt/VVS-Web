@@ -278,6 +278,12 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) {
   if (!targetRange || commentRange.endLine >= targetRange.startLine || generated.split('\n').slice(commentRange.startLine - 1, commentRange.endLine).some(line => !line.startsWith('    '))) throw new Error('NATIVE_COMMENT_LEXICAL_PLACEMENT');
   fixtures[language].push({ id: 'author-comment-multiline-generated', source: generated, valid: true }, { id: 'author-comment-uncommented-payload-invalid', source: generated.replace(prefix + payload, payload), valid: false });
 }
+const passSource = 'func empty() -> void:\n    pass\n';
+const passReview = await reviewNativeScalarImportGraph(passSource, 'gdscript', 'pass.gd');
+if (!passReview.snapshot) throw new Error(JSON.stringify(passReview.diagnostics));
+const passOutput = emitProjectLikeCodePanel(passReview.snapshot), passNode = Object.values(passReview.snapshot.documents).flatMap(doc => doc.nodes).find(node => node.data.kindId === 'source_pass')!;
+if (!passOutput.sourceMap[passNode.id]?.length) throw new Error('PASS_SOURCE_OWNERSHIP');
+fixtures.gdscript.push({ id: 'explicit-pass-original', source: passSource, valid: true }, { id: 'explicit-pass-generated', source: passOutput.files[0].content, valid: true }, { id: 'explicit-pass-missing-invalid', source: passOutput.files[0].content.replace(/^\s+pass\s*$/m, ''), valid: false });
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));
 const compiler = Bun.spawn(['python', '-X', 'utf8', 'tools/validate_native_source_graphs.py', ...(retry ? [retry] : [])], { stdout: 'inherit', stderr: 'inherit' });

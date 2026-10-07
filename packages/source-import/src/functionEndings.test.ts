@@ -63,7 +63,6 @@ for (const language of ['javascript', 'python'] as const) test(`bare returns sur
 for (const [language, source] of [
   ['javascript', 'function bad() { return; let a = 1; }'],
   ['python', 'def bad():\n    return\n    a = 1\n'],
-  ['python', 'def empty():\n    pass\n'],
 ] as const) test(`unsupported endings remain guarded ${language}: ${source}`, async () => {
   const preview = await (language === 'python' ? previewPythonImport : previewJavaScriptImport)(source);
   const region = preview.regions.find(region => region.kind === 'candidate');

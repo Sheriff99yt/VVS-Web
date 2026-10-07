@@ -1,0 +1,26 @@
+[
+  {
+    "id": "py-empty",
+    "language": "python",
+    "source": "def empty():\n    pass\n",
+    "count": 1
+  },
+  {
+    "id": "py-ordered",
+    "language": "python",
+    "source": "def walk():\n    pass\n    total = 0\n    for index in range(4):\n        pass\n        if index == 2:\n            pass\n        total = total + index\n    pass\n    return total\n",
+    "count": 4
+  },
+  {
+    "id": "py-class",
+    "language": "python",
+    "source": "class Empty:\n    def __init__(self):\n        pass\n    def done(self):\n        pass\n        return\n",
+    "count": 2
+  },
+  {
+    "id": "gd-unit",
+    "language": "gdscript",
+    "source": "func empty() -> void:\n    pass\n",
+    "count": 1
+  }
+]

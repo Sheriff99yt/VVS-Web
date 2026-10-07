@@ -15,6 +15,10 @@ function fixture(language: NativeScalarLanguage, type: string, parameters: { nam
     doc.nodes.push({ id: 'return', type: 'vvs_standard_node', position: { x: 300, y: 0 }, data: { label: 'Return', category: 'Flow', kindId: 'flow_return', inputs: [{ id: 'exec_in', label: '', type: 'execution' }, { id: 'val', label: 'Value', type: nativeScalarSignaturePin(type, language)! }], outputs: [], inlineValues: {} } });
     doc.edges.push({ id: 'flow', source: 'entry', sourceHandle: 'exec_out', target: 'return', targetHandle: 'exec_in', data: { pinType: 'execution' } }, { id: 'value', source: 'entry', sourceHandle: params[0].id, target: 'return', targetHandle: 'val', data: { pinType: nativeScalarSignaturePin(type, language)! } });
   }
+  if (language === 'gdscript' && type === 'void') {
+    doc.nodes.push({ id: 'pass', type: 'vvs_standard_node', position: { x: 300, y: 0 }, data: { label: 'Pass', category: 'Flow Control', kindId: 'source_pass', inputs: [{ id: 'exec_in', label: '', type: 'execution' }], outputs: [{ id: 'exec_out', label: '', type: 'execution' }], inlineValues: {}, properties: { sourcePassLanguage: language } } });
+    doc.edges.push({ id: 'pass-edge', source: 'entry', sourceHandle: 'exec_out', target: 'pass', targetHandle: 'exec_in', data: { pinType: 'execution' } });
+  }
   return JSON.parse(JSON.stringify({ definition, doc })) as { definition: VVSNodeData; doc: GraphDocument };
 }
 

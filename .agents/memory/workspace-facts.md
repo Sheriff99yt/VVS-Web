@@ -1,3 +1,9 @@
+## Explicit Pass checkpoint (October 8, 2026)
+
+- source_pass / IR23 owns native Python and GDScript Pass output. Python statement positions and ready GDScript single-unit bodies import visibly; sole-body deletion blocks instead of synthesizing a replacement. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_pass_and_return_forms_batch.md).
+- Package4507/web1464, API/lint99, canonical output, both builds and four focused workflows per artifact pass. Native206:3 fresh Godot contrasts /203 exact retained; fresh CPython AST/compile only. Feedback100:77 supported/23 unresolved; foundational25/135 unchanged; 120 bidirectional seed records stay uncertified. All jobs terminal; historical broad failures remain open.
+- Next: JS/Python Return form inspector/atomic history/port transactions, wider GDScript pass sequences, Python class-body pass and generic placeholder migration. Full eight-language scope remains active, including result/control/lexical/domain/effect/project contracts and Verse host access.
+
 ## Source function endings checkpoint (October 8, 2026)
 
 - JS/Python authored bare Return uses execution-only ports across binding refresh, persistence and reimport. Natural function endings retain actual statements; empty JS bodies belong to visible Function Define. Mixed result paths do not infer void or fabricate defaults. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_function_endings_batch.md).

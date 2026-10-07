@@ -235,6 +235,11 @@
     "NativeOperatorBinary": {
       "quasi": "(({left}) {operator} ({right}))"
     },
-    "NativeNamedArgument": { "quasi": "{name}={value}" }
+    "NativeNamedArgument": {
+      "quasi": "{name}={value}"
+    },
+    "Pass": {
+      "quasi": "pass"
+    }
   }
 }

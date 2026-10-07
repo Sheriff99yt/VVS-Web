@@ -1,0 +1,78 @@
+{
+  "name": "source_pass",
+  "description": "Visible native pass owns its emitted statement",
+  "moduleName": "Demo",
+  "extendsType": "",
+  "variables": [],
+  "functions": [],
+  "events": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "vvs_standard_node",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "label": "On Start",
+        "category": "Events",
+        "kindId": "event_on_start",
+        "inputs": [],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "label": "",
+            "type": "execution"
+          }
+        ],
+        "inlineValues": {}
+      }
+    },
+    {
+      "id": "authored-pass",
+      "type": "vvs_standard_node",
+      "position": {
+        "x": 200,
+        "y": 0
+      },
+      "data": {
+        "label": "Pass",
+        "category": "Flow Control",
+        "kindId": "source_pass",
+        "kindVersion": 1,
+        "inputs": [
+          {
+            "id": "exec_in",
+            "label": "",
+            "type": "execution"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "exec_out",
+            "label": "",
+            "type": "execution"
+          }
+        ],
+        "inlineValues": {}
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start",
+      "target": "authored-pass",
+      "sourceHandle": "exec_out",
+      "targetHandle": "exec_in",
+      "data": {
+        "pinType": "execution"
+      }
+    }
+  ],
+  "families": [
+    "python",
+    "gdscript"
+  ]
+}

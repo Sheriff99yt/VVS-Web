@@ -1162,7 +1162,7 @@
           "label": "Extends",
           "type": "class",
           "default": "",
-          "description": "Parent class from this project. Inherited fields and methods stay on the parent Declare chain â€” use Get / Set / Call."
+          "description": "Parent class from this project. Inherited fields and methods stay on the parent Declare chain \u00e2\u20ac\u201d use Get / Set / Call."
         },
         {
           "key": "visibility",
@@ -1726,7 +1726,7 @@
             "include_system"
           ],
           "default": "module",
-          "description": "module = pack ModuleImport; from = named import; include_system = #include <â€¦>"
+          "description": "module = pack ModuleImport; from = named import; include_system = #include <\u00e2\u20ac\u00a6>"
         },
         {
           "key": "importNames",
@@ -2694,6 +2694,27 @@
           "type": "boolean",
           "label": "Mutable",
           "default": true
+        }
+      ]
+    },
+    {
+      "kindId": "source_pass",
+      "kindVersion": 1,
+      "category": "Flow Control",
+      "title": "Pass",
+      "semantics": "source.pass",
+      "inputs": [
+        {
+          "id": "exec_in",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec_out",
+          "label": "",
+          "type": "execution"
         }
       ]
     }

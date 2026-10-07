@@ -11,8 +11,8 @@
     "unimplementedRows": 135,
     "deferredRows": 0,
     "examples": 100,
-    "supportedExamples": 76,
-    "featureGaps": 12,
+    "supportedExamples": 77,
+    "featureGaps": 11,
     "safetyGuards": 10,
     "contextDependencies": 2
   },
@@ -1542,6 +1542,7 @@
       "exampleIds": [
         "py-bare-return",
         "py-implicit-ending",
+        "py-visible-pass",
         "py-typed-comparison",
         "py-branch-join",
         "py-while",
@@ -7369,24 +7370,22 @@
       "id": "py-visible-pass",
       "language": "python",
       "source": "def empty():\n    pass\n",
-      "expected": "gap",
+      "expected": "supported",
       "roadmapId": "u93-control-flow",
-      "reason": "An authored pass requires a visible statement mapping rather than a hidden emitter placeholder",
+      "reason": "Authored pass owns its visible statement and emitted source span",
       "profileId": "python-3.11",
       "languageVersion": "3.11",
       "context": "library",
-      "status": "feature-gap",
+      "status": "test-backed-example",
       "featureIds": [
-        "loops"
+        "branches"
       ],
-      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
+      "diagnostic": "",
       "evidence": [
         "packages/source-import/src/expansion.test.ts",
         "apps/web/src/lib/sourceImportExpansion.test.ts"
       ],
-      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source",
-      "readiness": "needs-contract",
-      "resolution": "Add a visible native pass statement; do not fabricate empty Python bodies in the emitter"
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source"
     },
     {
       "id": "js-native-default-call",

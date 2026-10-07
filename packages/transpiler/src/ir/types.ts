@@ -9,7 +9,7 @@ import type {
 } from '@vvs/graph-types';
 
 /** Structured IR schema version (semver major). */
-export const IR_VERSION = 22;
+export const IR_VERSION = 23;
 
 export type IrStmtKind =
   | 'DeclareLocal'
@@ -27,6 +27,7 @@ export type IrStmtKind =
   | 'Print'
   | 'Return'
   | 'LanguageDirective'
+  | 'Pass'
   | 'Break'
   | 'Continue'
   | 'EventHandler'
@@ -418,6 +419,7 @@ export interface IrYield extends IrBase {
 }
 
 export interface IrLanguageDirective extends IrBase { kind: 'LanguageDirective'; value: string }
+export interface IrPass extends IrBase { kind: 'Pass' }
 
 export type IrStructuredStatement =
   | IrCallFunction
@@ -434,6 +436,7 @@ export type IrStructuredStatement =
   | IrPrint
   | IrReturn
   | IrLanguageDirective
+  | IrPass
   | IrBreak
   | IrContinue
   | IrDispatchEvent

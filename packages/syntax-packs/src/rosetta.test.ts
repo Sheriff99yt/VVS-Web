@@ -19,7 +19,7 @@ const fixtures = readdirSync(ROSETTA_DIR)
 
 describe('Rosetta golden suite', () => {
   for (const fixtureName of fixtures) {
-    for (const family of ROSETTA_FAMILIES) {
+    for (const family of loadRosettaFixture(fixtureName).families ?? ROSETTA_FAMILIES) {
       test(`${fixtureName} × ${family} matches golden`, () => {
         const fixture = loadRosettaFixture(fixtureName);
         const golden = readFileSync(
@@ -39,6 +39,7 @@ describe('Rosetta golden suite', () => {
 });
 
 const SPAN_EXPECTATIONS: Record<string, { sourceMapIds: string[]; contentAnchors: string[] }> = {
+  source_pass: { sourceMapIds: ['authored-pass'], contentAnchors: ['pass'] },
   print: { sourceMapIds: ['print-hello'], contentAnchors: ['Hello Rosetta'] },
   branch: { sourceMapIds: ['branch'], contentAnchors: ['yes', 'if '] },
   assign: { sourceMapIds: ['set-count'], contentAnchors: ['42'] },

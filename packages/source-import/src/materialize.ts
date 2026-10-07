@@ -295,6 +295,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
         connectExecution(from, output, assign); return assign;
       }
       if (value.kind === 'return') {
+        // Preserve authored value-free returns independently of the result index.
         const ret = spawn(body, 'flow_return', (++column) * 240, row, value);
         if (!value.value && ['javascript', 'python'].includes(plan.context.language)) {
           ret.data.properties = { ...ret.data.properties, sourceReturnForm: 'bare', sourceReturnLanguage: plan.context.language };
@@ -303,6 +304,11 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
         }
         if (!isEntry) ret.data = applyFunctionReturnBinding(ret.data, func, 'o1');
         if (value.value) expression(value.value, ret, ret.data.inputs.find(p => p.type !== 'execution')!.id, row); connectExecution(from, output, ret); return ret;
+      }
+      if (value.kind === 'pass') {
+        const node = spawn(body, 'source_pass', (++column) * 240, row, value);
+        node.data.properties = { ...node.data.properties, sourcePassLanguage: plan.context.language };
+        connectExecution(from, output, node); return node;
       }
       if (value.kind === 'range') {
         const loop = spawn(body, 'flow_for', (++column) * 240, row, value);

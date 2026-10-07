@@ -80,14 +80,14 @@ export function missingCapabilityEvidence(record: CapabilityRecord, required: re
   return required.filter(gate => !gateIsValidated(record, gate));
 }
 
-export const ROSETTA_SEMANTIC_SEEDS = Object.freeze(['print', 'branch', 'assign', 'call', 'convert', 'dispatch', 'wait', 'for', 'while', 'switch', 'sequence', 'import_module', 'await_wait', 'call_native']);
+export const ROSETTA_SEMANTIC_SEEDS = Object.freeze(['print', 'branch', 'assign', 'call', 'convert', 'dispatch', 'wait', 'for', 'while', 'switch', 'sequence', 'import_module', 'await_wait', 'call_native', 'source_pass']);
 /** Audit inventory, deliberately uncertified; body goldens do not establish full-file semantics. */
 export const BIDIRECTIONAL_CAPABILITY_LEDGER: readonly CapabilityRecord[] = LANGUAGE_ADAPTER_REGISTRY.list().flatMap(profile =>
   ROSETTA_SEMANTIC_SEEDS.map(construct => ({
     key: { construct, variant: 'seed-requires-semantic-review', profileId: profile.id, profileVersion: profile.version,
       sourceMode: profile.sourceModes[0], environment: 'none', graphSchemaVersion: 3, mappingVersion: 1 },
     gates: Object.fromEntries(EVIDENCE_GATES.map(gate => [gate, {
-      state: gate === 'forward' ? 'implemented-unvalidated' : 'blocked',
-      reason: gate === 'forward' ? 'Existing body golden; complete compilation-unit evidence is required' : profile.blocker,
+      state: gate === 'forward' && (construct !== 'source_pass' || ['python', 'gdscript'].includes(profile.language)) ? 'implemented-unvalidated' : 'blocked',
+      reason: construct === 'source_pass' && !['python', 'gdscript'].includes(profile.language) ? 'No native Pass spelling or forward golden is admitted for this target' : gate === 'forward' ? 'Existing body golden; complete compilation-unit evidence is required' : profile.blocker,
     }])) as Record<EvidenceGate, GateEvidence>,
   })));

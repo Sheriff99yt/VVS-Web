@@ -23,6 +23,7 @@ export type ExpressionPlan = MappingEvidence & (
   { kind: 'binary'; numberDomain?: 'python-integer'; nodeKind: string; operator: '+' | '-' | '*' | '/'; left: ExpressionPlan; right: ExpressionPlan; valueType: 'number' }
 );
 export type StatementPlan = MappingEvidence & (
+  { kind: 'pass' } |
   { kind: 'directive'; value: string } |
   { kind: 'sequence'; statements: StatementPlan[] } |
   { kind: 'scope'; overflowContext: 'default' | 'checked' | 'unchecked'; body: StatementPlan } |

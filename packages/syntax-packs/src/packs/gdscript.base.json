@@ -18,6 +18,7 @@
     }
   },
   "templates": {
+    "Pass": { "quasi": "pass" },
     "DeclareNativeInferredLocal": { "quasi": "var {name} := {value}" },
     "DeclareNativeScalarLocal": { "quasi": "{keyword} {name}: {type} = {value}" },
     "AssignNativeScalarLocal": { "quasi": "{target} = {value}" },

@@ -684,6 +684,7 @@ function stmtKindForNode(node: GraphNode): IrStmtKind | null {
   if (kindId === 'yield_stmt') return 'Yield';
   if (kindId === 'action_print') return 'Print';
   if (kindId === 'flow_return' || kindId === 'action_return') return 'Return';
+  if (kindId === 'source_pass') return 'Pass';
   if (kindId === 'flow_break' || kindId === 'action_break') return 'Break';
   if (kindId === 'flow_continue' || kindId === 'action_continue') return 'Continue';
   if (kindId === 'env.call_native') return 'CallNative';
@@ -886,6 +887,7 @@ function lowerStatement(
   }
 
   if (kindId === 'source_directive') return { kind: 'LanguageDirective', sourceGraphNodeId: node.id, value: String(node.data.properties?.directive ?? '') };
+  if (kindId === 'source_pass') return { kind: 'Pass', sourceGraphNodeId: node.id };
 
   if (kindId === 'flow_break' || kindId === 'action_break') {
     return {
@@ -1461,7 +1463,7 @@ function appendWaitStdlibImports(
 
 export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
   const rawDocuments = { ...(ctx.documents ?? {}), [ctx.tabId ?? 'main']: { nodes: ctx.nodes ?? [], edges: ctx.edges } };
-  if (Object.values(rawDocuments).some(doc => doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
+  if (Object.values(rawDocuments).some(doc => doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
     const errors = validateControlFlowSemantics({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }

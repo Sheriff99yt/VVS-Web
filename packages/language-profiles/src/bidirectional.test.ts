@@ -12,8 +12,8 @@ function certified(profileId: string): CapabilityRecord {
 test('all eight targets are registered without claiming uncertified import coverage', () => {
   const languages = LANGUAGE_ADAPTER_REGISTRY.list().map(profile => profile.language).sort();
   expect(languages).toEqual(['cpp', 'csharp', 'gdscript', 'go', 'javascript', 'python', 'rust', 'verse']);
-  expect(BIDIRECTIONAL_CAPABILITY_LEDGER).toHaveLength(112);
-  expect(new Set(BIDIRECTIONAL_CAPABILITY_LEDGER.map(record => capabilityKey(record.key))).size).toBe(112);
+  expect(BIDIRECTIONAL_CAPABILITY_LEDGER).toHaveLength(120);
+  expect(new Set(BIDIRECTIONAL_CAPABILITY_LEDGER.map(record => capabilityKey(record.key))).size).toBe(120);
   const seeds = readdirSync(new URL('../../syntax-packs/rosetta/', import.meta.url)).filter(name => name.endsWith('.fixture.json')).map(name => name.replace('.fixture.json', '')).sort();
   for (const profile of LANGUAGE_ADAPTER_REGISTRY.list()) {
     const records = BIDIRECTIONAL_CAPABILITY_LEDGER.filter(record => record.key.profileId === profile.id);

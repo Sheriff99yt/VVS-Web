@@ -260,7 +260,8 @@ export function planPythonFunction(preview: SourceImportPreview, fileName: strin
         if (call.kind !== 'call') throw new ImportFailure('PYTHON_CALL_BINDING', 'An explicit resolved call is required.', ev);
         plans.push({ ...ev, kind: 'call', call }); continue;
       }
-      if (statement.name === 'ReturnStatement' && [1, 2].includes(parts.length)) plans.push({ ...ev, kind: 'return', ...(parts.length === 2 ? { value: expression(parts[1]) } : {}) });
+      if (statement.name === 'PassStatement') plans.push({ ...ev, kind: 'pass' });
+      else if (statement.name === 'ReturnStatement' && [1, 2].includes(parts.length)) plans.push({ ...ev, kind: 'return', ...(parts.length === 2 ? { value: expression(parts[1]) } : {}) });
       else if (statement.name === 'IfStatement' && (parts.length === 3 || (parts.length === 5 && parts[3].name === 'else')) && parts[0].name === 'if') {
         const condition = expression(parts[1]);
         if (condition.valueType !== 'boolean') throw new ImportFailure('PYTHON_TRUTHINESS', 'The condition must have a proven Boolean value; implicit truthiness needs a separate mapping.', evidence(parts[1]));

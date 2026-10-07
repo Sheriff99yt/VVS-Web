@@ -10,6 +10,7 @@ const gap = (id: string, construct: string, variant: string, example: string, me
 });
 /** Concrete capability failures; Rosetta seeds discovery, never production parsing. */
 export const IMPORT_CAPABILITY_GAPS: readonly ImportCapability[] = [
+  gap('RI_PASS','Pass','native target context',';','An explicit native no-operation statement','source_pass; Rosetta source_pass.fixture.json (Python/GDScript only)','language-feature','Python/GDScript visible pass implemented; JavaScript has no native pass spelling, and wider native body sequences need their own contracts','u93-control-flow','source_pass'),
   gap('RI01','Print','local console call','console.log("x");','Ordered host call and console effect','action_print; Rosetta print.fixture.json','reverse-mapping','No reviewed console receiver/effect mapping','U93 stage 5','print'),
   gap('RI02','If','dynamic truthiness','if (a) { return 1; } else { return 2; }','JS ToBoolean for every input value','flow_branch has data_boolean condition','core-semantics','Unknown parameter is not proof of Boolean; no implicit cast','JS semantic variants','branch'),
   gap('RI03','Assignment','local binding','let x = 1; x = 2;','Lexical local scope and mutable reads','Initialized scoped var_define/Get/Set now supported; Rosetta assign.fixture.json','core-semantics','Remaining: shadowing, dynamic type changes, parameter writes and definite assignment','u93-scoped-locals','assign'),

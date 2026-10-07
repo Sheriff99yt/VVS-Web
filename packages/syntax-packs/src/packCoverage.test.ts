@@ -169,12 +169,13 @@ describe('pack coverage for Rosetta families', () => {
     });
   }
 
-  test('every Rosetta fixture file exists for all pack families', () => {
+  test('every Rosetta fixture file exists for its declared pack families', () => {
     const fixtures = readdirSync(rosettaDir())
       .filter((f) => f.endsWith('.fixture.json'))
       .map((f) => f.replace('.fixture.json', ''));
     for (const fixture of fixtures) {
-      for (const family of PACK_FAMILIES) {
+      const definition = JSON.parse(readFileSync(join(rosettaDir(), `${fixture}.fixture.json`), 'utf8'));
+      for (const family of definition.families ?? PACK_FAMILIES) {
         const goldenPath = join(rosettaDir(), `${fixture}.${family}.golden.txt`);
         expect(readFileSync(goldenPath, 'utf8').length).toBeGreaterThan(0);
       }

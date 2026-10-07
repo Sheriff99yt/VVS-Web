@@ -5,7 +5,7 @@ from playwright.sync_api import expect
 def verify_binding_groups(browser, base_url):
     sources = {
         'javascript': 'function chain(a) { /* reviewed\nbinding notes */ let first = Number(a), /* second target */ second = first + 1; first += second; if (first === 0) { return; } if (first < 0) { return first; } }',
-        'python': 'def chain(a):\n    first = second = float(a)\n    if first == 0.0:\n        return\n    if first < 0.0:\n        return first + second\n',
+        'python': 'def chain(a):\n    pass\n    first = second = float(a)\n    if first == 0.0:\n        pass\n        return\n    if first < 0.0:\n        return first + second\n',
     }
     for language, source in sources.items():
         context = browser.new_context()
@@ -140,3 +140,56 @@ def verify_binding_groups(browser, base_url):
         assert not errors, errors
         context.close()
         print('Binding group lifecycle PASS: ' + language, flush=True)
+    verify_explicit_pass(browser, base_url)
+
+
+def verify_explicit_pass(browser, base_url):
+    for language, source, file_name in [
+        ('python', 'def empty():\n    pass\n', 'pass.py'),
+        ('gdscript', 'func empty() -> void:\n    pass\n', 'pass.gd'),
+    ]:
+        context = browser.new_context()
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.goto(base_url + '/', wait_until='networkidle')
+        page.get_by_role('button', name='Import source…').first.click()
+        dialog = page.locator('dialog')
+        dialog.get_by_label('Language', exact=False).select_option(language)
+        dialog.locator('input[type=file]:not([multiple])').set_input_files({'name': file_name, 'mimeType': 'text/plain', 'buffer': source.encode('utf-8')})
+        dialog.get_by_role('button', name='Analyze source').click()
+        candidate = dialog.get_by_role('button', name='Mapping candidate', exact=False)
+        expect(candidate).to_be_visible(timeout=30000)
+        candidate.click()
+        dialog.get_by_label('Compilation unit').select_option('library')
+        dialog.get_by_role('button', name='Build and validate preview').click()
+        accept = dialog.get_by_role('button', name='Accept as new project')
+        expect(accept).to_be_enabled(timeout=30000)
+        accept.click()
+        page.wait_for_url('**/editor?**', wait_until='networkidle')
+        page.get_by_role('dialog').filter(has=page.locator('#graph-help-title')).get_by_role('button', name='Close', exact=True).click()
+        code = page.locator('.cm-content').first
+        expect(code).to_contain_text('pass', timeout=30000)
+        project = page.evaluate("lang => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === lang && Object.values(p.documents).some(d => d.nodes.some(n => n.data.kindId === 'source_pass')))", language)
+        project_id = project['projectId']
+        passes = [node for doc in project['documents'].values() for node in doc['nodes'] if node['data'].get('kindId') == 'source_pass']
+        assert len(passes) == 1
+        assert passes[0]['data']['properties']['sourcePassLanguage'] == language
+        page.keyboard.press('Control+s')
+        page.reload(wait_until='networkidle')
+        expect(code).to_contain_text('pass', timeout=30000)
+        page.get_by_role('button', name='File', exact=True).click()
+        page.get_by_role('button', name='Re-import source…', exact=True).click()
+        review = page.locator('dialog')
+        review.get_by_label('Imported file', exact=True).fill(file_name)
+        review.get_by_label('Updated source', exact=True).fill(source)
+        review.get_by_role('button', name='Compare source and graph').click()
+        apply = review.get_by_role('button', name='Apply reviewed re-import')
+        expect(apply).to_be_enabled(timeout=30000)
+        apply.click()
+        expect(code).to_contain_text('pass', timeout=30000)
+        page.keyboard.press('Control+s')
+        page.wait_for_function("id => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).flatMap(d => d.nodes).filter(n => n.data.kindId === 'source_pass').length === 1", arg=project_id)
+        assert not errors, errors
+        context.close()
+        print('Explicit Pass lifecycle PASS: ' + language, flush=True)

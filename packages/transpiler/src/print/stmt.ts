@@ -99,6 +99,12 @@ export function createStmtPrinters(
       return printFromTemplate(ctx, 'ReturnVoid', {});
     },
 
+    Pass: (stmt, ctx) => {
+      if (stmt.kind !== 'Pass') return null;
+      if (!['python', 'gdscript'].includes(ctx.family)) throw new Error('PASS_TARGET_UNSUPPORTED');
+      return printFromTemplate(ctx, 'Pass', {});
+    },
+
     LanguageDirective: (stmt, ctx) => {
       if (stmt.kind !== 'LanguageDirective') return null;
       if (ctx.family !== 'javascript') throw new Error('DIRECTIVE_TARGET_UNSUPPORTED');

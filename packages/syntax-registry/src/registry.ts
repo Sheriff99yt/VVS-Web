@@ -31,6 +31,7 @@ export type NodeSemantics =
   | 'math.binary'
   | 'expr.compare'
   | 'source.directive'
+  | 'source.pass'
   | 'source.package'
   | 'variable.get'
   | 'variable.set'
