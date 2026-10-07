@@ -11,6 +11,7 @@ export function validateSourceClassPassOwnership(input: AnalyzeProjectInput): Di
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';
     const error = (node: GraphNode, code: string, message: string) => diagnostics.push({ level: 'error', source: 'semantic', code, message, tabId, nodeId: node.id } as Diagnostic);
     const nodes = new Map(doc.nodes.map(node => [node.id, node]));
+    const versionedClasses = new Set(doc.nodes.filter(node => node.data.kindId === 'class_define' && node.data.properties?.sourceClassOwnershipVersion !== undefined).map(classDefineNodeClassId));
     const memberOwner = (node: GraphNode): string | undefined => {
       if (node.data.kindId === 'class_define') return classDefineNodeClassId(node);
       if (node.data.kindId === 'source_pass') return node.data.properties?.sourcePassPlacement === 'class' ? node.data.properties.ownerClassId as string : undefined;
@@ -19,6 +20,11 @@ export function validateSourceClassPassOwnership(input: AnalyzeProjectInput): Di
     };
     for (const node of doc.nodes) {
       const p = node.data.properties ?? {};
+      if (p.sourceClassOwnershipVersion !== undefined && (p.sourceClassOwnershipVersion !== 1 || node.data.kindId !== 'class_define' || p.sourceClassLanguage !== 'python')) error(node, 'SOURCE_CLASS_BODY_VERSION', 'Versioned Python class ownership requires version 1 on its actual guarded Class Declare.');
+      if (node.data.kindId === 'function_implement') {
+        const fn = input.functions.find(fn => fn.id === defineNodeSymbolId(node));
+        if (fn?.classId && versionedClasses.has(fn.classId) && p.sourceBodyLanguage !== 'python') error(node, 'SOURCE_BODY_OWNER', 'A versioned Python class method requires its visible body ownership guard.');
+      }
       if (p.sourceClassLanguage !== undefined) {
         const cls = input.classes?.find(cls => cls.id === classDefineNodeClassId(node));
         if (node.data.kindId !== 'class_define' || p.sourceClassLanguage !== 'python' || language !== 'python' || !cls || cls.isGlobalScope || classHomeGraphId(cls) !== tabId) error(node, 'SOURCE_CLASS_OWNER', 'An authored Python class requires its actual class definition and home graph.');

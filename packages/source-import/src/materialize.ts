@@ -50,7 +50,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
   if (!fileFunction) {
     const classNode = spawn(home, 'class_define', 0, 0, plan);
     classNode.data.label = `Declare ${cls.name}`;
-    classNode.data.properties = { ...classNode.data.properties, symbolId: cls.id, classId: cls.id, name: cls.name, extendsType: plan.extendsType ?? '', visibility: plan.classVisibility ?? 'public', sourceImport: provenance, ...(plan.context.language === 'python' ? { sourceClassLanguage: 'python' } : {}) };
+    classNode.data.properties = { ...classNode.data.properties, symbolId: cls.id, classId: cls.id, name: cls.name, extendsType: plan.extendsType ?? '', visibility: plan.classVisibility ?? 'public', sourceImport: provenance, ...(plan.context.language === 'python' ? { sourceClassLanguage: 'python', sourceClassOwnershipVersion: 1 } : {}) };
     previousMember = classNode;
   }
   if (plan.packageClause) {

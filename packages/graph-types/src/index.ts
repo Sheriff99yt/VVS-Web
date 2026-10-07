@@ -8,6 +8,7 @@ export * from './typeNaming';
 export * from './diagnostic';
 export * from './transpile';
 export * from './snapshot';
+export * from './pythonClassBodyMigration';
 export * from './fidelityMigration';
 export * from './analyze';
 export * from './symbolRefs';

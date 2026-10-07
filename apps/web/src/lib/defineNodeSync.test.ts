@@ -19,6 +19,20 @@ import {
 } from './defineNodeSync';
 
 describe('defineNodeSync', () => {
+  it('new method Define retains versioned Python class ownership without fabricating its body', () => {
+    const cls = createClassSymbol('Imported', { id: 'imported-class', containerId: MAIN_GRAPH_CONTAINER_ID });
+    const documents = insertClassDefineNode({ [MAIN_GRAPH_CONTAINER_ID]: { nodes: [], edges: [] } }, cls);
+    const owner = documents[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'class_define')!;
+    owner.data.properties = { ...owner.data.properties, sourceClassOwnershipVersion: 1, sourceClassLanguage: 'python' };
+    const fn = { id: 'new-method', name: 'Added', classId: cls.id, visibility: 'public' as const, binding: 'instance' as const, overloads: [{ id: 'o1', parameters: [], returnType: 'void' }] };
+    const next = insertImplementNodeForFunction(documents, cls, fn);
+    expect(next[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'function_implement')?.data.properties?.sourceBodyLanguage).toBe('python');
+    expect(Object.keys(next)).toEqual([MAIN_GRAPH_CONTAINER_ID]);
+    expect(next[MAIN_GRAPH_CONTAINER_ID]!.nodes.some(node => node.data.kindId === 'source_pass')).toBe(false);
+    expect(documents[MAIN_GRAPH_CONTAINER_ID]!.nodes.some(node => node.data.kindId === 'function_implement')).toBe(false);
+    delete owner.data.properties.sourceClassOwnershipVersion;
+    expect(insertImplementNodeForFunction(documents, cls, fn)[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'function_implement')?.data.properties?.sourceBodyLanguage).toBeUndefined();
+  });
   it('inserts var_define on class graph exec chain', () => {
     const cls = createClassSymbol('Calc', {
       id: 'main-class',

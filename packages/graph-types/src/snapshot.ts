@@ -6,6 +6,7 @@ import { normalizeFunctionSymbols, normalizeVariableSymbols, createClassSymbol, 
 import type { GraphContainer } from './symbols';
 import type { GraphNode } from './nodes';
 import { migrateTextShapedAlignment } from './fidelityMigration';
+import { migratePythonClassBodyOwnership } from './pythonClassBodyMigration';
 import { normalizeTargetFileExtensions } from './targetFileExtensions';
 
 export interface InstalledLibraryEntry {
@@ -581,7 +582,7 @@ export function normalizeProjectSnapshot(raw: unknown): ProjectSnapshot | null {
   const migrated = finalizeGraphContainerSnapshot(
     migrateTextShapedAlignment(upgradeSnapshotToV3(v2Base, value))
   );
-  return migrated;
+  return migratePythonClassBodyOwnership(migrated);
 }
 
 export function isProjectSnapshot(value: unknown): value is ProjectSnapshot {

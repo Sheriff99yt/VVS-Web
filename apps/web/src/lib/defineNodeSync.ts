@@ -463,6 +463,9 @@ export function insertImplementNodeForFunction(
   ).length;
 
   const data = buildFunctionImplementData(func);
+  if (doc.nodes.some(node => graphClassDefineMatchesClass(node, cls) && node.data.properties?.sourceClassOwnershipVersion === 1 && node.data.properties?.sourceClassLanguage === 'python')) {
+    data.properties = { ...data.properties, sourceBodyLanguage: 'python' };
+  }
   const at = getLastGraphFlowPosition();
   const node: VVSNode = {
     id: `impl-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,

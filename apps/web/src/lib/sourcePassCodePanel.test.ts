@@ -39,7 +39,12 @@ test('Python class Pass belongs to each actual class in one Code-panel module', 
   expect(result.files[0].content).toContain('class Empty:\n    pass');
   expect(result.files[0].content).toContain('class Quiet:\n    pass\n    pass');
   for (const node of home.nodes.filter(node => node.data.kindId === 'source_pass')) expect(result.sourceMap[node.id]).toHaveLength(1);
-  for (const node of home.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  for (const node of home.nodes) { delete node.data.properties?.sourceClassOwnershipVersion; delete node.data.properties?.sourceClassLanguage; }
+  const upgraded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(first)))!;
+  expect(upgraded.documents['main-graph'].nodes.filter(node => node.data.kindId === 'class_define').every(node => node.data.properties?.sourceClassOwnershipVersion === 1)).toBe(true);
+  expect(emitProjectLikeCodePanel(upgraded)).toEqual(result);
+  first.documents = upgraded.documents;
+  for (const node of first.documents['main-graph'].nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
   expect(emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(first)))!).files).toEqual(result.files);
 });
 
@@ -71,4 +76,25 @@ for (const id of ['py-class-members', 'py-class-composed'] as const) test(`Class
   const members = home.nodes.filter(node => ['class_define', 'source_pass', 'function_implement'].includes(node.data.kindId));
   expect(new Set(members.map(node => `${node.position.x}:${node.position.y}`)).size).toBe(members.length);
   expect(members.every(node => node.position.y === 0)).toBe(true);
+});
+
+test('legacy Python class ownership preserves output/spans and blocks deleted method reload', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class']))!;
+  const original = emitProjectLikeCodePanel(project);
+  for (const node of Object.values(project.documents).flatMap(doc => doc.nodes)) {
+    delete node.data.properties?.sourceClassOwnershipVersion;
+    delete node.data.properties?.sourceClassLanguage;
+    delete node.data.properties?.sourceBodyLanguage;
+  }
+  const upgraded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!;
+  expect(emitProjectLikeCodePanel(upgraded)).toEqual(original);
+  const fn = upgraded.functions[0], body = upgraded.documents[fn.id];
+  body.nodes = body.nodes.filter(node => node.data.kindId === 'function_entry'); body.edges = [];
+  for (const node of Object.values(upgraded.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceImport; delete node.data.properties?.sourceOrigin; }
+  const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(upgraded)))!;
+  expect(reloaded.documents[fn.id].nodes).toHaveLength(1);
+  expect(() => emitProjectLikeCodePanel(reloaded)).toThrow('PYTHON_BODY_REQUIRED');
+  const guarded = normalizeProjectSnapshot(structuredClone(saved['py-class-empty']))!;
+  delete guarded.documents['main-graph'].nodes.find(node => node.data.kindId === 'class_define')!.data.properties?.sourceClassLanguage;
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(guarded)))!)).toThrow('SOURCE_CLASS_BODY_VERSION');
 });

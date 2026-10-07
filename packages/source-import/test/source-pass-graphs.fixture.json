@@ -1644,7 +1644,8 @@
                   "mappingId": "python.class",
                   "mappingVersion": 1
                 },
-                "sourceClassLanguage": "python"
+                "sourceClassLanguage": "python",
+                "sourceClassOwnershipVersion": 1
               }
             }
           },
@@ -6250,7 +6251,8 @@
                   "mappingId": "python.class",
                   "mappingVersion": 1
                 },
-                "sourceClassLanguage": "python"
+                "sourceClassLanguage": "python",
+                "sourceClassOwnershipVersion": 1
               }
             }
           },
@@ -6428,7 +6430,8 @@
                   "mappingId": "python.class",
                   "mappingVersion": 1
                 },
-                "sourceClassLanguage": "python"
+                "sourceClassLanguage": "python",
+                "sourceClassOwnershipVersion": 1
               }
             }
           },
@@ -6701,7 +6704,8 @@
                   "mappingId": "python.class",
                   "mappingVersion": 1
                 },
-                "sourceClassLanguage": "python"
+                "sourceClassLanguage": "python",
+                "sourceClassOwnershipVersion": 1
               }
             }
           },
@@ -7612,7 +7616,8 @@
                   "mappingId": "python.class",
                   "mappingVersion": 1
                 },
-                "sourceClassLanguage": "python"
+                "sourceClassLanguage": "python",
+                "sourceClassOwnershipVersion": 1
               }
             }
           },
