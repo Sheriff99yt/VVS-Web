@@ -1,3 +1,9 @@
+## Reviewed binding group lifecycle checkpoint (October 7, 2026)
+
+- JS/Python verified ordered-binding source now passes sealed/worker admission and inspector/history/persistence/reimport. See [current state](../../docs/current_state.md) and [contract](../../docs/design/source_binding_groups_contract.md); full eight-language goal remains active.
+- Package4450/web1412, API/lint99, canonical goldens/Code-panel, both builds and two lifecycle workflows per artifact pass. Native197 retained exactly; no source execution. Feedback95:72supported/23unresolved; seed25/135 unchanged. Broader historical failures remain unresolved.
+- Rename preserves owned value/value-free ports and mirrors; live preview blocks const-group writes. Paths: SourceBindingGroupPanel, useSymbolLifecycle group transaction, sourceBindingGroupAdmission tests. Next: membership, comments, arbitrary domain/inference reconciliation and broader shared language/project scope. All validation jobs terminated after batch closure.
+
 ## Visible binding group foundation checkpoint (October 7, 2026)
 
 - Opt-in JS/Python group materialization, graph readers, IR22/packs and pure JS keyword transaction now pass saved/native AST/Code-panel checks. Public acceptance stays gated; full goal remains active. See [current state](../../docs/current_state.md) and [binding RFC](../../docs/design/source_binding_groups_contract.md).

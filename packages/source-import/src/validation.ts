@@ -97,7 +97,7 @@ export async function reviewCSharpImportGraph(source: string, fileName: string, 
     if (entryPolicy !== 'library' || mapStartAsEntry) throw new ImportFailure('LIBRARY_POLICY_REQUIRED', 'C# class imports require Library mode without a Start entry.');
     if (!/^[A-Za-z_][A-Za-z0-9_.-]*\.cs$/.test(fileName)) throw new ImportFailure('CSHARP_FILE_PATH', 'Choose a flat .cs file name without traversal.');
     const plan = await planCSharpIntegralClass(source, fileName);
-    const snapshot = materializeImportPlan(plan);
+    const snapshot = materializeImportPlan(plan, { sourceBindingGroups: true });
     nodeCount = Object.values(snapshot.documents).reduce((sum, doc) => sum + doc.nodes.length, 0);
     const validated = validateImportSnapshot(snapshot, plan.selectedSource);
     if (performance.now() - started > IMPORT_LIMITS.elapsedMs) throw new ImportFailure('TIME_BUDGET', 'Import review exceeded its analysis time budget.');
@@ -119,7 +119,7 @@ function materializeClassFile(preview: SourceImportPreview, region: ImportRegion
     if (declaration.superClass && !parent) throw new ImportFailure('PARENT_BINDING', 'Declare the resolved parent before its subclass in this file.');
     const plan = planJavaScriptClass(preview, region, fileName, false, 'library', { declarationIndex: index, idPrefix: `class-${index}-`, parent });
     plans.set(plan.name, plan);
-    const snapshot = materializeImportPlan(plan, { classId: `import-class-${index}`, functions: merged?.functions, variables: merged?.variables });
+    const snapshot = materializeImportPlan(plan, { sourceBindingGroups: true, classId: `import-class-${index}`, functions: merged?.functions, variables: merged?.variables });
     if (!merged) { merged = snapshot; return; }
     const home = merged.documents[MAIN_GRAPH_CONTAINER_ID], nextHome = snapshot.documents[MAIN_GRAPH_CONTAINER_ID];
     const last = home.nodes.filter(node => ['class_define', 'var_define', 'function_define', 'function_implement'].includes(node.data.kindId ?? '') && !home.edges.some(edge => edge.source === node.id && edge.data?.pinType === 'execution')).at(-1);
@@ -148,7 +148,7 @@ export function reviewSourceImportGraph(preview: SourceImportPreview, region: Im
     const planner = ['function-file', 'module-file'].includes(region.proposedKind ?? '') ? planJavaScriptFunctionFile : region.proposedKind === 'standalone-function' ? planJavaScriptFunction : planJavaScriptClass;
     if (region.proposedKind === 'class-file' && (entryPolicy !== 'library' || mapStartAsEntry)) throw new ImportFailure('LIBRARY_POLICY_REQUIRED', 'Complete class files currently require Library mode.');
     const plan: ClassImportPlan | undefined = preview.language === 'go' ? planGoFile(preview, fileName, entryPolicy, mapStartAsEntry) : region.proposedKind === 'class-file' ? undefined : preview.language === 'python' ? (region.proposedKind === 'class' ? planPythonClass : planPythonFunction)(preview, fileName, entryPolicy, mapStartAsEntry) : planner(preview, region, fileName, mapStartAsEntry, entryPolicy);
-    const snapshot = plan ? materializeImportPlan(plan) : materializeClassFile(preview, region, fileName);
+    const snapshot = plan ? materializeImportPlan(plan, { sourceBindingGroups: true }) : materializeClassFile(preview, region, fileName);
     nodeCount = Object.values(snapshot.documents).reduce((sum, doc) => sum + doc.nodes.length, 0);
     const selectedSource = plan?.selectedSource ?? region.text;
     const validated = validateImportSnapshot(snapshot, selectedSource); generated = validated.generated;
@@ -230,7 +230,7 @@ export async function reviewSourceFileSet(files: readonly SourceFileInput[]): Pr
     }
     const catalog = plans.flatMap((plan, index) => plan.methods.map(method => ({ kind: 'function' as const, id: method.id, name: method.name, classId: `global-${index === 0 ? 'main-graph' : `import-file-${index}`}`, binding: 'module' as const, visibility: 'public' as const, overloads: [{ id: 'o1', parameters: method.parameters.map(parameter => ({ id: parameter.id, label: parameter.name, type: 'data_any' as const })), returnType: 'data_any' as const, graphTabId: method.id }] })));
     const snapshots = plans.map((plan, index) => {
-      const snapshot = materializeImportPlan(plan, { containerId: index === 0 ? 'main-graph' : `import-file-${index}`, functions: catalog });
+      const snapshot = materializeImportPlan(plan, { sourceBindingGroups: true, containerId: index === 0 ? 'main-graph' : `import-file-${index}`, functions: catalog });
       snapshot.documents[snapshot.activeGraphTab].metadata!.sourceFileName = files[index].fileName;
       return snapshot;
     });

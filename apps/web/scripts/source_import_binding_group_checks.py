@@ -1,12 +1,13 @@
-"""Ordered source plans must reject atomically until visible graph mappings exist."""
-from pathlib import Path
-import json
+"""Actual reviewed JS/Python group import, edit/history, persistence and reimport."""
 from playwright.sync_api import expect
 
 
 def verify_binding_groups(browser, base_url):
-    fixtures = json.loads((Path(__file__).resolve().parents[3] / 'packages/source-import/test/source-binding-group-cases.json').read_text(encoding='utf-8'))
-    for language, examples in fixtures.items():
+    sources = {
+        'javascript': 'function chain(a) { let first = Number(a), second = first + 1; first += second; return first; }',
+        'python': 'def chain(a):\n    first = second = float(a)\n    return first + second\n',
+    }
+    for language, source in sources.items():
         context = browser.new_context()
         page = context.new_page()
         errors = []
@@ -15,22 +16,112 @@ def verify_binding_groups(browser, base_url):
         page.get_by_role('button', name='Import source…').first.click()
         dialog = page.locator('dialog')
         dialog.get_by_label('Language', exact=False).select_option(language)
-        source = examples[0]['source']
-        before = page.evaluate("Object.keys(localStorage).filter(k => k.startsWith('vvs_project_'))")
-        dialog.locator('input[type=file]:not([multiple])').set_input_files({'name': 'bindings.' + ('py' if language == 'python' else 'js'), 'mimeType': 'text/plain', 'buffer': source.encode('utf-8')})
+        file_name = 'bindings.' + ('py' if language == 'python' else 'js')
+        dialog.locator('input[type=file]:not([multiple])').set_input_files({'name': file_name, 'mimeType': 'text/plain', 'buffer': source.encode('utf-8')})
         dialog.get_by_role('button', name='Analyze source').click()
         candidate = dialog.get_by_role('button', name='Mapping candidate', exact=False)
         expect(candidate).to_be_visible(timeout=30000)
         candidate.click()
         dialog.get_by_label('Compilation unit').select_option('library')
-        expect(dialog.get_by_label('Compilation unit')).to_have_value('library')
         dialog.get_by_role('button', name='Build and validate preview').click()
-        expect(dialog.get_by_role('alert').filter(has_text='SOURCE_BINDING_GROUP_MAPPING_REQUIRED')).to_be_visible(timeout=30000)
-        expect(dialog.get_by_label('Original source')).to_have_value(source)
-        expect(dialog.get_by_role('button', name='Accept as new project')).not_to_be_visible()
-        expect(dialog.get_by_label('Read-only imported graph')).not_to_be_visible()
-        assert '/editor' not in page.url
-        assert page.evaluate("Object.keys(localStorage).filter(k => k.startsWith('vvs_project_'))") == before
+        accept = dialog.get_by_role('button', name='Accept as new project')
+        expect(accept).to_be_enabled(timeout=30000)
+        expect(dialog.get_by_label('Read-only imported graph')).to_be_visible()
+        accept.click()
+        page.wait_for_url('**/editor?**', wait_until='networkidle')
+        welcome = page.get_by_role('dialog').filter(has=page.locator('#graph-help-title'))
+        expect(welcome).to_be_visible(timeout=30000)
+        welcome.get_by_role('button', name='Close', exact=True).click()
+        code = page.locator('.cm-content').first
+        expect(code).to_contain_text('first', timeout=30000)
+        saved = page.evaluate("language => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === language)", language)
+        project_id = saved['projectId']
+        fn = saved['functions'][0]
+        home = saved['documents']['main-graph']
+        definition = next(node for node in home['nodes'] if node['data'].get('properties', {}).get('symbolId') == fn['id'])
+
+        def fit():
+            page.get_by_role('button', name='View', exact=True).click()
+            page.get_by_role('button', name='Zoom to fit all', exact=True).click()
+            page.evaluate("() => new Promise(resolve => { let stable=0, prior='', frames=0; const tick=()=>{ const next=document.querySelector('.react-flow__viewport')?.style.transform || ''; stable=next===prior?stable+1:0; prior=next; if(stable>=6 || ++frames>300) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); })")
+
+        fit()
+        page.locator('.react-flow__node[data-id="' + definition['id'] + '"]').dblclick()
+        body = saved['documents'][fn['id']]
+        owner = next(node for node in body['nodes'] if node['data']['kindId'] == 'source_binding_group')
+        child = next(node for node in body['nodes'] if node['data']['kindId'] == 'var_define' and node['data']['properties'].get('sourceBindingOwner'))
+        fit()
+        page.locator('.react-flow__node[data-id="' + owner['id'] + '"]').click()
+        page.locator('summary').filter(has_text='Binding group').click()
+        blocked = page.get_by_role('alert').filter(has_text='Code generation blocked')
+        if language == 'javascript':
+            mode = page.get_by_label('Group declaration kind', exact=False)
+            mode.select_option('const')
+            expect(blocked).to_be_visible(timeout=30000)
+            expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled()
+            page.keyboard.press('Control+s')
+            page.wait_for_function("id => JSON.parse(localStorage.getItem('vvs_project_' + id)).variables.every(v => v.flags?.readonly)", arg=project_id)
+            page.reload(wait_until='networkidle')
+            expect(blocked).to_be_visible(timeout=30000)
+            fit()
+            page.locator('.react-flow__node[data-id="' + owner['id'] + '"]').click()
+            page.locator('summary').filter(has_text='Binding group').click()
+            mode.select_option('let')
+            expect(blocked).not_to_be_visible(timeout=30000)
+            page.keyboard.press('Control+z')
+            expect(blocked).to_be_visible(timeout=30000)
+            page.keyboard.press('Control+Shift+z')
+            expect(blocked).not_to_be_visible(timeout=30000)
+        else:
+            expect(page.get_by_label('Group declaration kind', exact=False)).not_to_be_visible()
+            expect(code).to_contain_text('first = second = float(a)', timeout=30000)
+            assert all(all(pin['type'] == 'execution' for pin in node['data']['inputs']) for node in body['nodes'] if node['data']['properties'].get('sourceBindingOwner'))
+        fit()
+        page.locator('.react-flow__node[data-id="' + child['id'] + '"]').click()
+        name = page.get_by_label('Binding name', exact=True)
+        expect(name).to_be_visible(timeout=30000)
+        name.fill('editedFirst')
+        name.press('Tab')
+        expect(code).to_contain_text('editedFirst', timeout=30000)
+        page.keyboard.press('Control+z')
+        expect(code).not_to_contain_text('editedFirst', timeout=30000)
+        page.keyboard.press('Control+Shift+z')
+        expect(code).to_contain_text('editedFirst', timeout=30000)
+        page.keyboard.press('Control+s')
+        page.wait_for_function("id => JSON.parse(localStorage.getItem('vvs_project_' + id)).variables.some(v => v.name === 'editedFirst')", arg=project_id)
+        page.reload(wait_until='networkidle')
+        expect(code).to_contain_text('editedFirst', timeout=30000)
+        current = page.evaluate("id => JSON.parse(localStorage.getItem('vvs_project_' + id))", project_id)
+        assert any(node['data']['kindId'] == 'source_binding_group' for doc in current['documents'].values() for node in doc['nodes'])
+        if language == 'python':
+            assert all(all(pin['type'] == 'execution' for pin in node['data']['inputs']) for doc in current['documents'].values() for node in doc['nodes'] if node['data']['properties'].get('sourceBindingOwner'))
+
+        def compare(text):
+            page.get_by_role('button', name='File', exact=True).click()
+            page.get_by_role('button', name='Re-import source…', exact=True).click()
+            review = page.locator('dialog')
+            review.get_by_label('Imported file', exact=True).fill(file_name)
+            review.get_by_label('Updated source', exact=True).fill(text)
+            review.get_by_role('button', name='Compare source and graph').click()
+            return review
+
+        review = compare(source)
+        expect(review.get_by_role('button', name='Apply reviewed re-import')).to_be_enabled(timeout=30000)
+        expect(review.get_by_label('Resolve this file')).not_to_be_visible()
+        review.get_by_role('button', name='Apply reviewed re-import').click()
+        expect(code).to_contain_text('editedFirst', timeout=30000)
+        incoming = source.replace('first', 'incomingFirst')
+        for choice, expected in [('keep-graph', 'editedFirst'), ('use-source', 'incomingFirst')]:
+            review = compare(incoming)
+            expect(review.get_by_label('Resolve this file')).to_be_visible(timeout=30000)
+            expect(review.get_by_role('button', name='Apply reviewed re-import')).to_be_disabled()
+            review.get_by_label('Resolve this file').select_option(choice)
+            review.get_by_role('button', name='Apply reviewed re-import').click()
+            expect(code).to_contain_text(expected, timeout=30000)
+        page.keyboard.press('Control+s')
+        page.wait_for_function("args => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + args[0])).documents).some(d => d.nodes.some(n => n.data.properties?.sourceImport?.source === args[1]))", arg=[project_id, incoming])
+        page.reload(wait_until='networkidle')
+        expect(code).to_contain_text('incomingFirst', timeout=30000)
         assert not errors, errors
         context.close()
-        print('Ordered binding rejection PASS: ' + language, flush=True)
+        print('Binding group lifecycle PASS: ' + language, flush=True)

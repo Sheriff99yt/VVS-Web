@@ -241,7 +241,14 @@ export function applyVariableRenameToDocuments(
       return syncNodeForVariable(node as GraphNode, variable);
     })
   );
-  const synced = syncDefineNodesForSymbol(renamed, 'variable', variable);
+  const rebuilt = syncDefineNodesForSymbol(renamed, 'variable', variable);
+  // Group targets retain their authored initializer or value-free target ports.
+  const originals = new Map(Object.values(documents).flatMap(doc => doc.nodes).filter(node => node.data.properties?.sourceBindingOwner === true).map(node => [node.id, node]));
+  const synced = Object.fromEntries(Object.entries(rebuilt).map(([tabId, doc]) => [tabId, { ...doc, nodes: doc.nodes.map(node => {
+    const original = originals.get(node.id);
+    const bound = (original?.data.graphBinding?.symbolId ?? original?.data.properties?.symbolId) === variable.id;
+    return original ? { ...node, data: { ...node.data, inputs: original.data.inputs, outputs: original.data.outputs, inlineValues: original.data.inlineValues, properties: { ...node.data.properties, ...(bound ? { name: variable.name, variableName: variable.name, ...(node.data.kindId === 'var_define' ? { isConst: variable.flags?.readonly === true } : {}) } : {}) } } } : node;
+  }) }]));
   if (!declarationEdit) return synced;
   const original = Object.values(documents).flatMap(doc => doc.nodes).find(node => node.id === declarationEdit.nodeId);
   return Object.fromEntries(Object.entries(synced).map(([id, doc]) => [id, { ...doc, nodes: doc.nodes.map(node =>

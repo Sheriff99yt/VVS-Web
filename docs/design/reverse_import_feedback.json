@@ -1121,24 +1121,24 @@
     {
       "id": "js-ordered-multiple-declarators",
       "language": "javascript",
-      "status": "gap",
+      "status": "supported",
       "roadmapId": "u93-scoped-locals",
       "source": "function chain(a) { const first = Number(a), second = first + 1; return second; }",
       "reason": "A shared declaration owner must preserve ordered initializer bindings and lexical declaration timing",
-      "diagnostic": "SOURCE_BINDING_GROUP_MAPPING_REQUIRED: Ordered binding groups require their visible graph mapping before acceptance.",
-      "readiness": "requires-reviewed-semantic-contract",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
       "reusable": "var_define, variable_get, var_set, scoped symbols",
       "prerequisite": "Lexical scope/definite assignment and language-specific dynamic numeric/value contracts"
     },
     {
       "id": "py-chained-assignment-owner",
       "language": "python",
-      "status": "gap",
+      "status": "supported",
       "roadmapId": "u93-scoped-locals",
       "source": "def chain(a):\n    first = second = float(a)\n    return first + second\n",
       "reason": "One RHS must remain one evaluation with ordered multiple assignment targets; splitting or duplicating Conversion changes ownership",
-      "diagnostic": "SOURCE_BINDING_GROUP_MAPPING_REQUIRED: Ordered binding groups require their visible graph mapping before acceptance.",
-      "readiness": "requires-reviewed-semantic-contract",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
       "reusable": "var_define, variable_get, var_set, scoped symbols",
       "prerequisite": "Lexical scope/definite assignment and language-specific dynamic numeric/value contracts"
     }

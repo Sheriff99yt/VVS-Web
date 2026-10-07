@@ -3759,6 +3759,1981 @@
     },
     "installedLibrary": []
   },
+  "javascript/sibling-call-initializers": {
+    "version": 3,
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "chain",
+      "extendsType": "",
+      "description": "Imported from bindings.js"
+    },
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "chain"
+      }
+    ],
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "function-0-local-26",
+        "name": "first",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "import-function-0",
+        "flags": {
+          "readonly": true
+        }
+      },
+      {
+        "kind": "variable",
+        "id": "function-0-local-71",
+        "name": "second",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "import-function-0",
+        "flags": {
+          "readonly": true
+        }
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "import-function-0",
+        "name": "chain",
+        "classId": "global-main-graph",
+        "binding": "module",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "param-0",
+                "label": "a",
+                "type": "data_any"
+              }
+            ],
+            "returnType": "data_any",
+            "graphTabId": "import-function-0"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "chain"
+      },
+      {
+        "id": "import-function-0",
+        "type": "function",
+        "name": "Function: chain"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "javascript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 107,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "symbolId": "import-function-0",
+                "name": "chain",
+                "overloadId": "o1",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "javascript",
+                  "languageVersion": "es2022",
+                  "sourceMode": "script",
+                  "environment": "none",
+                  "fileName": "bindings.js",
+                  "source": "function chain(a) { const first = Number(chain(a)) + Number(chain(a)), second = first + 1; return second; }",
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb",
+                  "start": 0,
+                  "end": 107,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 107,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "symbolId": "import-function-0",
+                "name": "chain",
+                "graphTabId": "import-function-0",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "javascript",
+                "nativeParameters": [
+                  {
+                    "id": "param-0",
+                    "name": "a",
+                    "mode": "positional"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "javascript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "import-function-0": {
+        "nodes": [
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "chain",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "param-0",
+                  "label": "a",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 107,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "functionId": "import-function-0",
+                "symbolId": "import-function-0",
+                "name": "chain",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_binding_group",
+              "kindVersion": 1,
+              "label": "Binding Group",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "bindings_exec",
+                  "label": "Bindings",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 20,
+                  "end": 90,
+                  "mappingId": "js.scoped-statement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "bindingForm": "javascript-declaration",
+                "declarationKind": "const"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 69,
+                  "mappingId": "js.ordered-declarator",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "function-0-local-26",
+                "name": "first",
+                "type": "data_number",
+                "hasInitializer": true,
+                "declarationKind": "const",
+                "isConst": true
+              }
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 400
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 34,
+                  "end": 69,
+                  "mappingId": "js.number-arithmetic",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                }
+              }
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 560
+            },
+            "data": {
+              "kindId": "convert_to_number",
+              "kindVersion": 1,
+              "label": "To Number",
+              "category": "Conversion",
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "type": "data_string"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Number",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 34,
+                  "end": 50,
+                  "mappingId": "js.explicit-conversion",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "numberMode": "number"
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1200,
+              "y": 720
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "arg-0",
+                  "label": "Argument 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 41,
+                  "end": 49,
+                  "mappingId": "js.resolved-call",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "functionId": "import-function-0",
+                "functionName": "chain",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeCallLanguage": "javascript",
+                "nativeArgumentCount": 1,
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1440,
+              "y": 560
+            },
+            "data": {
+              "kindId": "convert_to_number",
+              "kindVersion": 1,
+              "label": "To Number",
+              "category": "Conversion",
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "type": "data_string"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Number",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 53,
+                  "end": 69,
+                  "mappingId": "js.explicit-conversion",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "numberMode": "number"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1680,
+              "y": 720
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "arg-0",
+                  "label": "Argument 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 60,
+                  "end": 68,
+                  "mappingId": "js.resolved-call",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "functionId": "import-function-0",
+                "functionName": "chain",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeCallLanguage": "javascript",
+                "nativeArgumentCount": 1,
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1920,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 71,
+                  "end": 89,
+                  "mappingId": "js.ordered-declarator",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "function-0-local-71",
+                "name": "second",
+                "type": "data_number",
+                "hasInitializer": true,
+                "declarationKind": "const",
+                "isConst": true
+              }
+            }
+          },
+          {
+            "id": "import-node-12",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2160,
+              "y": 400
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {
+                "b": 1
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 80,
+                  "end": 89,
+                  "mappingId": "js.number-arithmetic",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                }
+              }
+            }
+          },
+          {
+            "id": "import-node-13",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2400,
+              "y": 560
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get first",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 80,
+                  "end": 85,
+                  "mappingId": "js.parameter-read",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "symbolId": "function-0-local-26",
+                "name": "first",
+                "variableName": "first"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "function-0-local-26"
+              }
+            }
+          },
+          {
+            "id": "import-node-14",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2640,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 91,
+                  "end": 105,
+                  "mappingId": "js.return",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "functionId": "import-function-0",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-15",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2880,
+              "y": 160
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get second",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 98,
+                  "end": 104,
+                  "mappingId": "js.parameter-read",
+                  "mappingVersion": 1,
+                  "sourceSha256": "cd7ce626e766328928eee6671b3df04e198885b10786eb78358a464a796486cb"
+                },
+                "symbolId": "function-0-local-71",
+                "name": "second",
+                "variableName": "second"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "function-0-local-71"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-3-import-node-4",
+            "source": "import-node-3",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-3-import-node-8",
+            "source": "import-node-3",
+            "target": "import-node-8",
+            "sourceHandle": "param-0",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-8-import-node-7",
+            "source": "import-node-8",
+            "target": "import-node-7",
+            "sourceHandle": "return_val",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-7-import-node-6",
+            "source": "import-node-7",
+            "target": "import-node-6",
+            "sourceHandle": "result",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-3-import-node-10",
+            "source": "import-node-3",
+            "target": "import-node-10",
+            "sourceHandle": "param-0",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-10-import-node-9",
+            "source": "import-node-10",
+            "target": "import-node-9",
+            "sourceHandle": "return_val",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-9-import-node-6",
+            "source": "import-node-9",
+            "target": "import-node-6",
+            "sourceHandle": "result",
+            "targetHandle": "b",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-7-import-node-6-import-node-5",
+            "source": "import-node-6",
+            "target": "import-node-5",
+            "sourceHandle": "result",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-8-import-node-4-import-node-8",
+            "source": "import-node-4",
+            "target": "import-node-8",
+            "sourceHandle": "bindings_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-9-import-node-8-import-node-10",
+            "source": "import-node-8",
+            "target": "import-node-10",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-10-import-node-10-import-node-5",
+            "source": "import-node-10",
+            "target": "import-node-5",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-11-import-node-13-import-node-12",
+            "source": "import-node-13",
+            "target": "import-node-12",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-12-import-node-12-import-node-11",
+            "source": "import-node-12",
+            "target": "import-node-11",
+            "sourceHandle": "result",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-13-import-node-5-import-node-11",
+            "source": "import-node-5",
+            "target": "import-node-11",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-14-import-node-15-import-node-14",
+            "source": "import-node-15",
+            "target": "import-node-14",
+            "sourceHandle": "val",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-15-import-node-4-import-node-14",
+            "source": "import-node-4",
+            "target": "import-node-14",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": []
+  },
+  "javascript/nested-call-initializer": {
+    "version": 3,
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "chain",
+      "extendsType": "",
+      "description": "Imported from bindings.js"
+    },
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "chain"
+      }
+    ],
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "function-0-local-26",
+        "name": "first",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "import-function-0",
+        "flags": {
+          "readonly": true
+        }
+      },
+      {
+        "kind": "variable",
+        "id": "function-0-local-59",
+        "name": "second",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "import-function-0",
+        "flags": {
+          "readonly": true
+        }
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "import-function-0",
+        "name": "chain",
+        "classId": "global-main-graph",
+        "binding": "module",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "param-0",
+                "label": "a",
+                "type": "data_any"
+              }
+            ],
+            "returnType": "data_any",
+            "graphTabId": "import-function-0"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "chain"
+      },
+      {
+        "id": "import-function-0",
+        "type": "function",
+        "name": "Function: chain"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "javascript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 95,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "symbolId": "import-function-0",
+                "name": "chain",
+                "overloadId": "o1",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "javascript",
+                  "languageVersion": "es2022",
+                  "sourceMode": "script",
+                  "environment": "none",
+                  "fileName": "bindings.js",
+                  "source": "function chain(a) { const first = Number(chain(chain(a))), second = first + 1; return second; }",
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7",
+                  "start": 0,
+                  "end": 95,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 95,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "symbolId": "import-function-0",
+                "name": "chain",
+                "graphTabId": "import-function-0",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "javascript",
+                "nativeParameters": [
+                  {
+                    "id": "param-0",
+                    "name": "a",
+                    "mode": "positional"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "javascript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "import-function-0": {
+        "nodes": [
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "chain",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "param-0",
+                  "label": "a",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 95,
+                  "mappingId": "js.standalone-function",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "functionId": "import-function-0",
+                "symbolId": "import-function-0",
+                "name": "chain",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_binding_group",
+              "kindVersion": 1,
+              "label": "Binding Group",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "bindings_exec",
+                  "label": "Bindings",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 20,
+                  "end": 78,
+                  "mappingId": "js.scoped-statement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "bindingForm": "javascript-declaration",
+                "declarationKind": "const"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 57,
+                  "mappingId": "js.ordered-declarator",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "function-0-local-26",
+                "name": "first",
+                "type": "data_number",
+                "hasInitializer": true,
+                "declarationKind": "const",
+                "isConst": true
+              }
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 400
+            },
+            "data": {
+              "kindId": "convert_to_number",
+              "kindVersion": 1,
+              "label": "To Number",
+              "category": "Conversion",
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "type": "data_string"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Number",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 34,
+                  "end": 57,
+                  "mappingId": "js.explicit-conversion",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "numberMode": "number"
+              }
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 560
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "arg-0",
+                  "label": "Argument 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 41,
+                  "end": 56,
+                  "mappingId": "js.resolved-call",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "functionId": "import-function-0",
+                "functionName": "chain",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeCallLanguage": "javascript",
+                "nativeArgumentCount": 1,
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1200,
+              "y": 720
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "arg-0",
+                  "label": "Argument 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 47,
+                  "end": 55,
+                  "mappingId": "js.resolved-call",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "functionId": "import-function-0",
+                "functionName": "chain",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeCallLanguage": "javascript",
+                "nativeArgumentCount": 1,
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "import-function-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1440,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 59,
+                  "end": 77,
+                  "mappingId": "js.ordered-declarator",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "function-0-local-59",
+                "name": "second",
+                "type": "data_number",
+                "hasInitializer": true,
+                "declarationKind": "const",
+                "isConst": true
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1680,
+              "y": 400
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {
+                "b": 1
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 68,
+                  "end": 77,
+                  "mappingId": "js.number-arithmetic",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                }
+              }
+            }
+          },
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1920,
+              "y": 560
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get first",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 68,
+                  "end": 73,
+                  "mappingId": "js.parameter-read",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "symbolId": "function-0-local-26",
+                "name": "first",
+                "variableName": "first"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "function-0-local-26"
+              }
+            }
+          },
+          {
+            "id": "import-node-12",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2160,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 79,
+                  "end": 93,
+                  "mappingId": "js.return",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "functionId": "import-function-0",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "import-function-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-13",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2400,
+              "y": 160
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get second",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 86,
+                  "end": 92,
+                  "mappingId": "js.parameter-read",
+                  "mappingVersion": 1,
+                  "sourceSha256": "d9714ad622fcc03a4e619e2bc123b8a89362dcd8476ab8adbec91514b9e74fa7"
+                },
+                "symbolId": "function-0-local-59",
+                "name": "second",
+                "variableName": "second"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "function-0-local-59"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-3-import-node-4",
+            "source": "import-node-3",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-3-import-node-8",
+            "source": "import-node-3",
+            "target": "import-node-8",
+            "sourceHandle": "param-0",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-8-import-node-7",
+            "source": "import-node-8",
+            "target": "import-node-7",
+            "sourceHandle": "return_val",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-7-import-node-6",
+            "source": "import-node-7",
+            "target": "import-node-6",
+            "sourceHandle": "return_val",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-6-import-node-5",
+            "source": "import-node-6",
+            "target": "import-node-5",
+            "sourceHandle": "result",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-4-import-node-8",
+            "source": "import-node-4",
+            "target": "import-node-8",
+            "sourceHandle": "bindings_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-8-import-node-7",
+            "source": "import-node-8",
+            "target": "import-node-7",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-7-import-node-7-import-node-5",
+            "source": "import-node-7",
+            "target": "import-node-5",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-8-import-node-11-import-node-10",
+            "source": "import-node-11",
+            "target": "import-node-10",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-9-import-node-10-import-node-9",
+            "source": "import-node-10",
+            "target": "import-node-9",
+            "sourceHandle": "result",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-10-import-node-5-import-node-9",
+            "source": "import-node-5",
+            "target": "import-node-9",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-11-import-node-13-import-node-12",
+            "source": "import-node-13",
+            "target": "import-node-12",
+            "sourceHandle": "val",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-12-import-node-4-import-node-12",
+            "source": "import-node-4",
+            "target": "import-node-12",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": []
+  },
   "python/fresh-targets": {
     "version": 3,
     "savedAt": "",
@@ -7384,6 +9359,2394 @@
             "id": "import-edge-8-import-node-4-import-node-9",
             "source": "import-node-4",
             "target": "import-node-9",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": []
+  },
+  "python/integer-chain": {
+    "version": 3,
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "chain",
+      "extendsType": "",
+      "description": "Imported from bindings.py"
+    },
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "chain"
+      }
+    ],
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-18",
+        "name": "first",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "python-function-1",
+        "flags": {
+          "readonly": false
+        }
+      },
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-26",
+        "name": "second",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "python-function-1",
+        "flags": {
+          "readonly": false
+        }
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "python-function-1",
+        "name": "chain",
+        "classId": "global-main-graph",
+        "binding": "module",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "python-parameter-0",
+                "label": "a",
+                "type": "data_any"
+              }
+            ],
+            "returnType": "data_any",
+            "graphTabId": "python-function-1"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "chain"
+      },
+      {
+        "id": "python-function-1",
+        "type": "function",
+        "name": "Function: chain"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 63,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "overloadId": "o1",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "bindings.py",
+                  "source": "def chain(a):\n    first = second = 2\n    return first + second\n",
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28",
+                  "start": 0,
+                  "end": 63,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 63,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "graphTabId": "python-function-1",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "python",
+                "nativeParameters": [
+                  {
+                    "id": "python-parameter-0",
+                    "name": "a",
+                    "mode": "positional"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "python-function-1": {
+        "nodes": [
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "chain",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "python-parameter-0",
+                  "label": "a",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 63,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_binding_group",
+              "kindVersion": 1,
+              "label": "Binding Group",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Shared value",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "bindings_exec",
+                  "label": "Bindings",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {
+                "value": 2
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 18,
+                  "end": 36,
+                  "mappingId": "python.AssignStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "bindingForm": "python-assignment-chain"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 18,
+                  "end": 23,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-18",
+                "name": "first",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false,
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 32,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-26",
+                "name": "second",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false,
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 41,
+                  "end": 62,
+                  "mappingId": "python.ReturnStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1200,
+              "y": 160
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 48,
+                  "end": 62,
+                  "mappingId": "python.BinaryExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1440,
+              "y": 320
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get first",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 48,
+                  "end": 53,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "symbolId": "python-function-1-local-18",
+                "name": "first",
+                "variableName": "first"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-18"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1680,
+              "y": 320
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get second",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 56,
+                  "end": 62,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e62329eec5d71d62fbc6855471b96efff5987329eee06ef87bbb64b754a3bf28"
+                },
+                "symbolId": "python-function-1-local-26",
+                "name": "second",
+                "variableName": "second"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-26"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-3-import-node-4",
+            "source": "import-node-3",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-4-import-node-5",
+            "source": "import-node-4",
+            "target": "import-node-5",
+            "sourceHandle": "bindings_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-5-import-node-6",
+            "source": "import-node-5",
+            "target": "import-node-6",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-9-import-node-8",
+            "source": "import-node-9",
+            "target": "import-node-8",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-10-import-node-8",
+            "source": "import-node-10",
+            "target": "import-node-8",
+            "sourceHandle": "val",
+            "targetHandle": "b",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-8-import-node-7",
+            "source": "import-node-8",
+            "target": "import-node-7",
+            "sourceHandle": "result",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-4-import-node-7",
+            "source": "import-node-4",
+            "target": "import-node-7",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": []
+  },
+  "python/existing-integer-chain": {
+    "version": 3,
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "chain",
+      "extendsType": "",
+      "description": "Imported from bindings.py"
+    },
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "chain"
+      }
+    ],
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-18",
+        "name": "first",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "python-function-1",
+        "flags": {
+          "readonly": false
+        }
+      },
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-40",
+        "name": "second",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "python-function-1",
+        "flags": {
+          "readonly": false
+        }
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "python-function-1",
+        "name": "chain",
+        "classId": "global-main-graph",
+        "binding": "module",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "python-parameter-0",
+                "label": "a",
+                "type": "data_any"
+              }
+            ],
+            "returnType": "data_any",
+            "graphTabId": "python-function-1"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "chain"
+      },
+      {
+        "id": "python-function-1",
+        "type": "function",
+        "name": "Function: chain"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 77,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "overloadId": "o1",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "bindings.py",
+                  "source": "def chain(a):\n    first = 1\n    first = second = first + 2\n    return second\n",
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40",
+                  "start": 0,
+                  "end": 77,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 77,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "graphTabId": "python-function-1",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "python",
+                "nativeParameters": [
+                  {
+                    "id": "python-parameter-0",
+                    "name": "a",
+                    "mode": "positional"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "python-function-1": {
+        "nodes": [
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "chain",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "python-parameter-0",
+                  "label": "a",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 77,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {
+                "value": 1
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 18,
+                  "end": 27,
+                  "mappingId": "python.AssignStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "symbolId": "python-function-1-local-18",
+                "name": "first",
+                "type": "data_number",
+                "hasInitializer": true,
+                "declarationKind": "assignment",
+                "isConst": false,
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_binding_group",
+              "kindVersion": 1,
+              "label": "Binding Group",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Shared value",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "bindings_exec",
+                  "label": "Bindings",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 32,
+                  "end": 58,
+                  "mappingId": "python.AssignStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "bindingForm": "python-assignment-chain"
+              }
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 160
+            },
+            "data": {
+              "kindId": "math_add",
+              "kindVersion": 1,
+              "label": "Math Add",
+              "category": "Math",
+              "inputs": [
+                {
+                  "id": "a",
+                  "label": "A",
+                  "type": "data_number"
+                },
+                {
+                  "id": "b",
+                  "label": "B",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {
+                "b": 2
+              },
+              "properties": {
+                "sourceOrigin": {
+                  "start": 49,
+                  "end": 58,
+                  "mappingId": "python.BinaryExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 320
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get first",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 49,
+                  "end": 54,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "symbolId": "python-function-1-local-18",
+                "name": "first",
+                "variableName": "first"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-18"
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1200,
+              "y": 240
+            },
+            "data": {
+              "kindId": "variable_set",
+              "kindVersion": 1,
+              "label": "Set first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 32,
+                  "end": 37,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "groupOwnerId": "import-node-5",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-18",
+                "name": "first",
+                "variableName": "first",
+                "assignmentOperator": "=",
+                "prefix": false
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-18"
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1440,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 40,
+                  "end": 46,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "groupOwnerId": "import-node-5",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-40",
+                "name": "second",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false,
+                "numberDomain": "python-integer"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1680,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 63,
+                  "end": 76,
+                  "mappingId": "python.ReturnStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1920,
+              "y": 160
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get second",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 70,
+                  "end": 76,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f7a629de9e745f7809eafec19a71f4e30330089507908fb931baf9ff32737e40"
+                },
+                "symbolId": "python-function-1-local-40",
+                "name": "second",
+                "variableName": "second"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-40"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-3-import-node-4",
+            "source": "import-node-3",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-7-import-node-6",
+            "source": "import-node-7",
+            "target": "import-node-6",
+            "sourceHandle": "val",
+            "targetHandle": "a",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-6-import-node-5",
+            "source": "import-node-6",
+            "target": "import-node-5",
+            "sourceHandle": "result",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-4-import-node-5",
+            "source": "import-node-4",
+            "target": "import-node-5",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-5-import-node-8",
+            "source": "import-node-5",
+            "target": "import-node-8",
+            "sourceHandle": "bindings_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-8-import-node-9",
+            "source": "import-node-8",
+            "target": "import-node-9",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-11-import-node-10",
+            "source": "import-node-11",
+            "target": "import-node-10",
+            "sourceHandle": "val",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-7-import-node-5-import-node-10",
+            "source": "import-node-5",
+            "target": "import-node-10",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": []
+  },
+  "python/sibling-call-rhs": {
+    "version": 3,
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "chain",
+      "extendsType": "",
+      "description": "Imported from bindings.py"
+    },
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "chain"
+      }
+    ],
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-18",
+        "name": "first",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "python-function-1",
+        "flags": {
+          "readonly": false
+        }
+      },
+      {
+        "kind": "variable",
+        "id": "python-function-1-local-26",
+        "name": "second",
+        "type": "data_number",
+        "classId": "global-main-graph",
+        "binding": "instance",
+        "visibility": "private",
+        "graphTabId": "python-function-1",
+        "flags": {
+          "readonly": false
+        }
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "python-function-1",
+        "name": "chain",
+        "classId": "global-main-graph",
+        "binding": "module",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "python-parameter-0",
+                "label": "a",
+                "type": "data_any"
+              }
+            ],
+            "returnType": "data_any",
+            "graphTabId": "python-function-1"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "chain"
+      },
+      {
+        "id": "python-function-1",
+        "type": "function",
+        "name": "Function: chain"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "python",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_define",
+              "kindVersion": 1,
+              "label": "Declare chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 87,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "overloadId": "o1",
+                "sourceImport": {
+                  "version": 1,
+                  "language": "python",
+                  "languageVersion": "3.11",
+                  "sourceMode": "module",
+                  "environment": "none",
+                  "fileName": "bindings.py",
+                  "source": "def chain(a):\n    first = second = float(chain(a)) + float(chain(a))\n    return second\n",
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd",
+                  "start": 0,
+                  "end": 87,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 87,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "graphTabId": "python-function-1",
+                "isStatic": false,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "python",
+                "nativeParameters": [
+                  {
+                    "id": "python-parameter-0",
+                    "name": "a",
+                    "mode": "positional"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-2",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "chain",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "python",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "python-function-1": {
+        "nodes": [
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "chain",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "python-parameter-0",
+                  "label": "a",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 87,
+                  "mappingId": "python.FunctionDefinition",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "name": "chain",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_binding_group",
+              "kindVersion": 1,
+              "label": "Binding Group",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Shared value",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "bindings_exec",
+                  "label": "Bindings",
+                  "type": "execution"
+                },
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 18,
+                  "end": 68,
+                  "mappingId": "python.AssignStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "bindingForm": "python-assignment-chain"
+              }
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 160
+            },
+            "data": {
+              "kindId": "expr_native_operator",
+              "kindVersion": 1,
+              "label": "Native Operator",
+              "category": "Native Values",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 35,
+                  "end": 68,
+                  "mappingId": "python.BinaryExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "nativeLanguage": "python",
+                "nativeForm": "binary",
+                "nativeDomain": "number",
+                "payload": "",
+                "memberName": "",
+                "operator": "+",
+                "operandCount": 2
+              }
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 320
+            },
+            "data": {
+              "kindId": "convert_to_number",
+              "kindVersion": 1,
+              "label": "To Number",
+              "category": "Conversion",
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "type": "data_string"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Number",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 35,
+                  "end": 50,
+                  "mappingId": "python.CallExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                }
+              }
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 480
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "arg-0",
+                  "label": "Argument 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 41,
+                  "end": 49,
+                  "mappingId": "python.CallExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "functionId": "python-function-1",
+                "functionName": "chain",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeCallLanguage": "python",
+                "nativeArgumentCount": 1
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1200,
+              "y": 320
+            },
+            "data": {
+              "kindId": "convert_to_number",
+              "kindVersion": 1,
+              "label": "To Number",
+              "category": "Conversion",
+              "inputs": [
+                {
+                  "id": "value",
+                  "label": "Value",
+                  "type": "data_string"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Number",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 53,
+                  "end": 68,
+                  "mappingId": "python.CallExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                }
+              }
+            }
+          },
+          {
+            "id": "import-node-9",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1440,
+              "y": 480
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call chain",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "arg-0",
+                  "label": "Argument 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 59,
+                  "end": 67,
+                  "mappingId": "python.CallExpression",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "functionId": "python-function-1",
+                "functionName": "chain",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeCallLanguage": "python",
+                "nativeArgumentCount": 1
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "python-function-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1680,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare first",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 18,
+                  "end": 23,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-18",
+                "name": "first",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false
+              }
+            }
+          },
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1920,
+              "y": 240
+            },
+            "data": {
+              "kindId": "var_define",
+              "kindVersion": 1,
+              "label": "Declare second",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 32,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "groupOwnerId": "import-node-4",
+                "sourceBindingOwner": true,
+                "symbolId": "python-function-1-local-26",
+                "name": "second",
+                "type": "data_number",
+                "hasInitializer": false,
+                "declarationKind": "assignment",
+                "isConst": false
+              }
+            }
+          },
+          {
+            "id": "import-node-12",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2160,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_any"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 73,
+                  "end": 86,
+                  "mappingId": "python.ReturnStatement",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "functionId": "python-function-1",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "python-function-1",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-13",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2400,
+              "y": 160
+            },
+            "data": {
+              "kindId": "variable_get",
+              "kindVersion": 1,
+              "label": "Get second",
+              "category": "Variables",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 80,
+                  "end": 86,
+                  "mappingId": "python.VariableName",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b6b23253b2003d227c0ddfa9a95b62f8585f864588f8d6fae874dda9bd1944fd"
+                },
+                "symbolId": "python-function-1-local-26",
+                "name": "second",
+                "variableName": "second"
+              },
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "python-function-1-local-26"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-3-import-node-7",
+            "source": "import-node-3",
+            "target": "import-node-7",
+            "sourceHandle": "python-parameter-0",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-7-import-node-6",
+            "source": "import-node-7",
+            "target": "import-node-6",
+            "sourceHandle": "return_val",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-6-import-node-5",
+            "source": "import-node-6",
+            "target": "import-node-5",
+            "sourceHandle": "result",
+            "targetHandle": "operand-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-3-import-node-9",
+            "source": "import-node-3",
+            "target": "import-node-9",
+            "sourceHandle": "python-parameter-0",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-9-import-node-8",
+            "source": "import-node-9",
+            "target": "import-node-8",
+            "sourceHandle": "return_val",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_any"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-8-import-node-5",
+            "source": "import-node-8",
+            "target": "import-node-5",
+            "sourceHandle": "result",
+            "targetHandle": "operand-1",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-6-import-node-5-import-node-4",
+            "source": "import-node-5",
+            "target": "import-node-4",
+            "sourceHandle": "result",
+            "targetHandle": "value",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-7-import-node-3-import-node-7",
+            "source": "import-node-3",
+            "target": "import-node-7",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-8-import-node-7-import-node-9",
+            "source": "import-node-7",
+            "target": "import-node-9",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-9-import-node-9-import-node-4",
+            "source": "import-node-9",
+            "target": "import-node-4",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-10-import-node-4-import-node-10",
+            "source": "import-node-4",
+            "target": "import-node-10",
+            "sourceHandle": "bindings_exec",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-11-import-node-10-import-node-11",
+            "source": "import-node-10",
+            "target": "import-node-11",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-12-import-node-13-import-node-12",
+            "source": "import-node-13",
+            "target": "import-node-12",
+            "sourceHandle": "val",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-13-import-node-4-import-node-12",
+            "source": "import-node-4",
+            "target": "import-node-12",
             "sourceHandle": "exec_out",
             "targetHandle": "exec_in",
             "type": "vvs_standard_edge",

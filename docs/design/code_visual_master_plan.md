@@ -1,3 +1,7 @@
+## Reviewed binding group lifecycle (October 7, 2026)
+
+The verified JS ordered let/const and Python one-RHS chain subset now passes sealed/worker admission, inspector keyword/name edits, owned-port preservation, call/type/integer guards, saved reload/history and both reimport choices. Package4,450/web1,412, API/lint99, both builds, canonical golden/Code-panel checks and two lifecycle workflows per artifact pass; native197 retained exactly. Feedback95 now has72 supported/23 unresolved; the seed ledger remains25 implemented subsets/135 unimplemented. Membership/split/merge, comments, arbitrary domain/inference reconciliation, wider targets/projects and other-language prerequisites remain in the full eight-language goal. See [the contract](source_binding_groups_contract.md) and current-state evidence.
+
 ## Visible binding group foundation (October 7, 2026)
 
 JS ordered declarators/Python one-RHS target chains now have opt-in visible graph owners, saved readers, IR22, pack printing/spans and a pure JS keyword transaction. Nine saved fixtures and canonical Code-panel/native AST comparisons pass; package4,423/web1,385, API/lint, both builds, goldens/extraction and focused rejection browser checks pass, with native197 retained exactly. Public acceptance stays gated pending inspectors/type/effect reconciliation, wider composed fixtures, history/persistence and conflict-aware reimport. Both roadmap gaps and the full eight-language objective remain open. See [the binding contract](source_binding_groups_contract.md) and current-state evidence.

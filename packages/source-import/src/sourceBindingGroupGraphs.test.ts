@@ -27,12 +27,12 @@ for (const language of ['javascript', 'python'] as const) for (const fixture of 
   for (const target of group.targets) expect(emit.sourceMap[target.id]?.length).toBeGreaterThan(0);
   expect(emit.sourceMap[owner.id]?.length).toBeGreaterThan(0);
   if (language === 'python') {
-    expect(doc.edges.filter(edge => edge.target === owner.id && edge.data?.pinType !== 'execution')).toHaveLength(1);
+    expect(doc.edges.filter(edge => edge.target === owner.id && edge.data?.pinType !== 'execution').length + Number(Object.hasOwn(owner.data.inlineValues, 'value'))).toBe(1);
     expect(group.targets.every(target => target.data.inputs.every(pin => pin.type === 'execution'))).toBe(true);
     if (fixture.id === 'shared-list-value') expect(validated.generated.match(/\[a\]/g)).toHaveLength(1);
     if (fixture.id === 'resolved-call-rhs') expect(validated.generated.match(/chain\(a\)/g)).toHaveLength(2); // Header plus one RHS invocation.
   }
-  for (const node of doc.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  for (const document of Object.values(snapshot.documents)) for (const node of document.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
   expect(transpileProject({ ...snapshot, projectEvents: snapshot.events }).files).toEqual(emit.files);
   expect(transpileProject({ ...load(`${language}/${fixture.id}`), projectEvents: snapshot.events }).files).toEqual(emit.files);
 });
@@ -50,7 +50,7 @@ for (const language of ['javascript', 'python'] as const) test(`malformed saved 
       else first.data.inputs.push({ id: 'value', label: 'Duplicate RHS', type: 'data_any' });
     }
     if (mutation === 'mode') owner.data.properties!.bindingForm = 'foreign';
-    for (const node of doc.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+    for (const document of Object.values(snapshot.documents)) for (const node of document.nodes) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
     if (mutation === 'order') {
       if (language === 'javascript') {
         const start = doc.edges.find(edge => edge.source === owner.id && edge.sourceHandle === 'bindings_exec')!, next = doc.edges.find(edge => edge.source === first.id && edge.data?.pinType === 'execution')!, last = doc.edges.find(edge => edge.source === second.id && edge.data?.pinType === 'execution');
@@ -69,4 +69,22 @@ test('shared JS keyword edit updates all visible children and readonly mirrors w
   expect(changed.variables.every(variable => !variable.flags?.readonly)).toBe(true);
   expect(transpileProject({ ...changed, projectEvents: changed.events }).files[0].content).toContain('let first =');
   expect(JSON.stringify(snapshot)).toBe(before);
+});
+
+for (const language of ['javascript', 'python'] as const) test(`binding group rejects derived type drift ${language}`, () => {
+  const snapshot = load(`${language}/${cases[language][0].id}`), doc = snapshot.documents[snapshot.functions[0].id];
+  const group = doc.nodes.find(node => node.data.kindId === 'source_binding_group')!, target = sourceBindingGroup(doc, group.id, language, snapshot.variables).targets[0];
+  const consumer = language === 'python' ? group : target;
+  const edge = doc.edges.find(edge => edge.target === consumer.id && edge.targetHandle === 'value')!;
+  doc.nodes.find(node => node.id === edge.source)!.data.outputs.find(pin => pin.id === edge.sourceHandle)!.type = 'data_boolean';
+  expect(analyzeProject(snapshot).diagnostics.some(diagnostic => diagnostic.code === 'SOURCE_BINDING_GROUP_INVALID')).toBe(true);
+  expect(() => transpileProject({ ...snapshot, projectEvents: snapshot.events })).toThrow();
+});
+test('sibling calls require their actual left-to-right evaluation chain', () => {
+  const snapshot = load('javascript/sibling-call-initializers'), doc = snapshot.documents[snapshot.functions[0].id], owner = doc.nodes.find(node => node.data.kindId === 'source_binding_group')!;
+  const group = sourceBindingGroup(doc, owner.id, 'javascript', snapshot.variables), first = group.chain[0], second = group.chain[1], target = group.targets[0];
+  const start = doc.edges.find(edge => edge.source === owner.id && edge.sourceHandle === 'bindings_exec')!, middle = doc.edges.find(edge => edge.source === first.id && edge.data?.pinType === 'execution')!, end = doc.edges.find(edge => edge.source === second.id && edge.data?.pinType === 'execution')!;
+  start.target = second.id; middle.source = second.id; middle.target = first.id; end.source = first.id; end.target = target.id;
+  expect(() => sourceBindingGroup(doc, owner.id, 'javascript', snapshot.variables)).toThrow('CALL_ORDER');
+  expect(() => transpileProject({ ...snapshot, projectEvents: snapshot.events })).toThrow();
 });

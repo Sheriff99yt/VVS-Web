@@ -11,8 +11,8 @@
     "unimplementedRows": 135,
     "deferredRows": 0,
     "examples": 95,
-    "supportedExamples": 70,
-    "featureGaps": 13,
+    "supportedExamples": 72,
+    "featureGaps": 11,
     "safetyGuards": 10,
     "contextDependencies": 2
   },
@@ -542,7 +542,8 @@
         "js-local-identity",
         "js-distinct-local-scopes",
         "js-class-local",
-        "js-inferred-binding-chain"
+        "js-inferred-binding-chain",
+        "js-ordered-multiple-declarators"
       ],
       "projectEvidence": [],
       "prerequisites": [
@@ -1441,7 +1442,8 @@
         "py-branch-initialization",
         "py-local-identity",
         "py-local-assignment",
-        "py-inferred-binding-chain"
+        "py-inferred-binding-chain",
+        "py-chained-assignment-owner"
       ],
       "projectEvidence": [],
       "prerequisites": [
@@ -9281,47 +9283,43 @@
       "id": "js-ordered-multiple-declarators",
       "language": "javascript",
       "source": "function chain(a) { const first = Number(a), second = first + 1; return second; }",
-      "expected": "gap",
+      "expected": "supported",
       "roadmapId": "u93-scoped-locals",
       "reason": "A shared declaration owner must preserve ordered initializer bindings and lexical declaration timing",
       "profileId": "javascript-ES2022",
       "languageVersion": "ES2022",
       "context": "library",
-      "status": "feature-gap",
+      "status": "test-backed-example",
       "featureIds": [
         "locals"
       ],
-      "diagnostic": "SOURCE_BINDING_GROUP_MAPPING_REQUIRED: Ordered binding groups require their visible graph mapping before acceptance.",
+      "diagnostic": "",
       "evidence": [
         "packages/source-import/src/expansion.test.ts",
         "apps/web/src/lib/sourceImportExpansion.test.ts"
       ],
-      "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing",
-      "readiness": "needs-contract",
-      "resolution": "Ordered let/const source plans, binding identities/spans and lexical guards now exist; opt-in visible graph owners/children, IR22/printing and a pure keyword transaction now exist; inspector/type/effect reconciliation, persistence/reimport and public admission remain required"
+      "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing"
     },
     {
       "id": "py-chained-assignment-owner",
       "language": "python",
       "source": "def chain(a):\n    first = second = float(a)\n    return first + second\n",
-      "expected": "gap",
+      "expected": "supported",
       "roadmapId": "u93-scoped-locals",
       "reason": "One RHS must remain one evaluation with ordered multiple assignment targets; splitting or duplicating Conversion changes ownership",
       "profileId": "python-3.11",
       "languageVersion": "3.11",
       "context": "library",
-      "status": "feature-gap",
+      "status": "test-backed-example",
       "featureIds": [
         "locals"
       ],
-      "diagnostic": "SOURCE_BINDING_GROUP_MAPPING_REQUIRED: Ordered binding groups require their visible graph mapping before acceptance.",
+      "diagnostic": "",
       "evidence": [
         "packages/source-import/src/expansion.test.ts",
         "apps/web/src/lib/sourceImportExpansion.test.ts"
       ],
-      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source",
-      "readiness": "needs-contract",
-      "resolution": "One-RHS source plans with ordered fresh/existing/repeated targets now exist; opt-in single-RHS graph ownership and IR22/printing now exist; broader target/type/effect reconciliation, editing, persistence/reimport and public admission remain required"
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source"
     }
   ],
   "boundaries": [

@@ -44,20 +44,34 @@ export function sourceBindingGroup(doc: GraphDocument, groupId: string, language
   }
   if (targets.length < 2 || targets.length > 32 || (chain.length && chain.at(-1)?.data.kindId === 'vvs.project.call_function')) return fail('ARITY');
   if (doc.nodes.filter(node => node.data.properties?.groupOwnerId === groupId).some(node => !seen.has(node.id))) return fail('ORPHAN');
-  for (const [index, call] of chain.entries()) if (call.data.kindId === 'vvs.project.call_function') {
-    const expected = chain[index + 1];
-    let cursor = call.id; const path = new Set<string>();
-    let owned = false;
-    while (!path.has(cursor) && path.size <= 512) {
-      path.add(cursor);
-      const uses = doc.edges.filter(edge => edge.source === cursor && edge.data?.pinType !== 'execution');
-      if (uses.length !== 1) return fail('CALL_OWNER');
-      const consumer = doc.nodes.find(node => node.id === uses[0].target);
-      if (!consumer) return fail('CALL_OWNER');
-      if (consumer.data.inputs.some(pin => pin.type === 'execution')) { owned = consumer.id === expected?.id; break; }
-      cursor = consumer.id;
+  if (form === 'javascript-declaration') {
+    let preceding: string[] = [];
+    for (const member of chain) {
+      if (member.data.kindId === 'vvs.project.call_function') { preceding.push(member.id); continue; }
+      const calls: string[] = [];
+      const visit = (id: string, path = new Set<string>()): void => {
+        if (path.has(id) || path.size > 512) return fail('CALL_CYCLE');
+        const node = doc.nodes.find(node => node.id === id); if (!node) return fail('CALL_OWNER');
+        if (['variable_get', 'function_entry'].includes(String(node.data.kindId))) return;
+        for (const pin of node.data.inputs.filter(pin => pin.type !== 'execution')) for (const edge of doc.edges.filter(edge => edge.target === id && edge.targetHandle === pin.id)) visit(edge.source, new Set([...path, id]));
+        if (node.data.kindId === 'vvs.project.call_function') {
+          if (doc.edges.filter(edge => edge.source === id && edge.data?.pinType !== 'execution').length !== 1) return fail('CALL_OWNER');
+          calls.push(id);
+        }
+      };
+      for (const edge of doc.edges.filter(edge => edge.target === member.id && edge.targetHandle === 'value')) visit(edge.source);
+      if (new Set(calls).size !== calls.length || JSON.stringify(calls) !== JSON.stringify(preceding)) return fail('CALL_ORDER');
+      preceding = [];
     }
-    if (!owned) return fail('CALL_ORDER');
+  }
+  for (const target of targets) {
+    const id = target.data.kindId === 'var_define' ? defineNodeSymbolId(target) : target.data.graphBinding?.symbolId ?? target.data.properties?.symbolId;
+    const variable = variables.find(variable => variable.id === id);
+    const consumer = form === 'python-assignment-chain' ? owner : target;
+    const edge = doc.edges.find(edge => edge.target === consumer.id && edge.targetHandle === 'value');
+    const inline = consumer.data.inlineValues?.value;
+    const type = edge ? doc.nodes.find(node => node.id === edge.source)?.data.outputs.find(pin => pin.id === edge.sourceHandle)?.type : ({ number: 'data_number', string: 'data_string', boolean: 'data_boolean' } as const)[typeof inline as 'number' | 'string' | 'boolean'];
+    if (!type || type === 'execution' || (variable && variable.type !== type)) return fail('VALUE_TYPE');
   }
   const declarations = targets.filter(node => node.data.kindId === 'var_define').map(defineNodeSymbolId);
   if (new Set(declarations).size !== declarations.length) return fail('DUPLICATE');

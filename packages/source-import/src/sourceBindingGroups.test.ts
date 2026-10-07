@@ -45,8 +45,8 @@ for (const language of ['javascript', 'python'] as const) for (const fixture of 
     }
   }
   const review = reviewSourceImportGraph(preview, candidate, `bindings.${language === 'python' ? 'py' : 'js'}`, false, 'library');
-  expect(review.snapshot).toBeUndefined();
-  expect(review.diagnostics.join(' ')).toContain('SOURCE_BINDING_GROUP_MAPPING_REQUIRED');
+  expect(review.diagnostics).toEqual([]);
+  expect(review.snapshot).toBeDefined();
   expect(preview.source).toBe(fixture.source);
 });
 for (const [language, source] of [

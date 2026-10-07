@@ -32,6 +32,22 @@
         "first",
         "second"
       ]
+    },
+    {
+      "id": "sibling-call-initializers",
+      "source": "function chain(a) { const first = Number(chain(a)) + Number(chain(a)), second = first + 1; return second; }",
+      "names": [
+        "first",
+        "second"
+      ]
+    },
+    {
+      "id": "nested-call-initializer",
+      "source": "function chain(a) { const first = Number(chain(chain(a))), second = first + 1; return second; }",
+      "names": [
+        "first",
+        "second"
+      ]
     }
   ],
   "python": [
@@ -86,6 +102,42 @@
     {
       "id": "resolved-call-rhs",
       "source": "def chain(a):\n    first = second = float(chain(a))\n    return second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "declare",
+        "declare"
+      ]
+    },
+    {
+      "id": "integer-chain",
+      "source": "def chain(a):\n    first = second = 2\n    return first + second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "declare",
+        "declare"
+      ]
+    },
+    {
+      "id": "existing-integer-chain",
+      "source": "def chain(a):\n    first = 1\n    first = second = first + 2\n    return second\n",
+      "names": [
+        "first",
+        "second"
+      ],
+      "roles": [
+        "assign",
+        "declare"
+      ]
+    },
+    {
+      "id": "sibling-call-rhs",
+      "source": "def chain(a):\n    first = second = float(chain(a)) + float(chain(a))\n    return second\n",
       "names": [
         "first",
         "second"

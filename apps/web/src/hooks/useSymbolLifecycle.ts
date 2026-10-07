@@ -35,7 +35,7 @@ import {
   type ClassSymbol,
 } from '@vvs/graph-types';
 import { openGraphContainerTab } from '@/lib/graphTabs';
-import { editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
+import { editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
 import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
 
 export function useSymbolLifecycle() {
@@ -372,6 +372,15 @@ export function useSymbolLifecycle() {
     [variables, setVariables, getDocuments, applyDocuments, recordSymbolHistory]
   );
 
+  const updateSourceDeclarationGroup = useCallback((nodeId: string, declarationKind: 'let' | 'const', selectedNodeId = nodeId) => {
+    const documents = getDocuments(), document = documents?.[activeGraphTab];
+    if (!documents || !document) return;
+    const edit = editSourceDeclarationGroup(document, variables, nodeId, declarationKind);
+    recordSymbolHistory('Edit declaration group');
+    setVariables(edit.variables);
+    applyDocuments({ ...documents, [activeGraphTab]: edit.document }, { preserveHistory: true, selectedNodeId });
+  }, [activeGraphTab, getDocuments, variables, recordSymbolHistory, setVariables, applyDocuments]);
+
   const updateCSharpDeclarationGroup = useCallback((nodeId: string, nativeType: CSharpIntegerType, groupStyle: 'typed' | 'const', selectedNodeId = nodeId) => {
     const documents = getDocuments();
     const document = documents?.[activeGraphTab];
@@ -570,6 +579,7 @@ export function useSymbolLifecycle() {
     deleteSymbol,
     getUsageSummary,
     renameVariable,
+    updateSourceDeclarationGroup,
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,
     renameFunction,

@@ -1,4 +1,5 @@
 'use client';
+import { SourceBindingGroupPanel, SourceBindingChildPanel } from './RightSidebar/SourceBindingGroupPanel';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
@@ -118,6 +119,7 @@ function GraphFloatingDetailsPanel() {
   const graphDocuments = useGraphDocuments();
   const {
     renameVariable,
+    updateSourceDeclarationGroup,
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,
     renameFunction,
@@ -363,6 +365,10 @@ function GraphFloatingDetailsPanel() {
     if (!selectedNodeId || !nodeData) return;
     markNavNodeOptions();
     setLocalStyleError(null);
+    if (nodeKindId === 'source_binding_group' && key === 'declarationKind') {
+      try { updateSourceDeclarationGroup(selectedNodeId, value as 'let' | 'const'); } catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+      return;
+    }
     if (nodeKindId === 'parameter_set' && key === 'parameterId') {
       const fn = functions.find(fn => fn.id === nodeData.data.graphBinding?.symbolId);
       const overload = fn?.overloads.find(overload => overload.id === nodeData.data.graphBinding?.overloadId);
@@ -480,6 +486,9 @@ function GraphFloatingDetailsPanel() {
   };
 
   const handleVariableChange = (next: VariableSymbol) => {
+    const previous = variables.find(variable => variable.id === next.id);
+    const grouped = graphDocuments && Object.values(graphDocuments).some(document => document.nodes.some(node => node.data.properties?.sourceBindingOwner === true && node.data.properties?.symbolId === next.id));
+    if (grouped && previous && (previous.type !== next.type || previous.flags?.readonly !== next.flags?.readonly)) { setLocalStyleError('Edit the declaration kind on the binding group; its value determines the type.'); return; }
     renameVariable(next);
   };
 
@@ -537,7 +546,8 @@ function GraphFloatingDetailsPanel() {
     nodeData?.data.linkKind === 'import_module';
 
   const filteredPropertySchema = filterDetailsPropertySchema(nodeKindDef?.propertySchema, nodeKindId)
-    .filter(() => nodeKindId !== 'native_declaration_group')
+    .filter(() => !['native_declaration_group', 'source_binding_group'].includes(nodeKindId ?? ''))
+    .filter(field => nodeData?.data.properties?.sourceBindingOwner !== true || !['type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind'].includes(field.key))
     .filter(field => !nodeData || !nativeScalarLocalEditorProfile(nodeData.data) || !['name', 'type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind', 'nativeLocalStyle', 'nativeType', 'nativeAuthoredType', 'nativeMutable'].includes(field.key))
     .filter(field => field.key !== 'callPlacement' || targetLanguage === 'go' || nodeData?.data.properties?.callPlacement === 'expression')
     .filter(field => targetLanguage !== 'csharp' || !['variable_set', 'parameter_set'].includes(nodeKindId ?? '') || field.key !== 'prefix' || ['++', '--'].includes(String(nodeData?.data.properties?.assignmentOperator)));
@@ -753,13 +763,17 @@ function GraphFloatingDetailsPanel() {
 
       {selection.type === 'node' && nodeData && selectedNodeId && (
         <>
+          <SourceBindingGroupPanel data={nodeData.data} onModeChange={mode => {
+            try { updateSourceDeclarationGroup(selectedNodeId, mode); setLocalStyleError(null); }
+            catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+          }} />
           <NativeDeclarationGroupPanel data={nodeData.data} onChange={edit => {
             try { updateNativeScalarGroup(selectedNodeId, edit); setLocalStyleError(null); }
             catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
           }} />
           {isVarDefineNode && boundVariable ? (
             <div className="mb-2 pb-2 border-b border-zinc-800/80">
-              {nativeScalarLocalEditorProfile(nodeData.data)
+              {nodeData.data.properties?.sourceBindingOwner === true ? <SourceBindingChildPanel variable={boundVariable} onNameChange={name => renameVariable({ ...boundVariable, name })} /> : nativeScalarLocalEditorProfile(nodeData.data)
                 ? <NativeLocalPanel data={nodeData.data} onChange={edit => handleNativeLocalChange(selectedNodeId, edit)} />
                 : <VariablePropertiesPanel variable={boundVariable} onChange={handleVariableChange} />}
             </div>

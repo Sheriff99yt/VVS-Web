@@ -29,7 +29,7 @@
       ],
       "localObservation": "Existing package/browser corpus",
       "verification": "existing-subset-tests",
-      "adapterBatch": "MP-02â€“MP-07"
+      "adapterBatch": "MP-02\u00e2\u20ac\u201cMP-07"
     },
     {
       "language": "python",
@@ -57,7 +57,7 @@
       ],
       "localObservation": "CPython 3.11 used by the corpus",
       "verification": "existing-subset-tests",
-      "adapterBatch": "MP-02â€“MP-07"
+      "adapterBatch": "MP-02\u00e2\u20ac\u201cMP-07"
     },
     {
       "language": "csharp",
@@ -812,20 +812,6 @@
       "featureId": "modules",
       "readiness": "needs-contract",
       "resolution": "Nested paths, default/namespace/re-exports, Python packages and other adapters"
-    },
-    {
-      "exampleId": "js-ordered-multiple-declarators",
-      "kind": "feature-gap",
-      "featureId": "locals",
-      "readiness": "needs-contract",
-      "resolution": "Ordered let/const source plans, binding identities/spans and lexical guards now exist; opt-in visible graph owners/children, IR22/printing and a pure keyword transaction now exist; inspector/type/effect reconciliation, persistence/reimport and public admission remain required"
-    },
-    {
-      "exampleId": "py-chained-assignment-owner",
-      "kind": "feature-gap",
-      "featureId": "locals",
-      "readiness": "needs-contract",
-      "resolution": "One-RHS source plans with ordered fresh/existing/repeated targets now exist; opt-in single-RHS graph ownership and IR22/printing now exist; broader target/type/effect reconciliation, editing, persistence/reimport and public admission remain required"
     }
   ],
   "batches": [

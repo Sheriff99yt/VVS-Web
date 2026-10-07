@@ -229,8 +229,10 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
       if (node.data.kindId?.startsWith('math_') && !integerSource(node.id)) error('INTEGER_DOMAIN_OPERANDS', 'Python integer arithmetic requires integer literal/local/expression evidence on each input.');
     }
     const integerInput = (pin: string): boolean => {
-      const edge = doc.edges.find(edge => edge.target === node.id && edge.targetHandle === pin);
-      return edge ? integerSource(edge.source) : typeof node.data.inlineValues?.[pin] === 'number' && Number.isSafeInteger(node.data.inlineValues[pin]);
+      const group = properties.sourceBindingOwner === true && doc.nodes.find(owner => owner.id === properties.groupOwnerId && owner.data.properties?.bindingForm === 'python-assignment-chain');
+      const consumer = group || node, inputPin = group ? 'value' : pin;
+      const edge = doc.edges.find(edge => edge.target === consumer.id && edge.targetHandle === inputPin);
+      return edge ? integerSource(edge.source) : typeof consumer.data.inlineValues?.[inputPin] === 'number' && Number.isSafeInteger(consumer.data.inlineValues[inputPin]);
     };
     if (node.data.kindId === 'var_define' && properties.numberDomain === 'python-integer' && properties.declarationKind !== 'loop-index' && !integerInput('value')) error('INTEGER_DOMAIN_INITIALIZER', 'Integer locals require a proven integer initializer.');
     if (node.data.kindId === 'variable_set') {
@@ -261,7 +263,11 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
       }
     }
     if (node.data.kindId === 'source_binding_group') {
-      try { sourceBindingGroup(doc, node.id, language, input.variables); }
+      try {
+        const group = sourceBindingGroup(doc, node.id, language, input.variables);
+        const symbols = new Set(group.targets.map(target => target.data.graphBinding?.symbolId ?? target.data.properties?.symbolId));
+        if (group.form === 'javascript-declaration' && group.declarationKind === 'const' && doc.nodes.some(target => target.data.kindId === 'variable_set' && symbols.has(target.data.graphBinding?.symbolId ?? target.data.properties?.symbolId))) error('SOURCE_BINDING_GROUP_READONLY_WRITE', 'Const group bindings cannot be assigned; change the group to let or remove the write.');
+      }
       catch (failure) { error('SOURCE_BINDING_GROUP_INVALID', failure instanceof Error ? failure.message : String(failure)); }
     }
     if (properties.sourceBindingOwner === true && !doc.nodes.some(owner => owner.id === properties.groupOwnerId && owner.data.kindId === 'source_binding_group')) error('SOURCE_BINDING_GROUP_INVALID', 'Missing visible binding owner.');
@@ -419,7 +425,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
       if (node.data.kindId === 'vvs.project.call_function' && node.data.properties?.callPlacement !== 'expression') calls.push(id);
     };
     for (const pin of owner.data.inputs.filter(pin => pin.type !== 'execution')) for (const edge of doc.edges.filter(edge => edge.target === owner.id && edge.targetHandle === pin.id)) collect(edge.source);
-    if (!native || !calls.length) continue;
+    if ((!native && owner.data.kindId !== 'source_binding_group') || !calls.length) continue;
     const chain: string[] = []; const seen = new Set<string>(); let cursor = owner.id;
     while (!seen.has(cursor)) {
       seen.add(cursor);
