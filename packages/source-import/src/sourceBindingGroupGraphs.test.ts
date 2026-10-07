@@ -1,12 +1,34 @@
 import { expect, test } from 'bun:test';
 import { parse } from 'acorn';
 import { spawnSync } from 'node:child_process';
-import { analyzeProject, sourceBindingGroup, normalizeProjectSnapshot, editSourceDeclarationGroup } from '@vvs/graph-types';
+import { analyzeProject, sourceBindingGroup, normalizeProjectSnapshot, editSourceDeclarationGroup, validateSourceBindingLexicalSemantics, defineNodeSymbolId } from '@vvs/graph-types';
 import { transpileProject } from '@vvs/transpiler';
 import cases from '../test/source-binding-group-cases.json';
 import saved from '../test/source-binding-group-graphs.fixture.json';
 import { IR_VERSION } from '../../transpiler/src/ir/types';
-import { validateImportSnapshot } from './validation';
+import { validateImportSnapshot, reviewSourceImportGraph } from './validation';
+import { previewJavaScriptImport } from './parser';
+import { previewPythonImport } from './python';
+
+for (const language of ['javascript', 'python'] as const) test(`entry/class-body groups retain lexical validation ${language}`, async () => {
+  const source = language === 'javascript' ? 'class Machine { on_start() { const first = Number(1), second = first + 2; return second; } }'
+    : 'class Machine:\n    def on_start(self):\n        first = second = float(1)\n        return second\n';
+  const preview = await (language === 'javascript' ? previewJavaScriptImport : previewPythonImport)(source);
+  const review = reviewSourceImportGraph(preview, preview.regions.find(region => region.kind === 'candidate')!, `entry.${language === 'javascript' ? 'js' : 'py'}`, language === 'javascript', language === 'javascript' ? 'program' : 'library');
+  expect(review.diagnostics).toEqual([]);
+  const project = review.snapshot!;
+  expect(validateSourceBindingLexicalSemantics(project)).toEqual([]);
+  const declaration = Object.values(project.documents).flatMap(doc => doc.nodes).find(node => node.data.properties?.sourceBindingOwner && node.data.kindId === 'var_define')!;
+  const id = defineNodeSymbolId(declaration), name = language === 'javascript' ? 'Number' : 'float';
+  for (const doc of Object.values(project.documents)) for (const node of doc.nodes) {
+    delete node.data.properties?.sourceOrigin;
+    if ((node.data.graphBinding?.symbolId ?? node.data.properties?.symbolId) === id) node.data.properties = { ...node.data.properties, name, variableName: name };
+  }
+  project.variables = project.variables.map(variable => variable.id === id ? { ...variable, name } : variable);
+  expect(validateSourceBindingLexicalSemantics(project).some(diagnostic => diagnostic.code === 'SOURCE_BINDING_CALLABLE_CAPTURE')).toBe(true);
+  expect(analyzeProject(project).ok).toBe(false);
+  expect(() => transpileProject({ ...project, projectEvents: project.events })).toThrow();
+});
 
 const load = (key: string) => normalizeProjectSnapshot(structuredClone(saved[key as keyof typeof saved]))!;
 for (const language of ['javascript', 'python'] as const) for (const fixture of cases[language]) test(`visible saved binding group ${language}/${fixture.id}`, () => {

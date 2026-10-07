@@ -489,7 +489,8 @@ function GraphFloatingDetailsPanel() {
     const previous = variables.find(variable => variable.id === next.id);
     const grouped = graphDocuments && Object.values(graphDocuments).some(document => document.nodes.some(node => node.data.properties?.sourceBindingOwner === true && node.data.properties?.symbolId === next.id));
     if (grouped && previous && (previous.type !== next.type || previous.flags?.readonly !== next.flags?.readonly)) { setLocalStyleError('Edit the declaration kind on the binding group; its value determines the type.'); return; }
-    renameVariable(next);
+    try { renameVariable(next); setLocalStyleError(null); }
+    catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
   };
 
   const handleNativeLocalChange = (declarationId: string, edit: NativeScalarLocalEdit | NativeScalarDeclarationModeEdit) => {
@@ -773,7 +774,7 @@ function GraphFloatingDetailsPanel() {
           }} />
           {isVarDefineNode && boundVariable ? (
             <div className="mb-2 pb-2 border-b border-zinc-800/80">
-              {nodeData.data.properties?.sourceBindingOwner === true ? <SourceBindingChildPanel variable={boundVariable} onNameChange={name => renameVariable({ ...boundVariable, name })} /> : nativeScalarLocalEditorProfile(nodeData.data)
+              {nodeData.data.properties?.sourceBindingOwner === true ? <SourceBindingChildPanel variable={boundVariable} onNameChange={name => handleVariableChange({ ...boundVariable, name })} /> : nativeScalarLocalEditorProfile(nodeData.data)
                 ? <NativeLocalPanel data={nodeData.data} onChange={edit => handleNativeLocalChange(selectedNodeId, edit)} />
                 : <VariablePropertiesPanel variable={boundVariable} onChange={handleVariableChange} />}
             </div>

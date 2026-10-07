@@ -1,3 +1,9 @@
+## Binding lexical edit checkpoint (October 8, 2026)
+
+- JS block/Python function-wide group name checks now preserve actual binding identities, Unicode domains, legal shadowing and repeated targets. Rename rejects before history/index writes; lowering checks groups without native expressions. See [current state](../../docs/current_state.md) and [lexical packet](../../docs/design/source_binding_lexical_edits.md).
+- Package4462/web1432, API/lint99, canonical output, both builds and two lifecycle workflows per artifact pass. Native197 exact retained; no new native compiler inputs or fixture execution. Full goal remains active; broader historical failures remain unresolved.
+- Paths: graph-types/sourceBindingLexicalValidation.ts and pinned pythonIdentifierRanges.ts; symbolLifecycle.prepareVariableRename; seventeen source-binding graph fixtures. Next: ordinary locals, terminal shapes, comments, membership/domain/project scope and Python class Program policy. All runners terminal at closure.
+
 ## Reviewed binding group lifecycle checkpoint (October 7, 2026)
 
 - JS/Python verified ordered-binding source now passes sealed/worker admission and inspector/history/persistence/reimport. See [current state](../../docs/current_state.md) and [contract](../../docs/design/source_binding_groups_contract.md); full eight-language goal remains active.

@@ -10,7 +10,7 @@ import type { ResolvedSymbolRef } from '@vvs/graph-types';
 import {
   applyEventUpdateToDocuments,
   applyFunctionUpdateToDocuments,
-  applyVariableRenameToDocuments,
+  prepareVariableRename,
   countSymbolUsage,
   deleteAllBrokenNodesForRef,
   deleteBrokenNodeFromDocuments,
@@ -41,6 +41,7 @@ import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, 
 export function useSymbolLifecycle() {
   const {
     variables,
+    targetLanguage,
     setVariables,
     functions,
     setFunctions,
@@ -359,17 +360,18 @@ export function useSymbolLifecycle() {
       if (!prev) return;
       const documents = getDocuments();
       if (!documents) return;
+      const prepared = prepareVariableRename({ documents, variables, functions, targetLanguage }, variable, declarationEdit);
       if (prev.name !== variable.name) {
         recordSymbolHistory(`Rename variable ${prev.name} → ${variable.name}`);
       } else {
         recordSymbolHistory(`Update variable ${variable.name}`);
       }
-      setVariables((list) => list.map((v) => (v.id === variable.id ? variable : v)));
-      applyDocuments(applyVariableRenameToDocuments(documents, variable, declarationEdit), {
+      setVariables(prepared.variables);
+      applyDocuments(prepared.documents, {
         preserveHistory: true, selectedNodeId: declarationEdit?.nodeId,
       });
     },
-    [variables, setVariables, getDocuments, applyDocuments, recordSymbolHistory]
+    [variables, functions, targetLanguage, setVariables, getDocuments, applyDocuments, recordSymbolHistory]
   );
 
   const updateSourceDeclarationGroup = useCallback((nodeId: string, declarationKind: 'let' | 'const', selectedNodeId = nodeId) => {

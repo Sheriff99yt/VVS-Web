@@ -24,6 +24,7 @@ import {
   type ResolvedSymbolRef,
 } from '@vvs/graph-types';
 import { createVariableSymbol } from '@vvs/graph-types';
+import { validateSourceBindingLexicalSemantics, type TargetLanguage } from '@vvs/graph-types';
 import { applyVariableRefBinding } from '@/lib/variableHelpers';
 import {
   applyFunctionCallBinding,
@@ -255,6 +256,20 @@ export function applyVariableRenameToDocuments(
     node.id === declarationEdit.nodeId && resolveNodeKindId(node.data) === 'var_define' && node.data.properties?.symbolId === variable.id
       ? { ...node, data: { ...node.data, ...(original ? { inputs: original.data.inputs, outputs: original.data.outputs, inlineValues: original.data.inlineValues } : {}), properties: { ...node.data.properties, ...declarationEdit.properties } } }
       : node) }]));
+}
+
+/** Prepare and validate before the caller mutates indexes or records project history. */
+export function prepareVariableRename(input: {
+  documents: Record<string, GraphDocument>;
+  variables: VariableSymbol[];
+  functions: FunctionSymbol[];
+  targetLanguage: TargetLanguage;
+}, variable: VariableSymbol, declarationEdit?: { nodeId: string; properties: Record<string, unknown> }) {
+  const documents = applyVariableRenameToDocuments(input.documents, variable, declarationEdit);
+  const variables = input.variables.map(current => current.id === variable.id ? variable : current);
+  const failure = validateSourceBindingLexicalSemantics({ ...input, documents })[0];
+  if (failure) throw new Error(failure.message);
+  return { documents, variables };
 }
 
 export function applyFunctionUpdateToDocuments(

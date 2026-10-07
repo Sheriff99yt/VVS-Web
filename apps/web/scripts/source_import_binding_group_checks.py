@@ -34,7 +34,7 @@ def verify_binding_groups(browser, base_url):
         welcome.get_by_role('button', name='Close', exact=True).click()
         code = page.locator('.cm-content').first
         expect(code).to_contain_text('first', timeout=30000)
-        saved = page.evaluate("language => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === language)", language)
+        saved = page.evaluate("language => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === language && Object.values(p.documents).some(d => d.nodes.some(n => n.data.kindId === 'source_binding_group')))", language)
         project_id = saved['projectId']
         fn = saved['functions'][0]
         home = saved['documents']['main-graph']
@@ -80,6 +80,14 @@ def verify_binding_groups(browser, base_url):
         page.locator('.react-flow__node[data-id="' + child['id'] + '"]').click()
         name = page.get_by_label('Binding name', exact=True)
         expect(name).to_be_visible(timeout=30000)
+        # Rejected edits must leave generated text/index/history untouched, then recover.
+        for invalid in ['not a name', 'second', 'a', 'float' if language == 'python' else 'Number']:
+            name.fill(invalid)
+            name.press('Tab')
+            expect(page.get_by_role('alert').filter(has_text='binding')).to_be_visible(timeout=30000)
+            expect(code).not_to_contain_text('not a name')
+            expect(code).to_contain_text('first', timeout=30000)
+            expect(blocked).not_to_be_visible()
         name.fill('editedFirst')
         name.press('Tab')
         expect(code).to_contain_text('editedFirst', timeout=30000)

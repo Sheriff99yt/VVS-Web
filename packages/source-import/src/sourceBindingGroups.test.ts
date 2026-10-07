@@ -24,8 +24,8 @@ for (const language of ['javascript', 'python'] as const) for (const fixture of 
   expect(candidate).toBeDefined();
   const plan = language === 'javascript' ? planJavaScriptFunction(preview, candidate, 'bindings.js', false, 'library') : planPythonFunction(preview, 'bindings.py', 'library', false);
   const ordered = groups(plan.methods[0].body);
-  expect(ordered).toHaveLength(1);
-  const group = ordered[0];
+  expect(ordered).toHaveLength(fixture.id === 'sibling-block-bindings' ? 2 : 1);
+  for (const group of ordered) {
   expect(fixture.source.slice(group.start, group.end)).toContain('first');
   if (group.form === 'javascript-declaration') {
     expect(group.declarations.map(item => item.local.name)).toEqual(fixture.names);
@@ -43,6 +43,7 @@ for (const language of ['javascript', 'python'] as const) for (const fixture of 
       expect(group.value).toMatchObject({ kind: 'native', form: 'binary', operator: '+' });
       if (group.value.kind === 'native') expect(group.value.operands[0]).toMatchObject({ kind: 'local', localId: group.targets[0].kind === 'assign' ? group.targets[0].localId : '' });
     }
+  }
   }
   const review = reviewSourceImportGraph(preview, candidate, `bindings.${language === 'python' ? 'py' : 'js'}`, false, 'library');
   expect(review.diagnostics).toEqual([]);

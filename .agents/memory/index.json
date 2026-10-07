@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "lastUpdated": "2026-10-07",
-  "latestReverseImportBatch": "Verified JS/Python ordered binding subset now passes sealed/worker import, keyword/name inspectors, project history, saved invalid/valid state and both reimport choices. Package4450/web1412, API/lint99, canonical goldens/Code-panel and both artifact lifecycle matrices pass; native197 exact retained. Feedback95:72supported/23unresolved, seed25/135 unchanged. Wider group/type/effect/projects and full eight-language scope remain active. See current state/binding contract.",
+  "lastUpdated": "2026-10-08",
+  "latestReverseImportBatch": "Verified JS/Python group lexical edits reconstruct actual scopes, preserve native Unicode/name identity and legal shadowing, reject captures before history writes, and guard class/entry lowering. Package4462/web1432, API/lint99, canonical output, both builds and both artifact lifecycle matrices pass; native197 exact retained. Seventeen disk fixtures. Ordinary locals, terminal shapes, comments/membership/domain/projects and complete eight-language scope remain active. See current state/lexical packet.",
   "codeVisualMasterPlan": "docs/design/code_visual_master_plan.md",
   "codeVisualCoverage": "docs/design/code_visual_coverage.json",
   "productDirection": "text-shaped-graphs",
