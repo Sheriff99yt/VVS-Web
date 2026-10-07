@@ -4,8 +4,8 @@ from playwright.sync_api import expect
 
 def verify_binding_groups(browser, base_url):
     sources = {
-        'javascript': 'function chain(a) { /* reviewed\nbinding notes */ let first = Number(a), /* second target */ second = first + 1; first += second; return first; }',
-        'python': 'def chain(a):\n    first = second = float(a)\n    return first + second\n',
+        'javascript': 'function chain(a) { /* reviewed\nbinding notes */ let first = Number(a), /* second target */ second = first + 1; first += second; if (first === 0) { return; } if (first < 0) { return first; } }',
+        'python': 'def chain(a):\n    first = second = float(a)\n    if first == 0.0:\n        return\n    if first < 0.0:\n        return first + second\n',
     }
     for language, source in sources.items():
         context = browser.new_context()
@@ -51,6 +51,10 @@ def verify_binding_groups(browser, base_url):
         fit()
         page.locator('.react-flow__node[data-id="' + definition['id'] + '"]').dblclick()
         body = saved['documents'][fn['id']]
+        returns = [node for node in body['nodes'] if node['data'].get('kindId') == 'flow_return']
+        assert len(returns) == 2
+        bare = next(node for node in returns if node['data'].get('properties', {}).get('sourceReturnForm') == 'bare')
+        assert all(pin['type'] == 'execution' for pin in bare['data']['inputs'])
         owner = next(node for node in body['nodes'] if node['data']['kindId'] == 'source_binding_group')
         child = next(node for node in body['nodes'] if node['data']['kindId'] == 'var_define' and node['data']['properties'].get('sourceBindingOwner'))
         fit()

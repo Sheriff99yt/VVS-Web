@@ -30,8 +30,8 @@ const fail = (code: string, message: string, node: AstNode, scope: MappingScope)
 const literal = contract('js.literal', 'NumericLiteral | StringLiteral | BooleanLiteral', ['Finite literal, JSON-persistable without loss'], [], ['LITERAL_UNSUPPORTED']);
 const parameter = contract('js.parameter-read', 'Identifier', ['Resolved in current method parameter scope'], ['function_entry', 'event_define'], ['UNRESOLVED_BINDING'], ['parameter symbol in same scope']);
 const arithmetic = contract('js.number-arithmetic', 'BinaryExpression(+ | - | * | /)', ['Both operands provably Number literal trees; no dynamic ToPrimitive or BigInt'], ['math_add', 'math_subtract', 'math_multiply', 'math_divide'], ['JS_DYNAMIC_OPERATOR']);
-const valueReturn = contract('js.return', 'ReturnStatement(argument)', ['Exactly one terminal statement per block'], ['flow_return'], ['RETURN_REQUIRED']);
-const terminalBranch = contract('js.terminal-if', 'IfStatement(BlockStatement, BlockStatement)', ['Condition provably Boolean; both blocks terminal; preserve polarity'], ['flow_branch'], ['JS_TRUTHINESS', 'TERMINAL_BLOCK_REQUIRED']);
+const valueReturn = contract('js.return', 'ReturnStatement(argument?)', ['Preserve authored bare or valued return; no invented default'], ['flow_return'], ['UNRESOLVED_BINDING']);
+const terminalBranch = contract('js.terminal-if', 'IfStatement(BlockStatement, BlockStatement)', ['Condition provably Boolean; preserve branch polarity and completion'], ['flow_branch'], ['JS_TRUTHINESS', 'TERMINAL_BLOCK_REQUIRED']);
 export const classContract = contract('js.plain-class', 'ClassDeclaration(ClassMethod*)', ['Named plain class; closed parameter-only bodies; explicit existing entry consent'], ['class_define', 'function_define', 'function_implement', 'event_member_define', 'event_define'], ['ENTRY_CONSENT', 'ENTRY_MISSING', 'SIGNATURE_UNSUPPORTED']);
 export const libraryClassContract = contract('js.library-class', 'ClassDeclaration(ClassMethod*)', ['Named plain class; explicit library unit policy; all methods retain ordinary roles; closed parameter-only bodies'], ['class_define', 'function_define', 'function_implement'], ['ENTRY_POLICY_CONFLICT', 'SIGNATURE_UNSUPPORTED']);
 export const methodContract = contract('js.ordinary-method', 'ClassMethod(kind=method, identifiers)', ['No constructor/getter/async/generator/decorator/default/rest; declaration pass precedes reads'], ['function_define', 'function_implement', 'function_entry'], ['SIGNATURE_UNSUPPORTED']);
@@ -148,14 +148,13 @@ function signatureFor(id: string, parameters: ParameterPlan[]) {
 }
 export const javascriptStatementMappings: readonly ReverseMapping<AstNode, MappingScope, StatementPlan>[] = [
   { contract: valueReturn, matches: n => n.type === 'ReturnStatement', map: (n, s) => {
-    if (!n.argument) return fail('RETURN_REQUIRED', 'A visible return value is required.', n, s);
-    return { ...evidence(valueReturn, n, s), kind: 'return', value: mapExpression(n.argument, s) };
+    return { ...evidence(valueReturn, n, s), kind: 'return', ...(n.argument ? { value: mapExpression(n.argument, s) } : {}) };
   } },
   { contract: terminalBranch, matches: n => n.type === 'IfStatement', map: (n, s) => {
     if (n.consequent?.type !== 'BlockStatement' || (n.alternate && n.alternate.type !== 'BlockStatement')) return fail('TERMINAL_BLOCK_REQUIRED', 'Explicit branch blocks are required.', n, s);
     const condition = mapExpression(n.test!, s);
     if (condition.valueType !== 'boolean') return fail('JS_TRUTHINESS', 'Dynamic JavaScript truthiness needs an explicit semantic variant; Boolean pins must not imply a cast.', n, s);
-    return { ...evidence(terminalBranch, n, s), kind: 'branch', condition, consequent: mapBlock(n.consequent, s, false), ...(n.alternate ? { alternate: mapBlock(n.alternate, s, false) } : {}) };
+    return { ...evidence(terminalBranch, n, s), kind: 'branch', condition, consequent: mapBlock(n.consequent, s), ...(n.alternate ? { alternate: mapBlock(n.alternate, s) } : {}) };
   } },
 ];
 function completes(value: StatementPlan | undefined): boolean {
@@ -177,10 +176,9 @@ function mapAssignment(node: AstNode, scope: MappingScope): StatementPlan & { ki
   if (node.operator === '=' ? value!.valueType !== local.valueType : local.valueType !== 'number' || (value && value.valueType !== 'number')) return fail('LOCAL_TYPE_CHANGE', 'Updates require stable proven numeric operands; ordinary assignment must preserve the type.', node, scope);
   return { ...span(node, scope), mappingId: 'js.scoped-assignment', mappingVersion: 1, kind: 'assign', localId: local.id, value, operator: node.operator as '=' | '+=' | '-=' | '*=' | '/=' | '++' | '--', prefix: node.prefix };
 }
-function mapBlock(block: AstNode, scope: MappingScope, requireTerminal = true): StatementPlan {
+function mapBlock(block: AstNode, scope: MappingScope): StatementPlan {
   const statements = block.body?.filter(statement => statement.type !== 'EmptyStatement');
-  if (!statements?.length && !requireTerminal) return { ...span(block, scope), mappingId: 'js.empty-body', mappingVersion: 1, kind: 'sequence', statements: [] };
-  if (!statements?.length) return fail('TERMINAL_BLOCK_REQUIRED', 'An explicit terminal return or if/else is required.', block, scope);
+  if (!statements?.length) return { ...span(block, scope), mappingId: 'js.empty-body', mappingVersion: 1, kind: 'sequence', statements: (block.directives ?? []).map(directive => ({ ...span(directive, scope), mappingId: 'js.directive', mappingVersion: 1, kind: 'directive', value: directive.value.value })) };
   const reservedLocals = new Set(scope.reservedLocals);
   const blockBindings = new Set<string>();
   for (const statement of statements) for (const declaration of statement.declarations ?? []) if (declaration.id.type === 'Identifier') { reservedLocals.add(declaration.id.name!); blockBindings.add(declaration.id.name!); }
@@ -212,16 +210,16 @@ function mapBlock(block: AstNode, scope: MappingScope, requireTerminal = true): 
     } else if (node.type === 'WhileStatement') {
       const condition = mapExpression(node.test!, nested);
       if (condition.valueType !== 'boolean' || (node.body as unknown as AstNode)?.type !== 'BlockStatement') return fail('LOOP_CONDITION', 'While requires a pure Boolean condition and explicit body block.', node, scope);
-      mapped.push({ ...ev, kind: 'while', condition, body: mapBlock(node.body as unknown as AstNode, { ...nested, loopStart: ev.start }, false) });
+      mapped.push({ ...ev, kind: 'while', condition, body: mapBlock(node.body as unknown as AstNode, { ...nested, loopStart: ev.start }) });
     } else if (node.type === 'ForStatement') {
       if (!node.init || !node.test || !node.update || node.init.type !== 'VariableDeclaration' || node.init.kind !== 'let' || (node.body as unknown as AstNode)?.type !== 'BlockStatement') return fail('FOR_HEADER', 'Counted For requires one initialized let local, condition, update and body block.', node, scope);
       const loopScope = { ...nested, locals: new Map(nested.locals), reservedLocals: new Set(nested.reservedLocals) };
-      const initializer = mapBlock({ ...node, type: 'BlockStatement', body: [node.init] }, loopScope, false);
+      const initializer = mapBlock({ ...node, type: 'BlockStatement', body: [node.init] }, loopScope);
       if (initializer.kind !== 'declare' || initializer.value.valueType !== 'number' || hasCall(initializer.value)) return fail('FOR_INITIALIZER', 'Counted For initializer must be a pure proven Number local.', node, scope);
       loopScope.locals!.set(initializer.local.name, initializer.local);
       const condition = mapExpression(node.test, loopScope), update = mapAssignment(node.update, loopScope);
       if (condition.valueType !== 'boolean' || (update.value && hasCall(update.value)) || update.localId !== initializer.local.id) return fail('FOR_HEADER', 'For requires a pure Boolean condition and pure update of its own loop local.', node, scope);
-      mapped.push({ ...ev, kind: 'for', initializer, condition, update, body: mapBlock(node.body as unknown as AstNode, { ...loopScope, loopStart: ev.start }, false) });
+      mapped.push({ ...ev, kind: 'for', initializer, condition, update, body: mapBlock(node.body as unknown as AstNode, { ...loopScope, loopStart: ev.start }) });
     } else if (node.type === 'ExpressionStatement' && node.expression?.type === 'CallExpression') {
       const call = mapExpression(node.expression, nested);
       if (call.kind !== 'call') return fail('CALL_BINDING_UNRESOLVED', 'An explicit resolved call is required.', node, scope);
@@ -230,8 +228,6 @@ function mapBlock(block: AstNode, scope: MappingScope, requireTerminal = true): 
       mapped.push(requireMapped(resolveReverseMapping(javascriptStatementMappings, node, nested, span(node, scope))));
     }
   }
-  const last = mapped[mapped.length - 1];
-  if (requireTerminal && !completes(last)) return fail('TERMINAL_BLOCK_REQUIRED', 'The function must end with an explicit return or complete if/else.', block, scope);
   return mapped.length === 1 ? mapped[0] : { ...span(block, scope), mappingId: 'js.statement-sequence', mappingVersion: 1, kind: 'sequence', statements: mapped };
 }
 
@@ -273,7 +269,7 @@ export function planJavaScriptClass(preview: SourceImportPreview, region: Import
     const scope: MappingScope = { scopeId: d.scopeId, parameters: new Map(d.parameters.map(p => [p.name, p])), dependencies, offset: region.start, source: preview.source, parent: options.parent, closedUnit: preview.regions.every(part => part === region || part.kind === 'trivia'), functions: new Map(ast.program.body.filter(statement => statement.type === 'ClassDeclaration' && statement.id).map(statement => [(statement as { id: { name: string } }).id.name, { id: 'class-binding', arity: -1 }])), fields: d.member.static ? undefined : new Map([...(options.parent?.fields ?? []), ...fields].filter(field => !field.isStatic).map(field => [field.name, { id: field.id, valueType: field.valueType }])), receiverMethods: d.member.static ? undefined : new Map([...((options.parent?.methods ?? []).filter(method => method.role === 'method' && !method.isStatic).map(method => [method.name, { id: method.id, arity: method.parameters.length }] as const)), ...declarations.filter(method => !method.member.static && method.member.kind === 'method' && !(entryPolicy === 'program' && method.name === 'on_start')).map(method => [method.name, { id: method.id, arity: method.parameters.length }] as const)]) };
     return { ...evidence(methodContract, d.member as unknown as AstNode, scope), id: d.id, name: d.name, scopeId: d.scopeId,
       isStatic: d.member.static, role: d.member.kind === 'constructor' ? 'constructor' : entryPolicy === 'program' && d.name === 'on_start' && !d.member.static ? 'entry' : 'method', parameters: d.parameters,
-      body: mapBlock(d.member.body as unknown as AstNode, scope, d.member.kind !== 'constructor') };
+      body: mapBlock(d.member.body as unknown as AstNode, scope) };
   });
   return { version: 1, context: IMPORT_CONTEXT, mappingId: entryPolicy === 'library' ? libraryClassContract.id : classContract.id, mappingVersion: 1, start: region.start, end: region.end,
     name: declaration.id.name, fileName, source: preview.source, sourceSha256: preview.sourceSha256, selectedSource: options.declarationIndex === undefined ? region.text : region.text.slice(declaration.start!, declaration.end!), extendsType: options.parent?.name, fields, methods, dependencies,

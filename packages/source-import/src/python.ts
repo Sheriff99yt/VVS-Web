@@ -260,7 +260,7 @@ export function planPythonFunction(preview: SourceImportPreview, fileName: strin
         if (call.kind !== 'call') throw new ImportFailure('PYTHON_CALL_BINDING', 'An explicit resolved call is required.', ev);
         plans.push({ ...ev, kind: 'call', call }); continue;
       }
-      if (statement.name === 'ReturnStatement' && parts.length === 2) plans.push({ ...ev, kind: 'return', value: expression(parts[1]) });
+      if (statement.name === 'ReturnStatement' && [1, 2].includes(parts.length)) plans.push({ ...ev, kind: 'return', ...(parts.length === 2 ? { value: expression(parts[1]) } : {}) });
       else if (statement.name === 'IfStatement' && (parts.length === 3 || (parts.length === 5 && parts[3].name === 'else')) && parts[0].name === 'if') {
         const condition = expression(parts[1]);
         if (condition.valueType !== 'boolean') throw new ImportFailure('PYTHON_TRUTHINESS', 'The condition must have a proven Boolean value; implicit truthiness needs a separate mapping.', evidence(parts[1]));
@@ -285,8 +285,6 @@ export function planPythonFunction(preview: SourceImportPreview, fileName: strin
       }
       else throw new ImportFailure('PYTHON_CONTROL', 'Only terminal Boolean-literal if/else is supported.', ev);
     }
-    const last = plans[plans.length - 1];
-    if (depth === 0 && !(classContext && name === '__init__') && !completes(last)) throw new ImportFailure('PYTHON_BODY', 'An explicit terminal return or complete if/else is required.');
     return plans.length === 1 ? plans[0] : { ...evidence(node), kind: 'sequence', statements: plans };
   };
   const statement = body(parts[3]);

@@ -1,3 +1,9 @@
+## Source function endings checkpoint (October 8, 2026)
+
+- JS/Python authored bare Return uses execution-only ports across binding refresh, persistence and reimport. Natural function endings retain actual statements; empty JS bodies belong to visible Function Define. Mixed result paths do not infer void or fabricate defaults. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_function_endings_batch.md).
+- Package4498/web1459, API/lint99, canonical output, both builds and JS/Python lifecycle workflows per artifact pass. Independent Acorn/CPython compile-only evidence is fresh; other native contracts are unchanged. Feedback100:76 supported/24 unresolved; foundational25/135 unchanged. Broader historical failures remain open, full goal active, all jobs terminal.
+- Next ready scope: visible Python pass and Return form editing with graph-native guards; continue all-eight feature matrices. Wider result inference, unreachable code, native bodies, trivia/lexical/domain/projects and authoritative Verse host access remain open.
+
 ## Structured comment ownership checkpoint (October 8, 2026)
 
 - Group children and loop header/index comments retain lexical ownership; every physical line uses its pack prefix. Native C++/Rust/GDScript accepts validated decorative boxes while rejecting disguised executable nodes/edges. JS multiline comment-only reimport survives block-to-line printing. See [current state](../../docs/current_state.md) and [packet](../../docs/design/structured_comment_ownership_batch.md).

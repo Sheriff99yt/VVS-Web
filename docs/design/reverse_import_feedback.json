@@ -3,6 +3,66 @@
   "corpus": "handwritten; no source execution",
   "rows": [
     {
+      "id": "js-bare-return",
+      "language": "javascript",
+      "status": "supported",
+      "roadmapId": "u93-control-flow",
+      "source": "function done() { return; }",
+      "reason": "Authored value-free Return; no invented undefined or void signature",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
+      "reusable": "flow_branch, flow_for, flow_while and structured lowering",
+      "prerequisite": "Dynamic truthiness, Python definite assignment at joins, richer short-circuit/effect ownership and alternate loop syntax"
+    },
+    {
+      "id": "js-implicit-ending",
+      "language": "javascript",
+      "status": "supported",
+      "roadmapId": "u93-control-flow",
+      "source": "function bind() { let first = 1, second = first + 1; second += first; }",
+      "reason": "Visible ordered body ends naturally without a synthesized Return",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
+      "reusable": "flow_branch, flow_for, flow_while and structured lowering",
+      "prerequisite": "Dynamic truthiness, Python definite assignment at joins, richer short-circuit/effect ownership and alternate loop syntax"
+    },
+    {
+      "id": "py-bare-return",
+      "language": "python",
+      "status": "supported",
+      "roadmapId": "u93-control-flow",
+      "source": "def done():\n    return\n",
+      "reason": "Authored value-free Return; no invented None or void signature",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
+      "reusable": "flow_branch, flow_for, flow_while and structured lowering",
+      "prerequisite": "Dynamic truthiness, Python definite assignment at joins, richer short-circuit/effect ownership and alternate loop syntax"
+    },
+    {
+      "id": "py-implicit-ending",
+      "language": "python",
+      "status": "supported",
+      "roadmapId": "u93-control-flow",
+      "source": "def bind():\n    first = second = 2\n    second = first + second\n",
+      "reason": "Visible ordered assignment body retains natural completion",
+      "diagnostic": "",
+      "readiness": "implemented-and-round-trip-tested",
+      "reusable": "flow_branch, flow_for, flow_while and structured lowering",
+      "prerequisite": "Dynamic truthiness, Python definite assignment at joins, richer short-circuit/effect ownership and alternate loop syntax"
+    },
+    {
+      "id": "py-visible-pass",
+      "language": "python",
+      "status": "gap",
+      "roadmapId": "u93-control-flow",
+      "source": "def empty():\n    pass\n",
+      "reason": "An authored pass requires a visible statement mapping rather than a hidden emitter placeholder",
+      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
+      "readiness": "requires-reviewed-semantic-contract",
+      "reusable": "flow_branch, flow_for, flow_while and structured lowering",
+      "prerequisite": "Dynamic truthiness, Python definite assignment at joins, richer short-circuit/effect ownership and alternate loop syntax"
+    },
+    {
       "id": "js-native-default-call",
       "language": "javascript",
       "status": "supported",

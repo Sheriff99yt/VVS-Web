@@ -1,0 +1,14 @@
+[
+  { "id": "js-empty", "language": "javascript", "source": "function empty() {}", "returns": 0, "bare": 0 },
+  { "id": "js-bare", "language": "javascript", "source": "function done() { return; }", "returns": 1, "bare": 1 },
+  { "id": "js-mixed-fallthrough", "language": "javascript", "source": "function choose(a) { let first = Number(a), second = first + 1; if (first === 0) { return; } if (first < 0) { return second; } second += first; }", "returns": 2, "bare": 1 },
+  { "id": "js-loop-fallthrough", "language": "javascript", "source": "function walk() { let total = 0; for (let index = 0; index < 4; index++) { if (index === 2) { return; } total += index; } }", "returns": 1, "bare": 1 },
+  { "id": "js-resolved-calls", "language": "javascript", "source": "function finish() { return; } function empty() {} function main() { finish(); empty(); }", "returns": 1, "bare": 1 },
+  { "id": "js-class", "language": "javascript", "source": "class Counter { constructor() {} empty() {} done() { return; } }", "returns": 1, "bare": 1 },
+  { "id": "js-program", "language": "javascript", "source": "class Counter { on_start() { return; } }", "program": true, "returns": 1, "bare": 1 },
+  { "id": "py-bare", "language": "python", "source": "def done():\n    return\n", "returns": 1, "bare": 1 },
+  { "id": "py-mixed-fallthrough", "language": "python", "source": "def choose(a):\n    first = second = float(a)\n    if first == 0.0:\n        return\n    if first < 0.0:\n        return second\n    second = first + second\n", "returns": 2, "bare": 1 },
+  { "id": "py-group-fallthrough", "language": "python", "source": "def bind():\n    first = second = 2\n    second = first + second\n", "returns": 0, "bare": 0 },
+  { "id": "py-loop-fallthrough", "language": "python", "source": "def walk():\n    total = 0\n    for index in range(4):\n        if index == 2:\n            return\n        total = total + index\n", "returns": 1, "bare": 1 },
+  { "id": "py-class", "language": "python", "source": "class Counter:\n    def __init__(self):\n        self.total = 0\n    def reset(self):\n        self.total = 1\n    def done(self):\n        return\n", "returns": 1, "bare": 1 }
+]

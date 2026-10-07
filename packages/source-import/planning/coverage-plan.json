@@ -653,6 +653,13 @@
   ],
   "gapInventory": [
     {
+      "exampleId": "py-visible-pass",
+      "kind": "feature-gap",
+      "featureId": "loops",
+      "readiness": "needs-contract",
+      "resolution": "Add a visible native pass statement; do not fabricate empty Python bodies in the emitter"
+    },
+    {
       "exampleId": "js-branch-local-escape",
       "kind": "safety-guard",
       "featureId": "locals",

@@ -147,7 +147,6 @@ function candidateReason(statement: ProgramStatement, source: string, comments: 
   if (comments.some(c => typeof c.start === 'number' && typeof c.end === 'number' && c.start >= functionStart && c.end <= functionEnd)) {
     return 'Comments inside the function need a placement rule';
   }
-  if (!statement.body.body.length) return 'Empty function needs an explicit body rule';
   if (!statement.body.body.every(supportedStatement)) return 'Function contains unsupported syntax or expression';
   return null;
 }

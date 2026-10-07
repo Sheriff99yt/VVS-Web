@@ -136,7 +136,7 @@ export function applyFunctionReturnBinding(
       symbolId: func.id,
       overloadId: overload.id,
     },
-    inputs: returnNodeInputs(func, overload.id),
+    inputs: data.properties?.sourceReturnForm === 'bare' && ['javascript', 'python'].includes(String(data.properties?.sourceReturnLanguage)) ? [EXEC_IN] : returnNodeInputs(func, overload.id),
     outputs: [],
   };
 }

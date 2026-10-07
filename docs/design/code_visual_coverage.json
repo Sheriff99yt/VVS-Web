@@ -10,9 +10,9 @@
     "implementedSubsetRows": 25,
     "unimplementedRows": 135,
     "deferredRows": 0,
-    "examples": 95,
-    "supportedExamples": 72,
-    "featureGaps": 11,
+    "examples": 100,
+    "supportedExamples": 76,
+    "featureGaps": 12,
     "safetyGuards": 10,
     "contextDependencies": 2
   },
@@ -638,6 +638,8 @@
       "parser": "@babel/parser (existing dependency; lockfile owns exact release)",
       "validator": "Acorn AST comparison; tree-sitter strict generated parsing",
       "exampleIds": [
+        "js-bare-return",
+        "js-implicit-ending",
         "js-strict-inequality",
         "js-typed-comparisons",
         "js-string-comparison",
@@ -1538,6 +1540,8 @@
       "parser": "@lezer/python 1.1.18",
       "validator": "CPython 3.11 ast.parse/compile without executing source",
       "exampleIds": [
+        "py-bare-return",
+        "py-implicit-ending",
         "py-typed-comparison",
         "py-branch-join",
         "py-while",
@@ -7277,6 +7281,113 @@
     }
   ],
   "cases": [
+    {
+      "id": "js-bare-return",
+      "language": "javascript",
+      "source": "function done() { return; }",
+      "expected": "supported",
+      "roadmapId": "u93-control-flow",
+      "reason": "Authored value-free Return; no invented undefined or void signature",
+      "profileId": "javascript-ES2022",
+      "languageVersion": "ES2022",
+      "context": "library",
+      "status": "test-backed-example",
+      "featureIds": [
+        "branches"
+      ],
+      "diagnostic": "",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing"
+    },
+    {
+      "id": "js-implicit-ending",
+      "language": "javascript",
+      "source": "function bind() { let first = 1, second = first + 1; second += first; }",
+      "expected": "supported",
+      "roadmapId": "u93-control-flow",
+      "reason": "Visible ordered body ends naturally without a synthesized Return",
+      "profileId": "javascript-ES2022",
+      "languageVersion": "ES2022",
+      "context": "library",
+      "status": "test-backed-example",
+      "featureIds": [
+        "branches"
+      ],
+      "diagnostic": "",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "Acorn AST comparison; tree-sitter strict generated parsing"
+    },
+    {
+      "id": "py-bare-return",
+      "language": "python",
+      "source": "def done():\n    return\n",
+      "expected": "supported",
+      "roadmapId": "u93-control-flow",
+      "reason": "Authored value-free Return; no invented None or void signature",
+      "profileId": "python-3.11",
+      "languageVersion": "3.11",
+      "context": "library",
+      "status": "test-backed-example",
+      "featureIds": [
+        "branches"
+      ],
+      "diagnostic": "",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source"
+    },
+    {
+      "id": "py-implicit-ending",
+      "language": "python",
+      "source": "def bind():\n    first = second = 2\n    second = first + second\n",
+      "expected": "supported",
+      "roadmapId": "u93-control-flow",
+      "reason": "Visible ordered assignment body retains natural completion",
+      "profileId": "python-3.11",
+      "languageVersion": "3.11",
+      "context": "library",
+      "status": "test-backed-example",
+      "featureIds": [
+        "branches"
+      ],
+      "diagnostic": "",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source"
+    },
+    {
+      "id": "py-visible-pass",
+      "language": "python",
+      "source": "def empty():\n    pass\n",
+      "expected": "gap",
+      "roadmapId": "u93-control-flow",
+      "reason": "An authored pass requires a visible statement mapping rather than a hidden emitter placeholder",
+      "profileId": "python-3.11",
+      "languageVersion": "3.11",
+      "context": "library",
+      "status": "feature-gap",
+      "featureIds": [
+        "loops"
+      ],
+      "diagnostic": "PYTHON_CONTROL: Only terminal Boolean-literal if/else is supported.",
+      "evidence": [
+        "packages/source-import/src/expansion.test.ts",
+        "apps/web/src/lib/sourceImportExpansion.test.ts"
+      ],
+      "nativeValidator": "CPython 3.11 ast.parse/compile without executing source",
+      "readiness": "needs-contract",
+      "resolution": "Add a visible native pass statement; do not fabricate empty Python bodies in the emitter"
+    },
     {
       "id": "js-native-default-call",
       "language": "javascript",

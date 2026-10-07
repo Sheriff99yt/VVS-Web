@@ -21,6 +21,11 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';
     const error = (code: string, message: string) => diagnostics.push({ level: 'error', source: 'semantic', code, message, tabId, nodeId: node.id });
     const properties = node.data.properties ?? {};
+    if (properties.sourceReturnForm !== undefined || properties.sourceReturnLanguage !== undefined) {
+      if (node.data.kindId !== 'flow_return' || properties.sourceReturnForm !== 'bare' || !['javascript', 'python'].includes(language) || properties.sourceReturnLanguage !== language || node.data.inputs.length !== 1 || node.data.inputs[0].type !== 'execution' || node.data.outputs.length || Object.keys(node.data.inlineValues ?? {}).length || doc.edges.some(edge => edge.target === node.id && edge.targetHandle !== node.data.inputs[0]?.id)) {
+        error('SOURCE_RETURN_FORM', 'An authored bare return requires its JS/Python language and one execution input, with no value payload or outputs.');
+      }
+    }
     const signatureProblem = nativeSignatureProblem(node.data, language);
     if (signatureProblem) { error('NATIVE_SIGNATURE_INVALID', signatureProblem); continue; }
     const signature = nativeSignature(node.data);
