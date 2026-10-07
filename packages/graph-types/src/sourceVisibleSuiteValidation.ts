@@ -26,10 +26,13 @@ export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnos
   for (const [homeId, home] of Object.entries(input.documents)) {
     const language = home.metadata?.targetLanguage ?? input.targetLanguage;
     if (home.metadata?.pythonSuiteVersion !== undefined && (home.metadata.pythonSuiteVersion !== 1 || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_SUITE_VERSION', message: 'Python document suites require version 1 and their Python target.', tabId: homeId });
+    for (const node of home.nodes) if (node.data.properties?.sourceSuiteLanguage !== undefined && (node.data.properties.sourceSuiteLanguage !== 'python' || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'SOURCE_SUITE_LANGUAGE', message: 'Created Python suites require their Python target.', tabId: homeId, nodeId: node.id });
     if (language !== 'python' && language !== 'gdscript') continue;
-    if (home.metadata?.pythonSuiteVersion === 1) for (const node of home.nodes) {
+    for (const node of home.nodes) {
+      if (home.metadata?.pythonSuiteVersion !== 1 && node.data.properties?.sourceSuiteLanguage !== 'python') continue;
       if ((node.data.kindId === 'function_entry' || node.data.kindId === 'event_define') && !firstStatements(home, node.id, 'exec_out').length) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_BODY_REQUIRED', message: 'A versioned Python body requires a visible statement; place Pass for an empty body.', tabId: homeId, nodeId: node.id });
     }
+    validateRequiredControls(home, homeId, home.nodes.filter(node => home.metadata?.pythonSuiteVersion === 1 || node.data.properties?.sourceSuiteLanguage === 'python').map(node => node.id), diagnostics);
     for (const owner of home.nodes) {
       const p = owner.data.properties;
       if (owner.data.kindId !== 'function_implement') continue;
@@ -44,25 +47,29 @@ export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnos
         error(owner.id, requiredBodyCode(language), 'A source-owned function requires a visible body statement; routing alone cannot replace Pass.', homeId);
         continue;
       }
-      const pending = [entry.id], seen = new Set<string>();
-      while (pending.length) {
-        const id = pending.pop()!;
-        if (seen.has(id)) continue;
-        seen.add(id);
-        const node = body.nodes.find(node => node.id === id);
-        if (!node) continue;
-        const kind = node.data.kindId;
-        const wired = (handle: string) => body.edges.some(edge => edge.source === id && edge.sourceHandle === handle && edge.data?.pinType === 'execution');
-        const required = kind === 'flow_branch' ? ['true_exec', ...(wired('false_exec') ? ['false_exec'] : [])]
-          : ['flow_for', 'flow_while', 'flow_foreach', 'csharp_scope'].includes(String(kind)) ? ['body_exec']
-          : kind === 'flow_switch' ? [...node.data.outputs.filter(pin => pin.type === 'execution' && pin.id.startsWith('case_')).map(pin => pin.id), ...(wired('default_exec') ? ['default_exec'] : [])]
-          : kind === 'flow_try' ? ['try_exec', ...(wired('catch_exec') || !wired('finally_exec') ? ['catch_exec'] : []), ...(wired('finally_exec') ? ['finally_exec'] : [])] : [];
-        for (const handle of required) if (!firstStatements(body, id, handle).length) error(id, 'SOURCE_SUITE_REQUIRED', `The ${handle} suite requires a visible statement; place Pass for an empty native body.`);
-        pending.push(...body.edges.filter(edge => edge.source === id && edge.data?.pinType === 'execution').map(edge => edge.target));
-      }
+      validateRequiredControls(body, tabId!, [entry.id], diagnostics);
     }
   }
-  return diagnostics;
+  return diagnostics.filter((item, index) => diagnostics.findIndex(other => other.code === item.code && other.tabId === item.tabId && other.nodeId === item.nodeId && other.message === item.message) === index);
 }
 
 export function requiredBodyCode(language: TargetLanguage): string { return language === 'python' ? 'PYTHON_BODY_REQUIRED' : 'SOURCE_BODY_REQUIRED'; }
+
+function validateRequiredControls(body: GraphDocument, tabId: string, roots: string[], diagnostics: Diagnostic[]): void {
+  const pending = [...roots], seen = new Set<string>();
+  while (pending.length) {
+    const id = pending.pop()!;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const node = body.nodes.find(node => node.id === id);
+    if (!node) continue;
+    const kind = node.data.kindId;
+    const wired = (handle: string) => body.edges.some(edge => edge.source === id && edge.sourceHandle === handle && edge.data?.pinType === 'execution');
+    const required = kind === 'flow_branch' ? ['true_exec', ...(wired('false_exec') ? ['false_exec'] : [])]
+      : ['flow_for', 'flow_while', 'flow_foreach', 'csharp_scope'].includes(String(kind)) ? ['body_exec']
+      : kind === 'flow_switch' ? [...node.data.outputs.filter(pin => pin.type === 'execution' && pin.id.startsWith('case_')).map(pin => pin.id), ...(wired('default_exec') ? ['default_exec'] : [])]
+      : kind === 'flow_try' ? ['try_exec', ...(wired('catch_exec') || !wired('finally_exec') ? ['catch_exec'] : []), ...(wired('finally_exec') ? ['finally_exec'] : [])] : [];
+    for (const handle of required) if (!firstStatements(body, id, handle).length) diagnostics.push({ level: 'error', source: 'semantic', code: 'SOURCE_SUITE_REQUIRED', message: `The ${handle} suite requires a visible statement; place Pass for an empty native body.`, nodeId: id, tabId });
+    pending.push(...body.edges.filter(edge => edge.source === id && edge.data?.pinType === 'execution').map(edge => edge.target));
+  }
+}

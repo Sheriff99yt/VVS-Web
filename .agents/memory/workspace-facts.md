@@ -1,3 +1,8 @@
+## Current control creation checkpoint (October 8, 2026)
+
+- Pure `createPythonNodeSuites` initializes only explicit new owners and preserves guarded deletion/invalid wires. Canvas menu uses one graph-history transaction for owner/defaults/pending connection; current document and lowered suite guards remain strict. Actual menu/history/deletion/reload workflows pass on production/Pages. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_created_control_suites.md).
+- Final package4567/web1487/both builds/two expanded class workflows per artifact pass; initial API/lint99/goldens/extraction/native221 exact reuse retained. Current On/class/bootstrap/drop paths, retargeting/remaining placeholders and all-eight scope remain active. Legacy compatibility is not a requirement; broader failures separate.
+
 ## Pass placement/body guard checkpoint (October 8, 2026)
 
 ## Reverse-import checkpoint: visible source-owned suites (October 8, 2026)

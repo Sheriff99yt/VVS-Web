@@ -1,4 +1,5 @@
 'use client';
+import { createPythonNodeSuites } from '@vvs/graph-types';
 import { connectionEndPoint } from '@/lib/connectionEndPoint';
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
@@ -1223,7 +1224,7 @@ function GraphCanvasInner() {
         return;
       }
 
-      setNodesWithHistory((nds) => [...nds, newNode]);
+      let nextEdges = edges;
 
       if (menu.pendingConnection) {
         const { nodeId, handleId, handleType } = menu.pendingConnection;
@@ -1265,17 +1266,21 @@ function GraphCanvasInner() {
           if ('error' in result) {
             dispatchEditorWarning(wireRejectionMessage(result.error));
           } else {
-            setEdgesWithHistory(result.edges);
+            nextEdges = result.edges;
           }
         }
       }
+
+      const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
+      const created = createPythonNodeSuites({ nodes: [...nodes, newNode], edges: nextEdges }, [newNode.id], language);
+      setGraphWithHistory(`Add ${template.label}`, created.nodes, created.edges);
 
       setMenu(null);
     },
     [
       menu,
-      setNodesWithHistory,
-      setEdgesWithHistory,
+      setGraphWithHistory,
+      targetLanguage,
       nodes,
       edges,
       activeGraphTab,

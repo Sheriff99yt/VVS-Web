@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-types';
+import { createPythonNodeSuites, editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-types';
 import cases from '../../../../packages/source-import/test/source-pass-cases.json';
 import saved from '../../../../packages/source-import/test/source-pass-graphs.fixture.json';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
@@ -144,4 +144,23 @@ test('new Python function tabs have visible default Pass and reload cannot recre
   const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!;
   expect(reloaded.documents[fn.id].nodes.some(node => node.data.kindId === 'source_pass')).toBe(false);
   expect(() => emitProjectLikeCodePanel(reloaded)).toThrow('PYTHON_BODY_REQUIRED');
+});
+
+test('created nested Python control suites own Code-panel spans and saved deletion blocks without provenance', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class-composed']))!;
+  const bodyId = Object.keys(project.documents).find(id => project.documents[id].nodes.some(node => node.data.kindId === 'flow_branch'))!;
+  const doc = project.documents[bodyId], branch = doc.nodes.find(node => node.data.kindId === 'flow_branch')!;
+  const oldTargets = new Set(doc.edges.filter(edge => edge.source === branch.id && edge.sourceHandle === 'true_exec').map(edge => edge.target));
+  doc.edges = doc.edges.filter(edge => edge.source !== branch.id || edge.sourceHandle !== 'true_exec');
+  doc.nodes = doc.nodes.filter(node => !oldTargets.has(node.id));
+  project.documents[bodyId] = createPythonNodeSuites(doc, [branch.id], 'python');
+  const created = project.documents[bodyId].nodes.find(node => node.id.startsWith(branch.id + '-visible-'))!;
+  const result = emitProjectLikeCodePanel(project);
+  expect(result.sourceMap[created.id]).toHaveLength(1);
+  const span = result.sourceMap[created.id]![0];
+  expect(result.files[0].content.split('\n').slice(span.startLine - 1, span.endLine).join('\n').trim()).toBe('pass');
+  for (const node of Object.values(project.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  expect(emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!).files).toEqual(result.files);
+  const changed = project.documents[bodyId]; changed.nodes = changed.nodes.filter(node => node.id !== created.id); changed.edges = changed.edges.filter(edge => edge.target !== created.id && edge.source !== created.id);
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('SOURCE_SUITE_REQUIRED');
 });

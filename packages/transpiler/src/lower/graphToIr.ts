@@ -1180,6 +1180,7 @@ export function buildIrStatements(
 
     const lowered = lowerStatement(node, ctx, skipIds);
     if (lowered) {
+      if (node.data.properties?.sourceSuiteLanguage === 'python') assertVisibleSuite([lowered], node.id);
       statements.push(lowered);
     }
   }
@@ -1464,7 +1465,7 @@ function appendWaitStdlibImports(
 
 export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
   const rawDocuments = { ...(ctx.documents ?? {}), [ctx.tabId ?? 'main']: { ...ctx.documents?.[ctx.tabId ?? 'main'], nodes: ctx.nodes ?? [], edges: ctx.edges } };
-  if (Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
+  if (Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
     const errors = validateControlFlowSemantics({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }

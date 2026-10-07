@@ -1,3 +1,9 @@
+## Verified current control creation (October 8, 2026)
+
+The [creation transaction packet](python_created_control_suites.md) adds scoped, once-only Python required-body defaults and persistent owner guards. Canvas menu creation commits node/defaults/pending wire atomically; current document controls and actual lowered bodies remain strict after deletion. [Final evidence](../current_state.md): package4567/web1487, both builds and two expanded class workflows per artifact pass; initial API/lint99/goldens/extraction/native221 exact reuse retained.
+
+Other On/entry/class/bootstrap/drop paths, missing actual definitions, retargeting and remaining unversioned placeholder emitters stay open. Update current projects/examples; legacy compatibility is not required. Independent native contracts and the entire eight-language objective remain active, with unchanged inventory counts and broader failures separate.
+
 ## Current document creation scope (October 8, 2026)
 
 New Python function tabs create a connected visible Pass; current imported examples carry the visible-suite version. Deletion/reload stays blocking without repair. See [the creation packet](python_document_suite_creation.md) and [exact validation evidence](../current_state.md).
