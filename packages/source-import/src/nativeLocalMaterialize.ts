@@ -42,6 +42,20 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
       doc.nodes.push(group); doc.edges.push({ id: `${groupId}-flow`, source: previous, sourceHandle: 'exec_out', target: groupId!, targetHandle: 'exec_in', data: { pinType: 'execution' }, sourceOrigin: origin(declaration.declarationGroup) });
       previous = groupId!; flowHandle = 'declarations_exec';
     }
+    if (statement.kind === 'pass' || statement.kind === 'bare-return') {
+      if (language !== 'gdscript' || statement.kind === 'bare-return' && (context.returnType !== 'void' || index !== statements.length - 1)) fail(statement, 'UNIT_STATEMENT_CONTEXT');
+      const id = `${context.symbolId}-statement-${index}`, pass = statement.kind === 'pass';
+      const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: (doc.nodes.length + 1) * 260, y: 0 }, data: {
+        kindId: pass ? 'source_pass' : 'flow_return', label: pass ? 'Pass' : 'Return', category: 'Flow', inlineValues: {},
+        inputs: [{ id: 'exec_in', label: '', type: 'execution' }], outputs: pass ? [{ id: 'exec_out', label: '', type: 'execution' }] : [],
+        properties: { sourceOrigin: origin(statement), ...(pass ? { sourcePassLanguage: language } : { nativeReturnLanguage: language, nativeReturnStyle: 'explicit' }) }
+      } };
+      if (doc.nodes.some(node => node.id === id)) fail(statement, 'ID_COLLISION');
+      doc.nodes.push(node);
+      doc.edges.push({ id: `${id}-flow`, source: previous, sourceHandle: 'exec_out', target: id, targetHandle: 'exec_in', data: { pinType: 'execution' }, sourceOrigin: origin(statement) });
+      previous = id;
+      continue;
+    }
     const tree = remap(statement.kind === 'declaration' ? statement.initializer : statement.value);
     const nativeType = statement.kind === 'return' ? context.returnType : statement.nativeType;
     const visible = [...new Map(locals.map(binding => [binding.name, binding])).values()];

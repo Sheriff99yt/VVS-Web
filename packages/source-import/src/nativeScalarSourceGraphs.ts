@@ -89,7 +89,7 @@ export async function previewNativeScalarSourceGraphs(source: string, language: 
       snapshot.documents[id] = body; snapshot.openTabs.push({ id, type: 'function', name: fn.name });
       const syntaxBody = syntax.childForFieldName('body')!;
       const statements = children(syntaxBody);
-      if (statements.some(statement => ['declaration', 'let_declaration', 'variable_statement', 'const_statement'].includes(statement.type)) && localBodies) {
+      if (statements.some(statement => (language === 'gdscript' && statement.type === 'pass_statement') || ['declaration', 'let_declaration', 'variable_statement', 'const_statement'].includes(statement.type)) && localBodies) {
         const record = localBodies.records.find(record => record.owner.start === signature.start && record.owner.end === signature.end);
         if (!record?.statements || record.diagnostic) reject('LOCAL_BODY_CONTEXT', record?.diagnostic ?? signature.bodySpan);
         const graph = materializeNativeLocalBody(record!.statements!, language, body, home.nodes.at(-1)!.data, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType }, headers.sourceSha256, classId, options.groupedDeclarations, options.inferredLocals);

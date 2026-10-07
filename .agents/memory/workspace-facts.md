@@ -1,3 +1,9 @@
+## GDScript statement sequence checkpoint (October 8, 2026)
+
+- Native GDScript Pass sequences now preserve typed/inferred locals, assignment, explicit valued/bare Return and natural unit endings. Strict saved readers retain payload/flow/binding/type guards and no hidden terminal statements. See [current state](../../docs/current_state.md) and [batch](../../docs/design/source_pass_sequences_batch.md).
+- Package4529/web1471, API/lint99, canonical output, both builds and nine focused workflows per artifact pass. Native221:15 fresh Godot contrasts/206 exact retained; no fixture execution. Feedback100:77/23, foundational25/135 and uncertified bidirectional120 unchanged. All jobs terminal, historical broad failures remain open.
+- Next: Python class-member Pass ownership/empty-class plans and generic placeholder migration. Wider all-eight-language result/control/lexical/domain/effect/project/dependency contracts and authoritative Verse access remain required; full goal active.
+
 ## Return form lifecycle checkpoint (October 8, 2026)
 
 - JS/Python Return inspector/clear transactions preserve node variants and execution effects, reject unintended payload loss, persist incomplete value form with blocking generation and support atomic project history. Language/ports/presence guards survive provenance removal and signature refresh. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_return_form_edits.md).

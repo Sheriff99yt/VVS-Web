@@ -146,9 +146,12 @@ def verify_binding_groups(browser, base_url):
 
 
 def verify_explicit_pass(browser, base_url):
-    for language, source, file_name in [
-        ('python', 'def empty():\n    pass\n', 'pass.py'),
-        ('gdscript', 'func empty() -> void:\n    pass\n', 'pass.gd'),
+    for language, source, file_name, expected_passes in [
+        ('python', 'def empty():\n    pass\n', 'pass.py', 1),
+        ('gdscript', 'func empty() -> void:\n    pass\n', 'pass.gd', 1),
+        ('gdscript', 'func walk(a: int) -> int:\n    pass\n    var total: int = a + 1\n    pass\n    total = total + a\n    pass\n    return total\n', 'sequence.gd', 3),
+        ('gdscript', 'func natural(a: int) -> void:\n    pass\n    var total: int = a\n    total = total + 1\n    pass\n', 'natural.gd', 2),
+        ('gdscript', 'func done() -> void:\n    pass\n    pass\n    return\n', 'bare.gd', 2),
     ]:
         context = browser.new_context()
         page = context.new_page()
@@ -175,7 +178,7 @@ def verify_explicit_pass(browser, base_url):
         project = page.evaluate("lang => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k))).find(p => p.targetLanguage === lang && Object.values(p.documents).some(d => d.nodes.some(n => n.data.kindId === 'source_pass')))", language)
         project_id = project['projectId']
         passes = [node for doc in project['documents'].values() for node in doc['nodes'] if node['data'].get('kindId') == 'source_pass']
-        assert len(passes) == 1
+        assert len(passes) == expected_passes
         assert passes[0]['data']['properties']['sourcePassLanguage'] == language
         page.keyboard.press('Control+s')
         page.reload(wait_until='networkidle')
@@ -191,10 +194,10 @@ def verify_explicit_pass(browser, base_url):
         apply.click()
         expect(code).to_contain_text('pass', timeout=30000)
         page.keyboard.press('Control+s')
-        page.wait_for_function("id => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).flatMap(d => d.nodes).filter(n => n.data.kindId === 'source_pass').length === 1", arg=project_id)
+        page.wait_for_function("expected => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + expected.id)).documents).flatMap(d => d.nodes).filter(n => n.data.kindId === 'source_pass').length === expected.count", arg={'id': project_id, 'count': expected_passes})
         assert not errors, errors
         context.close()
-        print('Explicit Pass lifecycle PASS: ' + language, flush=True)
+        print('Explicit Pass lifecycle PASS: ' + language + '/' + file_name, flush=True)
 
 
 def verify_return_forms(browser, base_url):

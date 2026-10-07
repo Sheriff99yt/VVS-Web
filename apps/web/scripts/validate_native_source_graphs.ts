@@ -6,6 +6,7 @@ import { nativeScalarSourceFixtures } from '../../../packages/source-import/test
 import { nativeRuntimeSourceFixtures } from '../../../packages/source-import/test/nativeRuntimeSourceFixtures';
 import { nativeInferredGraphFixtures } from '../../../packages/source-import/test/nativeInferredGraphFixtures';
 import { nativeInferenceEditFixtures, nativeInferenceGroupEdits } from '../../../packages/source-import/test/nativeInferenceEditFixtures';
+import passCases from '../../../packages/source-import/test/source-pass-cases.json';
 import localCases from '../../../packages/source-import/test/native-local-source-cases.json';
 import { previewNativeScalarSourceGraphs } from '@vvs/source-import';
 import { applyWireConnection, reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, transactNativeScalarDeclarationGroup, editNativeScalarParameterType, editNativeScalarReturnType, normalizeProjectSnapshot } from '@vvs/graph-types';
@@ -284,6 +285,16 @@ if (!passReview.snapshot) throw new Error(JSON.stringify(passReview.diagnostics)
 const passOutput = emitProjectLikeCodePanel(passReview.snapshot), passNode = Object.values(passReview.snapshot.documents).flatMap(doc => doc.nodes).find(node => node.data.kindId === 'source_pass')!;
 if (!passOutput.sourceMap[passNode.id]?.length) throw new Error('PASS_SOURCE_OWNERSHIP');
 fixtures.gdscript.push({ id: 'explicit-pass-original', source: passSource, valid: true }, { id: 'explicit-pass-generated', source: passOutput.files[0].content, valid: true }, { id: 'explicit-pass-missing-invalid', source: passOutput.files[0].content.replace(/^\s+pass\s*$/m, ''), valid: false });
+for (const fixture of passCases.filter(item => item.language === 'gdscript' && item.id !== 'gd-unit')) {
+  const review = await reviewNativeScalarImportGraph(fixture.source, 'gdscript', 'pass.gd');
+  if (!review.snapshot) throw new Error(JSON.stringify(review.diagnostics));
+  const output = emitProjectLikeCodePanel(review.snapshot);
+  const passes = Object.values(review.snapshot.documents).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'source_pass');
+  if (passes.length !== fixture.count || passes.some(node => output.sourceMap[node.id]?.length !== 1)) throw new Error('PASS_SEQUENCE_OWNERSHIP');
+  const invalid = fixture.source.replace(/(?:return total|return\n|pass\n$)/, 'return MISSING_BINDING\n');
+  if (invalid === fixture.source) throw new Error('PASS_SEQUENCE_CALIBRATION');
+  fixtures.gdscript.push({ id: `${fixture.id}-original`, source: fixture.source, valid: true }, { id: `${fixture.id}-generated`, source: output.files[0].content, valid: true }, { id: `${fixture.id}-invalid`, source: invalid, valid: false });
+}
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));
 const compiler = Bun.spawn(['python', '-X', 'utf8', 'tools/validate_native_source_graphs.py', ...(retry ? [retry] : [])], { stdout: 'inherit', stderr: 'inherit' });

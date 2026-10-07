@@ -2383,16 +2383,172 @@
             }
           },
           {
-            "id": "native-64984cdca701deb281eb663e-pass",
+            "id": "native-64984cdca701deb281eb663e-statement-0",
             "type": "vvs_standard_node",
             "position": {
-              "x": 600,
+              "x": 520,
               "y": 0
             },
             "data": {
               "kindId": "source_pass",
               "label": "Pass",
-              "category": "Flow Control",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 30,
+                  "kind": "pass",
+                  "sourceSha256": "542d38a71f6409dba887f7fd97a0dfc3d7245227542bd422a192ae123e27736d",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-64984cdca701deb281eb663e-statement-0-flow",
+            "source": "native-64984cdca701deb281eb663e-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-64984cdca701deb281eb663e-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 26,
+              "end": 30,
+              "kind": "pass",
+              "sourceSha256": "542d38a71f6409dba887f7fd97a0dfc3d7245227542bd422a192ae123e27736d",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-64984cdca701deb281eb663e",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "pass"
+      }
+    ]
+  },
+  "gd-ordered": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "pass",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "native-f7b91c2be3331bb1e12f2765-local-0",
+        "name": "total",
+        "type": "data_number",
+        "typeRef": {
+          "kind": "builtin",
+          "id": "data_number"
+        },
+        "binding": "instance",
+        "visibility": "private",
+        "classId": "global-main-graph",
+        "graphTabId": "native-f7b91c2be3331bb1e12f2765"
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-f7b91c2be3331bb1e12f2765",
+        "name": "walk",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "a",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-f7b91c2be3331bb1e12f2765"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "pass"
+      },
+      {
+        "id": "native-f7b91c2be3331bb1e12f2765",
+        "type": "function",
+        "name": "walk"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "gdscript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define walk",
+              "category": "Project",
               "inputs": [
                 {
                   "id": "exec_in",
@@ -2409,14 +2565,2603 @@
               ],
               "inlineValues": {},
               "properties": {
-                "sourcePassLanguage": "gdscript",
+                "nativeSignatureLanguage": "gdscript",
+                "functionName": "walk",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "a",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "int",
+                "nativeAuthoredReturnType": "int",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
                 "sourceOrigin": {
-                  "start": 26,
-                  "end": 30,
+                  "start": 0,
+                  "end": 118,
+                  "language": "gdscript",
+                  "name": "walk",
+                  "nameSpan": {
+                    "start": 5,
+                    "end": 9
+                  },
+                  "bodySpan": {
+                    "start": 25,
+                    "end": 118
+                  },
+                  "authoredReturnType": "int",
+                  "nativeReturnType": "int",
+                  "returnTypeSpan": {
+                    "start": 21,
+                    "end": 24
+                  },
+                  "parameters": [
+                    {
+                      "start": 10,
+                      "end": 11,
+                      "name": "a",
+                      "authoredType": "int",
+                      "nativeType": "int",
+                      "mutable": true,
+                      "typeSpan": {
+                        "start": 13,
+                        "end": 16
+                      }
+                    }
+                  ],
+                  "modifiers": [],
                   "mappingId": "gdscript.ordinary-scalar",
                   "mappingVersion": 1,
-                  "sourceSha256": "542d38a71f6409dba887f7fd97a0dfc3d7245227542bd422a192ae123e27736d"
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f"
+                },
+                "sourceParameterOrigins": [
+                  {
+                    "id": "parameter-0",
+                    "start": 10,
+                    "end": 11,
+                    "name": "a",
+                    "authoredType": "int",
+                    "nativeType": "int",
+                    "mutable": true,
+                    "typeSpan": {
+                      "start": 13,
+                      "end": 16
+                    },
+                    "mappingId": "gdscript.ordinary-scalar",
+                    "mappingVersion": 1,
+                    "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f"
+                  }
+                ],
+                "symbolId": "native-f7b91c2be3331bb1e12f2765",
+                "name": "walk",
+                "graphTabId": "native-f7b91c2be3331bb1e12f2765",
+                "sourceImport": {
+                  "source": "func walk(a: int) -> int:\n    pass\n    var total: int = a + 1\n    pass\n    total = total + a\n    pass\n    return total\n",
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "fileName": "pass.gd",
+                  "language": "gdscript",
+                  "start": 0,
+                  "end": 119,
+                  "mappingVersion": 1,
+                  "entryPolicy": "library"
                 }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-f7b91c2be3331bb1e12f2765",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-f7b91c2be3331bb1e12f2765",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [],
+        "metadata": {
+          "moduleName": "pass",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "gdscript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "pass.gd"
+        }
+      },
+      "native-f7b91c2be3331bb1e12f2765": {
+        "nodes": [
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "walk",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "a",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "sourceOrigin": {
+                  "start": 25,
+                  "end": 118,
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f"
+                },
+                "functionId": "native-f7b91c2be3331bb1e12f2765",
+                "symbolId": "native-f7b91c2be3331bb1e12f2765",
+                "name": "walk",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-f7b91c2be3331bb1e12f2765",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 30,
+                  "end": 34,
+                  "kind": "pass",
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-1-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 180
+            },
+            "data": {
+              "label": "scalar",
+              "category": "Native Values",
+              "kindId": "expr_native_literal",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "scalar",
+                "nativeDomain": "native-integer",
+                "operandCount": 0,
+                "sourceOrigin": {
+                  "start": 60,
+                  "end": 61,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "payload": "1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-1-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 180
+            },
+            "data": {
+              "label": "binary",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "binary",
+                "nativeDomain": "native-integer",
+                "operandCount": 2,
+                "sourceOrigin": {
+                  "start": 56,
+                  "end": 61,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "operator": "+"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1300,
+              "y": 0
+            },
+            "data": {
+              "label": "Declare total",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 39,
+                  "end": 61,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0",
+                "name": "total",
+                "type": "data_number",
+                "hasInitializer": true,
+                "isConst": false,
+                "declarationKind": "let",
+                "nativeLocalStyle": "gdscript-scalar",
+                "nativeLocalLanguage": "gdscript",
+                "nativeOwnerId": "native-f7b91c2be3331bb1e12f2765",
+                "nativeType": "int",
+                "nativeAuthoredType": "int",
+                "nativeMutable": true
+              },
+              "kindId": "var_define",
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1560,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 66,
+                  "end": 70,
+                  "kind": "pass",
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-3-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1560,
+              "y": 180
+            },
+            "data": {
+              "label": "Get total",
+              "category": "Variables",
+              "kindId": "variable_get",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0"
+              },
+              "properties": {
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0",
+                "name": "total",
+                "variableName": "total",
+                "sourceOrigin": {
+                  "start": 83,
+                  "end": 88,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                }
+              },
+              "kindVersion": 1,
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-3-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1820,
+              "y": 180
+            },
+            "data": {
+              "label": "binary",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "binary",
+                "nativeDomain": "native-integer",
+                "operandCount": 2,
+                "sourceOrigin": {
+                  "start": 83,
+                  "end": 92,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "operator": "+"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2340,
+              "y": 0
+            },
+            "data": {
+              "label": "Set total",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 75,
+                  "end": 92,
+                  "kind": "assignment",
+                  "bindingId": "gdscript:method:0:scope:0:binding:1",
+                  "target": {
+                    "start": 75,
+                    "end": 80
+                  },
+                  "nativeType": "int",
+                  "value": {
+                    "start": 83,
+                    "end": 92,
+                    "syntaxKind": "binary_operator",
+                    "kind": "binary",
+                    "operator": "+",
+                    "spelling": "+",
+                    "left": {
+                      "start": 83,
+                      "end": 88,
+                      "syntaxKind": "identifier",
+                      "kind": "local",
+                      "bindingId": "gdscript:method:0:scope:0:binding:1",
+                      "nativeType": "int",
+                      "declaration": {
+                        "start": 43,
+                        "end": 48
+                      }
+                    },
+                    "right": {
+                      "start": 91,
+                      "end": 92,
+                      "syntaxKind": "identifier",
+                      "kind": "parameter",
+                      "slot": 0,
+                      "nativeType": "int",
+                      "declaration": {
+                        "start": 10,
+                        "end": 11
+                      }
+                    }
+                  },
+                  "fact": {
+                    "nativeType": "int",
+                    "domain": "native-integer",
+                    "evaluation": "ordinary",
+                    "values": "unknown"
+                  },
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0",
+                "name": "total",
+                "variableName": "total",
+                "assignmentOperator": "="
+              },
+              "kindId": "variable_set",
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0"
+              },
+              "kindVersion": 1,
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2600,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 97,
+                  "end": 101,
+                  "kind": "pass",
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-5-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2600,
+              "y": 180
+            },
+            "data": {
+              "label": "Get total",
+              "category": "Variables",
+              "kindId": "variable_get",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0"
+              },
+              "properties": {
+                "symbolId": "native-f7b91c2be3331bb1e12f2765-local-0",
+                "name": "total",
+                "variableName": "total",
+                "sourceOrigin": {
+                  "start": 113,
+                  "end": 118,
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                }
+              },
+              "kindVersion": 1,
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 3120,
+              "y": 0
+            },
+            "data": {
+              "label": "Return",
+              "category": "Flow",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 106,
+                  "end": 118,
+                  "kind": "return",
+                  "style": "explicit",
+                  "value": {
+                    "start": 113,
+                    "end": 118,
+                    "syntaxKind": "identifier",
+                    "kind": "local",
+                    "bindingId": "gdscript:method:0:scope:0:binding:1",
+                    "nativeType": "int",
+                    "declaration": {
+                      "start": 43,
+                      "end": 48
+                    }
+                  },
+                  "fact": {
+                    "nativeType": "int",
+                    "domain": "native-integer",
+                    "evaluation": "ordinary",
+                    "values": "unknown"
+                  },
+                  "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "nativeReturnLanguage": "gdscript",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindId": "flow_return",
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-0-flow",
+            "source": "native-f7b91c2be3331bb1e12f2765-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 30,
+              "end": 34,
+              "kind": "pass",
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-1-edge-1",
+            "source": "native-f7b91c2be3331bb1e12f2765-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-f7b91c2be3331bb1e12f2765-local-expression-1-3",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 56,
+              "end": 57,
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-1-edge-2",
+            "source": "native-f7b91c2be3331bb1e12f2765-local-expression-1-2",
+            "sourceHandle": "result",
+            "target": "native-f7b91c2be3331bb1e12f2765-local-expression-1-3",
+            "targetHandle": "operand-1",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 60,
+              "end": 61,
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-1-flow",
+            "source": "native-f7b91c2be3331bb1e12f2765-statement-0",
+            "sourceHandle": "exec_out",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-1",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 39,
+              "end": 61,
+              "kind": "declaration",
+              "binding": {
+                "start": 43,
+                "end": 48,
+                "id": "gdscript:method:0:scope:0:binding:1",
+                "methodId": "gdscript:method:0",
+                "scopeId": "gdscript:method:0:scope:0",
+                "name": "total",
+                "kind": "local",
+                "declaredType": "int",
+                "mutable": true
+              },
+              "nativeType": "int",
+              "authoredType": "int",
+              "declarationGroup": {
+                "start": 39,
+                "end": 61
+              },
+              "initializer": {
+                "start": 56,
+                "end": 61,
+                "syntaxKind": "binary_operator",
+                "kind": "binary",
+                "operator": "+",
+                "spelling": "+",
+                "left": {
+                  "start": 56,
+                  "end": 57,
+                  "syntaxKind": "identifier",
+                  "kind": "parameter",
+                  "slot": 0,
+                  "nativeType": "int",
+                  "declaration": {
+                    "start": 10,
+                    "end": 11
+                  }
+                },
+                "right": {
+                  "start": 60,
+                  "end": 61,
+                  "syntaxKind": "integer",
+                  "kind": "literal",
+                  "token": "1"
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-1-value",
+            "source": "native-f7b91c2be3331bb1e12f2765-local-expression-1-3",
+            "sourceHandle": "result",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-1",
+            "targetHandle": "value",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 56,
+              "end": 61,
+              "syntaxKind": "binary_operator",
+              "kind": "binary",
+              "operator": "+",
+              "spelling": "+",
+              "left": {
+                "start": 56,
+                "end": 57,
+                "syntaxKind": "identifier",
+                "kind": "parameter",
+                "slot": 0,
+                "nativeType": "int",
+                "declaration": {
+                  "start": 10,
+                  "end": 11
+                }
+              },
+              "right": {
+                "start": 60,
+                "end": 61,
+                "syntaxKind": "integer",
+                "kind": "literal",
+                "token": "1"
+              },
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-2-flow",
+            "source": "native-f7b91c2be3331bb1e12f2765-statement-1",
+            "sourceHandle": "exec_out",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-2",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 66,
+              "end": 70,
+              "kind": "pass",
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-3-edge-6",
+            "source": "native-f7b91c2be3331bb1e12f2765-local-expression-3-6",
+            "sourceHandle": "val",
+            "target": "native-f7b91c2be3331bb1e12f2765-local-expression-3-7",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 83,
+              "end": 88,
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-local-expression-3-edge-7",
+            "source": "native-f7b91c2be3331bb1e12f2765-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-f7b91c2be3331bb1e12f2765-local-expression-3-7",
+            "targetHandle": "operand-1",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 91,
+              "end": 92,
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-3-flow",
+            "source": "native-f7b91c2be3331bb1e12f2765-statement-2",
+            "sourceHandle": "exec_out",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-3",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 75,
+              "end": 92,
+              "kind": "assignment",
+              "bindingId": "gdscript:method:0:scope:0:binding:1",
+              "target": {
+                "start": 75,
+                "end": 80
+              },
+              "nativeType": "int",
+              "value": {
+                "start": 83,
+                "end": 92,
+                "syntaxKind": "binary_operator",
+                "kind": "binary",
+                "operator": "+",
+                "spelling": "+",
+                "left": {
+                  "start": 83,
+                  "end": 88,
+                  "syntaxKind": "identifier",
+                  "kind": "local",
+                  "bindingId": "gdscript:method:0:scope:0:binding:1",
+                  "nativeType": "int",
+                  "declaration": {
+                    "start": 43,
+                    "end": 48
+                  }
+                },
+                "right": {
+                  "start": 91,
+                  "end": 92,
+                  "syntaxKind": "identifier",
+                  "kind": "parameter",
+                  "slot": 0,
+                  "nativeType": "int",
+                  "declaration": {
+                    "start": 10,
+                    "end": 11
+                  }
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-3-value",
+            "source": "native-f7b91c2be3331bb1e12f2765-local-expression-3-7",
+            "sourceHandle": "result",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-3",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 83,
+              "end": 92,
+              "syntaxKind": "binary_operator",
+              "kind": "binary",
+              "operator": "+",
+              "spelling": "+",
+              "left": {
+                "start": 83,
+                "end": 88,
+                "syntaxKind": "identifier",
+                "kind": "local",
+                "bindingId": "native-f7b91c2be3331bb1e12f2765-local-0",
+                "nativeType": "int",
+                "declaration": {
+                  "start": 43,
+                  "end": 48
+                }
+              },
+              "right": {
+                "start": 91,
+                "end": 92,
+                "syntaxKind": "identifier",
+                "kind": "parameter",
+                "slot": 0,
+                "nativeType": "int",
+                "declaration": {
+                  "start": 10,
+                  "end": 11
+                }
+              },
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-4-flow",
+            "source": "native-f7b91c2be3331bb1e12f2765-statement-3",
+            "sourceHandle": "exec_out",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-4",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 97,
+              "end": 101,
+              "kind": "pass",
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-5-flow",
+            "source": "native-f7b91c2be3331bb1e12f2765-statement-4",
+            "sourceHandle": "exec_out",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-5",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 106,
+              "end": 118,
+              "kind": "return",
+              "style": "explicit",
+              "value": {
+                "start": 113,
+                "end": 118,
+                "syntaxKind": "identifier",
+                "kind": "local",
+                "bindingId": "gdscript:method:0:scope:0:binding:1",
+                "nativeType": "int",
+                "declaration": {
+                  "start": 43,
+                  "end": 48
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f7b91c2be3331bb1e12f2765-statement-5-value",
+            "source": "native-f7b91c2be3331bb1e12f2765-local-expression-5-10",
+            "sourceHandle": "val",
+            "target": "native-f7b91c2be3331bb1e12f2765-statement-5",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 113,
+              "end": 118,
+              "syntaxKind": "identifier",
+              "kind": "local",
+              "bindingId": "native-f7b91c2be3331bb1e12f2765-local-0",
+              "nativeType": "int",
+              "declaration": {
+                "start": 43,
+                "end": 48
+              },
+              "sourceSha256": "e7733d1deb216be1530186890feb2e588830eecd1b69efc72cdc4c890dc99d7f",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-f7b91c2be3331bb1e12f2765",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "pass"
+      }
+    ]
+  },
+  "gd-inferred": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "pass",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "native-c6b6655ad459b7ea70918b1a-local-0",
+        "name": "total",
+        "type": "data_number",
+        "typeRef": {
+          "kind": "builtin",
+          "id": "data_number"
+        },
+        "binding": "instance",
+        "visibility": "private",
+        "classId": "global-main-graph",
+        "graphTabId": "native-c6b6655ad459b7ea70918b1a"
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-c6b6655ad459b7ea70918b1a",
+        "name": "inferred",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "a",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-c6b6655ad459b7ea70918b1a"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "pass"
+      },
+      {
+        "id": "native-c6b6655ad459b7ea70918b1a",
+        "type": "function",
+        "name": "inferred"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "gdscript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define inferred",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "functionName": "inferred",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "a",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "int",
+                "nativeAuthoredReturnType": "int",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 87,
+                  "language": "gdscript",
+                  "name": "inferred",
+                  "nameSpan": {
+                    "start": 5,
+                    "end": 13
+                  },
+                  "bodySpan": {
+                    "start": 29,
+                    "end": 87
+                  },
+                  "authoredReturnType": "int",
+                  "nativeReturnType": "int",
+                  "returnTypeSpan": {
+                    "start": 25,
+                    "end": 28
+                  },
+                  "parameters": [
+                    {
+                      "start": 14,
+                      "end": 15,
+                      "name": "a",
+                      "authoredType": "int",
+                      "nativeType": "int",
+                      "mutable": true,
+                      "typeSpan": {
+                        "start": 17,
+                        "end": 20
+                      }
+                    }
+                  ],
+                  "modifiers": [],
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243"
+                },
+                "sourceParameterOrigins": [
+                  {
+                    "id": "parameter-0",
+                    "start": 14,
+                    "end": 15,
+                    "name": "a",
+                    "authoredType": "int",
+                    "nativeType": "int",
+                    "mutable": true,
+                    "typeSpan": {
+                      "start": 17,
+                      "end": 20
+                    },
+                    "mappingId": "gdscript.ordinary-scalar",
+                    "mappingVersion": 1,
+                    "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243"
+                  }
+                ],
+                "symbolId": "native-c6b6655ad459b7ea70918b1a",
+                "name": "inferred",
+                "graphTabId": "native-c6b6655ad459b7ea70918b1a",
+                "sourceImport": {
+                  "source": "func inferred(a: int) -> int:\n    pass\n    var total := a + 1\n    pass\n    return total\n",
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "fileName": "pass.gd",
+                  "language": "gdscript",
+                  "start": 0,
+                  "end": 88,
+                  "mappingVersion": 1,
+                  "entryPolicy": "library"
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-c6b6655ad459b7ea70918b1a",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-c6b6655ad459b7ea70918b1a",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [],
+        "metadata": {
+          "moduleName": "pass",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "gdscript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "pass.gd"
+        }
+      },
+      "native-c6b6655ad459b7ea70918b1a": {
+        "nodes": [
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "inferred",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "a",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "sourceOrigin": {
+                  "start": 29,
+                  "end": 87,
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243"
+                },
+                "functionId": "native-c6b6655ad459b7ea70918b1a",
+                "symbolId": "native-c6b6655ad459b7ea70918b1a",
+                "name": "inferred",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-c6b6655ad459b7ea70918b1a",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 34,
+                  "end": 38,
+                  "kind": "pass",
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-local-expression-1-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 180
+            },
+            "data": {
+              "label": "scalar",
+              "category": "Native Values",
+              "kindId": "expr_native_literal",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "scalar",
+                "nativeDomain": "native-integer",
+                "operandCount": 0,
+                "sourceOrigin": {
+                  "start": 60,
+                  "end": 61,
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "payload": "1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-local-expression-1-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 180
+            },
+            "data": {
+              "label": "binary",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "binary",
+                "nativeDomain": "native-integer",
+                "operandCount": 2,
+                "sourceOrigin": {
+                  "start": 56,
+                  "end": 61,
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "operator": "+"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1300,
+              "y": 0
+            },
+            "data": {
+              "label": "Declare total",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 43,
+                  "end": 61,
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "symbolId": "native-c6b6655ad459b7ea70918b1a-local-0",
+                "name": "total",
+                "type": "data_number",
+                "hasInitializer": true,
+                "isConst": false,
+                "declarationKind": "let",
+                "nativeLocalStyle": "gdscript-scalar",
+                "nativeLocalLanguage": "gdscript",
+                "nativeOwnerId": "native-c6b6655ad459b7ea70918b1a",
+                "nativeType": "int",
+                "nativeAuthoredType": ":=",
+                "nativeInferenceMode": "gdscript-inferred",
+                "nativeMutable": true
+              },
+              "kindId": "var_define",
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1560,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 66,
+                  "end": 70,
+                  "kind": "pass",
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-local-expression-3-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1560,
+              "y": 180
+            },
+            "data": {
+              "label": "Get total",
+              "category": "Variables",
+              "kindId": "variable_get",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "native-c6b6655ad459b7ea70918b1a-local-0"
+              },
+              "properties": {
+                "symbolId": "native-c6b6655ad459b7ea70918b1a-local-0",
+                "name": "total",
+                "variableName": "total",
+                "sourceOrigin": {
+                  "start": 82,
+                  "end": 87,
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                }
+              },
+              "kindVersion": 1,
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2080,
+              "y": 0
+            },
+            "data": {
+              "label": "Return",
+              "category": "Flow",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 75,
+                  "end": 87,
+                  "kind": "return",
+                  "style": "explicit",
+                  "value": {
+                    "start": 82,
+                    "end": 87,
+                    "syntaxKind": "identifier",
+                    "kind": "local",
+                    "bindingId": "gdscript:method:0:scope:0:binding:1",
+                    "nativeType": "int",
+                    "declaration": {
+                      "start": 47,
+                      "end": 52
+                    }
+                  },
+                  "fact": {
+                    "nativeType": "int",
+                    "domain": "native-integer",
+                    "evaluation": "ordinary",
+                    "values": "unknown"
+                  },
+                  "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "nativeReturnLanguage": "gdscript",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindId": "flow_return",
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-0-flow",
+            "source": "native-c6b6655ad459b7ea70918b1a-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-c6b6655ad459b7ea70918b1a-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 34,
+              "end": 38,
+              "kind": "pass",
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-local-expression-1-edge-1",
+            "source": "native-c6b6655ad459b7ea70918b1a-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-c6b6655ad459b7ea70918b1a-local-expression-1-3",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 56,
+              "end": 57,
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-local-expression-1-edge-2",
+            "source": "native-c6b6655ad459b7ea70918b1a-local-expression-1-2",
+            "sourceHandle": "result",
+            "target": "native-c6b6655ad459b7ea70918b1a-local-expression-1-3",
+            "targetHandle": "operand-1",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 60,
+              "end": 61,
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-1-flow",
+            "source": "native-c6b6655ad459b7ea70918b1a-statement-0",
+            "sourceHandle": "exec_out",
+            "target": "native-c6b6655ad459b7ea70918b1a-statement-1",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 43,
+              "end": 61,
+              "kind": "declaration",
+              "binding": {
+                "start": 47,
+                "end": 52,
+                "id": "gdscript:method:0:scope:0:binding:1",
+                "methodId": "gdscript:method:0",
+                "scopeId": "gdscript:method:0:scope:0",
+                "name": "total",
+                "kind": "local",
+                "declaredType": ":=",
+                "mutable": true
+              },
+              "nativeType": "int",
+              "authoredType": ":=",
+              "inferenceMode": "gdscript-inferred",
+              "declarationGroup": {
+                "start": 43,
+                "end": 61
+              },
+              "initializer": {
+                "start": 56,
+                "end": 61,
+                "syntaxKind": "binary_operator",
+                "kind": "binary",
+                "operator": "+",
+                "spelling": "+",
+                "left": {
+                  "start": 56,
+                  "end": 57,
+                  "syntaxKind": "identifier",
+                  "kind": "parameter",
+                  "slot": 0,
+                  "nativeType": "int",
+                  "declaration": {
+                    "start": 14,
+                    "end": 15
+                  }
+                },
+                "right": {
+                  "start": 60,
+                  "end": 61,
+                  "syntaxKind": "integer",
+                  "kind": "literal",
+                  "token": "1"
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-1-value",
+            "source": "native-c6b6655ad459b7ea70918b1a-local-expression-1-3",
+            "sourceHandle": "result",
+            "target": "native-c6b6655ad459b7ea70918b1a-statement-1",
+            "targetHandle": "value",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 56,
+              "end": 61,
+              "syntaxKind": "binary_operator",
+              "kind": "binary",
+              "operator": "+",
+              "spelling": "+",
+              "left": {
+                "start": 56,
+                "end": 57,
+                "syntaxKind": "identifier",
+                "kind": "parameter",
+                "slot": 0,
+                "nativeType": "int",
+                "declaration": {
+                  "start": 14,
+                  "end": 15
+                }
+              },
+              "right": {
+                "start": 60,
+                "end": 61,
+                "syntaxKind": "integer",
+                "kind": "literal",
+                "token": "1"
+              },
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-2-flow",
+            "source": "native-c6b6655ad459b7ea70918b1a-statement-1",
+            "sourceHandle": "exec_out",
+            "target": "native-c6b6655ad459b7ea70918b1a-statement-2",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 66,
+              "end": 70,
+              "kind": "pass",
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-3-flow",
+            "source": "native-c6b6655ad459b7ea70918b1a-statement-2",
+            "sourceHandle": "exec_out",
+            "target": "native-c6b6655ad459b7ea70918b1a-statement-3",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 75,
+              "end": 87,
+              "kind": "return",
+              "style": "explicit",
+              "value": {
+                "start": 82,
+                "end": 87,
+                "syntaxKind": "identifier",
+                "kind": "local",
+                "bindingId": "gdscript:method:0:scope:0:binding:1",
+                "nativeType": "int",
+                "declaration": {
+                  "start": 47,
+                  "end": 52
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-c6b6655ad459b7ea70918b1a-statement-3-value",
+            "source": "native-c6b6655ad459b7ea70918b1a-local-expression-3-6",
+            "sourceHandle": "val",
+            "target": "native-c6b6655ad459b7ea70918b1a-statement-3",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 82,
+              "end": 87,
+              "syntaxKind": "identifier",
+              "kind": "local",
+              "bindingId": "native-c6b6655ad459b7ea70918b1a-local-0",
+              "nativeType": "int",
+              "declaration": {
+                "start": 47,
+                "end": 52
+              },
+              "sourceSha256": "c660e0bbb353cdb5166089e3217a52ddf4638eac7134da152f93171583d99243",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-c6b6655ad459b7ea70918b1a",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "pass"
+      }
+    ]
+  },
+  "gd-natural": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "pass",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [
+      {
+        "kind": "variable",
+        "id": "native-f28de85aea71400f6e13395d-local-0",
+        "name": "total",
+        "type": "data_number",
+        "typeRef": {
+          "kind": "builtin",
+          "id": "data_number"
+        },
+        "binding": "instance",
+        "visibility": "private",
+        "classId": "global-main-graph",
+        "graphTabId": "native-f28de85aea71400f6e13395d"
+      }
+    ],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-f28de85aea71400f6e13395d",
+        "name": "natural",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "a",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "void",
+            "graphTabId": "native-f28de85aea71400f6e13395d"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "pass"
+      },
+      {
+        "id": "native-f28de85aea71400f6e13395d",
+        "type": "function",
+        "name": "natural"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "gdscript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-f28de85aea71400f6e13395d-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define natural",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "functionName": "natural",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "a",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "void",
+                "nativeAuthoredReturnType": "void",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 92,
+                  "language": "gdscript",
+                  "name": "natural",
+                  "nameSpan": {
+                    "start": 5,
+                    "end": 12
+                  },
+                  "bodySpan": {
+                    "start": 29,
+                    "end": 92
+                  },
+                  "authoredReturnType": "void",
+                  "nativeReturnType": "void",
+                  "returnTypeSpan": {
+                    "start": 24,
+                    "end": 28
+                  },
+                  "parameters": [
+                    {
+                      "start": 13,
+                      "end": 14,
+                      "name": "a",
+                      "authoredType": "int",
+                      "nativeType": "int",
+                      "mutable": true,
+                      "typeSpan": {
+                        "start": 16,
+                        "end": 19
+                      }
+                    }
+                  ],
+                  "modifiers": [],
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72"
+                },
+                "sourceParameterOrigins": [
+                  {
+                    "id": "parameter-0",
+                    "start": 13,
+                    "end": 14,
+                    "name": "a",
+                    "authoredType": "int",
+                    "nativeType": "int",
+                    "mutable": true,
+                    "typeSpan": {
+                      "start": 16,
+                      "end": 19
+                    },
+                    "mappingId": "gdscript.ordinary-scalar",
+                    "mappingVersion": 1,
+                    "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72"
+                  }
+                ],
+                "symbolId": "native-f28de85aea71400f6e13395d",
+                "name": "natural",
+                "graphTabId": "native-f28de85aea71400f6e13395d",
+                "sourceImport": {
+                  "source": "func natural(a: int) -> void:\n    pass\n    var total: int = a\n    total = total + 1\n    pass\n",
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "fileName": "pass.gd",
+                  "language": "gdscript",
+                  "start": 0,
+                  "end": 93,
+                  "mappingVersion": 1,
+                  "entryPolicy": "library"
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-f28de85aea71400f6e13395d",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-f28de85aea71400f6e13395d",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [],
+        "metadata": {
+          "moduleName": "pass",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "gdscript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "pass.gd"
+        }
+      },
+      "native-f28de85aea71400f6e13395d": {
+        "nodes": [
+          {
+            "id": "native-f28de85aea71400f6e13395d-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "natural",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "a",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "sourceOrigin": {
+                  "start": 29,
+                  "end": 92,
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72"
+                },
+                "functionId": "native-f28de85aea71400f6e13395d",
+                "symbolId": "native-f28de85aea71400f6e13395d",
+                "name": "natural",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-f28de85aea71400f6e13395d",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 34,
+                  "end": 38,
+                  "kind": "pass",
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "data": {
+              "label": "Declare total",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "value",
+                  "label": "Initializer",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 43,
+                  "end": 61,
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "symbolId": "native-f28de85aea71400f6e13395d-local-0",
+                "name": "total",
+                "type": "data_number",
+                "hasInitializer": true,
+                "isConst": false,
+                "declarationKind": "let",
+                "nativeLocalStyle": "gdscript-scalar",
+                "nativeLocalLanguage": "gdscript",
+                "nativeOwnerId": "native-f28de85aea71400f6e13395d",
+                "nativeType": "int",
+                "nativeAuthoredType": "int",
+                "nativeMutable": true
+              },
+              "kindId": "var_define",
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-local-expression-2-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 180
+            },
+            "data": {
+              "label": "Get total",
+              "category": "Variables",
+              "kindId": "variable_get",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "native-f28de85aea71400f6e13395d-local-0"
+              },
+              "properties": {
+                "symbolId": "native-f28de85aea71400f6e13395d-local-0",
+                "name": "total",
+                "variableName": "total",
+                "sourceOrigin": {
+                  "start": 74,
+                  "end": 79,
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                }
+              },
+              "kindVersion": 1,
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-local-expression-2-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1040,
+              "y": 180
+            },
+            "data": {
+              "label": "scalar",
+              "category": "Native Values",
+              "kindId": "expr_native_literal",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "scalar",
+                "nativeDomain": "native-integer",
+                "operandCount": 0,
+                "sourceOrigin": {
+                  "start": 82,
+                  "end": 83,
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "payload": "1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-local-expression-2-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1300,
+              "y": 180
+            },
+            "data": {
+              "label": "binary",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "gdscript",
+                "nativeForm": "binary",
+                "nativeDomain": "native-integer",
+                "operandCount": 2,
+                "sourceOrigin": {
+                  "start": 74,
+                  "end": 83,
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.runtime-scalar",
+                  "mappingVersion": 1
+                },
+                "operator": "+"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1820,
+              "y": 0
+            },
+            "data": {
+              "label": "Set total",
+              "category": "Variables",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "sourceOrigin": {
+                  "start": 66,
+                  "end": 83,
+                  "kind": "assignment",
+                  "bindingId": "gdscript:method:0:scope:0:binding:1",
+                  "target": {
+                    "start": 66,
+                    "end": 71
+                  },
+                  "nativeType": "int",
+                  "value": {
+                    "start": 74,
+                    "end": 83,
+                    "syntaxKind": "binary_operator",
+                    "kind": "binary",
+                    "operator": "+",
+                    "spelling": "+",
+                    "left": {
+                      "start": 74,
+                      "end": 79,
+                      "syntaxKind": "identifier",
+                      "kind": "local",
+                      "bindingId": "gdscript:method:0:scope:0:binding:1",
+                      "nativeType": "int",
+                      "declaration": {
+                        "start": 47,
+                        "end": 52
+                      }
+                    },
+                    "right": {
+                      "start": 82,
+                      "end": 83,
+                      "syntaxKind": "integer",
+                      "kind": "literal",
+                      "token": "1"
+                    }
+                  },
+                  "fact": {
+                    "nativeType": "int",
+                    "domain": "native-integer",
+                    "evaluation": "ordinary",
+                    "values": "unknown"
+                  },
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "symbolId": "native-f28de85aea71400f6e13395d-local-0",
+                "name": "total",
+                "variableName": "total",
+                "assignmentOperator": "="
+              },
+              "kindId": "variable_set",
+              "graphBinding": {
+                "kind": "variable_ref",
+                "symbolId": "native-f28de85aea71400f6e13395d-local-0"
+              },
+              "kindVersion": 1,
+              "linkKind": "variable_ref"
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 2080,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 88,
+                  "end": 92,
+                  "kind": "pass",
+                  "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
               },
               "kindVersion": 1
             }
@@ -2424,18 +5169,980 @@
         ],
         "edges": [
           {
-            "id": "native-64984cdca701deb281eb663e-entry-pass",
-            "source": "native-64984cdca701deb281eb663e-entry",
+            "id": "native-f28de85aea71400f6e13395d-statement-0-flow",
+            "source": "native-f28de85aea71400f6e13395d-entry",
             "sourceHandle": "exec_out",
-            "target": "native-64984cdca701deb281eb663e-pass",
+            "target": "native-f28de85aea71400f6e13395d-statement-0",
             "targetHandle": "exec_in",
             "data": {
               "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 34,
+              "end": 38,
+              "kind": "pass",
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-1-flow",
+            "source": "native-f28de85aea71400f6e13395d-statement-0",
+            "sourceHandle": "exec_out",
+            "target": "native-f28de85aea71400f6e13395d-statement-1",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 43,
+              "end": 61,
+              "kind": "declaration",
+              "binding": {
+                "start": 47,
+                "end": 52,
+                "id": "gdscript:method:0:scope:0:binding:1",
+                "methodId": "gdscript:method:0",
+                "scopeId": "gdscript:method:0:scope:0",
+                "name": "total",
+                "kind": "local",
+                "declaredType": "int",
+                "mutable": true
+              },
+              "nativeType": "int",
+              "authoredType": "int",
+              "declarationGroup": {
+                "start": 43,
+                "end": 61
+              },
+              "initializer": {
+                "start": 60,
+                "end": 61,
+                "syntaxKind": "identifier",
+                "kind": "parameter",
+                "slot": 0,
+                "nativeType": "int",
+                "declaration": {
+                  "start": 13,
+                  "end": 14
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-1-value",
+            "source": "native-f28de85aea71400f6e13395d-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-f28de85aea71400f6e13395d-statement-1",
+            "targetHandle": "value",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 60,
+              "end": 61,
+              "syntaxKind": "identifier",
+              "kind": "parameter",
+              "slot": 0,
+              "nativeType": "int",
+              "declaration": {
+                "start": 13,
+                "end": 14
+              },
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-local-expression-2-edge-3",
+            "source": "native-f28de85aea71400f6e13395d-local-expression-2-3",
+            "sourceHandle": "val",
+            "target": "native-f28de85aea71400f6e13395d-local-expression-2-5",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 74,
+              "end": 79,
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-local-expression-2-edge-4",
+            "source": "native-f28de85aea71400f6e13395d-local-expression-2-4",
+            "sourceHandle": "result",
+            "target": "native-f28de85aea71400f6e13395d-local-expression-2-5",
+            "targetHandle": "operand-1",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 82,
+              "end": 83,
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-2-flow",
+            "source": "native-f28de85aea71400f6e13395d-statement-1",
+            "sourceHandle": "exec_out",
+            "target": "native-f28de85aea71400f6e13395d-statement-2",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 66,
+              "end": 83,
+              "kind": "assignment",
+              "bindingId": "gdscript:method:0:scope:0:binding:1",
+              "target": {
+                "start": 66,
+                "end": 71
+              },
+              "nativeType": "int",
+              "value": {
+                "start": 74,
+                "end": 83,
+                "syntaxKind": "binary_operator",
+                "kind": "binary",
+                "operator": "+",
+                "spelling": "+",
+                "left": {
+                  "start": 74,
+                  "end": 79,
+                  "syntaxKind": "identifier",
+                  "kind": "local",
+                  "bindingId": "gdscript:method:0:scope:0:binding:1",
+                  "nativeType": "int",
+                  "declaration": {
+                    "start": 47,
+                    "end": 52
+                  }
+                },
+                "right": {
+                  "start": 82,
+                  "end": 83,
+                  "syntaxKind": "integer",
+                  "kind": "literal",
+                  "token": "1"
+                }
+              },
+              "fact": {
+                "nativeType": "int",
+                "domain": "native-integer",
+                "evaluation": "ordinary",
+                "values": "unknown"
+              },
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-2-value",
+            "source": "native-f28de85aea71400f6e13395d-local-expression-2-5",
+            "sourceHandle": "result",
+            "target": "native-f28de85aea71400f6e13395d-statement-2",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 74,
+              "end": 83,
+              "syntaxKind": "binary_operator",
+              "kind": "binary",
+              "operator": "+",
+              "spelling": "+",
+              "left": {
+                "start": 74,
+                "end": 79,
+                "syntaxKind": "identifier",
+                "kind": "local",
+                "bindingId": "native-f28de85aea71400f6e13395d-local-0",
+                "nativeType": "int",
+                "declaration": {
+                  "start": 47,
+                  "end": 52
+                }
+              },
+              "right": {
+                "start": 82,
+                "end": 83,
+                "syntaxKind": "integer",
+                "kind": "literal",
+                "token": "1"
+              },
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-f28de85aea71400f6e13395d-statement-3-flow",
+            "source": "native-f28de85aea71400f6e13395d-statement-2",
+            "sourceHandle": "exec_out",
+            "target": "native-f28de85aea71400f6e13395d-statement-3",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 88,
+              "end": 92,
+              "kind": "pass",
+              "sourceSha256": "be8c5194428fd98911801c9448b2d31c67cf5be42dc74a43f49bd145479efd72",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
             }
           }
         ],
         "metadata": {
-          "moduleName": "native-64984cdca701deb281eb663e",
+          "moduleName": "native-f28de85aea71400f6e13395d",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "pass"
+      }
+    ]
+  },
+  "gd-bare": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "pass",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-6e3efa1c1ec44b396590f68a",
+        "name": "done",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [],
+            "returnType": "void",
+            "graphTabId": "native-6e3efa1c1ec44b396590f68a"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "pass"
+      },
+      {
+        "id": "native-6e3efa1c1ec44b396590f68a",
+        "type": "function",
+        "name": "done"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "gdscript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define done",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "functionName": "done",
+                "nativeParameters": [],
+                "nativeReturnType": "void",
+                "nativeAuthoredReturnType": "void",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 49,
+                  "language": "gdscript",
+                  "name": "done",
+                  "nameSpan": {
+                    "start": 5,
+                    "end": 9
+                  },
+                  "bodySpan": {
+                    "start": 20,
+                    "end": 49
+                  },
+                  "authoredReturnType": "void",
+                  "nativeReturnType": "void",
+                  "returnTypeSpan": {
+                    "start": 15,
+                    "end": 19
+                  },
+                  "parameters": [],
+                  "modifiers": [],
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b"
+                },
+                "sourceParameterOrigins": [],
+                "symbolId": "native-6e3efa1c1ec44b396590f68a",
+                "name": "done",
+                "graphTabId": "native-6e3efa1c1ec44b396590f68a",
+                "sourceImport": {
+                  "source": "func done() -> void:\n    pass\n    pass\n    return\n",
+                  "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+                  "fileName": "pass.gd",
+                  "language": "gdscript",
+                  "start": 0,
+                  "end": 50,
+                  "mappingVersion": 1,
+                  "entryPolicy": "library"
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-6e3efa1c1ec44b396590f68a",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-6e3efa1c1ec44b396590f68a",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [],
+        "metadata": {
+          "moduleName": "pass",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "gdscript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "pass.gd"
+        }
+      },
+      "native-6e3efa1c1ec44b396590f68a": {
+        "nodes": [
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "done",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "sourceOrigin": {
+                  "start": 20,
+                  "end": 49,
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b"
+                },
+                "functionId": "native-6e3efa1c1ec44b396590f68a",
+                "symbolId": "native-6e3efa1c1ec44b396590f68a",
+                "name": "done",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-6e3efa1c1ec44b396590f68a",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 25,
+                  "end": 29,
+                  "kind": "pass",
+                  "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-statement-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 34,
+                  "end": 38,
+                  "kind": "pass",
+                  "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-statement-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1040,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 43,
+                  "end": 49,
+                  "kind": "bare-return",
+                  "style": "explicit",
+                  "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "nativeReturnLanguage": "gdscript",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-statement-0-flow",
+            "source": "native-6e3efa1c1ec44b396590f68a-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-6e3efa1c1ec44b396590f68a-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 25,
+              "end": 29,
+              "kind": "pass",
+              "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-statement-1-flow",
+            "source": "native-6e3efa1c1ec44b396590f68a-statement-0",
+            "sourceHandle": "exec_out",
+            "target": "native-6e3efa1c1ec44b396590f68a-statement-1",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 34,
+              "end": 38,
+              "kind": "pass",
+              "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-6e3efa1c1ec44b396590f68a-statement-2-flow",
+            "source": "native-6e3efa1c1ec44b396590f68a-statement-1",
+            "sourceHandle": "exec_out",
+            "target": "native-6e3efa1c1ec44b396590f68a-statement-2",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 43,
+              "end": 49,
+              "kind": "bare-return",
+              "style": "explicit",
+              "sourceSha256": "f5c37449baf02941e7f483d0a10d4ba2d00e5b91365451c70a2bb8ec4dd7bb3b",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-6e3efa1c1ec44b396590f68a",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "pass"
+      }
+    ]
+  },
+  "gd-passes": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "pass",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-bbf6b92c5168ef709219777f",
+        "name": "quiet",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [],
+            "returnType": "void",
+            "graphTabId": "native-bbf6b92c5168ef709219777f"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "pass"
+      },
+      {
+        "id": "native-bbf6b92c5168ef709219777f",
+        "type": "function",
+        "name": "quiet"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "gdscript",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-bbf6b92c5168ef709219777f-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define quiet",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "functionName": "quiet",
+                "nativeParameters": [],
+                "nativeReturnType": "void",
+                "nativeAuthoredReturnType": "void",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "sourceOrigin": {
+                  "start": 0,
+                  "end": 39,
+                  "language": "gdscript",
+                  "name": "quiet",
+                  "nameSpan": {
+                    "start": 5,
+                    "end": 10
+                  },
+                  "bodySpan": {
+                    "start": 21,
+                    "end": 39
+                  },
+                  "authoredReturnType": "void",
+                  "nativeReturnType": "void",
+                  "returnTypeSpan": {
+                    "start": 16,
+                    "end": 20
+                  },
+                  "parameters": [],
+                  "modifiers": [],
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138"
+                },
+                "sourceParameterOrigins": [],
+                "symbolId": "native-bbf6b92c5168ef709219777f",
+                "name": "quiet",
+                "graphTabId": "native-bbf6b92c5168ef709219777f",
+                "sourceImport": {
+                  "source": "func quiet() -> void:\n    pass\n    pass\n",
+                  "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138",
+                  "fileName": "pass.gd",
+                  "language": "gdscript",
+                  "start": 0,
+                  "end": 40,
+                  "mappingVersion": 1,
+                  "entryPolicy": "library"
+                }
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-bbf6b92c5168ef709219777f",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-bbf6b92c5168ef709219777f",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [],
+        "metadata": {
+          "moduleName": "pass",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "gdscript",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "pass.gd"
+        }
+      },
+      "native-bbf6b92c5168ef709219777f": {
+        "nodes": [
+          {
+            "id": "native-bbf6b92c5168ef709219777f-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "quiet",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "gdscript",
+                "sourceOrigin": {
+                  "start": 21,
+                  "end": 39,
+                  "mappingId": "gdscript.ordinary-scalar",
+                  "mappingVersion": 1,
+                  "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138"
+                },
+                "functionId": "native-bbf6b92c5168ef709219777f",
+                "symbolId": "native-bbf6b92c5168ef709219777f",
+                "name": "quiet",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-bbf6b92c5168ef709219777f",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-bbf6b92c5168ef709219777f-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 26,
+                  "end": 30,
+                  "kind": "pass",
+                  "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-bbf6b92c5168ef709219777f-statement-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "data": {
+              "kindId": "source_pass",
+              "label": "Pass",
+              "category": "Flow",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "properties": {
+                "sourceOrigin": {
+                  "start": 35,
+                  "end": 39,
+                  "kind": "pass",
+                  "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138",
+                  "mappingId": "gdscript.local-scalar",
+                  "mappingVersion": 1
+                },
+                "sourcePassLanguage": "gdscript"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-bbf6b92c5168ef709219777f-statement-0-flow",
+            "source": "native-bbf6b92c5168ef709219777f-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-bbf6b92c5168ef709219777f-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 26,
+              "end": 30,
+              "kind": "pass",
+              "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-bbf6b92c5168ef709219777f-statement-1-flow",
+            "source": "native-bbf6b92c5168ef709219777f-statement-0",
+            "sourceHandle": "exec_out",
+            "target": "native-bbf6b92c5168ef709219777f-statement-1",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 35,
+              "end": 39,
+              "kind": "pass",
+              "sourceSha256": "b7d1349ac084aa48169cea179a12bd10f4ec76881af07368f557b88fef348138",
+              "mappingId": "gdscript.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-bbf6b92c5168ef709219777f",
           "extendsType": "",
           "description": ""
         }

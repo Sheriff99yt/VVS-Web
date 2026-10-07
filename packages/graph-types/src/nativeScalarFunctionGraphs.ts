@@ -64,12 +64,8 @@ function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocume
   if (returns.length > 1 || !unit && returns.length !== 1) fail('RETURN_COUNT');
   const ret = returns[0];
   const pass = doc.nodes.find(node => node.data.kindId === 'source_pass');
-  if (pass && !ret) {
-    if (language !== 'gdscript' || !unit || doc.nodes.length !== 2 || (pass.data.properties?.sourcePassLanguage !== undefined && pass.data.properties?.sourcePassLanguage !== language) || pass.data.graphBinding || Object.keys(pass.data.inlineValues ?? {}).length || JSON.stringify(pass.data.inputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['exec_in', 'execution']]) || JSON.stringify(pass.data.outputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['exec_out', 'execution']]) || doc.edges.length !== 1 || doc.edges[0].source !== entry.id || doc.edges[0].sourceHandle !== 'exec_out' || doc.edges[0].target !== pass.id || doc.edges[0].targetHandle !== 'exec_in' || doc.edges[0].data?.pinType !== 'execution') fail('PASS_BODY');
-    return Object.freeze({ signature: Object.freeze({ ...signature, parameters: Object.freeze(parameters.map(parameter => Object.freeze({ ...parameter }))) }), entryId: entry.id, graphAdmission: 'blocked' });
-  }
   if (ret?.data.properties?.nativeReturnStyle !== undefined && !['explicit', 'rust-tail'].includes(String(ret.data.properties.nativeReturnStyle)) || ret?.data.properties?.nativeReturnStyle === 'rust-tail' && (language !== 'rust' || unit)) fail('RETURN_STYLE');
-  if (doc.nodes.some(node => node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
+  if (pass || doc.nodes.some(node => node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
     const body = (editing ? inspectNativeLocalFunctionFlow : analyzeNativeLocalFunctionBody)(doc, language, { entryId: entry.id, symbolId: symbolId!, parameters, returnType: signature.nativeReturnType }, signature);
     return Object.freeze({ signature: Object.freeze({ ...signature, parameters: Object.freeze(parameters.map(parameter => Object.freeze({ ...parameter }))) }), entryId: entry.id, ...(ret ? { returnId: ret.id } : {}), ...body, graphAdmission: 'blocked' });
   }

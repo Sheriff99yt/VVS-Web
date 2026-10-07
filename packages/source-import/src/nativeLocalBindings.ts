@@ -150,7 +150,7 @@ export async function analyzeNativeLocalBindings(source: string, language: Nativ
       }
       return;
     }
-    if (node.type === 'empty_statement') return;
+    if (node.type === 'empty_statement' || language === 'gdscript' && node.type === 'pass_statement') return;
     expression(node, environment);
   };
   const block = (node: SyntaxNode, environment: Environment): void => { for (const child of children(node)) statement(child, environment); };

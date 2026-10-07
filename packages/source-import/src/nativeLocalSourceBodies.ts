@@ -12,6 +12,8 @@ import { inferNativeLocalInitializer } from './nativeLocalInference';
 export type NativeLocalSourceStatement = Readonly<SourceSpan & (
   { kind: 'declaration'; binding: Readonly<NativeLocalBinding>; nativeType: string; authoredType: string; inferenceMode?: 'cpp-auto' | 'rust-let' | 'gdscript-inferred'; declarationGroup: Readonly<SourceSpan>; initializer: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
   | { kind: 'assignment'; bindingId: string; target: Readonly<SourceSpan>; nativeType: string; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
+  | { kind: 'pass' }
+  | { kind: 'bare-return'; style: 'explicit' }
   | { kind: 'return'; style: 'explicit' | 'rust-tail'; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
 )>;
 const comments = new Set(['comment', 'line_comment', 'block_comment']);
@@ -64,6 +66,10 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
             if (children(node).length !== 1) fail(span(node), 'STATEMENT_OWNER');
             node = children(node)[0];
           }
+          if (language === 'gdscript' && node.type === 'pass_statement') {
+            statements.push(Object.freeze({ ...span(original), kind: 'pass' }));
+            continue;
+          }
           if (['declaration', 'let_declaration', 'variable_statement', 'const_statement'].includes(node.type)) {
             if (language === 'cpp' && children(node).some(child => child.type === 'type_qualifier' && child.text !== 'const')) fail(span(node), 'QUALIFIER_CONTEXT');
             const declarators = language === 'cpp' ? node.childrenForFieldName('declarator') : [node];
@@ -100,11 +106,15 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
           const explicit = ['return_statement', 'return_expression'].includes(node.type);
           if (index !== sourceStatements.length - 1 || !explicit && language !== 'rust' || !explicit && original.type === 'expression_statement' && original.text.trimEnd().endsWith(';')) fail(span(original), 'RETURN_CONTEXT');
           const value = explicit ? children(node)[0] : node;
+          if (!value && language === 'gdscript' && signature.nativeReturnType === 'void' && explicit) {
+            statements.push(Object.freeze({ ...span(original), kind: 'bare-return', style: 'explicit' }));
+            continue;
+          }
           if (!value) fail(span(node), 'RETURN_VALUE_REQUIRED');
           const inferred = typed(value!, signature.nativeReturnType);
           statements.push(Object.freeze({ ...span(original), kind: 'return', style: explicit ? 'explicit' : 'rust-tail', value: inferred.expression, fact: inferred.fact }));
         }
-        if (statements.at(-1)?.kind !== 'return') fail(signature.bodySpan, 'RETURN_REQUIRED');
+        if (statements.at(-1)?.kind !== 'return' && !(language === 'gdscript' && signature.nativeReturnType === 'void' && statements.length)) fail(signature.bodySpan, 'RETURN_REQUIRED');
         const checkTrivia = (node: SyntaxNode): void => { if (comments.has(node.type)) fail(span(node), 'COMMENT_MAPPING_REQUIRED'); for (const child of node.namedChildren) checkTrivia(child); };
         checkTrivia(body!);
         record.statements = Object.freeze(statements);

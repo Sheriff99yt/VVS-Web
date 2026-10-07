@@ -101,6 +101,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     if (language === 'gdscript' && statement.data.kindId === 'var_define' && statement.data.properties?.nativeMutable === false && runtime) return fail('CONSTANT_BINDING_CONTEXT', statementId);
     return actualType;
   };
+  const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
   let previous = context.entryId, returned = false, valueType: string | undefined;
   const registerDeclaration = (node: GraphDocument['nodes'][number], groupId?: string) => {
     const binding = nativeScalarLocalBinding(node, language, context.symbolId);
@@ -113,13 +114,18 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   };
   for (let count = 0; count <= doc.nodes.length; count++) {
     const next = execution.filter(edge => edge.source === previous && edge.sourceHandle === 'exec_out');
+    if (!next.length && language === 'gdscript' && unit && statements.length) break;
     if (next.length !== 1 || next[0].sourceHandle !== 'exec_out' || next[0].targetHandle !== 'exec_in') return fail('FLOW', previous);
     const node = nodes.get(next[0].target);
     if (!node || used.has(node.id) || execution.filter(edge => edge.target === node.id).length !== 1) return fail('FLOW_TARGET', next[0].target);
     const data = node.data, p = data.properties ?? {};
     if (Object.keys(data.inlineValues ?? {}).length) return fail('INLINE_VALUE', node.id);
     const valueEdges = doc.edges.filter(edge => edge.target === node.id && edge.data?.pinType !== 'execution');
-    if (data.kindId === 'native_declaration_group') {
+    if (data.kindId === 'source_pass') {
+      if (language !== 'gdscript' || p.sourcePassLanguage !== undefined && p.sourcePassLanguage !== language || data.graphBinding || valueEdges.length
+        || JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_in', 'execution']])
+        || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']])) return fail('PASS_PORTS', node.id);
+    } else if (data.kindId === 'native_declaration_group') {
       const group = nativeScalarDeclarationGroup(doc, node.id, language, context.symbolId);
       used.add(node.id); statements.push(node.id);
       for (const child of group.declarations) {
@@ -135,7 +141,6 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
         || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']]) || valueEdges.length !== 1 || valueEdges[0].targetHandle !== 'val') return fail('ASSIGNMENT_PORTS', node.id);
       expression(node.id, 'val', binding.nativeType);
     } else if (data.kindId === 'flow_return') {
-      const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
       const expected = [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])];
       if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify(expected) || data.outputs.length || data.graphBinding
         || valueEdges.length !== (unit ? 0 : 1) || execution.some(edge => edge.source === node.id)) return fail('RETURN_PORTS', node.id);
@@ -146,7 +151,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     previous = node.id;
     if (returned) break;
   }
-  if (!returned || !allLocals.length || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
+  if (!returned && !(language === 'gdscript' && unit && statements.length) || !allLocals.length && !statements.some(id => nodes.get(id)?.data.kindId === 'source_pass') || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
   for (const edge of doc.edges) {
     if (!used.has(edge.source) || !used.has(edge.target) || edge.target === context.entryId || edge.source === previous) return fail('EDGE_OWNERSHIP', edge.target);
     const source = nodes.get(edge.source)!, target = nodes.get(edge.target)!;

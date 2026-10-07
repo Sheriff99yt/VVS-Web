@@ -28,7 +28,9 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const fixture 
     expect(Object.isFrozen(record.statements)).toBe(true);
     expect(record.statements!.at(-1)!.kind).toBe('return');
     for (const statement of record.statements!) {
-      expect(Object.isFrozen(statement)).toBe(true); expect(statement.fact.values).toBe('unknown');
+      expect(Object.isFrozen(statement)).toBe(true);
+      if (statement.kind === 'pass' || statement.kind === 'bare-return') throw new Error('Expected a value statement in retained typed fixtures');
+      expect(statement.fact.values).toBe('unknown');
       walk(statement.kind === 'declaration' ? statement.initializer : statement.value);
     }
   }
