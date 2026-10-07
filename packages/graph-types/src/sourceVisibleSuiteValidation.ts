@@ -1,0 +1,63 @@
+import type { AnalyzeProjectInput } from './analyze';
+import type { Diagnostic } from './diagnostic';
+import { defineNodeSymbolId } from './defineNodes';
+import type { GraphDocument, TargetLanguage } from './symbols';
+
+/** Routing has no statement semantics. An execution wire alone cannot fill a suite. */
+function firstStatements(doc: GraphDocument, fromId: string, handle: string): string[] {
+  const nodes = new Map(doc.nodes.map(node => [node.id, node]));
+  const pending = doc.edges.filter(edge => edge.source === fromId && edge.sourceHandle === handle && edge.data?.pinType === 'execution').map(edge => edge.target);
+  const seen = new Set<string>(), result: string[] = [];
+  while (pending.length) {
+    const id = pending.pop()!;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const node = nodes.get(id);
+    if (!node) continue;
+    if (node.type === 'vvs_reroute_node') {
+      pending.push(...doc.edges.filter(edge => edge.source === id && edge.data?.pinType === 'execution').map(edge => edge.target));
+    } else if (node.type === 'vvs_standard_node' && node.data.kindId && node.data.inputs.some(pin => pin.type === 'execution')) result.push(id);
+  }
+  return result;
+}
+
+export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnostic[] {
+  const diagnostics: Diagnostic[] = [];
+  for (const [homeId, home] of Object.entries(input.documents)) {
+    const language = home.metadata?.targetLanguage ?? input.targetLanguage;
+    if (language !== 'python' && language !== 'gdscript') continue;
+    for (const owner of home.nodes) {
+      const p = owner.data.properties;
+      if (owner.data.kindId !== 'function_implement' || (p?.sourceBodyLanguage !== language && p?.nativeSignatureLanguage !== language)) continue;
+      const fn = input.functions.find(fn => fn.id === defineNodeSymbolId(owner));
+      const overload = fn?.overloads.find(overload => overload.id === (owner.data.graphBinding?.overloadId ?? p?.overloadId)) ?? fn?.overloads[0];
+      const tabId = overload?.graphTabId ?? fn?.id;
+      const body = tabId ? input.documents[tabId] : undefined;
+      const entry = body?.nodes.find(node => node.data.kindId === 'function_entry');
+      const error = (nodeId: string, code: string, message: string, location = tabId ?? homeId) => diagnostics.push({ level: 'error', source: 'semantic', code, message, nodeId, tabId: location });
+      if (!body || !entry || !firstStatements(body, entry.id, 'exec_out').length) {
+        error(owner.id, requiredBodyCode(language), 'A source-owned function requires a visible body statement; routing alone cannot replace Pass.', homeId);
+        continue;
+      }
+      const pending = [entry.id], seen = new Set<string>();
+      while (pending.length) {
+        const id = pending.pop()!;
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const node = body.nodes.find(node => node.id === id);
+        if (!node) continue;
+        const kind = node.data.kindId;
+        const wired = (handle: string) => body.edges.some(edge => edge.source === id && edge.sourceHandle === handle && edge.data?.pinType === 'execution');
+        const required = kind === 'flow_branch' ? ['true_exec', ...(wired('false_exec') ? ['false_exec'] : [])]
+          : ['flow_for', 'flow_while', 'flow_foreach', 'csharp_scope'].includes(String(kind)) ? ['body_exec']
+          : kind === 'flow_switch' ? [...node.data.outputs.filter(pin => pin.type === 'execution' && pin.id.startsWith('case_')).map(pin => pin.id), ...(wired('default_exec') ? ['default_exec'] : [])]
+          : kind === 'flow_try' ? ['try_exec', ...(wired('catch_exec') || !wired('finally_exec') ? ['catch_exec'] : []), ...(wired('finally_exec') ? ['finally_exec'] : [])] : [];
+        for (const handle of required) if (!firstStatements(body, id, handle).length) error(id, 'SOURCE_SUITE_REQUIRED', `The ${handle} suite requires a visible statement; place Pass for an empty native body.`);
+        pending.push(...body.edges.filter(edge => edge.source === id && edge.data?.pinType === 'execution').map(edge => edge.target));
+      }
+    }
+  }
+  return diagnostics;
+}
+
+export function requiredBodyCode(language: TargetLanguage): string { return language === 'python' ? 'PYTHON_BODY_REQUIRED' : 'SOURCE_BODY_REQUIRED'; }

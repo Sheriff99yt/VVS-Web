@@ -4,6 +4,7 @@ import { MAIN_CLASS_ID, MAIN_GRAPH_CONTAINER_ID } from '@vvs/graph-types';
 import { nativeScalarDeclarationGroup, sourceBindingGroup, defineNodeSymbolId } from '@vvs/graph-types';
 import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings, validateControlFlowSemantics } from '@vvs/graph-types';
 import { buildExecutionOrder, findAllExecutionHeads } from '../analyze/graphOrder';
+import { assertVisibleSuite } from './visibleSuites';
 import { getInputKind, inputTempVarName } from '../inputHelpers';
 import {
   binaryOpIr,
@@ -1250,7 +1251,7 @@ function buildFunctionBodies(
       const tabId = overload.graphTabId ?? func.id;
       const doc = documents[tabId];
       if (!doc) continue;
-      const graphNodes = doc.nodes.filter(isCodegenNode);
+      const graphNodes = doc.nodes.filter(node => isCodegenNode(node) || node.type === 'vvs_reroute_node');
       bodies[tabId] = irStatementsForGraph(graphNodes, doc.edges, {
         ...lowerCtx,
         enclosingAsync: Boolean(func.flags?.async),
@@ -1574,6 +1575,14 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
   );
 
   const functionBodies = buildFunctionBodies(documents, functions, lowerCtx);
+  if (ctx.targetLanguage === 'python' || ctx.targetLanguage === 'gdscript') {
+    for (const document of Object.values(rawDocuments)) for (const owner of document.nodes) {
+      if (owner.data.kindId !== 'function_implement' || (owner.data.properties?.sourceBodyLanguage !== ctx.targetLanguage && owner.data.properties?.nativeSignatureLanguage !== ctx.targetLanguage)) continue;
+      const fn = functions.find(fn => fn.id === defineNodeSymbolId(owner));
+      const overload = fn?.overloads.find(overload => overload.id === (owner.data.graphBinding?.overloadId ?? owner.data.properties?.overloadId)) ?? fn?.overloads[0];
+      assertVisibleSuite(functionBodies[overload?.graphTabId ?? fn?.id ?? ''], owner.id);
+    }
+  }
   // Imports on the member chain emit in order via members — only keep orphans in ir.imports.
   // Flow / conditional Import Module nodes emit inside statement bodies — never hoist them.
   const memberImportNodeIds = new Set(

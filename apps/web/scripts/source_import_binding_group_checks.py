@@ -208,6 +208,27 @@ def verify_explicit_pass(browser, base_url, classes_only=False):
                 return nodes.some(node => node.data.kindId === 'class_define' && node.data.properties.sourceClassOwnershipVersion === 1 && node.data.properties.sourceClassLanguage === 'python')
                     && nodes.filter(node => node.data.kindId === 'function_implement').every(node => node.data.properties.sourceBodyLanguage === 'python');
             }""", arg=project_id)
+            if file_name == 'members.py':
+                valid_saved = page.evaluate("id => JSON.parse(localStorage.getItem('vvs_project_' + id))", project_id)
+                page.evaluate("""id => {
+                    const key = 'vvs_project_' + id, invalid = JSON.parse(localStorage.getItem(key));
+                    const body = invalid.documents[invalid.functions[0].overloads[0].graphTabId];
+                    const entry = body.nodes.find(node => node.data.kindId === 'function_entry');
+                    body.nodes = [entry, {id:'empty-body-route',type:'vvs_reroute_node',position:{x:320,y:80},data:{label:'',category:'Routing',pinType:'execution',inputs:[{id:'in',label:'',type:'execution'}],outputs:[{id:'out',label:'',type:'execution'}],inlineValues:{}}}];
+                    body.edges = [{id:'empty-body-route-edge',source:entry.id,sourceHandle:'exec_out',target:'empty-body-route',targetHandle:'in',data:{pinType:'execution'}}];
+                    for (const node of Object.values(invalid.documents).flatMap(doc => doc.nodes)) {delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport;}
+                    localStorage.setItem(key, JSON.stringify(invalid));
+                }""", project_id)
+                page.reload(wait_until='networkidle')
+                expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+                page.keyboard.press('Control+s')
+                page.wait_for_function("id => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).some(doc => doc.nodes.some(node => node.id === 'empty-body-route') && doc.nodes.length === 2)", arg=project_id)
+                page.reload(wait_until='networkidle')
+                expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+                page.evaluate("snapshot => localStorage.setItem('vvs_project_' + snapshot.projectId, JSON.stringify(snapshot))", valid_saved)
+                page.reload(wait_until='networkidle')
+                expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+                expect(code).to_contain_text('pass', timeout=30000)
         if file_name == 'emptyclass.py':
             page.get_by_role('button', name='View', exact=True).click()
             page.get_by_role('button', name='Zoom to fit all', exact=True).click()

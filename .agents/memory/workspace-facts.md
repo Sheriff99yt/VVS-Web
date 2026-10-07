@@ -1,5 +1,9 @@
 ## Pass placement/body guard checkpoint (October 8, 2026)
 
+## Reverse-import checkpoint: visible source-owned suites (October 8, 2026)
+
+- Source-owned Python/GDScript bodies now validate reachable statements and lowered required suites; terminal routing cannot trigger hidden Pass. Valid Python execution reroutes retain function-body traversal/output/spans. Shared assignment-group target distinction repaired. Final package4561/web1485/native221 exact reuse/both builds/two expanded class workflows per artifact pass; initial API/lint99/goldens/extraction retained. See [current state](../../docs/current_state.md) and [the suite packet](../../docs/design/source_owned_visible_suites.md). Full generic migration and all-eight scope remain active; broader failures separate.
+
 ## Reverse-import checkpoint: legacy Python class ownership (October 8, 2026)
 
 - Versioned ownership-only load migration for eligible old Python class imports; no statement recreation, malformed/downgraded guards stay blocking, new method Define retains the guard. Actual legacy save/load tested on production/Pages; package4552/web1482/API/lint99/native221 exact reuse/goldens/extraction/both builds pass. See [current state](../../docs/current_state.md) and [the migration packet](../../docs/design/python_class_body_ownership_migration.md). Generic creation/load/retarget/strict empty-body migration and full eight-language scope remain active.

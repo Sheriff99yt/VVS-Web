@@ -3,6 +3,7 @@ import { editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-ty
 import cases from '../../../../packages/source-import/test/source-pass-cases.json';
 import saved from '../../../../packages/source-import/test/source-pass-graphs.fixture.json';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
+import { createRerouteNode } from './graphWiring';
 
 for (const fixture of cases) test(`disk Pass owns its actual Code-panel line ${fixture.id}`, () => {
   const project = normalizeProjectSnapshot(structuredClone(saved[fixture.id as keyof typeof saved]))!;
@@ -97,4 +98,32 @@ test('legacy Python class ownership preserves output/spans and blocks deleted me
   const guarded = normalizeProjectSnapshot(structuredClone(saved['py-class-empty']))!;
   delete guarded.documents['main-graph'].nodes.find(node => node.data.kindId === 'class_define')!.data.properties?.sourceClassLanguage;
   expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(guarded)))!)).toThrow('SOURCE_CLASS_BODY_VERSION');
+});
+
+for (const id of ['py-empty', 'py-class'] as const) test(`actual routed body preserves Code-panel statements and blocks routing-only saved reload ${id}`, () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved[id]))!;
+  const original = emitProjectLikeCodePanel(project), doc = project.documents[project.functions[0].id];
+  const entry = doc.nodes.find(node => node.data.kindId === 'function_entry')!;
+  const originalEdge = doc.edges.find(edge => edge.source === entry.id && edge.sourceHandle === 'exec_out')!;
+  doc.nodes.push(createRerouteNode({ x: 300, y: 80 }, 'execution', 'body-route'));
+  doc.edges = [...doc.edges.filter(edge => edge.id !== originalEdge.id), { ...originalEdge, target: 'body-route', targetHandle: 'in' }, { ...originalEdge, id: 'routed-body', source: 'body-route', sourceHandle: 'out' }];
+  expect(emitProjectLikeCodePanel(project)).toEqual(original);
+  for (const node of Object.values(project.documents).flatMap(doc => doc.nodes)) { delete node.data.properties?.sourceOrigin; delete node.data.properties?.sourceImport; }
+  expect(emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toEqual(original);
+  doc.edges = doc.edges.filter(edge => edge.id !== 'routed-body');
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('PYTHON_BODY_REQUIRED');
+  doc.edges.push({ ...originalEdge, id: 'recovered-body', source: 'body-route', sourceHandle: 'out' });
+  expect(emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toEqual(original);
+});
+
+test('source-owned composed nested suite cannot replace removed statements with hidden Pass', () => {
+  const project = normalizeProjectSnapshot(structuredClone(saved['py-class-composed']))!;
+  const original = emitProjectLikeCodePanel(project);
+  const doc = Object.values(project.documents).find(doc => doc.nodes.some(node => node.data.kindId === 'flow_branch'))!;
+  const branch = doc.nodes.find(node => node.data.kindId === 'flow_branch')!;
+  const originalEdges = structuredClone(doc.edges);
+  doc.edges = doc.edges.filter(edge => edge.source !== branch.id || edge.sourceHandle !== 'true_exec');
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('SOURCE_SUITE_REQUIRED');
+  doc.edges = originalEdges;
+  expect(emitProjectLikeCodePanel(project)).toEqual(original);
 });

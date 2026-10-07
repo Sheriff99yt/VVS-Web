@@ -1,4 +1,5 @@
 import { validateSourceClassPassOwnership } from './sourceClassPassValidation';
+import { validateSourceVisibleSuites } from './sourceVisibleSuiteValidation';
 import { CSHARP_ASSIGNMENT_OPERATORS } from './csharpLocalSemantics';
 import { validateCSharpSignatureBodies } from './csharpSignatureValidation';
 import { validateGoScalarBindings } from './goScalarValidation';
@@ -16,7 +17,7 @@ import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 
 /** Native comparison/update variants and structured counted-header ownership. */
 export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagnostic[] {
-  const diagnostics: Diagnostic[] = [...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
+  const diagnostics: Diagnostic[] = [...validateSourceVisibleSuites(input), ...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
   const loopScopes = new Map<string, Set<string>>();
   for (const [tabId, doc] of Object.entries(input.documents)) for (const node of doc.nodes) {
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';
@@ -35,13 +36,6 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     const signatureProblem = nativeSignatureProblem(node.data, language);
     if (signatureProblem) { error('NATIVE_SIGNATURE_INVALID', signatureProblem); continue; }
     const signature = nativeSignature(node.data);
-    if (language === 'python' && node.data.kindId === 'function_implement' && (properties.nativeSignatureLanguage === 'python' || properties.sourceBodyLanguage === 'python')) {
-      const fn = input.functions.find(fn => fn.id === node.data.graphBinding?.symbolId);
-      const overload = fn?.overloads.find(overload => overload.id === node.data.graphBinding?.overloadId) ?? fn?.overloads[0];
-      const body = input.documents[overload?.graphTabId ?? fn?.id ?? ''];
-      const entry = body?.nodes.find(candidate => candidate.data.kindId === 'function_entry');
-      if (!entry || !body?.edges.some(edge => edge.source === entry.id && edge.sourceHandle === 'exec_out' && edge.data?.pinType === 'execution')) error('PYTHON_BODY_REQUIRED', 'An imported Python function requires a visible body statement; place Pass for an empty body.');
-    }
     if (node.data.kindId === 'source_package') {
       const clauses = doc.nodes.filter(candidate => candidate.data.kindId === 'source_package');
       if (input.functions.some(fn => fn.overloads.some(overload => overload.graphTabId === tabId))) error('NATIVE_PACKAGE_SCOPE', 'Go package clauses and word context belong to the file member graph.');
