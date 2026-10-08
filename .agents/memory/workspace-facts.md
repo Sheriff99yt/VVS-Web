@@ -553,3 +553,7 @@ Typed/Inferred local/group transactions, inspectors and production/Pages active 
 ## Native nested source-body checkpoint (October 8, 2026)
 
 Opt-in C++/Rust/GDScript source trees retain actual nested scopes, ordered native branch arms, initialized bindings and typed Rust tails; direct materialization/worker admission stays blocked. Exact evidence and the shared visible-graph follow-up: [control contract](../../docs/design/native_control_source_contract.md) and [current state](../../docs/current_state.md). Final focused checks retain green suites:6 tests/37 filtered,3 changed native inputs/34 retained;18 local-body cases and45 initialization contrasts reuse matching native facts. No application rebuild or target execution. Full eight-language scope remains active; local commits only.
+
+## Native nested graph checkpoint (October 8, 2026)
+
+Explicit `analyzeNativeControlFunctionGraph` / editing-only `inspectNativeControlFunctionFlow` retain actual native nested CFG/type/scope facts and per-statement visible bindings. Product generation/worker admission remains gated. [Contract and next full integration batch](../../docs/design/native_control_graph_contract.md); [exact current evidence](../../docs/current_state.md). New102 graph tests/API pass;36 pinned native contrasts (33 initial +3 new,33 exact retained) and two Clang declaration-point observations pass. Native compilation never executes fixtures; existing green suites/builds/browser evidence retained. Full eight-language goal active; local commits only.

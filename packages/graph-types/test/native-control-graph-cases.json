@@ -1,0 +1,224 @@
+{
+  "cpp": [
+    {
+      "id": "composed",
+      "source": "int sample(int input, bool flag) { int value=input; if(flag) { int step=input; if(flag) { value=step; } else { value=step; } } else { const int step=input; value=step; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "all-return",
+      "source": "int sample(int input,bool flag) { if(flag) return input; else { return input; } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "returned-path",
+      "source": "int sample(int input,bool flag) { int value=input; if(flag) { return input; } else { const int step=input; value=step; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "nested-shadow",
+      "source": "int sample(int input,bool flag) { int value=input; { int value=input; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "parameter-shadow",
+      "source": "int sample(int input,bool flag) { int input=1; return input; }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "scope-escape",
+      "source": "int sample(int input,bool flag) { if(flag) { int value=input; } return value; }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "readonly",
+      "source": "int sample(int input,bool flag) { const int value=1; if(flag) { value=input; } return value; }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "unit-empty",
+      "source": "void sample(int input,bool flag) { if(flag) { } else { return; } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "else-if",
+      "source": "int sample(int input,bool flag) { if(flag) { return input; } else if(flag) { return input; } else { return input; } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "integral-truth",
+      "source": "int sample(int input,bool flag) { if(input) { return input; } else { return input; } }\n",
+      "valid": true,
+      "graphSupported": false
+    },
+    {
+      "id": "implicit-width",
+      "source": "int sample(long input,bool flag) { if(flag) { return input; } else { return input; } }\n",
+      "valid": true,
+      "graphSupported": false
+    },
+    {
+      "id": "shadow-initializer",
+      "source": "int sample(int input,bool flag) { int value=input; { int value=value; } return value; }\n",
+      "valid": true,
+      "graphSupported": false
+    },
+    {
+      "id": "parameter-initializer",
+      "source": "int sample(int input,bool flag) { { int input=input; } return input; }\n",
+      "valid": true,
+      "graphSupported": false
+    }
+  ],
+  "rust": [
+    {
+      "id": "composed",
+      "source": "fn sample(input:i32, flag:bool)->i32 { let mut value:i32=input; if flag { let mut step:i32=input; if flag { value=step; } else { value=step; } } else { let step:i32=input; value=step; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "all-return",
+      "source": "fn sample(input:i32,flag:bool)->i32 { if flag { return input; } else { return input; } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "returned-path",
+      "source": "fn sample(input:i32,flag:bool)->i32 { let mut value:i32=input; if flag { return input; } else { let step:i32=input; value=step; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "nested-shadow",
+      "source": "fn sample(input:i32,flag:bool)->i32 { let mut value:i32=input; { let mut value:i32=input; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "parameter-shadow",
+      "source": "fn sample(input:i32,flag:bool)->i32 { let mut input:i32=1; return input; }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "scope-escape",
+      "source": "fn sample(input:i32,flag:bool)->i32 { if flag { let value:i32=input; } return value; }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "readonly",
+      "source": "fn sample(input:i32,flag:bool)->i32 { let value:i32=1; if flag { value=input; } return value; }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "unit-empty",
+      "source": "fn sample(input:i32,flag:bool) { if flag { } else { return; } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "else-if",
+      "source": "fn sample(input:i32,flag:bool)->i32 { if flag { return input; } else if flag { return input; } else { return input; } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "typed-tail",
+      "source": "fn sample(input:i32,flag:bool)->i32 { if flag { input } else { input } }\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "integral-truth",
+      "source": "fn sample(input:i32,flag:bool)->i32 { if input { return input; } else { return input; } }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "implicit-width",
+      "source": "fn sample(input:i64,flag:bool)->i32 { if flag { return input; } else { return input; } }\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "shadow-initializer",
+      "source": "fn sample(input:i32,flag:bool)->i32 { let mut value:i32=input; { let mut value:i32=value; } return value; }\n",
+      "valid": true,
+      "graphSupported": true
+    }
+  ],
+  "gdscript": [
+    {
+      "id": "composed",
+      "source": "func sample(input:int, flag:bool)->int:\n    var value:int=input\n    if flag:\n        var step:int=input\n        if flag:\n            value=step\n        else:\n            value=step\n    else:\n        var step:int=input\n        value=step\n    return value\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "all-return",
+      "source": "func sample(input:int,flag:bool)->int:\n    if flag:\n        return input\n    else:\n        return input\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "returned-path",
+      "source": "func sample(input:int,flag:bool)->int:\n    var value:int=input\n    if flag:\n        return input\n    else:\n        var step:int=input\n        value=step\n    return value\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "nested-shadow",
+      "source": "func sample(input:int,flag:bool)->int:\n    var value:int=input\n    if flag:\n        var value:int=input\n    return value\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "parameter-shadow",
+      "source": "func sample(input:int,flag:bool)->int:\n    var input:int=1\n    return input\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "scope-escape",
+      "source": "func sample(input:int,flag:bool)->int:\n    if flag:\n        var value:int=input\n    return value\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "readonly",
+      "source": "func sample(input:int,flag:bool)->int:\n    const value:int=1\n    if flag:\n        value=input\n    return value\n",
+      "valid": false,
+      "graphSupported": false
+    },
+    {
+      "id": "unit-empty",
+      "source": "func sample(input:int,flag:bool)->void:\n    if flag:\n        pass\n    else:\n        return\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "else-if",
+      "source": "func sample(input:int,flag:bool)->int:\n    if flag:\n        return input\n    elif flag:\n        return input\n    else:\n        return input\n",
+      "valid": true,
+      "graphSupported": true
+    },
+    {
+      "id": "integral-truth",
+      "source": "func sample(input:int,flag:bool)->int:\n    if input:\n        return input\n    else:\n        return input\n",
+      "valid": true,
+      "graphSupported": false
+    }
+  ]
+}

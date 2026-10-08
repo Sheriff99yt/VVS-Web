@@ -1,7 +1,7 @@
 {
   "version": 1,
   "lastUpdated": "2026-10-08",
-  "latestReverseImportBatch": "C++/Rust/GDScript nested source-body prerequisites:37 independent native inputs/20 supported trees, exact block kinds/scopes/ordered arms/joins/Rust tails. Final6 focused tests pass/37 filtered;3 changed native inputs/34 exact retained. Existing18 local-body and45 initialization contrasts retained; API types pass. Graph/worker admission blocked; next shared saved CFG/type/scope guards, visible mappings/lowering/inspector/lifecycle. C# branch graph evidence retained. All eight-language scope active; local commits only.",
+  "latestReverseImportBatch": "C++/Rust/GDScript saved nested graph prerequisites:102 new tests/170 assertions/API pass;36 native domain contrasts (33 initial,3 new/33 exact retained),6 fixed saved graphs and2 fresh Clang declaration-point observations pass. Actual nested CFG/type/scope/return/tail/initialized binding facts and per-statement visible contexts; product generation/worker admission remains gated. Next native registry/IR/pack/lowering/source tail descriptors/context-aware inspector+inference/Code-panel/native/lifecycle batch. Full eight-language objective active; local commits only.",
   "codeVisualMasterPlan": "docs/design/code_visual_master_plan.md",
   "codeVisualCoverage": "docs/design/code_visual_coverage.json",
   "productDirection": "text-shaped-graphs",
@@ -88,8 +88,9 @@
   "nativeLocalTransactionContract": "docs/design/native_local_transaction_contract.md",
   "nativeLocalSourceAdmissionContract": "docs/design/native_local_source_admission_contract.md",
   "reverseImportBindingIdentityAudit": "docs/design/reverse_import_binding_identity_audit.md",
-  "nextReverseImportBatch": "docs/design/native_control_source_contract.md",
+  "nextReverseImportBatch": "docs/design/native_control_graph_contract.md",
   "nativeDeclarationGroupsBatch": "docs/design/native_declaration_groups_batch.md",
   "nativeInferredInitializationBatch": "docs/design/native_inferred_initialization_batch.md",
-  "nativeControlSourceContract": "docs/design/native_control_source_contract.md"
+  "nativeControlSourceContract": "docs/design/native_control_source_contract.md",
+  "nativeControlGraphContract": "docs/design/native_control_graph_contract.md"
 }

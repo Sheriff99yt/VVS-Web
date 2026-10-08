@@ -1,0 +1,3887 @@
+[
+  {
+    "language": "cpp",
+    "nativeCaseId": "composed",
+    "definition": {
+      "kindId": "function_implement",
+      "label": "Sample",
+      "inputs": [],
+      "outputs": [],
+      "inlineValues": {},
+      "graphBinding": {
+        "kind": "call_function",
+        "symbolId": "sample"
+      },
+      "properties": {
+        "functionName": "sample",
+        "nativeSignatureLanguage": "cpp",
+        "nativeParameters": [
+          {
+            "id": "input",
+            "name": "input",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "flag",
+            "name": "flag",
+            "nativeType": "bool",
+            "authoredType": "bool",
+            "mutable": true
+          }
+        ],
+        "nativeAuthoredReturnType": "int",
+        "nativeReturnType": "int"
+      }
+    },
+    "document": {
+      "nodes": [
+        {
+          "id": "entry",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "kindId": "function_entry",
+            "label": "entry",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              },
+              {
+                "id": "input",
+                "type": "data_number",
+                "label": "input"
+              },
+              {
+                "id": "flag",
+                "type": "data_boolean",
+                "label": "flag"
+              }
+            ],
+            "properties": {
+              "nativeSignatureLanguage": "cpp"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "call_function",
+              "symbolId": "sample"
+            }
+          }
+        },
+        {
+          "id": "value",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 160,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "value",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "name": "value",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "cpp-scalar",
+              "nativeLocalLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeType": "int",
+              "nativeAuthoredType": "int",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "outer",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "outer",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "left",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 640,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "right",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left-step",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 800,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "left-step",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "name": "step",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "cpp-scalar",
+              "nativeLocalLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeType": "int",
+              "nativeAuthoredType": "int",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "nested",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 960,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "nested",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "yes",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1120,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "yes",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "yes-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1280,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "yes-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "left-step"
+            }
+          }
+        },
+        {
+          "id": "yes-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1440,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "yes-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "no",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1600,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "no",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "no-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1760,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "no-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "left-step"
+            }
+          }
+        },
+        {
+          "id": "no-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "no-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "right-step",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2080,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "right-step",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "right-step",
+              "name": "step",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": true,
+              "declarationKind": "const",
+              "nativeLocalStyle": "cpp-scalar",
+              "nativeLocalLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeType": "int",
+              "nativeAuthoredType": "int",
+              "nativeMutable": false
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2240,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "right-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "right-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "right-step"
+            }
+          }
+        },
+        {
+          "id": "right-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2400,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "right-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "value-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2560,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "value-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2720,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "cpp",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "entry-input-value-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "value",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "entry-exec_out-value-exec_in",
+          "source": "entry",
+          "sourceHandle": "exec_out",
+          "target": "value",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-flag-outer-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "outer",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "value-exec_out-outer-exec_in",
+          "source": "value",
+          "sourceHandle": "exec_out",
+          "target": "outer",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "outer-true_exec-left-exec_in",
+          "source": "outer",
+          "sourceHandle": "true_exec",
+          "target": "left",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "outer-false_exec-right-exec_in",
+          "source": "outer",
+          "sourceHandle": "false_exec",
+          "target": "right",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-left-step-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "left-step",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "left-body_exec-left-step-exec_in",
+          "source": "left",
+          "sourceHandle": "body_exec",
+          "target": "left-step",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-flag-nested-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "nested",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "left-step-exec_out-nested-exec_in",
+          "source": "left-step",
+          "sourceHandle": "exec_out",
+          "target": "nested",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "nested-true_exec-yes-exec_in",
+          "source": "nested",
+          "sourceHandle": "true_exec",
+          "target": "yes",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "yes-get-val-yes-set-val",
+          "source": "yes-get",
+          "sourceHandle": "val",
+          "target": "yes-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "yes-body_exec-yes-set-exec_in",
+          "source": "yes",
+          "sourceHandle": "body_exec",
+          "target": "yes-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "nested-false_exec-no-exec_in",
+          "source": "nested",
+          "sourceHandle": "false_exec",
+          "target": "no",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "no-get-val-no-set-val",
+          "source": "no-get",
+          "sourceHandle": "val",
+          "target": "no-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "no-body_exec-no-set-exec_in",
+          "source": "no",
+          "sourceHandle": "body_exec",
+          "target": "no-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-right-step-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "right-step",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-body_exec-right-step-exec_in",
+          "source": "right",
+          "sourceHandle": "body_exec",
+          "target": "right-step",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "right-get-val-right-set-val",
+          "source": "right-get",
+          "sourceHandle": "val",
+          "target": "right-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-step-exec_out-right-set-exec_in",
+          "source": "right-step",
+          "sourceHandle": "exec_out",
+          "target": "right-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "value-get-val-return-val",
+          "source": "value-get",
+          "sourceHandle": "val",
+          "target": "return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "outer-exec_out-return-exec_in",
+          "source": "outer",
+          "sourceHandle": "exec_out",
+          "target": "return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "cpp",
+    "nativeCaseId": "all-return",
+    "definition": {
+      "kindId": "function_implement",
+      "label": "Sample",
+      "inputs": [],
+      "outputs": [],
+      "inlineValues": {},
+      "graphBinding": {
+        "kind": "call_function",
+        "symbolId": "sample"
+      },
+      "properties": {
+        "functionName": "sample",
+        "nativeSignatureLanguage": "cpp",
+        "nativeParameters": [
+          {
+            "id": "input",
+            "name": "input",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "flag",
+            "name": "flag",
+            "nativeType": "bool",
+            "authoredType": "bool",
+            "mutable": true
+          }
+        ],
+        "nativeAuthoredReturnType": "int",
+        "nativeReturnType": "int"
+      }
+    },
+    "document": {
+      "nodes": [
+        {
+          "id": "entry",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "kindId": "function_entry",
+            "label": "entry",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              },
+              {
+                "id": "input",
+                "type": "data_number",
+                "label": "input"
+              },
+              {
+                "id": "flag",
+                "type": "data_boolean",
+                "label": "flag"
+              }
+            ],
+            "properties": {
+              "nativeSignatureLanguage": "cpp"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "call_function",
+              "symbolId": "sample"
+            }
+          }
+        },
+        {
+          "id": "branch",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 160,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "branch",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "left",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "embedded"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left-return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "left-return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "cpp",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 640,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "right",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "cpp",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right-return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 800,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "right-return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "cpp",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "entry-flag-branch-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "branch",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "entry-exec_out-branch-exec_in",
+          "source": "entry",
+          "sourceHandle": "exec_out",
+          "target": "branch",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "branch-true_exec-left-exec_in",
+          "source": "branch",
+          "sourceHandle": "true_exec",
+          "target": "left",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-left-return-val",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "left-return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "left-body_exec-left-return-exec_in",
+          "source": "left",
+          "sourceHandle": "body_exec",
+          "target": "left-return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "branch-false_exec-right-exec_in",
+          "source": "branch",
+          "sourceHandle": "false_exec",
+          "target": "right",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-right-return-val",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "right-return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-body_exec-right-return-exec_in",
+          "source": "right",
+          "sourceHandle": "body_exec",
+          "target": "right-return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "rust",
+    "nativeCaseId": "composed",
+    "definition": {
+      "kindId": "function_implement",
+      "label": "Sample",
+      "inputs": [],
+      "outputs": [],
+      "inlineValues": {},
+      "graphBinding": {
+        "kind": "call_function",
+        "symbolId": "sample"
+      },
+      "properties": {
+        "functionName": "sample",
+        "nativeSignatureLanguage": "rust",
+        "nativeParameters": [
+          {
+            "id": "input",
+            "name": "input",
+            "nativeType": "i32",
+            "authoredType": "i32",
+            "mutable": false
+          },
+          {
+            "id": "flag",
+            "name": "flag",
+            "nativeType": "bool",
+            "authoredType": "bool",
+            "mutable": false
+          }
+        ],
+        "nativeAuthoredReturnType": "i32",
+        "nativeReturnType": "i32"
+      }
+    },
+    "document": {
+      "nodes": [
+        {
+          "id": "entry",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "kindId": "function_entry",
+            "label": "entry",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              },
+              {
+                "id": "input",
+                "type": "data_number",
+                "label": "input"
+              },
+              {
+                "id": "flag",
+                "type": "data_boolean",
+                "label": "flag"
+              }
+            ],
+            "properties": {
+              "nativeSignatureLanguage": "rust"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "call_function",
+              "symbolId": "sample"
+            }
+          }
+        },
+        {
+          "id": "value",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 160,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "value",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "name": "value",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "rust-scalar",
+              "nativeLocalLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeType": "i32",
+              "nativeAuthoredType": "i32",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "outer",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "outer",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "left",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 640,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "right",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left-step",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 800,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "left-step",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "name": "step",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "rust-scalar",
+              "nativeLocalLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeType": "i32",
+              "nativeAuthoredType": "i32",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "nested",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 960,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "nested",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "yes",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1120,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "yes",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "yes-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1280,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "yes-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "left-step"
+            }
+          }
+        },
+        {
+          "id": "yes-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1440,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "yes-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "no",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1600,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "no",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "no-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1760,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "no-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "left-step"
+            }
+          }
+        },
+        {
+          "id": "no-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "no-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "right-step",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2080,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "right-step",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "right-step",
+              "name": "step",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": true,
+              "declarationKind": "const",
+              "nativeLocalStyle": "rust-scalar",
+              "nativeLocalLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeType": "i32",
+              "nativeAuthoredType": "i32",
+              "nativeMutable": false
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2240,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "right-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "right-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "right-step"
+            }
+          }
+        },
+        {
+          "id": "right-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2400,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "right-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "value-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2560,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "value-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2720,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "rust",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "entry-input-value-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "value",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "entry-exec_out-value-exec_in",
+          "source": "entry",
+          "sourceHandle": "exec_out",
+          "target": "value",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-flag-outer-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "outer",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "value-exec_out-outer-exec_in",
+          "source": "value",
+          "sourceHandle": "exec_out",
+          "target": "outer",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "outer-true_exec-left-exec_in",
+          "source": "outer",
+          "sourceHandle": "true_exec",
+          "target": "left",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "outer-false_exec-right-exec_in",
+          "source": "outer",
+          "sourceHandle": "false_exec",
+          "target": "right",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-left-step-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "left-step",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "left-body_exec-left-step-exec_in",
+          "source": "left",
+          "sourceHandle": "body_exec",
+          "target": "left-step",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-flag-nested-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "nested",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "left-step-exec_out-nested-exec_in",
+          "source": "left-step",
+          "sourceHandle": "exec_out",
+          "target": "nested",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "nested-true_exec-yes-exec_in",
+          "source": "nested",
+          "sourceHandle": "true_exec",
+          "target": "yes",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "yes-get-val-yes-set-val",
+          "source": "yes-get",
+          "sourceHandle": "val",
+          "target": "yes-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "yes-body_exec-yes-set-exec_in",
+          "source": "yes",
+          "sourceHandle": "body_exec",
+          "target": "yes-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "nested-false_exec-no-exec_in",
+          "source": "nested",
+          "sourceHandle": "false_exec",
+          "target": "no",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "no-get-val-no-set-val",
+          "source": "no-get",
+          "sourceHandle": "val",
+          "target": "no-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "no-body_exec-no-set-exec_in",
+          "source": "no",
+          "sourceHandle": "body_exec",
+          "target": "no-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-right-step-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "right-step",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-body_exec-right-step-exec_in",
+          "source": "right",
+          "sourceHandle": "body_exec",
+          "target": "right-step",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "right-get-val-right-set-val",
+          "source": "right-get",
+          "sourceHandle": "val",
+          "target": "right-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-step-exec_out-right-set-exec_in",
+          "source": "right-step",
+          "sourceHandle": "exec_out",
+          "target": "right-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "value-get-val-return-val",
+          "source": "value-get",
+          "sourceHandle": "val",
+          "target": "return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "outer-exec_out-return-exec_in",
+          "source": "outer",
+          "sourceHandle": "exec_out",
+          "target": "return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "rust",
+    "nativeCaseId": "all-return",
+    "definition": {
+      "kindId": "function_implement",
+      "label": "Sample",
+      "inputs": [],
+      "outputs": [],
+      "inlineValues": {},
+      "graphBinding": {
+        "kind": "call_function",
+        "symbolId": "sample"
+      },
+      "properties": {
+        "functionName": "sample",
+        "nativeSignatureLanguage": "rust",
+        "nativeParameters": [
+          {
+            "id": "input",
+            "name": "input",
+            "nativeType": "i32",
+            "authoredType": "i32",
+            "mutable": false
+          },
+          {
+            "id": "flag",
+            "name": "flag",
+            "nativeType": "bool",
+            "authoredType": "bool",
+            "mutable": false
+          }
+        ],
+        "nativeAuthoredReturnType": "i32",
+        "nativeReturnType": "i32"
+      }
+    },
+    "document": {
+      "nodes": [
+        {
+          "id": "entry",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "kindId": "function_entry",
+            "label": "entry",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              },
+              {
+                "id": "input",
+                "type": "data_number",
+                "label": "input"
+              },
+              {
+                "id": "flag",
+                "type": "data_boolean",
+                "label": "flag"
+              }
+            ],
+            "properties": {
+              "nativeSignatureLanguage": "rust"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "call_function",
+              "symbolId": "sample"
+            }
+          }
+        },
+        {
+          "id": "branch",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 160,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "branch",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "left",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left-return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "left-return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "rust",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 640,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "right",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "rust",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "block"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right-return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 800,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "right-return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "rust",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "entry-flag-branch-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "branch",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "entry-exec_out-branch-exec_in",
+          "source": "entry",
+          "sourceHandle": "exec_out",
+          "target": "branch",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "branch-true_exec-left-exec_in",
+          "source": "branch",
+          "sourceHandle": "true_exec",
+          "target": "left",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-left-return-val",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "left-return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "left-body_exec-left-return-exec_in",
+          "source": "left",
+          "sourceHandle": "body_exec",
+          "target": "left-return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "branch-false_exec-right-exec_in",
+          "source": "branch",
+          "sourceHandle": "false_exec",
+          "target": "right",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-right-return-val",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "right-return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-body_exec-right-return-exec_in",
+          "source": "right",
+          "sourceHandle": "body_exec",
+          "target": "right-return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "gdscript",
+    "nativeCaseId": "composed",
+    "definition": {
+      "kindId": "function_implement",
+      "label": "Sample",
+      "inputs": [],
+      "outputs": [],
+      "inlineValues": {},
+      "graphBinding": {
+        "kind": "call_function",
+        "symbolId": "sample"
+      },
+      "properties": {
+        "functionName": "sample",
+        "nativeSignatureLanguage": "gdscript",
+        "nativeParameters": [
+          {
+            "id": "input",
+            "name": "input",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "flag",
+            "name": "flag",
+            "nativeType": "bool",
+            "authoredType": "bool",
+            "mutable": true
+          }
+        ],
+        "nativeAuthoredReturnType": "int",
+        "nativeReturnType": "int"
+      }
+    },
+    "document": {
+      "nodes": [
+        {
+          "id": "entry",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "kindId": "function_entry",
+            "label": "entry",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              },
+              {
+                "id": "input",
+                "type": "data_number",
+                "label": "input"
+              },
+              {
+                "id": "flag",
+                "type": "data_boolean",
+                "label": "flag"
+              }
+            ],
+            "properties": {
+              "nativeSignatureLanguage": "gdscript"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "call_function",
+              "symbolId": "sample"
+            }
+          }
+        },
+        {
+          "id": "value",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 160,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "value",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "name": "value",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "gdscript-scalar",
+              "nativeLocalLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeType": "int",
+              "nativeAuthoredType": "int",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "outer",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "outer",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "left",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "suite"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 640,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "right",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "suite"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left-step",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 800,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "left-step",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "name": "step",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "gdscript-scalar",
+              "nativeLocalLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeType": "int",
+              "nativeAuthoredType": "int",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "nested",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 960,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "nested",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "yes",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1120,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "yes",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "suite"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "yes-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1280,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "yes-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "left-step"
+            }
+          }
+        },
+        {
+          "id": "yes-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1440,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "yes-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "no",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1600,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "no",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "suite"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "no-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1760,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "no-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "left-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "left-step"
+            }
+          }
+        },
+        {
+          "id": "no-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 1920,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "no-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "right-step",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2080,
+            "y": 0
+          },
+          "data": {
+            "kindId": "var_define",
+            "label": "right-step",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "value",
+                "type": "data_number",
+                "label": "value"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "right-step",
+              "name": "step",
+              "type": "data_number",
+              "hasInitializer": true,
+              "isConst": false,
+              "declarationKind": "let",
+              "nativeLocalStyle": "gdscript-scalar",
+              "nativeLocalLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeType": "int",
+              "nativeAuthoredType": "int",
+              "nativeMutable": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2240,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "right-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "right-step",
+              "variableName": "step"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "right-step"
+            }
+          }
+        },
+        {
+          "id": "right-set",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2400,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_set",
+            "label": "right-set",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value",
+              "assignmentOperator": "="
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "value-get",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2560,
+            "y": 0
+          },
+          "data": {
+            "kindId": "variable_get",
+            "label": "value-get",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "properties": {
+              "symbolId": "value",
+              "variableName": "value"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "variable_ref",
+              "symbolId": "value"
+            }
+          }
+        },
+        {
+          "id": "return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 2720,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "gdscript",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "entry-input-value-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "value",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "entry-exec_out-value-exec_in",
+          "source": "entry",
+          "sourceHandle": "exec_out",
+          "target": "value",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-flag-outer-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "outer",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "value-exec_out-outer-exec_in",
+          "source": "value",
+          "sourceHandle": "exec_out",
+          "target": "outer",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "outer-true_exec-left-exec_in",
+          "source": "outer",
+          "sourceHandle": "true_exec",
+          "target": "left",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "outer-false_exec-right-exec_in",
+          "source": "outer",
+          "sourceHandle": "false_exec",
+          "target": "right",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-left-step-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "left-step",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "left-body_exec-left-step-exec_in",
+          "source": "left",
+          "sourceHandle": "body_exec",
+          "target": "left-step",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-flag-nested-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "nested",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "left-step-exec_out-nested-exec_in",
+          "source": "left-step",
+          "sourceHandle": "exec_out",
+          "target": "nested",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "nested-true_exec-yes-exec_in",
+          "source": "nested",
+          "sourceHandle": "true_exec",
+          "target": "yes",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "yes-get-val-yes-set-val",
+          "source": "yes-get",
+          "sourceHandle": "val",
+          "target": "yes-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "yes-body_exec-yes-set-exec_in",
+          "source": "yes",
+          "sourceHandle": "body_exec",
+          "target": "yes-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "nested-false_exec-no-exec_in",
+          "source": "nested",
+          "sourceHandle": "false_exec",
+          "target": "no",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "no-get-val-no-set-val",
+          "source": "no-get",
+          "sourceHandle": "val",
+          "target": "no-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "no-body_exec-no-set-exec_in",
+          "source": "no",
+          "sourceHandle": "body_exec",
+          "target": "no-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-right-step-value",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "right-step",
+          "targetHandle": "value",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-body_exec-right-step-exec_in",
+          "source": "right",
+          "sourceHandle": "body_exec",
+          "target": "right-step",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "right-get-val-right-set-val",
+          "source": "right-get",
+          "sourceHandle": "val",
+          "target": "right-set",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-step-exec_out-right-set-exec_in",
+          "source": "right-step",
+          "sourceHandle": "exec_out",
+          "target": "right-set",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "value-get-val-return-val",
+          "source": "value-get",
+          "sourceHandle": "val",
+          "target": "return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "outer-exec_out-return-exec_in",
+          "source": "outer",
+          "sourceHandle": "exec_out",
+          "target": "return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "language": "gdscript",
+    "nativeCaseId": "all-return",
+    "definition": {
+      "kindId": "function_implement",
+      "label": "Sample",
+      "inputs": [],
+      "outputs": [],
+      "inlineValues": {},
+      "graphBinding": {
+        "kind": "call_function",
+        "symbolId": "sample"
+      },
+      "properties": {
+        "functionName": "sample",
+        "nativeSignatureLanguage": "gdscript",
+        "nativeParameters": [
+          {
+            "id": "input",
+            "name": "input",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "flag",
+            "name": "flag",
+            "nativeType": "bool",
+            "authoredType": "bool",
+            "mutable": true
+          }
+        ],
+        "nativeAuthoredReturnType": "int",
+        "nativeReturnType": "int"
+      }
+    },
+    "document": {
+      "nodes": [
+        {
+          "id": "entry",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "data": {
+            "kindId": "function_entry",
+            "label": "entry",
+            "inputs": [],
+            "outputs": [
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              },
+              {
+                "id": "input",
+                "type": "data_number",
+                "label": "input"
+              },
+              {
+                "id": "flag",
+                "type": "data_boolean",
+                "label": "flag"
+              }
+            ],
+            "properties": {
+              "nativeSignatureLanguage": "gdscript"
+            },
+            "inlineValues": {},
+            "graphBinding": {
+              "kind": "call_function",
+              "symbolId": "sample"
+            }
+          }
+        },
+        {
+          "id": "branch",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 160,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_branch",
+            "label": "branch",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "condition",
+                "type": "data_boolean",
+                "label": "condition"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "true_exec",
+                "type": "execution",
+                "label": "true_exec"
+              },
+              {
+                "id": "false_exec",
+                "type": "execution",
+                "label": "false_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeControlStyle": "statement",
+              "nativeHasAlternative": true
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "left",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "suite"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "left-return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 480,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "left-return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "gdscript",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 640,
+            "y": 0
+          },
+          "data": {
+            "kindId": "native_scope",
+            "label": "right",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              }
+            ],
+            "outputs": [
+              {
+                "id": "body_exec",
+                "type": "execution",
+                "label": "body_exec"
+              },
+              {
+                "id": "exec_out",
+                "type": "execution",
+                "label": "exec_out"
+              }
+            ],
+            "properties": {
+              "nativeControlLanguage": "gdscript",
+              "nativeOwnerId": "sample",
+              "nativeScopeStyle": "suite"
+            },
+            "inlineValues": {}
+          }
+        },
+        {
+          "id": "right-return",
+          "type": "vvs_standard_node",
+          "position": {
+            "x": 800,
+            "y": 0
+          },
+          "data": {
+            "kindId": "flow_return",
+            "label": "right-return",
+            "inputs": [
+              {
+                "id": "exec_in",
+                "type": "execution",
+                "label": "exec_in"
+              },
+              {
+                "id": "val",
+                "type": "data_number",
+                "label": "val"
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "nativeReturnLanguage": "gdscript",
+              "nativeReturnStyle": "explicit"
+            },
+            "inlineValues": {}
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "entry-flag-branch-condition",
+          "source": "entry",
+          "sourceHandle": "flag",
+          "target": "branch",
+          "targetHandle": "condition",
+          "data": {
+            "pinType": "data_boolean"
+          }
+        },
+        {
+          "id": "entry-exec_out-branch-exec_in",
+          "source": "entry",
+          "sourceHandle": "exec_out",
+          "target": "branch",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "branch-true_exec-left-exec_in",
+          "source": "branch",
+          "sourceHandle": "true_exec",
+          "target": "left",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-left-return-val",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "left-return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "left-body_exec-left-return-exec_in",
+          "source": "left",
+          "sourceHandle": "body_exec",
+          "target": "left-return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "branch-false_exec-right-exec_in",
+          "source": "branch",
+          "sourceHandle": "false_exec",
+          "target": "right",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        },
+        {
+          "id": "entry-input-right-return-val",
+          "source": "entry",
+          "sourceHandle": "input",
+          "target": "right-return",
+          "targetHandle": "val",
+          "data": {
+            "pinType": "data_number"
+          }
+        },
+        {
+          "id": "right-body_exec-right-return-exec_in",
+          "source": "right",
+          "sourceHandle": "body_exec",
+          "target": "right-return",
+          "targetHandle": "exec_in",
+          "data": {
+            "pinType": "execution"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -4,7 +4,7 @@ import type { NativeScalarLanguage } from './nativeScalarContracts';
 import { nativeScalarFunctionSignatureProblem, nativeScalarSignaturePin, type NativeScalarFunctionSignature, type NativeScalarParameter } from './nativeScalarSignatures';
 import { analyzeNativeConstantGraph } from './nativeConstantGraphs';
 import { analyzeNativeRuntimeGraph } from './nativeRuntimeGraphs';
-import { analyzeNativeLocalFunctionBody, inspectNativeLocalFunctionFlow } from './nativeLocalFunctionGraphs';
+import { analyzeNativeLocalFunctionBody, inspectNativeLocalFunctionFlow, readNativeControlFunctionBody, type NativeLocalBodyAnalysis } from './nativeLocalFunctionGraphs';
 import type { NativeScalarLocalBinding } from './nativeScalarLocalBindings';
 
 export class NativeScalarFunctionGraphFailure extends Error {
@@ -19,6 +19,8 @@ export interface NativeScalarFunctionGraphAnalysis {
   readonly graphAdmission: 'blocked';
   readonly statementIds?: readonly string[];
   readonly locals?: readonly Readonly<NativeScalarLocalBinding>[];
+  readonly statementContexts?: NativeLocalBodyAnalysis['statementContexts'];
+  readonly controlTree?: NativeLocalBodyAnalysis['controlTree'];
 }
 
 /** Editing-only flow/ownership inspection. It provides no semantic admission;
@@ -32,7 +34,18 @@ export function analyzeNativeScalarFunctionGraph(definition: VVSNodeData, doc: G
   return readNativeScalarFunctionGraph(definition, doc, language, false);
 }
 
-function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, editing: boolean): Readonly<NativeScalarFunctionGraphAnalysis> {
+/** Nested saved-graph prerequisite. The product reader above stays gated until
+ * registry/lowering/inspector and source-worker lifecycle are integrated. */
+export function analyzeNativeControlFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
+  return readNativeScalarFunctionGraph(definition, doc, language, false, true);
+}
+
+/** Editing-only native scope/operand ownership; never a generation receipt. */
+export function inspectNativeControlFunctionFlow(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
+  return readNativeScalarFunctionGraph(definition, doc, language, true, true);
+}
+
+function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, editing: boolean, controls = false): Readonly<NativeScalarFunctionGraphAnalysis> {
   const fail = (code: string): never => { throw new NativeScalarFunctionGraphFailure(code); };
   const properties = definition.properties ?? {};
   const symbolId = definition.graphBinding?.symbolId;
@@ -61,12 +74,14 @@ function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocume
   if (JSON.stringify(entry.data.outputs.map(pin => [pin.id, pin.type])) !== JSON.stringify(expected)) fail('ENTRY_PARAMETERS');
   const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
   const returns = doc.nodes.filter(node => node.data.kindId === 'flow_return');
-  if (returns.length > 1 || !unit && returns.length !== 1) fail('RETURN_COUNT');
+  if (!controls && (returns.length > 1 || !unit && returns.length !== 1)) fail('RETURN_COUNT');
   const ret = returns[0];
   const pass = doc.nodes.find(node => node.data.kindId === 'source_pass');
   if (ret?.data.properties?.nativeReturnStyle !== undefined && !['explicit', 'rust-tail'].includes(String(ret.data.properties.nativeReturnStyle)) || ret?.data.properties?.nativeReturnStyle === 'rust-tail' && (language !== 'rust' || unit)) fail('RETURN_STYLE');
-  if (pass || doc.nodes.some(node => node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
-    const body = (editing ? inspectNativeLocalFunctionFlow : analyzeNativeLocalFunctionBody)(doc, language, { entryId: entry.id, symbolId: symbolId!, parameters, returnType: signature.nativeReturnType }, signature);
+  if (controls || pass || doc.nodes.some(node => node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
+    const context = { entryId: entry.id, symbolId: symbolId!, parameters, returnType: signature.nativeReturnType };
+    const body = controls ? readNativeControlFunctionBody(doc, language, context, signature, editing)
+      : (editing ? inspectNativeLocalFunctionFlow : analyzeNativeLocalFunctionBody)(doc, language, context, signature);
     return Object.freeze({ signature: Object.freeze({ ...signature, parameters: Object.freeze(parameters.map(parameter => Object.freeze({ ...parameter }))) }), entryId: entry.id, ...(ret ? { returnId: ret.id } : {}), ...body, graphAdmission: 'blocked' });
   }
   const execution = doc.edges.filter(edge => edge.data?.pinType === 'execution');

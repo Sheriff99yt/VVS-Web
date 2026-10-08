@@ -1,0 +1,2370 @@
+{
+  "scope": "Native nested saved CFG/type/scope prerequisites plus independently handwritten compile/check-only domain witnesses; no emitted source comparison or worker/browser certification",
+  "native": {
+    "scope": "Independent compile/check-only nested graph domain contrasts; no emitted-output, runtime, effect or graph-admission certification",
+    "toolchainHashes": {
+      "rustc-1.99.0-x86_64-pc-windows-msvc.tar.xz": "20fed82e629c1ed145f9e9bdee9aad65e790d4237a49bcfc61221eda69e35b14",
+      "bin/rust-gdb": "7054a508ece38b5bb81860e8ddbcd62021fab6432026789970ebbba8b84f6163",
+      "bin/rust-lldb": "a82c91ccb285aa4a1dbcf08cda68ba4e8c36082af0adfefdee514673113815da",
+      "bin/rustc_main-d31c6813d35ee100.pdb": "6687fc476b4e7e096b7fa756312d086f2e59daa1a565924fdcb17d83acb55849",
+      "bin/rustdoc.pdb": "b66ef377f7c2962183bc290161b8ca6b9955be4580213dc0ef701d389b7b1bd9",
+      "bin/rustc.pdb": "6687fc476b4e7e096b7fa756312d086f2e59daa1a565924fdcb17d83acb55849",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/wasm-ld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/wasm-component-ld.pdb": "5d9a8e5727f7afd53b703eb6e896de7383ce54b8da812c817b54f28e247e5fe7",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld64.lld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld.lld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "bin/rustc_driver-9cc664dca72b379e.pdb": "90a6231d23816b0cbecec7af3462be41f2a357ff9412529aff58f67fbc319946",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/lld-link.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "bin/rust-windbg.cmd": "42607991c8f3040a5e7bbf222272007e741ea96e97499a16bc6ab2fc77ab10f5",
+      "bin/rustdoc.exe": "b2efc6d05723fb258f743fdd3d8e5c0883635c54595ff75fb8623ac344cbe52e",
+      "bin/rustc.exe": "fc40f1c8b65095a22a48c111aadc279c26a049b7e4161e8b99ffe3eb23873e86",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/wasm-ld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/wasm-component-ld.exe": "1f5e61fe191de2fccef10069fd54b713225049cf33a91a433afb8665eb7229ab",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/rust-lld.exe": "b4b3a7e91505e6ab40f97493bebe398908f63582d686b72111e8ca8b08351bf5",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld64.lld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld.lld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/lld-link.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/rust-objcopy.exe": "82695f1363a1d050fd79253f70d490448df8a4b53d0d207af6d999f7aad8f8ee",
+      "bin/rust-gdbgui": "bc60613775a098e59b49fa4584cea73631697fe1456c44284c337d6700340315",
+      "bin/rustc_driver-9cc664dca72b379e.dll": "6e0929ce2af23442bd04d9a03e9311e8f6806dafd54af8f6a85c3cee535bfa73",
+      "lib/rustlib/etc/intrinsic.natvis": "b02c8ed02c876061d2ff782fb1517c10c83bf09dd4e7503dcd528515c04e4c62",
+      "lib/rustlib/etc/liballoc.natvis": "aa59eb147bedcc03a7596e4b08ff386290d824dbd6b60a4076b9c593d84749c6",
+      "lib/rustlib/etc/libstd.natvis": "2752f6eb93700921f0a08881c8abd9aa6a7354e1c962825070ebe7410dd7f16a",
+      "lib/rustlib/etc/libcore.natvis": "840c5d32034d0881337a749a371fda83090a6e871c73c79fce30addf74f72c7a",
+      "lib/rustlib/etc/gdb_lookup.py": "e0b68235a6c2874ef24922e2cd903baf91b258b9590a60ab8779b989d84927ae",
+      "lib/rustlib/etc/lldb_lookup.py": "183b7ad0118b2f27e713dfaf4052908ddc6bd50544e724725112d1ae4291fa4b",
+      "lib/rustlib/etc/rust_types.py": "e1bb4a46461b943999c9e2346c71808168a982cbf812587622d9c807f32d5bb5",
+      "lib/rustlib/etc/gdb_providers.py": "cb65879ac99f0b654035e3d8ba7504608c00f428db495dad517876a6f9b05034",
+      "lib/rustlib/etc/lldb_providers.py": "79b6372863088b358db4a386655cedfad77c6d7af4abbc91d280fea7f6ecff20",
+      "lib/rustlib/etc/gdb_load_rust_pretty_printers.py": "a32e7857651bc7ed7c52dfc71131cbbea01a5cd1886399876032c4de60fa4886",
+      "rust-std-1.99.0-x86_64-pc-windows-msvc.tar.xz": "adadeafff137a7610884696912b853d4de259c4299ab035b66661e2e0f923ff0",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libwindows_link-52ff9cba00c16b00.rmeta": "508144936a019ed0711839612759ea4614d129079876ff314c99e10f4667e513",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libgetopts-898878340f7829a0.rmeta": "c3a9ab081c0a5c0ae657b07362846555dec77c3992e43497e728eb13af73f92f",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/liballoc-a363f509dabb8931.rmeta": "105c3e7d149ab3228152a1773e04e14173d9efb7b76d561fd96b553efdb52e8e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_literal_escaper-4ab2b250cd0fbd51.rmeta": "fb5a6067253a6de92721a85339405946a50125dfb1a47f609845d816687e8989",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_demangle-b90cf45bba421ef1.rmeta": "fad77bd8de3cf34363336c2cbdca6f3354a5724fc584f403aecace7e401d8b04",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd_detect-2e160def0ea9d132.rmeta": "7135bfd9cc4bf794ced9c3150443c1702c53c4ffee9eb94f8d7fca4ffba9a6e1",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libprofiler_builtins-081e5f134b6ad2c2.rmeta": "3316f682e426546f867f5bcd79955acb02f8ceac9a12c04f83a5efc1768229fb",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libhashbrown-127e4acb9a2b8e23.rmeta": "5c3dd18aaf83101729ed04c67999a02535edf40f207523b7b14f752107fa86dc",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_core-d884e447843196b3.rmeta": "3bfef291e8188bfad50a47cacf23bbbdeee727144eb253a95f586fabba283cc9",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcompiler_builtins-a775fe6e194ff2d3.rmeta": "ae704dfceaed2c8ea50679d31e14f80741b2522a9927937e2c90265e97193885",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_unwind-9a6982b5613ae144.rmeta": "845ac098131077f8cb72b1f12e9658cdc858b39c58fa54297e44354c862c4986",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd-512d688ad63bc3c4.rmeta": "c4e5b75cc98f4fd6364ec507071f83a2a8d5bfec63b7f66897d777b449e1c9f2",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libsysroot-1cb5b46afa3fa0b5.rmeta": "a9aea9958f6e2a7f7e2f41205b303de1af0605cea5e9c01da6547a12ad209e07",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_alloc-76c33a2f4e55dbc7.rmeta": "e73ae721fa7bfdd8a786b5ccab2f974628e95232f6fd9f1c041981b8f78499b5",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libproc_macro-420b1f4ed5a959c9.rmeta": "3ffbd50c7cc61906c9abecdca0fdc6145b175cc5786fecea3a5f9f1e0f3c52b6",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcfg_if-61530a3e12046ff9.rmeta": "53141b1fc768407dc82a7b829f0346acbc6ea97064754b5352f6394f503eebb2",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcore-4783344a2f21d44d.rmeta": "1f91f520e30e67fdb05798f343556626129c47218ae6bb5cc982202716c7c9d4",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_abort-a5dfefaf5531647d.rmeta": "238145b99fe6c4bcd69b3883555dce1f234f2aaad90914d3d07d42eef250f738",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libunwind-aa4157fe466f159e.rmeta": "4b899d75e25a072278163ea3f02874134661b58de0317b7c47fe8c8d8848f81e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_std-dabb1b9b396304ee.rmeta": "f3c53bc4aff8f1188132f6e9aec3231195a72f409be12084d8a18041804c7dfb",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libtest-d303f45be7ac867f.rmeta": "8bd7310c2e2ff97492583380d5b1c361f186e5f3da40b15d65f3fa73842eb0af",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.pdb": "13939dc5c5e7dcc275a3d85eb63cfda2b501b99c625d0ac32f29b252dc05690b",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.dll.lib": "0e29edbcab9ec7ef685e84352d66deca6240beed3386a957012aa66072341244",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libwindows_link-52ff9cba00c16b00.rlib": "5bf7856ebbcec9123f1001dc42d873e101a686b82636354f212ccfc95ff18be7",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libgetopts-898878340f7829a0.rlib": "86a403a0b57c04d03f09c04ec5202c2b3c91792f2ef1b7cf0702fcb64fc38e48",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/liballoc-a363f509dabb8931.rlib": "f67abc76c7b8e81e64c43a049d99581e9df4130040a434db32d16d2aa41f3942",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_literal_escaper-4ab2b250cd0fbd51.rlib": "a9b9d5ea18b0edf762f4fa8f5d09ed0c4ba2cfb17d81c820cbc5725e0f246ca3",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_demangle-b90cf45bba421ef1.rlib": "aee5251d3cd413811fa6f8a793781376dd5b58da28e4398163f5557ebe929108",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd_detect-2e160def0ea9d132.rlib": "fcd74c76a621127e5f2d9d34bab5130d95f198e141145943c019127c0804f470",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libprofiler_builtins-081e5f134b6ad2c2.rlib": "e3c658fd0b18f0fddcacf7cd4b7962f33dc5917b6fe3f88a97f792fd39770c9e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libhashbrown-127e4acb9a2b8e23.rlib": "ee13f6fc6ef51d350bb2adc2c003b581e3d9fd13ed22ebf18b69e8887dae816e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_core-d884e447843196b3.rlib": "f4ebbcff98bb9a2c6f810484fc991732d803a012b7a9fbaf344c4a57b43257f0",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcompiler_builtins-a775fe6e194ff2d3.rlib": "b5b5aa1c4c55a144f25707b00feedf7128355938e02310456fc54c1eeabc1979",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_unwind-9a6982b5613ae144.rlib": "76f373e1a4cba8b94642e927aeb1b786b90fc664263e499df302fe2e26fbb031",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd-512d688ad63bc3c4.rlib": "6b1d0581a7d28133c12c58ed61388a968fbcf1c2029bc237df5074fda258b084",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libsysroot-1cb5b46afa3fa0b5.rlib": "839711606f27e003fbe88fa6167b3a664aa59c3f9ff007eeffdded56acb9f85a",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_alloc-76c33a2f4e55dbc7.rlib": "82b1072dea8a697b1f9d3e8639f9fe1682ed9149aa179ea32473edd68ea6b467",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libproc_macro-420b1f4ed5a959c9.rlib": "dbb9e15372b197614addae3a09939a0b76ef5e2fa5fe61f063ff5ac986d27b9c",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcfg_if-61530a3e12046ff9.rlib": "75e8e9d55828dd0983e4a8bc333b3e886ff30ad8b0bf5d4ec926eda98627bc33",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcore-4783344a2f21d44d.rlib": "a188bd90eaf7a38a1db1398f1276bb005cd7f96788259d695592b16dc5fcd311",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_abort-a5dfefaf5531647d.rlib": "74c9b1232c49dbd4ef6f344d90ff3d6f4a68a10a6459c23fc7cec7fa58a1a577",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libunwind-aa4157fe466f159e.rlib": "19887b58781d56c23bb27f5403384c20f2a41cb09f41fa75c9dd17848da7a0ce",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_std-dabb1b9b396304ee.rlib": "1e6ef6ebe50f69237dd72981176e915e2968517c30323393cff973b19663182b",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libtest-d303f45be7ac867f.rlib": "c581a46b78fdee7b30d15a04289e5d90f59df9c1146919cdde6e3bc42b3b47a7",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.dll": "c6150d2d75b07f0dd1bda89f33ca51736a7ef6ae22abcd302a8896e824cc891a",
+      "Godot_v4.5.2-stable_win64.exe.zip": "3766090865330ab2a0ed33594520394b711c620b1378f9223904faeef60f2f14",
+      "Godot_v4.5.2-stable_win64.exe": "a2a2eb7eae9ce159042f6dc3aca89f6d0e4cccb92d3a4892cc8128c958b1d466",
+      "Godot_v4.5.2-stable_win64_console.exe": "446e08f71624052572f96de9031850ba96382ce6752adde38bb955b0a49bed01",
+      "clang++.exe": "20a8e84f2bd6a9b771f05caf764a67054e917177d132d119986e7c7936e148b8"
+    },
+    "profiles": {
+      "cpp": "Clang19.1.5 C++17 Windows MSVC LLP64 syntax/type checks; native acceptance is not initialization safety or implicit conversion mapping",
+      "rust": "rustc1.99 edition2021 Windows MSVC pointer64 compile/type/control contrasts",
+      "gdscript": "Godot4.5.2 isolated check-only nested control sources; no runtime observations"
+    },
+    "cases": [
+      {
+        "language": "cpp",
+        "id": "composed",
+        "sourceSha256": "cb275b41e239c1d50073bb9332f8b4558ef6ef5c50beca99b4f395b2adc37988",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-composed.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "all-return",
+        "sourceSha256": "161cd3a5b2f89173706721a86377cf1f917a87d4ccd128b0f272a6d0ebb679e9",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-all-return.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "returned-path",
+        "sourceSha256": "f0decaec907de51af3c4b2ebd1a8fafcd27973b57ec7bea61db91bd94267bd08",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-returned-path.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "nested-shadow",
+        "sourceSha256": "a0ebd2f2ed8a4cdd0163ecef52e4a92d37b1a6edd336a9f3291ee5b3b5c98a6c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-nested-shadow.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "parameter-shadow",
+        "sourceSha256": "2a866e2f000a7f9c694866e6bc7f3598a06837877ff500704cdb97cb0ea61c23",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-parameter-shadow.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "scope-escape",
+        "sourceSha256": "bd85f073c85f5d1637cbd0e09eb896ab752ed0d3453601dfc164b299c806f279",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-scope-escape.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "readonly",
+        "sourceSha256": "2be78db5f44c1449b4314cf2b1cd3ec0b5604b14987f2d7765c5c57ded737f82",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-readonly.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "unit-empty",
+        "sourceSha256": "80b312ab9bdf58bd8efeecda0c7cf47e5e4779bea32304d80a5a665701c5e374",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-unit-empty.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "else-if",
+        "sourceSha256": "dad9e0dd9d924edd0f5170e003c43437911b7a27abcb69234eb7f4c2c8be7ffd",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-else-if.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "integral-truth",
+        "sourceSha256": "7c74b2aedde54951a6f2c301c93a44b23a5d9715810a843db39b3696a924ef68",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-integral-truth.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "implicit-width",
+        "sourceSha256": "e6443f444d9217205fd9455da91e1a3c224dd44395658632d1e6cc77cbed66f1",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-implicit-width.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "shadow-initializer",
+        "sourceSha256": "36312d29c7799270335d0c00e3eb6643db98ca1282edc160cf5290b0a7a2df27",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-shadow-initializer.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "parameter-initializer",
+        "sourceSha256": "ef1a7cae4530b02f14d5b875e5389fdca3b916c5617617d578481d2f2b87d508",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-parameter-initializer.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "composed",
+        "sourceSha256": "0252f9480f022419501cd7ff451fb35e82c19ad16d13b4c69ba984aa0da11db2",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-composed.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "all-return",
+        "sourceSha256": "b5c2b08c517e87c183efb74545cc296846cbc586b043f9a437b46b4895d03c5d",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-all-return.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "returned-path",
+        "sourceSha256": "88b8bf83d29c47c780a7ef666c25374a819e2992a7fbb3a774f3e7f60fc4cd66",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-returned-path.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "nested-shadow",
+        "sourceSha256": "3f3b154b3ffaf95d3857370c855f9782ec81d779b8d81421fd06dea6296950ab",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-nested-shadow.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "parameter-shadow",
+        "sourceSha256": "7a64036c5a912bce03517690ff5b165f061f964dd1e2db96da9a72141a810b04",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-parameter-shadow.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "scope-escape",
+        "sourceSha256": "2d93b7a54a5d1ee65748346bf778b9c3bf5bd6a7236b08f2b2ea0e4cc5264d6c",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-scope-escape.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "readonly",
+        "sourceSha256": "c3d89d6a2c34bde9d4279ee8cc300f2157bf68e154eb9b08515bd1b5ffb50105",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-readonly.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "unit-empty",
+        "sourceSha256": "1e988cfc9b800022ac58f37ae84b92ec4d202d470614d7ed02bf29c0dba21680",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-unit-empty.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "else-if",
+        "sourceSha256": "e859c5b274081625b9dbb9792a171f58b9acb13b5dd52b7863d45786187a8dc6",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-else-if.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "typed-tail",
+        "sourceSha256": "c060731f8369d86388d6dbae6e492ced3d8adaca3b52ecdb1c225c1df8900b4b",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-typed-tail.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "integral-truth",
+        "sourceSha256": "764cc0c30cfd40af580384c7a9b71dc539e7d9b2bb9423d797091260ee9a2881",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-integral-truth.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "implicit-width",
+        "sourceSha256": "2221b6e83d9fa97f609abe99e9668bfebb778e02fbc05fe9914eb223fb30a6c9",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-implicit-width.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "shadow-initializer",
+        "sourceSha256": "45dbe0e692ec151451a6a8ce55952c7090951bc4a9456f0131165fd73500efbf",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\rust-shadow-initializer.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "composed",
+        "sourceSha256": "582d80f635c9bd0aa3dd6d42fcdc769b8993e3abe482f67bce49c7480717d57e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-composed.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "all-return",
+        "sourceSha256": "aa037ddcc32dd6a6b8aced8a30feb7e6ddefb79ce14a9e966002b7c0c841f179",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-all-return.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "returned-path",
+        "sourceSha256": "1d8bf6154a377ff57bde87c75344f816a0bbfa704731bf7c880f1816cf15c09e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-returned-path.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "nested-shadow",
+        "sourceSha256": "109068c6a6c509f1b8890e1812bba4f56da885c8f5632f6a475d0501fbc46047",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-nested-shadow.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "parameter-shadow",
+        "sourceSha256": "3dd1332f705fbec6353add26cb6bd8790d2c02604b3e2f2914e77378d230e333",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-parameter-shadow.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "scope-escape",
+        "sourceSha256": "0f0d421bcf42db7f3dd9f3e54961478fdef3d6bbe0b39c970f0c96d953887155",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-scope-escape.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "readonly",
+        "sourceSha256": "5d2028300804d5ecaa78e92afa78bd1d8918aa820a4eea911171d68bbc7cabe7",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-readonly.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "unit-empty",
+        "sourceSha256": "e6dccc548aee31ffa7855b7fa3642bcf51fa7ca619ea0cd673fe3ec78b1dc285",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-unit-empty.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "else-if",
+        "sourceSha256": "3aab8284e8081b7beca3ff0bbebc86462628ac884d82228bb583fccb3dd9584e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-else-if.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "integral-truth",
+        "sourceSha256": "1e0a94e3c01ee0c580afb8066b3d1a24ad4f983dcb1644f388f6572574b9af79",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\gdscript-integral-truth.gd"
+        ],
+        "errors": []
+      }
+    ],
+    "failures": [],
+    "clangOwnership": [
+      {
+        "id": "shadow-initializer",
+        "sourceSha256": "36312d29c7799270335d0c00e3eb6643db98ca1282edc160cf5290b0a7a2df27",
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "-Xclang",
+          "-ast-dump=json",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-shadow-initializer.cpp"
+        ],
+        "exitCode": 0,
+        "declarations": [
+          {
+            "name": "sample",
+            "kind": "FunctionDecl",
+            "type": {
+              "qualType": "int (int, bool)"
+            },
+            "location": {
+              "offset": 4,
+              "file": "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-shadow-initializer.cpp",
+              "line": 1,
+              "col": 5,
+              "tokLen": 6
+            },
+            "range": {
+              "begin": {
+                "offset": 0,
+                "col": 1,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 86,
+                "col": 87,
+                "tokLen": 1
+              }
+            },
+            "id": "0x205711838d8"
+          },
+          {
+            "name": "input",
+            "kind": "ParmVarDecl",
+            "type": {
+              "qualType": "int"
+            },
+            "location": {
+              "offset": 15,
+              "col": 16,
+              "tokLen": 5
+            },
+            "range": {
+              "begin": {
+                "offset": 11,
+                "col": 12,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 15,
+                "col": 16,
+                "tokLen": 5
+              }
+            },
+            "id": "0x20571183768"
+          },
+          {
+            "name": "flag",
+            "kind": "ParmVarDecl",
+            "type": {
+              "qualType": "bool"
+            },
+            "location": {
+              "offset": 26,
+              "col": 27,
+              "tokLen": 4
+            },
+            "range": {
+              "begin": {
+                "offset": 21,
+                "col": 22,
+                "tokLen": 4
+              },
+              "end": {
+                "offset": 26,
+                "col": 27,
+                "tokLen": 4
+              }
+            },
+            "id": "0x205711837e8"
+          },
+          {
+            "name": "value",
+            "kind": "VarDecl",
+            "type": {
+              "qualType": "int"
+            },
+            "location": {
+              "offset": 38,
+              "col": 39,
+              "tokLen": 5
+            },
+            "range": {
+              "begin": {
+                "offset": 34,
+                "col": 35,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 44,
+                "col": 45,
+                "tokLen": 5
+              }
+            },
+            "id": "0x205711839f0"
+          },
+          {
+            "name": "value",
+            "kind": "VarDecl",
+            "type": {
+              "qualType": "int"
+            },
+            "location": {
+              "offset": 57,
+              "col": 58,
+              "tokLen": 5
+            },
+            "range": {
+              "begin": {
+                "offset": 53,
+                "col": 54,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 63,
+                "col": 64,
+                "tokLen": 5
+              }
+            },
+            "id": "0x20571183ac0"
+          }
+        ],
+        "references": [
+          {
+            "targetId": "0x20571183768",
+            "name": "input",
+            "range": {
+              "begin": {
+                "offset": 44,
+                "col": 45,
+                "tokLen": 5
+              },
+              "end": {
+                "offset": 44,
+                "col": 45,
+                "tokLen": 5
+              }
+            }
+          },
+          {
+            "targetId": "0x20571183ac0",
+            "name": "value",
+            "range": {
+              "begin": {
+                "offset": 63,
+                "col": 64,
+                "tokLen": 5
+              },
+              "end": {
+                "offset": 63,
+                "col": 64,
+                "tokLen": 5
+              }
+            }
+          },
+          {
+            "targetId": "0x205711839f0",
+            "name": "value",
+            "range": {
+              "begin": {
+                "offset": 79,
+                "col": 80,
+                "tokLen": 5
+              },
+              "end": {
+                "offset": 79,
+                "col": 80,
+                "tokLen": 5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "parameter-initializer",
+        "sourceSha256": "ef1a7cae4530b02f14d5b875e5389fdca3b916c5617617d578481d2f2b87d508",
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "-Xclang",
+          "-ast-dump=json",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-parameter-initializer.cpp"
+        ],
+        "exitCode": 0,
+        "declarations": [
+          {
+            "name": "sample",
+            "kind": "FunctionDecl",
+            "type": {
+              "qualType": "int (int, bool)"
+            },
+            "location": {
+              "offset": 4,
+              "file": "S:\\Projects\\VVS Web\\scratch\\native-control-graphs\\cpp-parameter-initializer.cpp",
+              "line": 1,
+              "col": 5,
+              "tokLen": 6
+            },
+            "range": {
+              "begin": {
+                "offset": 0,
+                "col": 1,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 69,
+                "col": 70,
+                "tokLen": 1
+              }
+            },
+            "id": "0x1c994dc38d8"
+          },
+          {
+            "name": "input",
+            "kind": "ParmVarDecl",
+            "type": {
+              "qualType": "int"
+            },
+            "location": {
+              "offset": 15,
+              "col": 16,
+              "tokLen": 5
+            },
+            "range": {
+              "begin": {
+                "offset": 11,
+                "col": 12,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 15,
+                "col": 16,
+                "tokLen": 5
+              }
+            },
+            "id": "0x1c994dc3768"
+          },
+          {
+            "name": "flag",
+            "kind": "ParmVarDecl",
+            "type": {
+              "qualType": "bool"
+            },
+            "location": {
+              "offset": 26,
+              "col": 27,
+              "tokLen": 4
+            },
+            "range": {
+              "begin": {
+                "offset": 21,
+                "col": 22,
+                "tokLen": 4
+              },
+              "end": {
+                "offset": 26,
+                "col": 27,
+                "tokLen": 4
+              }
+            },
+            "id": "0x1c994dc37e8"
+          },
+          {
+            "name": "input",
+            "kind": "VarDecl",
+            "type": {
+              "qualType": "int"
+            },
+            "location": {
+              "offset": 40,
+              "col": 41,
+              "tokLen": 5
+            },
+            "range": {
+              "begin": {
+                "offset": 36,
+                "col": 37,
+                "tokLen": 3
+              },
+              "end": {
+                "offset": 46,
+                "col": 47,
+                "tokLen": 5
+              }
+            },
+            "id": "0x1c994dc39f0"
+          }
+        ],
+        "references": [
+          {
+            "targetId": "0x1c994dc39f0",
+            "name": "input",
+            "range": {
+              "begin": {
+                "offset": 46,
+                "col": 47,
+                "tokLen": 5
+              },
+              "end": {
+                "offset": 46,
+                "col": 47,
+                "tokLen": 5
+              }
+            }
+          },
+          {
+            "targetId": "0x1c994dc3768",
+            "name": "input",
+            "range": {
+              "begin": {
+                "offset": 62,
+                "col": 63,
+                "tokLen": 5
+              },
+              "end": {
+                "offset": 62,
+                "col": 63,
+                "tokLen": 5
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "observations": [
+    {
+      "language": "cpp",
+      "nativeCaseId": "composed",
+      "savedGraphSha256": "46c95f10c3395d521cdd535038feddb555b603991180e33a67347187d8b5d4d6",
+      "analysis": {
+        "signature": {
+          "language": "cpp",
+          "name": "sample",
+          "parameters": [
+            {
+              "id": "input",
+              "name": "input",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "flag",
+              "name": "flag",
+              "nativeType": "bool",
+              "authoredType": "bool",
+              "mutable": true
+            }
+          ],
+          "authoredReturnType": "int",
+          "nativeReturnType": "int"
+        },
+        "entryId": "entry",
+        "returnId": "return",
+        "statementIds": [
+          "value",
+          "outer",
+          "left",
+          "left-step",
+          "nested",
+          "yes",
+          "yes-set",
+          "no",
+          "no-set",
+          "right",
+          "right-step",
+          "right-set",
+          "return"
+        ],
+        "locals": [
+          {
+            "id": "value",
+            "declarationId": "value",
+            "name": "value",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "left-step",
+            "declarationId": "left-step",
+            "name": "step",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "right-step",
+            "declarationId": "right-step",
+            "name": "step",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": false
+          }
+        ],
+        "statementContexts": {
+          "value": [],
+          "outer": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "left": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "left-step": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "nested": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "yes": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "yes-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "no": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "no-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "right": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "right-step": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "right-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "right-step",
+              "declarationId": "right-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": false
+            }
+          ],
+          "return": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ]
+        },
+        "controlTree": [
+          {
+            "kind": "statement",
+            "nodeId": "value"
+          },
+          {
+            "kind": "branch",
+            "nodeId": "outer",
+            "style": "statement",
+            "thenBody": [
+              {
+                "kind": "scope",
+                "nodeId": "left",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "left-step"
+                  },
+                  {
+                    "kind": "branch",
+                    "nodeId": "nested",
+                    "style": "statement",
+                    "thenBody": [
+                      {
+                        "kind": "scope",
+                        "nodeId": "yes",
+                        "style": "block",
+                        "tail": false,
+                        "body": [
+                          {
+                            "kind": "statement",
+                            "nodeId": "yes-set"
+                          }
+                        ]
+                      }
+                    ],
+                    "elseBody": [
+                      {
+                        "kind": "scope",
+                        "nodeId": "no",
+                        "style": "block",
+                        "tail": false,
+                        "body": [
+                          {
+                            "kind": "statement",
+                            "nodeId": "no-set"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "elseBody": [
+              {
+                "kind": "scope",
+                "nodeId": "right",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-step"
+                  },
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "statement",
+            "nodeId": "return"
+          }
+        ],
+        "valueType": "int",
+        "graphAdmission": "blocked"
+      }
+    },
+    {
+      "language": "cpp",
+      "nativeCaseId": "all-return",
+      "savedGraphSha256": "3282fe11c3a62dafa510e54e59e6c271731ad9b0663923f48bcea5f1c52d2e82",
+      "analysis": {
+        "signature": {
+          "language": "cpp",
+          "name": "sample",
+          "parameters": [
+            {
+              "id": "input",
+              "name": "input",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "flag",
+              "name": "flag",
+              "nativeType": "bool",
+              "authoredType": "bool",
+              "mutable": true
+            }
+          ],
+          "authoredReturnType": "int",
+          "nativeReturnType": "int"
+        },
+        "entryId": "entry",
+        "returnId": "left-return",
+        "statementIds": [
+          "branch",
+          "left",
+          "left-return",
+          "right",
+          "right-return"
+        ],
+        "locals": [],
+        "statementContexts": {
+          "branch": [],
+          "left": [],
+          "left-return": [],
+          "right": [],
+          "right-return": []
+        },
+        "controlTree": [
+          {
+            "kind": "branch",
+            "nodeId": "branch",
+            "style": "statement",
+            "thenBody": [
+              {
+                "kind": "scope",
+                "nodeId": "left",
+                "style": "embedded",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "left-return"
+                  }
+                ]
+              }
+            ],
+            "elseBody": [
+              {
+                "kind": "scope",
+                "nodeId": "right",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-return"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "valueType": "int",
+        "graphAdmission": "blocked"
+      }
+    },
+    {
+      "language": "rust",
+      "nativeCaseId": "composed",
+      "savedGraphSha256": "01404224d5133662487213dee3b2c906d847e84e7530417eda9b2277e2ffa96a",
+      "analysis": {
+        "signature": {
+          "language": "rust",
+          "name": "sample",
+          "parameters": [
+            {
+              "id": "input",
+              "name": "input",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": false
+            },
+            {
+              "id": "flag",
+              "name": "flag",
+              "nativeType": "bool",
+              "authoredType": "bool",
+              "mutable": false
+            }
+          ],
+          "authoredReturnType": "i32",
+          "nativeReturnType": "i32"
+        },
+        "entryId": "entry",
+        "returnId": "return",
+        "statementIds": [
+          "value",
+          "outer",
+          "left",
+          "left-step",
+          "nested",
+          "yes",
+          "yes-set",
+          "no",
+          "no-set",
+          "right",
+          "right-step",
+          "right-set",
+          "return"
+        ],
+        "locals": [
+          {
+            "id": "value",
+            "declarationId": "value",
+            "name": "value",
+            "nativeType": "i32",
+            "authoredType": "i32",
+            "mutable": true
+          },
+          {
+            "id": "left-step",
+            "declarationId": "left-step",
+            "name": "step",
+            "nativeType": "i32",
+            "authoredType": "i32",
+            "mutable": true
+          },
+          {
+            "id": "right-step",
+            "declarationId": "right-step",
+            "name": "step",
+            "nativeType": "i32",
+            "authoredType": "i32",
+            "mutable": false
+          }
+        ],
+        "statementContexts": {
+          "value": [],
+          "outer": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "left": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "left-step": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "nested": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "yes": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "yes-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "no": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "no-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "right": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "right-step": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ],
+          "right-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            },
+            {
+              "id": "right-step",
+              "declarationId": "right-step",
+              "name": "step",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": false
+            }
+          ],
+          "return": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": true
+            }
+          ]
+        },
+        "controlTree": [
+          {
+            "kind": "statement",
+            "nodeId": "value"
+          },
+          {
+            "kind": "branch",
+            "nodeId": "outer",
+            "style": "statement",
+            "thenBody": [
+              {
+                "kind": "scope",
+                "nodeId": "left",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "left-step"
+                  },
+                  {
+                    "kind": "branch",
+                    "nodeId": "nested",
+                    "style": "statement",
+                    "thenBody": [
+                      {
+                        "kind": "scope",
+                        "nodeId": "yes",
+                        "style": "block",
+                        "tail": false,
+                        "body": [
+                          {
+                            "kind": "statement",
+                            "nodeId": "yes-set"
+                          }
+                        ]
+                      }
+                    ],
+                    "elseBody": [
+                      {
+                        "kind": "scope",
+                        "nodeId": "no",
+                        "style": "block",
+                        "tail": false,
+                        "body": [
+                          {
+                            "kind": "statement",
+                            "nodeId": "no-set"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "elseBody": [
+              {
+                "kind": "scope",
+                "nodeId": "right",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-step"
+                  },
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "statement",
+            "nodeId": "return"
+          }
+        ],
+        "valueType": "i32",
+        "graphAdmission": "blocked"
+      }
+    },
+    {
+      "language": "rust",
+      "nativeCaseId": "all-return",
+      "savedGraphSha256": "b93d9dfbc0030b59b4565bd0ab4356493e6e82a11dd64469a85fcc87e4fbcbd6",
+      "analysis": {
+        "signature": {
+          "language": "rust",
+          "name": "sample",
+          "parameters": [
+            {
+              "id": "input",
+              "name": "input",
+              "nativeType": "i32",
+              "authoredType": "i32",
+              "mutable": false
+            },
+            {
+              "id": "flag",
+              "name": "flag",
+              "nativeType": "bool",
+              "authoredType": "bool",
+              "mutable": false
+            }
+          ],
+          "authoredReturnType": "i32",
+          "nativeReturnType": "i32"
+        },
+        "entryId": "entry",
+        "returnId": "left-return",
+        "statementIds": [
+          "branch",
+          "left",
+          "left-return",
+          "right",
+          "right-return"
+        ],
+        "locals": [],
+        "statementContexts": {
+          "branch": [],
+          "left": [],
+          "left-return": [],
+          "right": [],
+          "right-return": []
+        },
+        "controlTree": [
+          {
+            "kind": "branch",
+            "nodeId": "branch",
+            "style": "statement",
+            "thenBody": [
+              {
+                "kind": "scope",
+                "nodeId": "left",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "left-return"
+                  }
+                ]
+              }
+            ],
+            "elseBody": [
+              {
+                "kind": "scope",
+                "nodeId": "right",
+                "style": "block",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-return"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "valueType": "i32",
+        "graphAdmission": "blocked"
+      }
+    },
+    {
+      "language": "gdscript",
+      "nativeCaseId": "composed",
+      "savedGraphSha256": "dd12c5df70c3e0a1c41db234c5bfa44a741fe4feba9833c1568c37be7d15fa7a",
+      "analysis": {
+        "signature": {
+          "language": "gdscript",
+          "name": "sample",
+          "parameters": [
+            {
+              "id": "input",
+              "name": "input",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "flag",
+              "name": "flag",
+              "nativeType": "bool",
+              "authoredType": "bool",
+              "mutable": true
+            }
+          ],
+          "authoredReturnType": "int",
+          "nativeReturnType": "int"
+        },
+        "entryId": "entry",
+        "returnId": "return",
+        "statementIds": [
+          "value",
+          "outer",
+          "left",
+          "left-step",
+          "nested",
+          "yes",
+          "yes-set",
+          "no",
+          "no-set",
+          "right",
+          "right-step",
+          "right-set",
+          "return"
+        ],
+        "locals": [
+          {
+            "id": "value",
+            "declarationId": "value",
+            "name": "value",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "left-step",
+            "declarationId": "left-step",
+            "name": "step",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          },
+          {
+            "id": "right-step",
+            "declarationId": "right-step",
+            "name": "step",
+            "nativeType": "int",
+            "authoredType": "int",
+            "mutable": true
+          }
+        ],
+        "statementContexts": {
+          "value": [],
+          "outer": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "left": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "left-step": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "nested": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "yes": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "yes-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "no": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "no-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "left-step",
+              "declarationId": "left-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "right": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "right-step": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "right-set": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "right-step",
+              "declarationId": "right-step",
+              "name": "step",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ],
+          "return": [
+            {
+              "id": "value",
+              "declarationId": "value",
+              "name": "value",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            }
+          ]
+        },
+        "controlTree": [
+          {
+            "kind": "statement",
+            "nodeId": "value"
+          },
+          {
+            "kind": "branch",
+            "nodeId": "outer",
+            "style": "statement",
+            "thenBody": [
+              {
+                "kind": "scope",
+                "nodeId": "left",
+                "style": "suite",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "left-step"
+                  },
+                  {
+                    "kind": "branch",
+                    "nodeId": "nested",
+                    "style": "statement",
+                    "thenBody": [
+                      {
+                        "kind": "scope",
+                        "nodeId": "yes",
+                        "style": "suite",
+                        "tail": false,
+                        "body": [
+                          {
+                            "kind": "statement",
+                            "nodeId": "yes-set"
+                          }
+                        ]
+                      }
+                    ],
+                    "elseBody": [
+                      {
+                        "kind": "scope",
+                        "nodeId": "no",
+                        "style": "suite",
+                        "tail": false,
+                        "body": [
+                          {
+                            "kind": "statement",
+                            "nodeId": "no-set"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "elseBody": [
+              {
+                "kind": "scope",
+                "nodeId": "right",
+                "style": "suite",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-step"
+                  },
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-set"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "statement",
+            "nodeId": "return"
+          }
+        ],
+        "valueType": "int",
+        "graphAdmission": "blocked"
+      }
+    },
+    {
+      "language": "gdscript",
+      "nativeCaseId": "all-return",
+      "savedGraphSha256": "0cf6dfac32dea4fcf1ba3845da6c999ea67582fd4551128755d2472610f50a86",
+      "analysis": {
+        "signature": {
+          "language": "gdscript",
+          "name": "sample",
+          "parameters": [
+            {
+              "id": "input",
+              "name": "input",
+              "nativeType": "int",
+              "authoredType": "int",
+              "mutable": true
+            },
+            {
+              "id": "flag",
+              "name": "flag",
+              "nativeType": "bool",
+              "authoredType": "bool",
+              "mutable": true
+            }
+          ],
+          "authoredReturnType": "int",
+          "nativeReturnType": "int"
+        },
+        "entryId": "entry",
+        "returnId": "left-return",
+        "statementIds": [
+          "branch",
+          "left",
+          "left-return",
+          "right",
+          "right-return"
+        ],
+        "locals": [],
+        "statementContexts": {
+          "branch": [],
+          "left": [],
+          "left-return": [],
+          "right": [],
+          "right-return": []
+        },
+        "controlTree": [
+          {
+            "kind": "branch",
+            "nodeId": "branch",
+            "style": "statement",
+            "thenBody": [
+              {
+                "kind": "scope",
+                "nodeId": "left",
+                "style": "suite",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "left-return"
+                  }
+                ]
+              }
+            ],
+            "elseBody": [
+              {
+                "kind": "scope",
+                "nodeId": "right",
+                "style": "suite",
+                "tail": false,
+                "body": [
+                  {
+                    "kind": "statement",
+                    "nodeId": "right-return"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "valueType": "int",
+        "graphAdmission": "blocked"
+      }
+    }
+  ],
+  "declarationPointReferences": 5
+}
