@@ -51,7 +51,7 @@ export function transactCSharpScalarLocal<TDocument extends GraphDocument>(input
   if (!['csharp-typed', 'csharp-var', 'csharp-const'].includes(style) || edit.nativeType !== undefined && (!Object.hasOwn(CSHARP_SCALAR_PINS, edit.nativeType) || style === 'csharp-var')) fail('TYPE');
   if (style !== 'csharp-typed' && p.hasInitializer !== true) fail('INITIALIZER_REQUIRED');
   if (style === 'csharp-var' && p.nativeLocalStyle === 'csharp-var' && edit.nativeType === undefined) return { ...input, diagnostics: [] as string[] };
-  const derived = p.nativeType === 'var' && edit.nativeType === undefined ? inferCSharpLocalForEdit(doc, signature!, entry.id, declarationId, true).type : undefined;
+  const derived = p.nativeType === 'var' && edit.nativeType === undefined ? inferCSharpLocalForEdit(doc, signature!, entry.id, declarationId, true, input).type : undefined;
   const properties = csharpLocalStylePatch({ ...p, ...(edit.nativeType !== undefined ? { nativeType: edit.nativeType } : {}) }, style, derived);
   const type = properties.nativeType === 'var' ? p.nativeType as CSharpScalarType : properties.nativeType as CSharpScalarType;
   if (!Object.hasOwn(CSHARP_SCALAR_PINS, type)) fail('TYPE');

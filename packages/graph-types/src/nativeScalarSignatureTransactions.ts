@@ -35,7 +35,7 @@ export function transactNativeScalarSignature<TDocument extends GraphDocument>(i
     !== JSON.stringify(overload!.parameters.map(parameter => [parameter.id, parameter.label, parameter.type]))) fail('BODY_PARAMETERS');
   // Prove actual slot, Entry and lexical owners while retaining authored invalid
   // RHS types and readonly writes for recovery. This never grants generation.
-  if (body.nodes.some(node => node.data.kindId === 'parameter_set')) inspectNativeScalarFunctionFlow(original, body, profile!.language);
+  if (body.nodes.some(node => node.data.kindId === 'parameter_set')) inspectNativeScalarFunctionFlow(original, body, profile!.language, input);
   if (Object.entries(input.documents).some(([tabId, doc]) => tabId !== bodyId && doc.nodes.some(node => node.data.kindId === 'parameter_set' && node.data.graphBinding?.symbolId === fn!.id))) fail('PARAMETER_BODY_OWNER');
   const returnType = String(edited.properties!.nativeReturnType);
   const unit = returnType === profile!.unit;

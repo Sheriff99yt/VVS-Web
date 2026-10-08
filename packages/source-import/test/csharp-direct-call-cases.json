@@ -1,0 +1,231 @@
+[
+  {
+    "id": "browser-module",
+    "valid": true,
+    "functions": [
+      "Step",
+      "Check",
+      "Observe",
+      "Compose",
+      "Choose",
+      "Change"
+    ],
+    "source": "public class Sample {\n  public static int Step(int value) { return value + 1; }\n  public static bool Check(bool flag) { return !flag; }\n  public static void Observe(int value, bool flag) { value = value + 1; flag = !flag; }\n  public static bool Compose(int input, bool flag, bool other) {\n    int adjusted = Step(Step(input));\n    var enabled = Check(flag);\n    if (flag && Check(other)) { int step = Step(adjusted); input = Step(step); }\n    else { int step = Step(input); input = Step(step); }\n    enabled = Check(enabled) || Check(other);\n    Observe(Step(input), enabled);\n    Step(input);\n    return enabled && Check(flag) || Check(other);\n  }\n  public static int Choose(int input, bool flag) {\n    if (Check(flag)) { return Step(input); } else { return Step(Step(input)); }\n  }\n  public static void Change() { var first = Check(true); var second = Check(first); Observe(Step(1), second); }\n}"
+  },
+  {
+    "id": "forward-call",
+    "valid": true,
+    "functions": [
+      "Use",
+      "Later"
+    ],
+    "source": "public class Sample { public static bool Use(bool flag) { return Later(flag); } public static bool Later(bool input) { return !input; } }"
+  },
+  {
+    "id": "zero-argument-and-unit",
+    "valid": true,
+    "functions": [
+      "Value",
+      "Nothing",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Value() { return true; } public static void Nothing() { } public static void Use() { Nothing(); Value(); } }"
+  },
+  {
+    "id": "scalar-constant-argument",
+    "valid": true,
+    "functions": [
+      "Narrow",
+      "Widen",
+      "Use"
+    ],
+    "source": "public class Sample { public static byte Narrow(byte value) { return value; } public static long Widen(int value) { return value; } public static long Use() { byte small = Narrow(1); return Widen(small); } }"
+  },
+  {
+    "id": "escaped-call-identities",
+    "valid": true,
+    "functions": [
+      "@event",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool @event(bool @class) { return @class; } public static bool Use(bool flag) { return @event(flag); } }"
+  },
+  {
+    "id": "recursive-call",
+    "valid": true,
+    "functions": [
+      "Recur"
+    ],
+    "source": "public class Sample { public static int Recur(int input, bool flag) { if (flag) { return input; } else { return Recur(input + 1, true); } } }"
+  },
+  {
+    "id": "repeated-eager-and-conditional",
+    "valid": true,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use(bool flag) { bool eager = Check(flag) & Check(flag); return eager || Check(flag) && Check(flag); } }"
+  },
+  {
+    "id": "dead-call-is-not-folded",
+    "valid": true,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use() { bool pending; bool answer = false && Check(pending); pending = true; return answer || pending; } }"
+  },
+  {
+    "id": "invalid-boolean-argument",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use(int input) { return Check(input); } }"
+  },
+  {
+    "id": "invalid-integer-argument",
+    "valid": false,
+    "functions": [
+      "Step",
+      "Use"
+    ],
+    "source": "public class Sample { public static int Step(int input) { return input; } public static int Use(bool flag) { return Step(flag); } }"
+  },
+  {
+    "id": "invalid-narrowing-argument",
+    "valid": false,
+    "functions": [
+      "Narrow",
+      "Use"
+    ],
+    "source": "public class Sample { public static byte Narrow(byte value) { return value; } public static byte Use(int input) { return Narrow(input); } }"
+  },
+  {
+    "id": "invalid-unit-value",
+    "valid": false,
+    "functions": [
+      "Nothing",
+      "Use"
+    ],
+    "source": "public class Sample { public static void Nothing() { } public static int Use() { return Nothing(); } }"
+  },
+  {
+    "id": "invalid-unassigned-argument",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use() { bool flag; return Check(flag); } }"
+  },
+  {
+    "id": "invalid-call-result-constant",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use() { const bool answer = Check(true); return answer; } }"
+  },
+  {
+    "id": "invalid-extra-argument",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use(bool flag) { return Check(flag, flag); } }"
+  },
+  {
+    "id": "invalid-missing-argument",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use() { return Check(); } }"
+  },
+  {
+    "id": "unsupported-overload-graph",
+    "valid": true,
+    "supported": false,
+    "analysisOnly": true,
+    "functions": [
+      "Pick",
+      "Pick",
+      "Use"
+    ],
+    "source": "public class Sample { public static int Pick(int input) { return input; } public static bool Pick(bool flag) { return flag; } public static bool Use(bool flag) { return Pick(flag); } }"
+  },
+  {
+    "id": "unsupported-qualified-call",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use(bool flag) { return Sample.Check(flag); } }"
+  },
+  {
+    "id": "unsupported-default-call",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag = true) { return flag; } public static bool Use() { return Check(); } }"
+  },
+  {
+    "id": "unsupported-ref-call",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Change",
+      "Use"
+    ],
+    "source": "public class Sample { public static void Change(ref int input) { input = input + 1; } public static void Use(int input) { Change(ref input); } }"
+  },
+  {
+    "id": "unsupported-named-call",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use(bool input) { return Check(flag: input); } }"
+  },
+  {
+    "id": "unsupported-generic-call",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Pick",
+      "Use"
+    ],
+    "source": "public class Sample { public static T Pick<T>(T value) { return value; } public static bool Use(bool flag) { return Pick<bool>(flag); } }"
+  },
+  {
+    "id": "invalid-call-parameter-shadow",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static bool Use(bool Check) { return Check(true); } }"
+  },
+  {
+    "id": "invalid-call-future-local-shadow",
+    "valid": false,
+    "functions": [
+      "Check",
+      "Use"
+    ],
+    "source": "public class Sample { public static bool Check(bool flag) { return flag; } public static void Use() { Check(true); bool Check = true; } }"
+  }
+]

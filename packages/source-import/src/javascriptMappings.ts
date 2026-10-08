@@ -96,7 +96,7 @@ function mapExpression(node: AstNode, scope: MappingScope): ExpressionPlan {
     return native(node.computed ? 'computed-entry' : 'quoted-entry', [mapExpression(node.key!, scope), value]);
   }
   if (node.type === 'MemberExpression' && node.object?.type !== 'ThisExpression' && node.object?.type !== 'Super') return node.computed ? native('index', [mapExpression(node.object!, scope), mapExpression(node.property!, scope)]) : native('member', [mapExpression(node.object!, scope)], { name: node.property?.name });
-  if (node.type === 'BinaryExpression' && NATIVE_OPERATORS.javascript.includes(node.operator!)) {
+  if (['BinaryExpression', 'LogicalExpression'].includes(node.type) && NATIVE_OPERATORS.javascript.includes(node.operator!)) {
     const left = mapExpression(node.left!, scope), right = mapExpression(node.right!, scope);
     const comparison = ['==', '!=', '===', '!==', '<', '<=', '>', '>=', 'in', 'instanceof'].includes(node.operator!);
     if (['+', '-', '*', '/'].includes(node.operator!) && left.valueType === 'number' && right.valueType === 'number') return { ...span(node, scope), mappingId: 'js.number-arithmetic', mappingVersion: 1, kind: 'binary', nodeKind: ({ '+': 'math_add', '-': 'math_subtract', '*': 'math_multiply', '/': 'math_divide' } as Record<string,string>)[node.operator!], operator: node.operator as '+' | '-' | '*' | '/', left, right, valueType: 'number' };

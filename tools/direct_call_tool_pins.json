@@ -1,0 +1,4 @@
+{
+  "node": {"version": "v25.2.1", "sha256": "91ec09dda8f20556f366110859f106ab189d45f8f6a2bd092e6785174ad4a0fa", "scope": "V8 syntax/compilation of curated ES2022 source, no target execution"},
+  "python": {"version": "3.11.9", "sha256": "5f7b89a612c9b8af1d6456cdfcd1dbe5ca630849e79aebced9bee9a6694952ec", "scope": "CPython 3.11 AST, symbol table and bytecode compilation, no target execution"}
+}

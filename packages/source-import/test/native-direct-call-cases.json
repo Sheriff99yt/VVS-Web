@@ -1,0 +1,381 @@
+{
+  "cpp": [
+    {
+      "id": "boolean",
+      "source": "bool invert(bool flag) { return !flag; }\nbool update(bool flag) { return invert(flag); }\n",
+      "mapped": true,
+      "functions": [
+        "invert",
+        "update"
+      ],
+      "calls": [
+        "invert"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "direct",
+      "source": "int bump(int input) { return input + 1; }\nint update(int input) { return bump(input); }\n",
+      "mapped": true,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "calls": [
+        "bump"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "composed",
+      "source": "int bump(int input) { return input + 1; }\nbool positive(int input) { return input > 0; }\nbool ready() { return true; }\nvoid touch(int input) { input = input + 1; return; }\nint update(int input, bool flag) {\n  bool enabled = positive(input);\n  auto value = bump(bump(input));\n  bump(input);\n  if (flag && enabled && positive(input)) {\n    if (ready()) { input = bump(input); } else { input = bump(1); }\n    value = bump(value) + bump(value);\n    touch(input);\n  } else {\n    value = bump(1);\n    touch(value);\n  }\n  return bump(value);\n}\n",
+      "mapped": true,
+      "functions": [
+        "bump",
+        "positive",
+        "ready",
+        "touch",
+        "update"
+      ],
+      "calls": [
+        "positive",
+        "bump",
+        "bump",
+        "bump",
+        "positive",
+        "ready",
+        "bump",
+        "bump",
+        "bump",
+        "bump",
+        "touch",
+        "bump",
+        "touch",
+        "bump"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "unit",
+      "source": "void touch(int input) { input = input + 1; return; }\nvoid update(int input) { touch(input); return; }\n",
+      "mapped": true,
+      "functions": [
+        "touch",
+        "update"
+      ],
+      "calls": [
+        "touch"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "wrong-argument",
+      "source": "int bump(int input) { return input + 1; }\nint update(bool flag) { return bump(flag); }\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "ARGUMENT_TYPE",
+      "nativeValid": true
+    },
+    {
+      "id": "unit-value",
+      "source": "void touch(int input) { input = input + 1; return; }\nint update(int input) { return touch(input); }\n",
+      "mapped": false,
+      "functions": [
+        "touch",
+        "update"
+      ],
+      "guard": "UNIT_VALUE",
+      "nativeValid": false
+    },
+    {
+      "id": "shadow",
+      "source": "int bump(int input) { return input + 1; }\nint update(int input) { int bump = 1; return bump(input); }\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "CALLEE_SHADOW",
+      "nativeValid": false
+    },
+    {
+      "id": "arity",
+      "source": "int bump(int input) { return input + 1; }\nint update(int input) { return bump(input, input); }\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "ARGUMENT_COUNT",
+      "nativeValid": false
+    },
+    {
+      "id": "forward",
+      "source": "int update(int input) { return bump(input); }\nint bump(int input) { return input + 1; }\n",
+      "mapped": false,
+      "functions": [
+        "update",
+        "bump"
+      ],
+      "guard": "CALLEE_DECLARATION_ORDER",
+      "nativeValid": false
+    }
+  ],
+  "rust": [
+    {
+      "id": "boolean",
+      "source": "fn invert(flag: bool) -> bool { !flag }\nfn update(flag: bool) -> bool { invert(flag) }\n",
+      "mapped": true,
+      "functions": [
+        "invert",
+        "update"
+      ],
+      "calls": [
+        "invert"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "direct",
+      "source": "fn bump(input: i32) -> i32 { input + 1 }\nfn update(input: i32) -> i32 { bump(input) }\n",
+      "mapped": true,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "calls": [
+        "bump"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "composed",
+      "source": "fn bump(input: i32) -> i32 { input + 1 }\nfn positive(input: i32) -> bool { input > 0 }\nfn ready() -> bool { true }\nfn touch(mut input: i32) { input = input + 1; return; }\nfn update(mut input: i32, flag: bool) -> i32 {\n  let enabled: bool = positive(input);\n  let mut value = bump(bump(input));\n  bump(input);\n  if flag && enabled && positive(input) {\n    if ready() { input = bump(input); } else { input = bump(1); }\n    value = bump(value) + bump(value);\n    touch(input);\n  } else {\n    value = bump(1);\n    touch(value);\n  }\n  bump(value)\n}\n",
+      "mapped": true,
+      "functions": [
+        "bump",
+        "positive",
+        "ready",
+        "touch",
+        "update"
+      ],
+      "calls": [
+        "positive",
+        "bump",
+        "bump",
+        "bump",
+        "positive",
+        "ready",
+        "bump",
+        "bump",
+        "bump",
+        "bump",
+        "touch",
+        "bump",
+        "touch",
+        "bump"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "unit",
+      "source": "fn touch(mut input: i32) { input = input + 1; return; }\nfn update(input: i32) { touch(input); return; }\n",
+      "mapped": true,
+      "functions": [
+        "touch",
+        "update"
+      ],
+      "calls": [
+        "touch"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "wrong-argument",
+      "source": "fn bump(input: i32) -> i32 { input + 1 }\nfn update(flag: bool) -> i32 { bump(flag) }\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "ARGUMENT_TYPE",
+      "nativeValid": false
+    },
+    {
+      "id": "unit-value",
+      "source": "fn touch(mut input: i32) { input = input + 1; return; }\nfn update(input: i32) -> i32 { touch(input) }\n",
+      "mapped": false,
+      "functions": [
+        "touch",
+        "update"
+      ],
+      "guard": "UNIT_VALUE",
+      "nativeValid": false
+    },
+    {
+      "id": "shadow",
+      "source": "fn bump(input: i32) -> i32 { input + 1 }\nfn update(input: i32) -> i32 { let bump: i32 = 1; bump(input) }\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "CALLEE_SHADOW",
+      "nativeValid": false
+    },
+    {
+      "id": "arity",
+      "source": "fn bump(input: i32) -> i32 { input + 1 }\nfn update(input: i32) -> i32 { bump(input, input) }\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "ARGUMENT_COUNT",
+      "nativeValid": false
+    },
+    {
+      "id": "forward",
+      "source": "fn update(input: i32) -> i32 { bump(input) }\nfn bump(input: i32) -> i32 { input + 1 }\n",
+      "mapped": true,
+      "functions": [
+        "update",
+        "bump"
+      ],
+      "calls": [
+        "bump"
+      ],
+      "nativeValid": true
+    }
+  ],
+  "gdscript": [
+    {
+      "id": "boolean",
+      "source": "func invert(flag: bool) -> bool:\n    return not flag\nfunc update(flag: bool) -> bool:\n    return invert(flag)\n",
+      "mapped": true,
+      "functions": [
+        "invert",
+        "update"
+      ],
+      "calls": [
+        "invert"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "direct",
+      "source": "func bump(input: int) -> int:\n    return input + 1\nfunc update(input: int) -> int:\n    return bump(input)\n",
+      "mapped": true,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "calls": [
+        "bump"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "composed",
+      "source": "func bump(input: int) -> int:\n    return input + 1\nfunc positive(input: int) -> bool:\n    return input > 0\nfunc ready() -> bool:\n    return true\nfunc touch(input: int) -> void:\n    input = input + 1\n    return\nfunc update(input: int, flag: bool) -> int:\n    var enabled: bool = positive(input)\n    var value := bump(bump(input))\n    bump(input)\n    if flag and enabled and positive(input):\n        if ready():\n            input = bump(input)\n        else:\n            input = bump(1)\n        value = bump(value) + bump(value)\n        touch(input)\n    else:\n        value = bump(1)\n        touch(value)\n    return bump(value)\n",
+      "mapped": true,
+      "functions": [
+        "bump",
+        "positive",
+        "ready",
+        "touch",
+        "update"
+      ],
+      "calls": [
+        "positive",
+        "bump",
+        "bump",
+        "bump",
+        "positive",
+        "ready",
+        "bump",
+        "bump",
+        "bump",
+        "bump",
+        "touch",
+        "bump",
+        "touch",
+        "bump"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "unit",
+      "source": "func touch(input: int) -> void:\n    input = input + 1\n    return\nfunc update(input: int) -> void:\n    touch(input)\n    return\n",
+      "mapped": true,
+      "functions": [
+        "touch",
+        "update"
+      ],
+      "calls": [
+        "touch"
+      ],
+      "nativeValid": true
+    },
+    {
+      "id": "wrong-argument",
+      "source": "func bump(input: int) -> int:\n    return input + 1\nfunc update(flag: bool) -> int:\n    return bump(flag)\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "ARGUMENT_TYPE",
+      "nativeValid": true
+    },
+    {
+      "id": "unit-value",
+      "source": "func touch(input: int) -> void:\n    input = input + 1\n    return\nfunc update(input: int) -> int:\n    return touch(input)\n",
+      "mapped": false,
+      "functions": [
+        "touch",
+        "update"
+      ],
+      "guard": "UNIT_VALUE",
+      "nativeValid": false
+    },
+    {
+      "id": "shadow",
+      "source": "func bump(input: int) -> int:\n    return input + 1\nfunc update(input: int) -> int:\n    var bump: int = 1\n    return bump(input)\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "CALLEE_SHADOW",
+      "nativeValid": true
+    },
+    {
+      "id": "arity",
+      "source": "func bump(input: int) -> int:\n    return input + 1\nfunc update(input: int) -> int:\n    return bump(input, input)\n",
+      "mapped": false,
+      "functions": [
+        "bump",
+        "update"
+      ],
+      "guard": "ARGUMENT_COUNT",
+      "nativeValid": false
+    },
+    {
+      "id": "forward",
+      "source": "func update(input: int) -> int:\n    return bump(input)\nfunc bump(input: int) -> int:\n    return input + 1\n",
+      "mapped": true,
+      "functions": [
+        "update",
+        "bump"
+      ],
+      "calls": [
+        "bump"
+      ],
+      "nativeValid": true
+    }
+  ]
+}

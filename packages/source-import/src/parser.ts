@@ -82,6 +82,7 @@ function supportedExpression(expression: unknown): boolean {
       return supportedExpression(node.value) && supportedExpression(node.key);
     case 'MemberExpression':
       return ((node.object as { type?: string })?.type === 'ThisExpression' || supportedExpression(node.object)) && supportedExpression(node.property);
+    case 'LogicalExpression':
     case 'BinaryExpression':
       return NATIVE_OPERATORS.javascript.includes(String(node.operator)) &&
         supportedExpression(node.left) && supportedExpression(node.right);

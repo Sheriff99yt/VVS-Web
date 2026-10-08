@@ -6,6 +6,7 @@ import { analyzeNativeRuntimeGraph, type NativeRuntimeGraphContext } from './nat
 import { analyzeNativeConstantGraph } from './nativeConstantGraphs';
 import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 import { fixedNativeRustInitializer } from './nativeInferredExpressions';
+import { readDirectScalarCall } from './nativeScalarCalls';
 
 export interface NativeLocalBodyAnalysis {
   readonly statementIds: readonly string[];
@@ -49,10 +50,16 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   let scopeNames = new Set(context.parameters.map(parameter => parameter.name));
   let scopeOwnerId: string | undefined;
   const statementContexts: Record<string, readonly Readonly<NativeScalarLocalBinding>[]> = Object.create(null);
+  const validateCallOccurrences = () => {
+    for (const call of doc.nodes.filter(node => node.data.kindId === 'vvs.project.call_function' && node.data.properties?.callPlacement === 'expression')) {
+      const consumers = doc.edges.filter(edge => edge.source === call.id && edge.data?.pinType !== 'execution');
+      if (consumers.length !== 1 || consumers[0].sourceHandle !== 'return_val') fail('CALL_OCCURRENCE_OWNER', call.id);
+    }
+  };
   const declaredIds = new Set<string>(), parameterNames = new Set(context.parameters.map(parameter => parameter.name));
   const dynamic = (id: string, active = new Set<string>()): boolean => {
     if (active.size > 128 || active.has(id)) return fail('EXPRESSION_CYCLE', id);
-    if (id === context.entryId || nodes.get(id)?.data.kindId === 'variable_get') return true;
+    if (id === context.entryId || ['variable_get', 'vvs.project.call_function'].includes(String(nodes.get(id)?.data.kindId))) return true;
     active.add(id);
     try { return doc.edges.filter(edge => edge.target === id && edge.data?.pinType !== 'execution').some(edge => dynamic(edge.source, active)); }
     finally { active.delete(id); }
@@ -77,6 +84,14 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
       if (!binding || data.graphBinding?.kind !== 'variable_ref' || p.symbolId !== binding.id || p.variableName !== binding.name
         || handle !== 'val' || data.inputs.length || data.outputs.length !== 1
         || data.outputs[0].id !== 'val' || data.outputs[0].type !== nativeScalarSignaturePin(binding.nativeType, language)) return fail('REFERENCE_OWNER', id);
+      used.add(id); return;
+    }
+    if (data.kindId === 'vvs.project.call_function') {
+      if (handle !== 'return_val') return fail('CALL_VALUE_HANDLE', id);
+      const call = readDirectScalarCall(doc, id, language, context.callEnvironment && { ...context.callEnvironment, shadowedNames: [...parameterNames, ...visible.keys()] });
+      active.add(id);
+      try { for (const edge of call.args) inspectValue(edge.source, edge.sourceHandle ?? '', active); }
+      finally { active.delete(id); }
       used.add(id); return;
     }
     if (!['expr_native_literal', 'expr_native_operator'].includes(String(data.kindId)) || handle !== 'result'
@@ -107,7 +122,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
       if (!parameter || parameter.nativeType !== type || visible.has(parameter.name)) return fail('PARAMETER_VALUE', statementId);
       return parameter.nativeType;
     }
-    if (edge.sourceHandle !== (source!.data.kindId === 'variable_get' ? 'val' : 'result')) return fail('VALUE_HANDLE', statementId);
+    if (edge.sourceHandle !== (source!.data.kindId === 'variable_get' ? 'val' : source!.data.kindId === 'vvs.project.call_function' ? 'return_val' : 'result')) return fail('VALUE_HANDLE', statementId);
     const runtime = dynamic(edge.source);
     const analysis = runtime
       ? analyzeNativeRuntimeGraph(doc, edge.source, language, { ...context, returnType: type, inferInitializer: inferred, locals: [...visible.values()] })
@@ -122,6 +137,10 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   };
   const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
   let previous = context.entryId, returned = false, valueType: string | undefined;
+  const statementCall = (node: GraphDocument['nodes'][number]) => {
+    const call = readDirectScalarCall(doc, node.id, language, context.callEnvironment && { ...context.callEnvironment, shadowedNames: [...parameterNames, ...visible.keys()] }, 'statement');
+    for (const parameter of call.parameters) expression(node.id, parameter.id, parameter.nativeType!);
+  };
   const parameterAssignment = (node: GraphDocument['nodes'][number]) => {
     const data = node.data, p = data.properties ?? {}, ref = data.graphBinding;
     const parameter = context.parameters.find(parameter => parameter.id === ref?.parameterId);
@@ -147,7 +166,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     const values = doc.edges.filter(edge => edge.target === node.id && edge.data?.pinType !== 'execution');
     if (values.length !== 1 || values[0].targetHandle !== 'value') return fail('DECLARATION_VALUE', node.id);
     if (binding.inferenceMode === 'gdscript-inferred' && !binding.mutable) return fail('INFERRED_CONSTANT_CONTEXT', node.id);
-    if (controls && language === 'cpp') {
+    if (language === 'cpp') {
       // A C++ declarator introduces its name before its initializer. An edge
       // to an outer same-spelled binding would print as a self-read instead.
       const active = new Set<string>();
@@ -160,6 +179,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
         }
         const current = nodes.get(id);
         if (current?.data.kindId === 'variable_get' && current.data.properties?.variableName === binding.name) fail('SELF_INITIALIZER_CONTEXT', node.id);
+        if (current?.data.kindId === 'vvs.project.call_function' && current.data.properties?.functionName === binding.name) fail('SELF_INITIALIZER_CONTEXT', node.id);
         active.add(id);
         try { for (const edge of doc.edges.filter(edge => edge.target === id && edge.data?.pinType !== 'execution')) checkInitializer(edge.source, edge.sourceHandle ?? ''); }
         finally { active.delete(id); }
@@ -259,6 +279,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
               || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']]) || valueEdges.length !== 1 || valueEdges[0].targetHandle !== 'val') return fail('ASSIGNMENT_PORTS', node.id);
             expression(node.id, 'val', binding.nativeType);
           } else if (data.kindId === 'parameter_set') parameterAssignment(node);
+          else if (data.kindId === 'vvs.project.call_function') statementCall(node);
           else if (data.kindId === 'flow_return') {
             const style = p.nativeReturnStyle;
             if (p.nativeReturnLanguage !== language || !['explicit', 'rust-tail'].includes(String(style))
@@ -291,6 +312,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
         || !source.data.outputs.some(pin => pin.id === edge.sourceHandle && pin.type === edge.data?.pinType)
         || !target.data.inputs.some(pin => pin.id === edge.targetHandle)) return fail('EDGE_PORT', edge.target);
     }
+    validateCallOccurrences();
     return Object.freeze({ statementIds: Object.freeze(statements), locals: Object.freeze(allLocals), statementContexts: Object.freeze(statementContexts), controlTree: body.tree, ...(valueType ? { valueType } : {}) });
   }
   for (let count = 0; count <= doc.nodes.length; count++) {
@@ -322,6 +344,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
         || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']]) || valueEdges.length !== 1 || valueEdges[0].targetHandle !== 'val') return fail('ASSIGNMENT_PORTS', node.id);
       expression(node.id, 'val', binding.nativeType);
     } else if (data.kindId === 'parameter_set') parameterAssignment(node);
+    else if (data.kindId === 'vvs.project.call_function') statementCall(node);
     else if (data.kindId === 'flow_return') {
       const expected = [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])];
       if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify(expected) || data.outputs.length || data.graphBinding
@@ -333,12 +356,13 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     previous = node.id;
     if (returned) break;
   }
-  if (!returned && !(unit && statements.length) || !allLocals.length && !statements.some(id => ['source_pass', 'parameter_set'].includes(String(nodes.get(id)?.data.kindId))) || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
+  if (!returned && !(unit && statements.length) || !allLocals.length && !statements.some(id => ['source_pass', 'parameter_set', 'vvs.project.call_function', 'flow_return'].includes(String(nodes.get(id)?.data.kindId))) || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
   for (const edge of doc.edges) {
     if (!used.has(edge.source) || !used.has(edge.target) || edge.target === context.entryId || edge.source === previous) return fail('EDGE_OWNERSHIP', edge.target);
     const source = nodes.get(edge.source)!, target = nodes.get(edge.target)!;
     if (!source.data.outputs.some(pin => pin.id === edge.sourceHandle && pin.type === edge.data?.pinType)
       || !target.data.inputs.some(pin => pin.id === edge.targetHandle)) return fail('EDGE_PORT', edge.target);
   }
+  validateCallOccurrences();
   return Object.freeze({ statementIds: Object.freeze(statements), locals: Object.freeze(allLocals), ...(valueType ? { valueType } : {}) });
 }

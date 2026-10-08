@@ -31,11 +31,11 @@ export function deriveNativeScalarLocalInitializer(doc: GraphDocument, declarati
     return parameter.nativeType;
   }
   const nodes = new Map(doc.nodes.map(node => [node.id, node]));
-  if (edge.sourceHandle !== (nodes.get(edge.source)?.data.kindId === 'variable_get' ? 'val' : 'result')) return fail('VALUE_HANDLE');
+  if (edge.sourceHandle !== (nodes.get(edge.source)?.data.kindId === 'variable_get' ? 'val' : nodes.get(edge.source)?.data.kindId === 'vvs.project.call_function' ? 'return_val' : 'result')) return fail('VALUE_HANDLE');
   let visits = 0;
   const dynamic = (id: string, active = new Set<string>()): boolean => {
     if (++visits > 4096 || active.size > 128 || active.has(id)) return fail('BUDGET_OR_CYCLE');
-    if (id === context.entryId || nodes.get(id)?.data.kindId === 'variable_get') return true;
+    if (id === context.entryId || ['variable_get', 'vvs.project.call_function'].includes(String(nodes.get(id)?.data.kindId))) return true;
     active.add(id);
     try { return doc.edges.filter(edge => edge.target === id && edge.data?.pinType !== 'execution').some(edge => dynamic(edge.source, active)); }
     finally { active.delete(id); }
@@ -74,7 +74,7 @@ export function transactNativeScalarDeclarationMode<TDocument extends GraphDocum
   if (edit.declarationMode === 'inferred' && bindings.some(binding => !binding.inferenceMode)) {
     if (language === 'gdscript' && bindings.some(binding => !binding.mutable)) return fail('INFERRED_CONSTANT_CONTEXT');
     const definition = Object.values(input.documents).flatMap(doc => doc.nodes).find(node => node.data.kindId === 'function_implement' && node.data.graphBinding?.symbolId === ownerId)!;
-    const analysis = inspectNativeScalarFunctionFlow(definition.data, input.documents[tabId], language);
+    const analysis = inspectNativeScalarFunctionFlow(definition.data, input.documents[tabId], language, input);
     const selected = new Set(bindings.map(binding => binding.id));
     const last = Math.max(...bindings.map(binding => analysis.locals?.findIndex(local => local.id === binding.id) ?? -1));
     if (last < 0 || bindings.some(binding => !analysis.locals?.some(local => local.id === binding.id))) return fail('FLOW');
@@ -84,7 +84,7 @@ export function transactNativeScalarDeclarationMode<TDocument extends GraphDocum
       // can supply the native type of a later initializer's actual local read.
       if (selected.has(binding.id) || binding.inferenceMode) {
         const derived = deriveNativeScalarLocalInitializer(input.documents[tabId], binding.declarationId, language, { entryId: analysis.entryId, symbolId: ownerId,
-          parameters: definition.data.properties!.nativeParameters as NativeScalarGraphParameter[], returnType: binding.nativeType, locals: [...visible.values()] });
+          parameters: definition.data.properties!.nativeParameters as NativeScalarGraphParameter[], returnType: binding.nativeType, locals: [...visible.values()], callEnvironment: input });
         if (derived !== binding.nativeType) return fail('INFERENCE_TYPE_CONSTRAINTS_REQUIRED');
       }
       visible.set(binding.name, binding);

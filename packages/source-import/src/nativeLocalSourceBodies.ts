@@ -6,7 +6,8 @@ import { analyzeNativeLocalBindings, type NativeLocalBinding } from './nativeLoc
 import { analyzeNativeInitialization } from './nativeInitialization';
 import { parseNativeTree } from './nativeParser';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
-import { createNativeScalarSourceExpressionReader, inferNativeScalarSourceExpression, type NativeScalarSourceExpression, type NativeSourceReference } from './nativeScalarSourceExpression';
+import { createNativeScalarSourceExpressionReader, inferNativeScalarSourceExpression, inferNativeScalarSourceCallArguments, type NativeScalarSourceExpression, type NativeSourceReference } from './nativeScalarSourceExpression';
+import { nativeScalarSourceCallSyntax } from './nativeScalarSourceCalls';
 import { nativeConditionalSyntax } from './nativeControlSyntax';
 import { inferNativeLocalInitializer } from './nativeLocalInference';
 
@@ -19,11 +20,47 @@ export type NativeLocalSourceStatement = Readonly<SourceSpan & (
   | { kind: 'empty' }
   | { kind: 'pass' }
   | { kind: 'bare-return'; style: 'explicit' }
+  | { kind: 'call-statement'; call: Extract<NativeScalarSourceExpression, { kind: 'call' }>; style: 'statement' }
   | { kind: 'return'; style: 'explicit' | 'rust-tail'; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
 )>;
 const comments = new Set(['comment', 'line_comment', 'block_comment']);
 const children = (node: SyntaxNode) => node.namedChildren.filter(child => !comments.has(child.type));
 const span = (node: SyntaxNode): SourceSpan => ({ start: node.startIndex, end: node.endIndex });
+
+/** Authored occurrence order for native comparison, not an execution trace.
+ * Arguments stay in their call and conditional operands stay in their tree. */
+export function nativeScalarSourceCallSites(statements: readonly NativeLocalSourceStatement[]) {
+  type Call = Extract<NativeScalarSourceExpression, { kind: 'call' }>;
+  const sites: Readonly<{ call: Call; placement: 'expression' | 'statement' }>[] = [];
+  let count = 0;
+  const active = new Set<object>();
+  const guard = (node: SourceSpan, object: object, depth: number) => {
+    if (depth > IMPORT_LIMITS.depth || ++count > IMPORT_LIMITS.nodes || active.has(object)) throw new ImportFailure('NATIVE_SOURCE_CALL_TRAVERSAL_BUDGET', 'Source call traversal exceeded its occurrence budget.', node);
+    active.add(object);
+  };
+  const expression = (node: NativeScalarSourceExpression, depth: number, placement: 'expression' | 'statement' = 'expression'): void => {
+    guard(node, node, depth);
+    try {
+      if (node.kind === 'call') { sites.push(Object.freeze({ call: node, placement })); for (const arg of node.args) expression(arg, depth + 1); }
+      else if (node.kind === 'binary') { expression(node.left, depth + 1); expression(node.right, depth + 1); }
+      else if (node.kind === 'group' || node.kind === 'convert' || node.kind === 'unary') expression(node.operand, depth + 1);
+    } finally { active.delete(node); }
+  };
+  const statement = (node: NativeLocalSourceStatement, depth: number): void => {
+    guard(node, node, depth);
+    try {
+      if (node.kind === 'block') for (const child of node.statements) statement(child, depth + 1);
+      else if (node.kind === 'branch') {
+        for (const arm of node.arms) { expression(arm.condition, depth + 1); statement(arm.body, depth + 1); }
+        if (node.alternative) statement(node.alternative, depth + 1);
+      } else if (node.kind === 'declaration') expression(node.initializer, depth + 1);
+      else if (node.kind === 'call-statement') expression(node.call, depth + 1, 'statement');
+      else if (node.kind === 'assignment' || node.kind === 'parameter-assignment' || node.kind === 'return') expression(node.value, depth + 1);
+    } finally { active.delete(node); }
+  };
+  for (const node of statements) statement(node, 0);
+  return Object.freeze(sites);
+}
 
 /** Source-owned typed scalar statement sequences. Visible graph admission remains a separate gate. */
 export async function analyzeNativeLocalSourceBodies(source: string, language: NativeInventoryLanguage, options: { inferredLocals?: boolean; controlBodies?: boolean } = {}) {
@@ -59,7 +96,7 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
           const nativeType = localTypes.get(binding.id);
           if (!nativeType || !declared.has(binding.id) || !initialization.reads.some(item => item.bindingId === binding.id && item.start === node.startIndex && item.end === node.endIndex && item.initialized)) return fail(span(node), 'LOCAL_READ_STATE');
           return { kind: 'local', bindingId: binding.id, nativeType, declaration };
-        }, 'NATIVE_LOCAL_SOURCE', expressionBudget);
+        }, 'NATIVE_LOCAL_SOURCE', expressionBudget, { signatures: headers.signatures, shadowed: () => false });
         const typed = (value: SyntaxNode, type: string) => {
           const expression = read(value), inferred = inferNativeScalarSourceExpression(expression, language, type);
           if (inferred.fact.nativeType !== type) fail(span(value), 'ASSIGNED_TYPE_CONTEXT_REQUIRED');
@@ -146,6 +183,13 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
               continue;
             }
             const explicit = ['return_statement', 'return_expression'].includes(node.type);
+            if (!explicit && nativeScalarSourceCallSyntax(node, language) && !tail) {
+              const call = read(node);
+              if (call.kind !== 'call') fail(span(node), 'CALL_STATEMENT_CONTEXT');
+              inferNativeScalarSourceCallArguments(call as Extract<NativeScalarSourceExpression, { kind: 'call' }>, language);
+              statements.push(Object.freeze({ ...span(original), kind: 'call-statement', call: call as Extract<NativeScalarSourceExpression, { kind: 'call' }>, style: 'statement' }));
+              continue;
+            }
             if (!options.controlBodies && index !== sourceStatements.length - 1 || !explicit && (!tailContext || language !== 'rust') || !explicit && original.type === 'expression_statement' && original.text.trimEnd().endsWith(';')) fail(span(original), 'RETURN_CONTEXT');
             const value = explicit ? children(node)[0] : node;
             if (!value && unit && explicit) {

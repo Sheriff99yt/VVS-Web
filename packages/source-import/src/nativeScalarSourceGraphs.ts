@@ -1,4 +1,4 @@
-import { analyzeProject, applyFunctionEntryBinding, applyFunctionImplementBinding, buildNativeConstantGraph, nativeScalarSignaturePin, type GraphNode, type NativeConstantExpression, type ProjectSnapshot, type VVSNodeData } from '@vvs/graph-types';
+import { analyzeProject, applyFunctionEntryBinding, applyFunctionImplementBinding, buildNativeConstantGraph, nativeScalarSignaturePin, nativeSignature, type GraphNode, type NativeConstantExpression, type ProjectSnapshot, type VVSNodeData } from '@vvs/graph-types';
 import type { Node as SyntaxNode } from 'web-tree-sitter';
 import { ImportFailure, IMPORT_LIMITS, type ImportDiagnostic, type SourceSpan } from './contracts';
 import { analyzeNativeSourceSignatures } from './nativeSourceSignatures';
@@ -87,13 +87,24 @@ export async function previewNativeScalarSourceGraphs(source: string, language: 
       const entry: GraphNode = { id: `${id}-entry`, type: 'vvs_standard_node', position: { x: 0, y: 0 }, data: applyFunctionEntryBinding(entryData, fn) };
       const body: ProjectSnapshot['documents'][string] = { nodes: [entry], edges: [] };
       snapshot.documents[id] = body; snapshot.openTabs.push({ id, type: 'function', name: fn.name });
+    }
+    // Define nodes and actual body Entries exist before any supplied call is
+    // resolved. Rust/GDScript same-module forward calls need this declaration
+    // set; C++ source resolution independently enforces declaration order.
+    for (const [index, syntax] of roots.entries()) {
+      const signature = headers.signatures.find(fn => fn.start === syntax.startIndex && fn.end === syntax.endIndex)!;
+      const fn = snapshot.functions[index], id = fn.id, body = snapshot.documents[id], entry = body.nodes[0];
+      const definition = home.nodes.find(node => node.id === `${id}-define`)!;
+      const parameters = nativeSignature(definition.data)! as (import('@vvs/graph-types').NativeScalarParameter & { id: string })[];
+      const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void'), pin = nativeScalarSignaturePin(signature.nativeReturnType, language);
+      const callEnvironment = { functions: snapshot.functions, documents: snapshot.documents };
       const syntaxBody = syntax.childForFieldName('body')!;
       const statements = children(syntaxBody);
       if ((options.controlBodies || statements.some(statement => (language === 'gdscript' && statement.type === 'pass_statement') || ['declaration', 'let_declaration', 'variable_statement', 'const_statement'].includes(statement.type))
-        || localBodies?.records.some(record => record.owner.start === signature.start && record.statements?.some(statement => statement.kind === 'assignment' || statement.kind === 'parameter-assignment'))) && localBodies) {
+        || localBodies?.records.some(record => record.owner.start === signature.start && record.statements?.some(statement => statement.kind === 'assignment' || statement.kind === 'parameter-assignment' || statement.kind === 'call-statement'))) && localBodies) {
         const record = localBodies.records.find(record => record.owner.start === signature.start && record.owner.end === signature.end);
         if (!record?.statements || record.diagnostic) reject('LOCAL_BODY_CONTEXT', record?.diagnostic ?? signature.bodySpan);
-        const graph = materializeNativeLocalBody(record!.statements!, language, body, home.nodes.at(-1)!.data, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType }, headers.sourceSha256, classId, options.groupedDeclarations, options.inferredLocals, options.controlBodies);
+        const graph = materializeNativeLocalBody(record!.statements!, language, body, definition.data, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType, callEnvironment }, headers.sourceSha256, classId, options.groupedDeclarations, options.inferredLocals, options.controlBodies);
         body.nodes = graph.document.nodes; body.edges = graph.document.edges; snapshot.variables.push(...graph.variables);
         continue;
       }
@@ -132,7 +143,7 @@ export async function previewNativeScalarSourceGraphs(source: string, language: 
       } else if (runtime?.records.some(record => record.owner.start === signature.start && record.fact && record.expression?.start === value.startIndex && record.expression?.end === value.endIndex)) {
         const record = runtime.records.find(record => record.owner.start === signature.start)!;
         if (record.fact!.nativeType !== signature.nativeReturnType) reject('RUNTIME_RETURN_CONTEXT', span(value));
-        const graph = materializeNativeRuntimeExpression(record.expression!, language, body, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType }, headers.sourceSha256, `${id}-value`);
+        const graph = materializeNativeRuntimeExpression(record.expression!, language, body, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType, callEnvironment }, headers.sourceSha256, `${id}-value`);
         body.nodes = graph.document.nodes; body.edges = graph.document.edges;
         const mappedReturn = body.nodes.find(node => node.id === ret.id)!;
         mappedReturn.position = { x: (body.nodes.length + 1) * 260, y: 0 };

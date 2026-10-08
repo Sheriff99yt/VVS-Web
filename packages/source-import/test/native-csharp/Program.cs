@@ -41,9 +41,12 @@ foreach (var fixture in input.Cases)
     Walk(model.GetOperation(declaration.Initializer) ?? model.GetOperation(expression), [], calls, effects);
     var bindings = new List<object>();
     var referencesByBinding = new List<object>();
+    var sourceInvocations = new List<object>();
     foreach (var sourceTree in trees)
     {
         var sourceModel = compilation.GetSemanticModel(sourceTree);
+        foreach (var methodBody in sourceTree.GetRoot().DescendantNodes().OfType<MethodDeclarationSyntax>())
+            ObserveInvocations(sourceModel.GetOperation(methodBody), [], sourceModel, sourceInvocations);
         foreach (var node in sourceTree.GetRoot().DescendantNodes())
         {
             ISymbol? symbol = node is ParameterSyntax parameter ? sourceModel.GetDeclaredSymbol(parameter)
@@ -78,7 +81,7 @@ foreach (var fixture in input.Cases)
         constantAvailable = constant.HasValue,
         constantKind = constant.HasValue ? constant.Value?.GetType().Name ?? "null" : null,
         constant = constant.HasValue ? ConstantText(constant.Value) : null,
-        operation = model.GetOperation(expression)?.Kind.ToString(), calls, effects, bindings, referencesByBinding,
+        operation = model.GetOperation(expression)?.Kind.ToString(), calls, effects, bindings, referencesByBinding, sourceInvocations,
         conversion = new { implicitConversion = conversion.IsImplicit, userDefined = conversion.IsUserDefined, method = conversion.MethodSymbol?.Name },
         warnings = emitted.Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Warning)
             .Select(diagnostic => diagnostic.Id).Distinct().Order(StringComparer.Ordinal).ToArray()
@@ -93,6 +96,40 @@ Console.Write(JsonSerializer.Serialize(new {
 }));
 
 static string? TypeName(ITypeSymbol? type) => type?.ToDisplayString(SymbolDisplayFormat.CSharpErrorMessageFormat);
+// This visits compiler operations, not the adapter's syntax/binding report.
+// Guard paths describe structural containment; they are not an execution trace.
+static void ObserveInvocations(IOperation? operation, string[] guards, SemanticModel model, List<object> observations)
+{
+    if (operation is null) return;
+    foreach (var child in operation.ChildOperations)
+    {
+        string? guard = operation switch {
+            IBinaryOperation binary when ReferenceEquals(child, binary.RightOperand) && binary.OperatorKind == BinaryOperatorKind.ConditionalAnd => "if-true",
+            IBinaryOperation binary when ReferenceEquals(child, binary.RightOperand) && binary.OperatorKind == BinaryOperatorKind.ConditionalOr => "if-false",
+            IConditionalOperation conditional when ReferenceEquals(child, conditional.WhenTrue) => "if-true",
+            IConditionalOperation conditional when ReferenceEquals(child, conditional.WhenFalse) => "if-false",
+            _ => null
+        };
+        ObserveInvocations(child, guard is null ? guards : [.. guards, guard], model, observations);
+    }
+    if (operation is not IInvocationOperation invocation || invocation.Syntax is not InvocationExpressionSyntax syntax) return;
+    var targetSyntax = invocation.TargetMethod.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() as MethodDeclarationSyntax;
+    observations.Add(new {
+        path = syntax.SyntaxTree.FilePath, start = syntax.Span.Start, end = syntax.Span.End,
+        calleeStart = syntax.Expression.Span.Start, calleeEnd = syntax.Expression.Span.End,
+        target = invocation.TargetMethod.Name, owner = invocation.TargetMethod.ContainingType.ToDisplayString(SymbolDisplayFormat.CSharpErrorMessageFormat),
+        declarationPath = targetSyntax?.SyntaxTree.FilePath,
+        declarationStart = targetSyntax?.Identifier.Span.Start, declarationEnd = targetSyntax?.Identifier.Span.End,
+        isStatic = invocation.TargetMethod.IsStatic, nativeReturnType = TypeName(invocation.TargetMethod.ReturnType), guards,
+        parameters = invocation.TargetMethod.Parameters.Select(parameter => new { name = parameter.Name, ordinal = parameter.Ordinal, nativeType = TypeName(parameter.Type), refKind = parameter.RefKind.ToString() }).ToArray(),
+        arguments = syntax.ArgumentList.Arguments.Select((argument, index) => new {
+            index, start = argument.Expression.Span.Start, end = argument.Expression.Span.End,
+            nativeType = TypeName(model.GetTypeInfo(argument.Expression).Type),
+            convertedType = TypeName(model.GetTypeInfo(argument.Expression).ConvertedType),
+            parameterOrdinal = invocation.Arguments.FirstOrDefault(value => value.Syntax == argument)?.Parameter?.Ordinal
+        }).ToArray()
+    });
+}
 static string ConstantText(object? value) => value switch {
     null => "null",
     bool boolean => boolean ? "true" : "false",

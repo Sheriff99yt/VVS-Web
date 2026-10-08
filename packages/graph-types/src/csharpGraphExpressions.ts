@@ -3,6 +3,8 @@ import { CSHARP_SCALAR_PINS, type CSharpScalarType, type NativeParameter } from 
 import { nativeExpressionSettings, nativeExpressionProblem, NATIVE_EXPRESSION_KINDS } from './nativeExpressions';
 import { csharpIntegerLiteral, csharpIntegerNegatedLiteral, csharpIntegerUnary, csharpIntegerBinary, csharpIntegerConvert, type CSharpIntegerFact, type CSharpIntegerType, type CSharpIntegerOperator, type CSharpOverflowContext } from './csharpIntegerSemantics';
 import { csharpIntegerComparison, csharpBooleanUnary, csharpBooleanBinary, type CSharpBooleanFact, type CSharpComparisonOperator } from './csharpBooleanSemantics';
+import { csharpScalarAssignable } from './csharpScalarSemantics';
+import { readDirectScalarCall, type NativeCallEnvironment } from './nativeScalarCalls';
 
 export class CSharpGraphExpressionError extends Error {
   constructor(code: string) { super(`NATIVE_CSHARP_EXPRESSION_${code}`); }
@@ -18,7 +20,7 @@ function boolean(fact: CSharpGraphValueFact): CSharpBooleanFact {
   return fact;
 }
 /** Transient graph-owned facts; never an emitter or serialized constant cache. */
-export function inferCSharpGraphValueExpression(doc: GraphDocument, signature: NativeParameter[], entryId: string, nodeId: string, handle: string, context: CSharpOverflowContext = 'default', visited = new Set<string>(), active = new Set<string>(), locals: ReadonlyMap<string, CSharpGraphLocalBinding> = new Map(), reachable = true, derive = false, derivedFacts?: Map<string, CSharpGraphValueFact>): CSharpGraphValueFact {
+export function inferCSharpGraphValueExpression(doc: GraphDocument, signature: NativeParameter[], entryId: string, nodeId: string, handle: string, context: CSharpOverflowContext = 'default', visited = new Set<string>(), active = new Set<string>(), locals: ReadonlyMap<string, CSharpGraphLocalBinding> = new Map(), reachable = true, derive = false, derivedFacts?: Map<string, CSharpGraphValueFact>, callEnvironment?: NativeCallEnvironment): CSharpGraphValueFact {
   if (active.has(nodeId) || active.size >= 64) throw new CSharpGraphExpressionError('CYCLE_OR_DEPTH');
   const node = doc.nodes.find(node => node.id === nodeId);
   if (!node) throw new CSharpGraphExpressionError('NODE_MISSING');
@@ -38,6 +40,23 @@ export function inferCSharpGraphValueExpression(doc: GraphDocument, signature: N
     if (node.data.properties?.variableName !== binding.name) throw new CSharpGraphExpressionError('LOCAL_READ_NAME');
     visited.add(nodeId); return { ...binding.fact };
   }
+  if (node.data.kindId === 'vvs.project.call_function') {
+    if (handle !== 'return_val') throw new CSharpGraphExpressionError('CALL_RESULT');
+    const consumers = doc.edges.filter(edge => edge.source === nodeId && edge.data?.pinType !== 'execution');
+    if (consumers.length !== 1 || consumers[0].sourceHandle !== 'return_val') throw new CSharpGraphExpressionError('CALL_OCCURRENCE_OWNER');
+    const environment = callEnvironment && { ...callEnvironment, shadowedNames: [...(callEnvironment.shadowedNames ?? []), ...signature.map(parameter => parameter.name), ...[...locals.values()].map(local => local.name)] };
+    const call = readDirectScalarCall(doc, nodeId, 'csharp', environment);
+    active.add(nodeId); visited.add(nodeId);
+    try {
+      call.args.forEach((argument, index) => {
+        const fact = inferCSharpGraphValueExpression(doc, signature, entryId, argument.source, argument.sourceHandle!, context, visited, active, locals, reachable, derive, derivedFacts, environment);
+        csharpScalarAssignable(fact, call.parameters[index].nativeType as CSharpScalarType);
+      });
+      const fact = { type: call.nativeReturnType as CSharpScalarType } as CSharpGraphValueFact;
+      derivedFacts?.set(nodeId, fact);
+      return fact;
+    } finally { active.delete(nodeId); }
+  }
   if (!NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || handle !== 'result') throw new CSharpGraphExpressionError('DOMAIN');
   if (nativeExpressionProblem(node.data, 'csharp')) throw new CSharpGraphExpressionError('SETTINGS');
   visited.add(nodeId); active.add(nodeId);
@@ -47,7 +66,7 @@ export function inferCSharpGraphValueExpression(doc: GraphDocument, signature: N
     if (incoming.length !== 1 || !incoming[0].sourceHandle || node.data.inlineValues?.[`operand-${index}`] !== undefined) throw new CSharpGraphExpressionError('OPERAND');
     return incoming[0];
   };
-  const operand = (index: number, overflow = context, live = reachable) => { const source = edge(index); return inferCSharpGraphValueExpression(doc, signature, entryId, source.source, source.sourceHandle!, overflow, visited, active, locals, live, derive, derivedFacts); };
+  const operand = (index: number, overflow = context, live = reachable) => { const source = edge(index); return inferCSharpGraphValueExpression(doc, signature, entryId, source.source, source.sourceHandle!, overflow, visited, active, locals, live, derive, derivedFacts, callEnvironment); };
   try {
     let fact: CSharpGraphValueFact;
     if (settings.form === 'scalar') fact = settings.domain === 'csharp-bool' ? { type: 'bool', constant: settings.payload === 'true' } : csharpIntegerLiteral(settings.payload);

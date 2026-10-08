@@ -155,7 +155,7 @@ for (const fixture of USABILITY_EXAMPLE_TESTS) {
   summary.push('');
 }
 
-writeFileSync(join(OUT_ROOT, 'README.md'), summary.join('\n') + '\n', 'utf8');
+writeFileSync(join(OUT_ROOT, 'README.md'), summary.join('\n').trimEnd() + '\n', 'utf8');
 console.log(`Wrote ${OUT_ROOT}`);
 if (UPDATE_GOLDENS) console.log(`Updated goldens ${GOLDEN_ROOT}`);
 console.log(summary.join('\n'));

@@ -360,11 +360,11 @@ function functionParamList(
   lang: TargetLanguage,
   properties?: Record<string, unknown>
 ): string {
-  if (lang === 'csharp' && properties?.nativeSignatureLanguage === 'csharp') {
+  if ((lang === 'csharp' || lang === 'go') && properties?.nativeSignatureLanguage === lang) {
     const data = { kindId: 'function_implement', label: '', category: 'Project', inlineValues: {}, properties, inputs: [], outputs: [] } as import('@vvs/graph-types').VVSNodeData;
-    if (nativeSignatureProblem(data, lang)) throw new Error('NATIVE_CSHARP_SIGNATURE_INVALID');
-    const profile = resolvePrintProfile('csharp');
-    return nativeSignature(data)!.map(parameter => renderTemplate(requireTemplate(profile, 'NativeTypedParameter', 'csharp'), { name: parameter.name, type: parameter.nativeType ?? '' }, profile.layout).text).join(', ');
+    if (nativeSignatureProblem(data, lang)) throw new Error(`NATIVE_${lang.toUpperCase()}_SIGNATURE_INVALID`);
+    const profile = resolvePrintProfile(lang);
+    return nativeSignature(data)!.map(parameter => renderTemplate(requireTemplate(profile, 'NativeTypedParameter', lang), { name: parameter.name, type: parameter.nativeType ?? '' }, profile.layout).text).join(', ');
   }
   const params = overloadParamNames(func, properties);
   const overloadId = properties?.overloadId;

@@ -2,7 +2,7 @@ import { analyzeNativeScalarFunctionGraph, nativeScalarLocalBinding, nativeScala
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import type { NativeLocalSourceStatement } from './nativeLocalSourceBodies';
 import type { NativeScalarSourceExpression } from './nativeScalarSourceExpression';
-import { materializeNativeRuntimeExpression } from './nativeRuntimeMaterialize';
+import { materializeNativeRuntimeExpression, nativeRuntimeMaterializationContext } from './nativeRuntimeMaterialize';
 import { ImportFailure, type SourceSpan } from './contracts';
 import { materializeNativeControlBody } from './nativeControlMaterialize';
 
@@ -23,6 +23,7 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
       return Object.freeze({ ...tree, bindingId });
     }
     if (tree.kind === 'binary') return Object.freeze({ ...tree, left: remap(tree.left), right: remap(tree.right) });
+    if (tree.kind === 'call') return Object.freeze({ ...tree, args: Object.freeze(tree.args.map(remap)) });
     if (tree.kind !== 'literal' && tree.kind !== 'parameter') return Object.freeze({ ...tree, operand: remap(tree.operand) });
     return tree;
   };
@@ -38,7 +39,7 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
     if (grouped && (!groupedDeclarations || language !== 'cpp')) fail(statement, 'DECLARATION_GROUP_MAPPING_REQUIRED');
     if (grouped && siblings[0] === statement) {
       const declaration = statement as Extract<NativeLocalSourceStatement, { kind: 'declaration' }>;
-      const group: GraphNode = { id: groupId!, type: 'vvs_standard_node', position: { x: (doc.nodes.length + 1) * 260, y: 0 }, data: {
+      const group: GraphNode = { id: groupId!, type: 'vvs_standard_node', position: { x: doc.nodes.length * 260, y: 0 }, data: {
         kindId: 'native_declaration_group', label: 'Declaration Group', category: 'Variables', inlineValues: {},
         inputs: [{ id: 'exec_in', label: '', type: 'execution' }], outputs: [{ id: 'declarations_exec', label: 'Declarators', type: 'execution' }, { id: 'exec_out', label: '', type: 'execution' }],
         properties: { nativeLocalLanguage: language, nativeOwnerId: context.symbolId, nativeType: declaration.nativeType, nativeAuthoredType: declaration.authoredType, ...(declaration.inferenceMode ? { nativeInferenceMode: declaration.inferenceMode } : {}), nativeMutable: declaration.binding.mutable, sourceOrigin: origin(declaration.declarationGroup) } } };
@@ -48,7 +49,7 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
     if (statement.kind === 'pass' || statement.kind === 'bare-return') {
       if (statement.kind === 'pass' ? language !== 'gdscript' : context.returnType !== (language === 'rust' ? '()' : 'void') || index !== statements.length - 1) fail(statement, 'UNIT_STATEMENT_CONTEXT');
       const id = `${context.symbolId}-statement-${index}`, pass = statement.kind === 'pass';
-      const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: (doc.nodes.length + 1) * 260, y: 0 }, data: {
+      const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: doc.nodes.length * 260, y: 0 }, data: {
         kindId: pass ? 'source_pass' : 'flow_return', label: pass ? 'Pass' : 'Return', category: 'Flow', inlineValues: {},
         inputs: [{ id: 'exec_in', label: '', type: 'execution' }], outputs: pass ? [{ id: 'exec_out', label: '', type: 'execution' }] : [],
         properties: { sourceOrigin: origin(statement), ...(pass ? { sourcePassLanguage: language } : { nativeReturnLanguage: language, nativeReturnStyle: 'explicit' }) }
@@ -59,6 +60,16 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
       previous = id;
       continue;
     }
+    if (statement.kind === 'call-statement') {
+      const graph = materializeNativeRuntimeExpression(remap(statement.call), language, doc, { ...context, locals: [...new Map(locals.map(binding => [binding.name, binding])).values()] }, sourceSha256, `${context.symbolId}-call-statement-${index}`, 'statement');
+      doc = graph.document;
+      const call = doc.nodes.find(node => node.id === graph.rootId)!;
+      call.position = { x: (doc.nodes.length - 1) * 260, y: 0 };
+      call.data.properties = { ...call.data.properties, sourceOrigin: origin(statement) };
+      doc.edges.push({ id: `${graph.rootId}-flow`, source: previous, sourceHandle: flowHandle, target: graph.rootId, targetHandle: 'exec_in', data: { pinType: 'execution' }, sourceOrigin: origin(statement) });
+      previous = graph.rootId;
+      continue;
+    }
     const tree = remap(statement.kind === 'declaration' ? statement.initializer : statement.value);
     const nativeType = statement.kind === 'return' ? context.returnType : statement.nativeType;
     const visible = [...new Map(locals.map(binding => [binding.name, binding])).values()];
@@ -66,7 +77,7 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
     doc = expression.document;
     const id = `${context.symbolId}-statement-${index}`, type = nativeScalarSignaturePin(nativeType, language)! as 'data_number' | 'data_boolean';
     if (doc.nodes.some(node => node.id === id)) fail(statement, 'ID_COLLISION');
-    const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: (doc.nodes.length + 1) * 260, y: 0 }, data: { label: '', category: 'Variables', inputs: [], outputs: [], inlineValues: {}, properties: { sourceOrigin: origin(statement) } } };
+    const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: doc.nodes.length * 260, y: 0 }, data: { label: '', category: 'Variables', inputs: [], outputs: [], inlineValues: {}, properties: { sourceOrigin: origin(statement) } } };
     let valueHandle = 'val';
     if (statement.kind === 'declaration') {
       const group = `${statement.declarationGroup.start}:${statement.declarationGroup.end}`;
@@ -112,6 +123,6 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
     doc.edges.push({ id: `${id}-value`, source: expression.rootId, sourceHandle: expression.rootHandle, target: id, targetHandle: valueHandle, data: { pinType: outputType }, sourceOrigin: origin(tree) });
     previous = grouped && siblings.at(-1) === statement ? groupId! : id;
   }
-  analyzeNativeScalarFunctionGraph(definition, doc, language);
+  analyzeNativeScalarFunctionGraph(definition, doc, language, nativeRuntimeMaterializationContext(context, doc).callEnvironment);
   return { document: doc, variables, graphAdmission: 'blocked' as const };
 }

@@ -190,7 +190,7 @@ export function planPythonFunction(preview: SourceImportPreview, fileName: strin
       }
       if (![3, 4].includes(parts.length) || (parts.length === 4 && !['is not', 'not in'].includes(operator)) || !NATIVE_OPERATORS.python.includes(operator)) throw new ImportFailure('PYTHON_OPERATOR', 'This operator requires a separate control/effect mapping.', ev);
       const left = expression(parts[0], depth + 1), right = expression(parts[parts.length - 1], depth + 1);
-      if (!['+', '-', '*'].includes(operator) || left.valueType !== 'number' || right.valueType !== 'number' || !integer(left) || !integer(right)) return native('binary', [left, right], { operator, valueType: ['in', 'not in', 'is', 'is not'].includes(operator) ? 'boolean' : left.valueType === 'number' && right.valueType === 'number' ? 'number' : 'unknown' });
+      if (!['+', '-', '*'].includes(operator) || left.valueType !== 'number' || right.valueType !== 'number' || !integer(left) || !integer(right)) return native('binary', [left, right], { operator, valueType: ['in', 'not in', 'is', 'is not'].includes(operator) ? 'boolean' : ['and', 'or'].includes(operator) ? 'unknown' : left.valueType === 'number' && right.valueType === 'number' ? 'number' : 'unknown' });
       const plan: ExpressionPlan = { ...ev, kind: 'binary', nodeKind: ({ '+': 'math_add', '-': 'math_subtract', '*': 'math_multiply' } as Record<string, string>)[operator], operator: operator as '+' | '-' | '*', left, right, valueType: 'number' };
       if (!integer(left) || !integer(right)) throw new ImportFailure('PYTHON_INTEGER_DOMAIN', 'Arithmetic requires native Python integer operands, not float or unknown Number values.', ev);
       plan.numberDomain = 'python-integer'; return plan;

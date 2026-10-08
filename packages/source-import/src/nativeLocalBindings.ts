@@ -4,6 +4,8 @@ import { checkSourceBudget } from './parser';
 import { loadNativeParser, parseNativeTree } from './nativeParser';
 import { nativeConditionalSyntax } from './nativeControlSyntax';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
+import { analyzeNativeSourceSignatures } from './nativeSourceSignatures';
+import { nativeScalarSourceCallSyntax, resolveNativeScalarSourceCall } from './nativeScalarSourceCalls';
 
 export interface NativeLocalBinding extends SourceSpan {
   id: string; methodId: string; scopeId: string; name: string;
@@ -41,6 +43,7 @@ function parameterMutable(node: SyntaxNode, language: NativeInventoryLanguage): 
 export async function analyzeNativeLocalBindings(source: string, language: NativeInventoryLanguage): Promise<NativeLocalBindingReport> {
   if (!['cpp', 'rust', 'gdscript'].includes(language)) throw new ImportFailure('IMPORT_LANGUAGE_UNSUPPORTED', 'No local binding profile is configured.');
   checkSourceBudget(source); await loadNativeParser(language);
+  const headers = await analyzeNativeSourceSignatures(source, language);
   const tree = parseNativeTree(source, language);
   const started = performance.now();
   const report: MutableReport = { analysisOnly: true, language, domain: 'ordinary-function-block-local-names',
@@ -83,14 +86,19 @@ export async function analyzeNativeLocalBindings(source: string, language: Nativ
     }
     if (language === 'cpp' && node.type === 'call_expression') {
       const callee = field(node, 'function'), argumentsNode = field(node, 'arguments'), types = callee && field(callee, 'arguments');
-      if (callee?.type !== 'template_function' || field(callee, 'name')?.text !== 'static_cast' || !argumentsNode || !types || children(argumentsNode).length !== 1 || children(types).length !== 1) return fail(node, 'UNSUPPORTED_EXPRESSION');
-      expression(children(argumentsNode)[0], environment); return;
+      if (callee?.type === 'template_function' && field(callee, 'name')?.text === 'static_cast' && argumentsNode && types && children(argumentsNode).length === 1 && children(types).length === 1) { expression(children(argumentsNode)[0], environment); return; }
     }
     if (language === 'gdscript' && node.type === 'call') {
       const callee = children(node).find(child => child.type === 'identifier'), argumentsNode = field(node, 'arguments');
-      if (!callee || !['int', 'bool'].includes(callee.text) || !argumentsNode || children(argumentsNode).length !== 1) return fail(node, 'UNSUPPORTED_EXPRESSION');
-      if (visible(environment, callee.text)) return fail(callee, 'UNSUPPORTED_NATIVE_CAST_SHADOW');
-      expression(children(argumentsNode)[0], environment); return;
+      if (callee && ['int', 'bool'].includes(callee.text) && argumentsNode && children(argumentsNode).length === 1) {
+        if (visible(environment, callee.text)) return fail(callee, 'UNSUPPORTED_NATIVE_CAST_SHADOW');
+        expression(children(argumentsNode)[0], environment); return;
+      }
+    }
+    if (nativeScalarSourceCallSyntax(node, language)) {
+      const call = resolveNativeScalarSourceCall(node, language, headers.signatures, callee => !!visible(environment, callee.text));
+      for (const arg of call.args) expression(arg, environment);
+      return;
     }
     if (['assignment_expression', 'compound_assignment_expr', 'assignment', 'augmented_assignment'].includes(node.type)) {
       const left = field(node, 'left'), right = field(node, 'right');
@@ -179,7 +187,7 @@ export async function analyzeNativeLocalBindings(source: string, language: Nativ
       } catch (error) {
         if (!(error instanceof ImportFailure)) throw error;
         if (report.diagnostics.length < IMPORT_LIMITS.diagnostics) report.diagnostics.push({ ...error.span, code: error.code, message: error.message,
-          status: error.code.includes('UNSUPPORTED') ? 'unsupported' : 'invalid' });
+          status: error.code.includes('UNSUPPORTED') || error.code === 'NATIVE_SOURCE_CALL_CALLEE_OWNER' ? 'unsupported' : 'invalid' });
       }
     }
     return Object.freeze({ ...report, bindings: Object.freeze(report.bindings.map(item => Object.freeze(item))), scopes: Object.freeze(report.scopes.map(item => Object.freeze({ ...item, bindingIds: Object.freeze(item.bindingIds) }))),

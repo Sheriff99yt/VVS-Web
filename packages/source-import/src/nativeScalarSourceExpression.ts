@@ -3,6 +3,8 @@ import type { Node as SyntaxNode } from 'web-tree-sitter';
 import { ImportFailure, IMPORT_LIMITS, type SourceSpan } from './contracts';
 import { evaluateNativeConstant } from './nativeConstantExpressions';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
+import type { NativeSourceSignature } from './nativeSourceSignatures';
+import { resolveNativeScalarSourceCall } from './nativeScalarSourceCalls';
 
 export type NativeSourceParameterReference = { kind: 'parameter'; slot: number; nativeType: string; declaration: Readonly<SourceSpan> };
 export type NativeSourceLocalReference = { kind: 'local'; bindingId: string; nativeType: string; declaration: Readonly<SourceSpan> };
@@ -13,6 +15,7 @@ export type NativeScalarSourceExpression<R extends NativeSourceReference = Nativ
   | { kind: 'convert'; nativeType: string; operand: NativeScalarSourceExpression<R> }
   | { kind: 'unary'; operator: string; operand: NativeScalarSourceExpression<R>; directLiteral: boolean }
   | { kind: 'binary'; operator: string; left: NativeScalarSourceExpression<R>; right: NativeScalarSourceExpression<R> }
+  | { kind: 'call'; callee: Readonly<NativeSourceSignature>; calleeSpan: Readonly<SourceSpan>; args: readonly NativeScalarSourceExpression<R>[] }
 )>;
 const children = (node: SyntaxNode) => node.namedChildren.filter(child => !['comment', 'line_comment', 'block_comment'].includes(child.type));
 const span = (node: SyntaxNode): SourceSpan => ({ start: node.startIndex, end: node.endIndex });
@@ -34,7 +37,7 @@ export function nativeScalarSourceConversion(node: SyntaxNode, language: NativeI
 }
 
 /** One reviewed AST decoder; references are supplied by the exact owning binding inventory. */
-export function createNativeScalarSourceExpressionReader<R extends NativeSourceReference>(source: string, language: NativeInventoryLanguage, reference: (node: SyntaxNode) => R, codePrefix = 'NATIVE_RUNTIME_SOURCE', budget = { count: 0, started: performance.now() }) {
+export function createNativeScalarSourceExpressionReader<R extends NativeSourceReference>(source: string, language: NativeInventoryLanguage, reference: (node: SyntaxNode) => R, codePrefix = 'NATIVE_RUNTIME_SOURCE', budget = { count: 0, started: performance.now() }, calls?: { signatures: readonly Readonly<NativeSourceSignature>[]; shadowed: (callee: SyntaxNode) => boolean }) {
   const fail = (node: SyntaxNode, code: string): never => { throw new ImportFailure(`${codePrefix}_${code}`, 'This expression requires its native source/binding/type contract.', span(node)); };
   const read = (node: SyntaxNode, depth = 0): NativeScalarSourceExpression<R> => {
     if (depth > 128 || ++budget.count > 4096 || performance.now() - budget.started > IMPORT_LIMITS.elapsedMs) return fail(node, 'BUDGET');
@@ -61,6 +64,10 @@ export function createNativeScalarSourceExpressionReader<R extends NativeSourceR
     }
     const conversion = nativeScalarSourceConversion(node, language);
     if (conversion) return Object.freeze({ ...base, kind: 'convert', nativeType: conversion.nativeType, spelling: conversion.authoredType, operand: read(conversion.operand, depth + 1) });
+    if (calls && node.type === (language === 'gdscript' ? 'call' : 'call_expression')) {
+      const target = resolveNativeScalarSourceCall(node, language, calls.signatures, calls.shadowed);
+      return Object.freeze({ ...base, kind: 'call', callee: target.declaration, calleeSpan: Object.freeze(span(target.callee)), args: Object.freeze(target.args.map(arg => read(arg, depth + 1))) });
+    }
     return fail(node, 'EXPRESSION_CONTEXT');
   };
   return read;
@@ -68,7 +75,7 @@ export function createNativeScalarSourceExpressionReader<R extends NativeSourceR
 
 /** Constant islands only; local/parameter values are never substituted into expressions. */
 export function nativeScalarSourceConstant(tree: NativeScalarSourceExpression): NativeConstantExpression | undefined {
-  if (tree.kind === 'parameter' || tree.kind === 'local') return;
+  if (tree.kind === 'parameter' || tree.kind === 'local' || tree.kind === 'call') return;
   if (tree.kind === 'literal') return { kind: 'literal', token: tree.token };
   if (tree.kind === 'binary') {
     const left = nativeScalarSourceConstant(tree.left), right = nativeScalarSourceConstant(tree.right);
@@ -82,11 +89,18 @@ export function nativeScalarSourceConstant(tree: NativeScalarSourceExpression): 
 }
 
 export function inferNativeScalarSourceExpression(tree: NativeScalarSourceExpression, language: NativeInventoryLanguage, expectedType?: string): { readonly fact: Readonly<NativeRuntimeTypeFact>; readonly referenceCount: number } {
-  const hint = (node: NativeScalarSourceExpression): string | undefined => node.kind === 'parameter' || node.kind === 'local' || node.kind === 'convert' ? node.nativeType : node.kind === 'literal' ? node.token.match(/([iu](?:8|16|32|64|128|size))$/)?.[1] : node.kind === 'binary' ? ['==', '!=', '<', '<=', '>', '>=', '&&', '||', 'and', 'or'].includes(node.operator) ? 'bool' : hint(node.left) ?? hint(node.right) : hint(node.operand);
+  const hint = (node: NativeScalarSourceExpression): string | undefined => node.kind === 'call' ? node.callee.nativeReturnType : node.kind === 'parameter' || node.kind === 'local' || node.kind === 'convert' ? node.nativeType : node.kind === 'literal' ? node.token.match(/([iu](?:8|16|32|64|128|size))$/)?.[1] : node.kind === 'binary' ? ['==', '!=', '<', '<=', '>', '>=', '&&', '||', 'and', 'or'].includes(node.operator) ? 'bool' : hint(node.left) ?? hint(node.right) : hint(node.operand);
   let shortCircuit = false, referenceCount = 0, count = 0;
   const infer = (node: NativeScalarSourceExpression, context?: string, depth = 0): string => {
     if (depth > 128 || ++count > 4096) throw new ImportFailure('NATIVE_SOURCE_EXPRESSION_BUDGET', 'Expression inference exceeded its budget.', node);
     if (node.kind === 'parameter' || node.kind === 'local') { referenceCount++; return node.nativeType; }
+    if (node.kind === 'call') {
+      if (node.callee.nativeReturnType === (language === 'rust' ? '()' : 'void')) throw new ImportFailure('NATIVE_SOURCE_CALL_UNIT_VALUE', 'A unit call cannot supply a scalar value.', node);
+      if (node.args.length !== node.callee.parameters.length) throw new ImportFailure('NATIVE_SOURCE_CALL_ARGUMENT_COUNT', 'A supplied argument must match its actual positional slot.', node);
+      for (const [index, arg] of node.args.entries()) if (infer(arg, node.callee.parameters[index].nativeType, depth + 1) !== node.callee.parameters[index].nativeType) throw new ImportFailure('NATIVE_SOURCE_CALL_ARGUMENT_TYPE', 'A supplied argument needs its exact native scalar type.', arg);
+      // Even a parameter-free call is dynamic; it is never a constant island.
+      referenceCount++; return node.callee.nativeReturnType;
+    }
     const island = nativeScalarSourceConstant(node);
     if (island) return evaluateNativeConstant(language === 'rust' && context ? nativeRustConstantContext(island, context) : island, language).nativeType;
     if (node.kind === 'group') return infer(node.operand, context, depth + 1);
@@ -99,4 +113,14 @@ export function inferNativeScalarSourceExpression(tree: NativeScalarSourceExpres
   };
   const nativeType = infer(tree, expectedType);
   return Object.freeze({ fact: Object.freeze({ nativeType, domain: nativeType === 'bool' ? 'native-bool' : 'native-integer', evaluation: shortCircuit ? 'short-circuit' : 'ordinary', values: 'unknown' }), referenceCount });
+}
+
+/** Unit calls still validate every supplied scalar argument; only scalar
+ * result inference rejects their use as a value. */
+export function inferNativeScalarSourceCallArguments(tree: Extract<NativeScalarSourceExpression, { kind: 'call' }>, language: NativeInventoryLanguage) {
+  if (tree.args.length !== tree.callee.parameters.length) throw new ImportFailure('NATIVE_SOURCE_CALL_ARGUMENT_COUNT', 'A supplied argument must match its actual positional slot.', tree);
+  for (const [index, arg] of tree.args.entries()) {
+    const type = tree.callee.parameters[index].nativeType;
+    if (inferNativeScalarSourceExpression(arg, language, type).fact.nativeType !== type) throw new ImportFailure('NATIVE_SOURCE_CALL_ARGUMENT_TYPE', 'A supplied argument needs its exact native scalar type.', arg);
+  }
 }

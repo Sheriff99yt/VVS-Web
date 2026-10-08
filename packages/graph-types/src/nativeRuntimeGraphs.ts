@@ -6,6 +6,7 @@ import { analyzeNativeConstantGraph, deriveNativeConstantGraphForEdit } from './
 import { nativeRuntimeOperatorType, type NativeRuntimeTypeFact } from './nativeRuntimeTypes';
 import { nativeScalarLocalBinding, type NativeScalarLocalBinding } from './nativeScalarLocalBindings';
 import { fixedNativeRustInitializer, type NativeInferredExpression } from './nativeInferredExpressions';
+import { readDirectScalarCall, type DirectScalarCall, type NativeCallEnvironment } from './nativeScalarCalls';
 
 export interface NativeRuntimeGraphContext {
   readonly entryId: string;
@@ -16,6 +17,7 @@ export interface NativeRuntimeGraphContext {
   readonly inferInitializer?: boolean;
   /** Only bindings initialized and visible at this expression's statement position. */
   readonly locals?: readonly NativeScalarLocalBinding[];
+  readonly callEnvironment?: NativeCallEnvironment;
 }
 export class NativeRuntimeGraphFailure extends Error {
   constructor(public readonly code: string, public readonly nodeId: string) { super(`NATIVE_RUNTIME_GRAPH_${code}: ${nodeId}`); }
@@ -71,6 +73,8 @@ function readNativeRuntimeGraph(doc: GraphDocument, rootId: string, language: Na
   const incoming = new Map<string, typeof doc.edges>();
   for (const edge of doc.edges) { const list = incoming.get(edge.target) ?? []; list.push(edge); incoming.set(edge.target, list); }
   const active = new Set<string>(), used = new Set<string>(), parameterIds = new Set<string>(), localIds = new Set<string>(), dynamic = new Map<string, boolean>();
+  const calls = new Map<string, Readonly<DirectScalarCall>>();
+  const valueHandle = (id: string) => nodes.get(id)?.data.kindId === 'variable_get' ? 'val' : nodes.get(id)?.data.kindId === 'vvs.project.call_function' ? 'return_val' : 'result';
   let visits = 0;
   const walk = (id: string, depth: number): boolean => {
     if (depth > 128 || ++visits > 4096 || active.has(id)) return fail('BUDGET_OR_CYCLE', id);
@@ -85,6 +89,23 @@ function readNativeRuntimeGraph(doc: GraphDocument, rootId: string, language: Na
         || data.inputs.length || Object.keys(data.inlineValues ?? {}).length || (incoming.get(id) ?? []).length
         || JSON.stringify(data.outputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['val', nativeScalarSignaturePin(local.nativeType, language)]])) return fail('LOCAL_READ', id);
       used.add(id); localIds.add(local.id); dynamic.set(id, true); return true;
+    }
+    if (data.kindId === 'vvs.project.call_function') {
+      const environment = context.callEnvironment && { ...context.callEnvironment, shadowedNames: [...context.parameters.map(parameter => parameter.name), ...[...locals.values()].map(local => local.name)] };
+      const call = readDirectScalarCall(doc, id, language, environment);
+      calls.set(id, call); active.add(id); used.add(id);
+      try {
+        for (const edge of call.args) {
+          if (edge.source === context.entryId) {
+            if (!parameters.has(edge.sourceHandle!) || [...locals.values()].some(local => local.name === parameters.get(edge.sourceHandle!)!.name)) return fail('PARAMETER', id);
+            parameterIds.add(edge.sourceHandle!); used.add(context.entryId);
+          } else {
+            if (edge.sourceHandle !== valueHandle(edge.source)) return fail('OPERAND_HANDLE', id);
+            walk(edge.source, depth + 1);
+          }
+        }
+        dynamic.set(id, true); return true;
+      } finally { active.delete(id); }
     }
     const arity = form === 'scalar' ? 0 : form === 'binary' ? 2 : ['unary', 'parentheses', 'conversion'].includes(String(form)) ? 1 : -1;
     if (properties.nativeLanguage !== language || arity < 0 || properties.operandCount !== arity
@@ -109,7 +130,7 @@ function readNativeRuntimeGraph(doc: GraphDocument, rootId: string, language: Na
           if ([...locals.values()].some(local => local.name === parameters.get(handle)!.name)) return fail('SHADOWED_PARAMETER', id);
           hasParameter = true; parameterIds.add(handle); used.add(context.entryId);
         } else {
-          if (handle !== (nodes.get(edge.source)?.data.kindId === 'variable_get' ? 'val' : 'result')) return fail('OPERAND_HANDLE', id);
+          if (handle !== valueHandle(edge.source)) return fail('OPERAND_HANDLE', id);
           hasParameter = walk(edge.source, depth + 1) || hasParameter;
         }
       }
@@ -122,6 +143,7 @@ function readNativeRuntimeGraph(doc: GraphDocument, rootId: string, language: Na
     if (depth > 128) return fail('BUDGET', id);
     if (id === context.entryId) return parameters.get(handle)?.nativeType;
     if (nodes.get(id)?.data.kindId === 'variable_get') return locals.get(nodes.get(id)!.data.graphBinding!.symbolId)!.nativeType;
+    if (calls.has(id)) return calls.get(id)!.nativeReturnType;
     const p = nodes.get(id)!.data.properties!;
     if (p.nativeForm === 'scalar') return ['true', 'false'].includes(String(p.payload)) ? 'bool' : String(p.payload).match(/([iu](?:8|16|32|64|128|size))$/)?.[1];
     if (p.nativeForm === 'conversion') return canonicalNativeScalarSignatureType(String(p.nativeTargetType), language);
@@ -136,6 +158,14 @@ function readNativeRuntimeGraph(doc: GraphDocument, rootId: string, language: Na
     if (depth > 128 || ++visits > 8192) return fail('BUDGET', id);
     if (id === context.entryId) return parameters.get(handle)!.nativeType;
     if (nodes.get(id)?.data.kindId === 'variable_get') return locals.get(nodes.get(id)!.data.graphBinding!.symbolId)!.nativeType;
+    if (calls.has(id)) {
+      const call = calls.get(id)!;
+      call.args.forEach((argument, index) => {
+        const target = call.parameters[index].nativeType!;
+        if (infer(argument.source, argument.sourceHandle!, target, depth + 1) !== target) return fail('CALL_ARGUMENT_TYPE', id);
+      });
+      return call.nativeReturnType;
+    }
     if (!dynamic.get(id)) return constant(id, language === 'rust' ? expectedType : undefined).fact.nativeType;
     const p = nodes.get(id)!.data.properties!;
     if (p.nativeLiteralType !== undefined) return fail('HIDDEN_LITERAL_CONTEXT', id);
@@ -163,13 +193,17 @@ function readNativeRuntimeGraph(doc: GraphDocument, rootId: string, language: Na
       if (depth > 128 || ++visits > 16384) return fail('BUDGET', id);
       if (id === context.entryId) return { kind: 'parameter', nativeType: parameters.get(handle)!.nativeType };
       if (nodes.get(id)?.data.kindId === 'variable_get') return { kind: 'local', nativeType: locals.get(nodes.get(id)!.data.graphBinding!.symbolId)!.nativeType };
+      if (calls.has(id)) {
+        const call = calls.get(id)!;
+        return { kind: 'call', nativeType: call.nativeReturnType, parameterTypes: call.parameters.map(parameter => parameter.nativeType!), args: call.args.map(argument => tree(argument.source, argument.sourceHandle!, depth + 1)) };
+      }
       if (!dynamic.get(id)) return constant(id).tree;
       const p = nodes.get(id)!.data.properties!;
       const read = (index: number) => { const edge = operand(id, index); return tree(edge.source, edge.sourceHandle!, depth + 1); };
       return p.nativeForm === 'parentheses' ? { kind: 'group', operand: read(0) } : p.nativeForm === 'conversion' ? { kind: 'convert', nativeType: String(p.nativeTargetType), operand: read(0) } : p.nativeForm === 'binary' ? { kind: 'binary', operator: String(p.operator), left: read(0), right: read(1) } : { kind: 'unary', operand: read(0) };
     };
-    if (!fixedNativeRustInitializer(tree(rootId, nodes.get(rootId)?.data.kindId === 'variable_get' ? 'val' : 'result'))) fail('INFERENCE_CONSTRAINTS_REQUIRED', rootId);
+    if (!fixedNativeRustInitializer(tree(rootId, valueHandle(rootId)))) fail('INFERENCE_CONSTRAINTS_REQUIRED', rootId);
   }
-  const nativeType = infer(rootId, nodes.get(rootId)?.data.kindId === 'variable_get' ? 'val' : 'result', context.inferInitializer ? undefined : context.returnType);
+  const nativeType = infer(rootId, valueHandle(rootId), context.inferInitializer ? undefined : context.returnType);
   return Object.freeze({ nativeType, domain: nativeType === 'bool' ? 'native-bool' : 'native-integer', evaluation: shortCircuit ? 'short-circuit' : 'ordinary', values: 'unknown', ...(editing ? { derivedDomains: Object.freeze(derivedDomains) } : {}), nodeIds: Object.freeze([...used]), parameterIds: Object.freeze([...parameterIds]), localIds: Object.freeze([...localIds]), graphAdmission: 'blocked' });
 }

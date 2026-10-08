@@ -30,6 +30,7 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
     const className = name(cls.childForFieldName('name')!);
     const members = children(cls.childForFieldName('body')!);
     if (!members.length || members.length > IMPORT_LIMITS.methods || members.some(node => node.type !== 'method_declaration')) return fail('MEMBERS', cls);
+    const methodIds = new Map(members.map((method, index) => [`csharp-method-${method.startIndex}`, `csharp-method-${index}`]));
     const dependencies: ClassImportPlan['dependencies'] = []; const seenNames = new Set<string>();
     const methods: MethodPlan[] = members.map((method, index) => {
       const methodName = name(method.childForFieldName('name')!); const identity = methodName.replace(/^@/, '');
@@ -46,7 +47,7 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
       const returnsNode = method.childForFieldName('returns')!;
       const nativeReturnType = returnsNode.type === 'predefined_type' && ['void', 'bool'].includes(returnsNode.text) ? returnsNode.text as 'void' | 'bool' : scalarType(returnsNode);
       let locals = new Map<string, LocalPlan>(); let localSerial = 0;
-      const expression = (node: SyntaxNode, depth = 0): ExpressionPlan => {
+      const expression = (node: SyntaxNode, depth = 0, statementCall = false): ExpressionPlan => {
         if (++count > IMPORT_LIMITS.nodes || depth > IMPORT_LIMITS.depth || performance.now() - started > IMPORT_LIMITS.elapsedMs) return fail('EXPRESSION_BUDGET', node);
         const native = (form: 'scalar' | 'binary' | 'unary' | 'conversion' | 'parentheses' | 'overflow', operands: ExpressionPlan[], options: { payload?: string; operator?: string; targetType?: string; boolean?: boolean } = {}): ExpressionPlan => {
           const { boolean, ...settings } = options;
@@ -57,6 +58,14 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
         switch (node.type) {
           case 'integer_literal': return native('scalar', [], { payload: node.text });
           case 'boolean_literal': return native('scalar', [], { payload: node.text, boolean: true });
+          case 'invocation_expression': {
+            const binding = bindings.calls.find(call => call.start === node.startIndex && call.end === node.endIndex);
+            const functionId = binding && methodIds.get(binding.methodId);
+            if (!binding || !functionId || binding.placement !== (statementCall ? 'statement' : 'expression') || binding.resultType === 'void' && !statementCall) return fail('CALL_BINDING', node);
+            const arguments_ = children(node.childForFieldName('arguments')!);
+            if (arguments_.length !== binding.arguments.length || arguments_.some(argument => argument.type !== 'argument' || children(argument).length !== 1 || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type)))) return fail('CALL_ARGUMENTS', node);
+            return { ...span(node), kind: 'call', functionId, args: arguments_.map(argument => visit(children(argument)[0])), valueType: binding.resultType === 'void' ? 'unknown' : binding.resultType === 'bool' ? 'boolean' : 'number' };
+          }
           case 'identifier': {
             const local = locals.get(name(node).replace(/^@/, ''));
             if (local) return { ...span(node), kind: 'local', localId: local.id, scopeId, valueType: local.valueType };
@@ -123,6 +132,11 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
           }
         if (statement.type === 'expression_statement') {
           const assignment = children(statement)[0];
+          if (assignment?.type === 'invocation_expression') {
+            const call = expression(assignment, 0, true);
+            if (call.kind !== 'call') return fail('CALL_STATEMENT', statement);
+            planned.push({ ...span(statement), kind: 'call', call }); continue;
+          }
           const update = ['prefix_unary_expression', 'postfix_unary_expression'].includes(assignment?.type ?? '');
           const operator = update ? assignment.children.find(child => ['++', '--'].includes(child.text))?.text : assignment?.childForFieldName('operator')?.text;
           if (!operator || !CSHARP_ASSIGNMENT_OPERATORS.includes(operator as CSharpAssignmentOperator) || !update && assignment?.type !== 'assignment_expression') return fail('ASSIGNMENT_OPERATOR', statement);

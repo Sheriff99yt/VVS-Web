@@ -1712,7 +1712,7 @@
             "statement",
             "expression"
           ],
-          "description": "Go expression calls belong to one value-expression path and have no execution pins. Use a visible local to reuse a result."
+          "description": "Expression calls belong to one value-expression path and have no execution pins. Use a visible local to reuse a result."
         }
       ]
     },

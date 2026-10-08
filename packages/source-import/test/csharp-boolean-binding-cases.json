@@ -156,9 +156,8 @@
     "source": "public class Sample { public static bool Pending(bool flag) { flag &= true; return flag; } }"
   },
   {
-    "id": "unsupported-bool-call",
+    "id": "direct-bool-call",
     "valid": true,
-    "supported": false,
     "functions": [
       "Check",
       "Pending"

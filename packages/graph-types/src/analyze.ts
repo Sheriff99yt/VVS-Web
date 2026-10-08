@@ -199,7 +199,7 @@ function validateVariableSemantics(input: AnalyzeProjectInput): Diagnostic[] {
       const doc = input.documents[graphId];
       const definition = fn && Object.values(input.documents).flatMap(doc => doc.nodes).find(node => node.data.kindId === 'function_implement' && node.data.graphBinding?.symbolId === fn.id && node.data.properties?.nativeSignatureLanguage === 'rust');
       if (definition && doc) {
-        try { for (const local of analyzeNativeScalarFunctionGraph(definition.data, doc, 'rust').locals ?? []) ids.add(local.id); }
+        try { for (const local of analyzeNativeScalarFunctionGraph(definition.data, doc, 'rust', input).locals ?? []) ids.add(local.id); }
         catch { /* Invalid native bodies keep the ordinary duplicate-name diagnostic. */ }
       }
       rustLocalBodies.set(graphId, ids);

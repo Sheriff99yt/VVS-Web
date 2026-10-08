@@ -6,6 +6,7 @@ import { analyzeNativeConstantGraph } from './nativeConstantGraphs';
 import { analyzeNativeRuntimeGraph } from './nativeRuntimeGraphs';
 import { analyzeNativeLocalFunctionBody, inspectNativeLocalFunctionFlow, readNativeControlFunctionBody, type NativeLocalBodyAnalysis } from './nativeLocalFunctionGraphs';
 import type { NativeScalarLocalBinding } from './nativeScalarLocalBindings';
+import type { NativeCallEnvironment } from './nativeScalarCalls';
 
 export class NativeScalarFunctionGraphFailure extends Error {
   constructor(public readonly code: string) { super(`NATIVE_SCALAR_FUNCTION_GRAPH_${code}`); }
@@ -25,13 +26,13 @@ export interface NativeScalarFunctionGraphAnalysis {
 
 /** Editing-only flow/ownership inspection. It provides no semantic admission;
  * generation must call analyzeNativeScalarFunctionGraph. */
-export function inspectNativeScalarFunctionFlow(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
-  return readNativeScalarFunctionGraph(definition, doc, language, true, hasNativeControls(doc));
+export function inspectNativeScalarFunctionFlow(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, callEnvironment?: NativeCallEnvironment): Readonly<NativeScalarFunctionGraphAnalysis> {
+  return readNativeScalarFunctionGraph(definition, doc, language, true, hasNativeControls(doc), callEnvironment);
 }
 
 /** Definition-owned headers plus bounded identity/constant/empty body ownership. */
-export function analyzeNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
-  return readNativeScalarFunctionGraph(definition, doc, language, false, hasNativeControls(doc));
+export function analyzeNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, callEnvironment?: NativeCallEnvironment): Readonly<NativeScalarFunctionGraphAnalysis> {
+  return readNativeScalarFunctionGraph(definition, doc, language, false, hasNativeControls(doc), callEnvironment);
 }
 function hasNativeControls(doc: GraphDocument): boolean {
   return doc.nodes.some(node => ['native_scope', 'native_empty'].includes(String(node.data.kindId)) || node.data.kindId === 'flow_branch' && node.data.properties?.nativeControlLanguage !== undefined);
@@ -39,16 +40,16 @@ function hasNativeControls(doc: GraphDocument): boolean {
 
 /** Explicit nested saved-graph reader, also used by product generation for
  * authored native controls. Source-worker admission remains separate. */
-export function analyzeNativeControlFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
-  return readNativeScalarFunctionGraph(definition, doc, language, false, true);
+export function analyzeNativeControlFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, callEnvironment?: NativeCallEnvironment): Readonly<NativeScalarFunctionGraphAnalysis> {
+  return readNativeScalarFunctionGraph(definition, doc, language, false, true, callEnvironment);
 }
 
 /** Editing-only native scope/operand ownership; never a generation receipt. */
-export function inspectNativeControlFunctionFlow(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
-  return readNativeScalarFunctionGraph(definition, doc, language, true, true);
+export function inspectNativeControlFunctionFlow(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, callEnvironment?: NativeCallEnvironment): Readonly<NativeScalarFunctionGraphAnalysis> {
+  return readNativeScalarFunctionGraph(definition, doc, language, true, true, callEnvironment);
 }
 
-function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, editing: boolean, controls = false): Readonly<NativeScalarFunctionGraphAnalysis> {
+function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage, editing: boolean, controls = false, callEnvironment?: NativeCallEnvironment): Readonly<NativeScalarFunctionGraphAnalysis> {
   const fail = (code: string): never => { throw new NativeScalarFunctionGraphFailure(code); };
   const properties = definition.properties ?? {};
   const symbolId = definition.graphBinding?.symbolId;
@@ -82,8 +83,8 @@ function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocume
   const ret = returns[0];
   const pass = doc.nodes.find(node => node.data.kindId === 'source_pass');
   if (ret?.data.properties?.nativeReturnStyle !== undefined && !['explicit', 'rust-tail'].includes(String(ret.data.properties.nativeReturnStyle)) || ret?.data.properties?.nativeReturnStyle === 'rust-tail' && (language !== 'rust' || unit)) fail('RETURN_STYLE');
-  if (controls || pass || doc.nodes.some(node => node.data.kindId === 'parameter_set' || node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
-    const context = { entryId: entry.id, symbolId: symbolId!, parameters, returnType: signature.nativeReturnType };
+  if (controls || pass || doc.nodes.some(node => ['parameter_set', 'vvs.project.call_function'].includes(String(node.data.kindId)) || node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
+    const context = { entryId: entry.id, symbolId: symbolId!, parameters, returnType: signature.nativeReturnType, callEnvironment };
     const body = controls ? readNativeControlFunctionBody(doc, language, context, signature, editing)
       : (editing ? inspectNativeLocalFunctionFlow : analyzeNativeLocalFunctionBody)(doc, language, context, signature);
     return Object.freeze({ signature: Object.freeze({ ...signature, parameters: Object.freeze(parameters.map(parameter => Object.freeze({ ...parameter }))) }), entryId: entry.id, ...(ret ? { returnId: ret.id } : {}), ...body, graphAdmission: 'blocked' });

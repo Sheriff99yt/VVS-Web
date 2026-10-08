@@ -1,0 +1,43 @@
+{
+  "javascript": [
+    {
+      "id": "composed-occurrences",
+      "source": "function step(value) { return value + 1; }\nfunction gate(flag) { return flag; }\nfunction compose(input, flag) {\n  step(step(input));\n  let value = step(step(input));\n  if (flag === true) { value = step(value); }\n  return gate(flag) && gate(step(value) > 0);\n}\n",
+      "functions": ["step", "gate", "compose"]
+    },
+    {
+      "id": "defaults-nullish",
+      "source": "function choose(value = 1) { return value; }\nfunction compose(input) { return choose() ?? choose(choose(input)); }\n",
+      "functions": ["choose", "compose"]
+    },
+    {
+      "id": "loop-condition",
+      "source": "function gate(flag) { return flag; }\nfunction compose(input) {\n  let active = true;\n  while (gate(active) === true) { active = false; }\n  return gate(input) || gate(input);\n}\n",
+      "functions": ["gate", "compose"]
+    }
+  ],
+  "python": [
+    {
+      "id": "composed-occurrences",
+      "source": "def step(value):\n    return value + 1\ndef gate(flag):\n    return flag\ndef compose(input, flag):\n    step(step(input))\n    value = step(step(input))\n    if flag == True:\n        value = step(value)\n    return gate(flag) and gate(step(value) > 0)\n",
+      "functions": ["step", "gate", "compose"]
+    },
+    {
+      "id": "defaults-named",
+      "source": "def choose(value=1):\n    return value\ndef compose(input):\n    return choose() or choose(value=choose(input))\n",
+      "functions": ["choose", "compose"]
+    },
+    {
+      "id": "loop-condition",
+      "source": "def gate(flag):\n    return flag\ndef compose(input):\n    active = True\n    while gate(active) == True:\n        active = False\n    return gate(input) or gate(input)\n",
+      "functions": ["gate", "compose"]
+    }
+  ],
+  "go": [
+    {
+      "id": "retained-evaluation-reference",
+      "source": "package sample\nfunc step(value int) int { return value + 1 }\nfunc gate(flag bool) bool { return flag }\nfunc compose(input int, flag bool) bool {\n  step(step(input))\n  value := step(step(input))\n  if flag { value = step(value) }\n  return gate(flag) && gate(step(value) > 0)\n}\n",
+      "functions": ["step", "gate", "compose"]
+    }
+  ]
+}

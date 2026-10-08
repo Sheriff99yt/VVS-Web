@@ -4,6 +4,7 @@ import { inferCSharpGraphValueExpression, CSharpGraphExpressionError, type CShar
 import { CSHARP_SCALAR_PINS, validCSharpBindingName, type CSharpScalarType, type NativeParameter } from './nativeSignatures';
 import { csharpScalarLocal, csharpScalarAssignable, type CSharpScalarFact } from './csharpScalarSemantics';
 import type { GraphDocument } from './symbols';
+import { readDirectScalarCall, type NativeCallEnvironment } from './nativeScalarCalls';
 
 export type CSharpLocalStyle = 'csharp-typed' | 'csharp-var' | 'csharp-const';
 /** Inspector edits change authored spelling and readonly identity together.
@@ -73,7 +74,7 @@ export function csharpScalarMutation(type: CSharpScalarType, readonly: boolean, 
 /** Graph-owned facts for initialized locals in lexical execution regions. Method admission
  * separately validates native IR/printing and declaration/index ownership.
  */
-function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, stopAfter?: string, allowFallthrough = false, derive = false, derivedFacts?: Map<string, CSharpScalarFact>) {
+function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, stopAfter?: string, allowFallthrough = false, derive = false, derivedFacts?: Map<string, CSharpScalarFact>, callEnvironment?: NativeCallEnvironment) {
   const entry = doc.nodes.find(node => node.id === entryId);
   if (entry?.data.kindId !== 'function_entry' || entry.data.properties?.nativeSignatureLanguage !== 'csharp' || signature.some(parameter => !validCSharpBindingName(parameter.name) || !Object.hasOwn(CSHARP_SCALAR_PINS, String(parameter.nativeType)))) throw new CSharpGraphExpressionError('LOCAL_ENTRY');
   const visited = new Set<string>();
@@ -81,7 +82,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
   const active = new Set<string>([entryId]);
   const declaredIds = new Set<string>();
   const declarations = new Map<string, CSharpGraphLocalBinding>();
-  const returns: { id: string; bindings: Map<string, CSharpGraphLocalBinding>; overflowContext: CSharpOverflowContext; reachable: boolean }[] = [];
+  const returns: { id: string; bindings: Map<string, CSharpGraphLocalBinding>; overflowContext: CSharpOverflowContext; reachable: boolean; shadowedNames: string[] }[] = [];
   type WalkResult = { bindings: Map<string, CSharpGraphLocalBinding>; visited: Set<string>; statements: string[]; returnId: string | undefined; overflowContext: CSharpOverflowContext; stopped?: boolean; endReachable: boolean };
   const walk = (start: string, handle: string, bindings: Map<string, CSharpGraphLocalBinding>, ancestors: Set<string>, context: CSharpOverflowContext, ownerId?: string, fallthrough = true, groupId?: string, reachable = true): WalkResult => {
     const names = new Set(ancestors), reserved = new Set(ancestors);
@@ -100,6 +101,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
         ownNames.add(name); reserved.add(name);
       }
     }
+    const regionEnvironment = callEnvironment ? { ...callEnvironment, shadowedNames: [...reserved] } : undefined;
     let current = start, output = handle;
   for (;;) {
     const edges = doc.edges.filter(edge => edge.source === current && edge.sourceHandle === output && edge.data?.pinType === 'execution');
@@ -124,7 +126,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
     if (node.data.kindId === 'flow_return') {
       if (doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution')) throw new CSharpGraphExpressionError('LOCAL_FLOW');
       active.add(id); visited.add(id);
-      returns.push({ id, bindings: new Map(bindings), overflowContext: context, reachable });
+      returns.push({ id, bindings: new Map(bindings), overflowContext: context, reachable, shadowedNames: [...reserved] });
       return { bindings, visited, statements, returnId: id, overflowContext: context, endReachable: false };
     }
     if (node.data.kindId === 'csharp_scope') {
@@ -143,7 +145,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
       if (node.data.inputs.length !== 2 || !node.data.inputs.some(pin => pin.id === 'exec_in' && pin.type === 'execution') || !node.data.inputs.some(pin => pin.id === 'condition' && pin.type === 'data_boolean') || node.data.outputs.length !== 3 || !['true_exec', 'false_exec', 'exec_out'].every(handle => node.data.outputs.some(pin => pin.id === handle && pin.type === 'execution')) || Object.keys(node.data.inlineValues ?? {}).length || doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution' && !['true_exec', 'false_exec', 'exec_out'].includes(String(edge.sourceHandle)))) throw new CSharpGraphExpressionError('BRANCH_PINS');
       const conditions = doc.edges.filter(edge => edge.target === id && edge.targetHandle === 'condition');
       if (conditions.length !== 1 || !conditions[0].sourceHandle) throw new CSharpGraphExpressionError('BRANCH_CONDITION');
-      const fact = inferCSharpGraphValueExpression(doc, signature, entryId, conditions[0].source, conditions[0].sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts);
+      const fact = inferCSharpGraphValueExpression(doc, signature, entryId, conditions[0].source, conditions[0].sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts, regionEnvironment);
       if (fact.type !== 'bool') throw new CSharpGraphExpressionError('BRANCH_CONDITION_TYPE');
       active.add(id); statements.push(id); visited.add(id);
       const yes = walk(id, 'true_exec', new Map(bindings), reserved, context, id, true, undefined, reachable && fact.constant !== false);
@@ -159,6 +161,15 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
       current = id; output = 'exec_out'; continue;
     }
     if (doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution' && edge.sourceHandle !== 'exec_out')) throw new CSharpGraphExpressionError('LOCAL_FLOW');
+    if (node.data.kindId === 'vvs.project.call_function' || node.data.kindId === 'call_function') {
+      const call = readDirectScalarCall(doc, id, 'csharp', regionEnvironment, 'statement');
+      for (const [index, argument] of call.args.entries()) {
+        const fact = inferCSharpGraphValueExpression(doc, signature, entryId, argument.source, argument.sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts, regionEnvironment);
+        csharpScalarAssignable(fact, call.parameters[index].nativeType as CSharpScalarType);
+      }
+      active.add(id); statements.push(id); visited.add(id); current = id; output = 'exec_out';
+      continue;
+    }
     if (node.data.kindId === 'variable_set' || node.data.kindId === 'parameter_set') {
       const properties = node.data.properties ?? {};
       const symbolId = node.data.graphBinding?.symbolId ?? properties.symbolId;
@@ -176,7 +187,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
       if (node.data.inputs.length !== (update ? 1 : 2) || !node.data.inputs.some(pin => pin.id === 'exec_in' && pin.type === 'execution') || !update && !(derive && declaration?.data.properties?.nativeLocalStyle === 'csharp-var') && !node.data.inputs.some(pin => pin.id === 'val' && pin.type === CSHARP_SCALAR_PINS[targetType]) || node.data.outputs.length !== 1 || node.data.outputs[0].id !== 'exec_out' || node.data.outputs[0].type !== 'execution' || Object.keys(node.data.inlineValues ?? {}).length) throw new CSharpGraphExpressionError('LOCAL_ASSIGNMENT_PINS');
       const values = doc.edges.filter(edge => edge.target === id && edge.targetHandle === 'val');
       if (update ? values.length !== 0 : values.length !== 1 || !values[0].sourceHandle) throw new CSharpGraphExpressionError('LOCAL_ASSIGNMENT_VALUE');
-      const fact = update ? undefined : inferCSharpGraphValueExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts);
+      const fact = update ? undefined : inferCSharpGraphValueExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts, regionEnvironment);
       csharpScalarMutation(targetType, declaration?.data.properties?.nativeLocalStyle === 'csharp-const', operator, fact, context);
       if (!parameter && binding && typeof symbolId === 'string') bindings.set(symbolId, { ...binding, initialized: true });
       active.add(id); statements.push(id); visited.add(id); current = id; output = 'exec_out';
@@ -200,7 +211,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
     const initialized = properties.hasInitializer === true;
     if (typeof properties.hasInitializer !== 'boolean' || Object.keys(node.data.inlineValues ?? {}).length || (initialized ? values.length !== 1 || !values[0].sourceHandle : values.length !== 0 || node.data.inputs.some(pin => pin.id === 'value') || style !== 'csharp-typed')) throw new CSharpGraphExpressionError('LOCAL_INITIALIZER');
     const local = initialized
-      ? csharpScalarLocal(type as CSharpScalarType | 'var', isConst, inferCSharpGraphValueExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts))
+      ? csharpScalarLocal(type as CSharpScalarType | 'var', isConst, inferCSharpGraphValueExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts, regionEnvironment))
       : { read: { type: type as CSharpScalarType } as CSharpScalarFact };
     if (initialized && !(derive && style === 'csharp-var') && !node.data.inputs.some(pin => pin.id === 'value' && pin.type === CSHARP_SCALAR_PINS[local.read.type])) throw new CSharpGraphExpressionError('LOCAL_INITIALIZER');
     declaredIds.add(symbolId); bindings.set(symbolId, { name, definitionId: id, fact: local.read, initialized });
@@ -214,26 +225,26 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
 }
 
 type CSharpLocalWalk = ReturnType<typeof walkCSharpLocals>;
-export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough?: false): CSharpLocalWalk & { returnId: string };
-export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough: boolean): CSharpLocalWalk;
-export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough = false): CSharpLocalWalk {
-  const result = walkCSharpLocals(doc, signature, entryId, undefined, allowFallthrough);
+export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough?: false, callEnvironment?: NativeCallEnvironment): CSharpLocalWalk & { returnId: string };
+export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough: boolean, callEnvironment?: NativeCallEnvironment): CSharpLocalWalk;
+export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough = false, callEnvironment?: NativeCallEnvironment): CSharpLocalWalk {
+  const result = walkCSharpLocals(doc, signature, entryId, undefined, allowFallthrough, false, undefined, callEnvironment);
   if (result.endReachable && !allowFallthrough) throw new CSharpGraphExpressionError('LOCAL_FLOW');
   return result;
 }
 
 /** Inspector inference stops at the edited declaration so a later invalid
  * assignment cannot prevent repairing this binding. */
-export function inferCSharpLocalForEdit(doc: GraphDocument, signature: NativeParameter[], entryId: string, declarationId: string, derive = false) {
-  const result = walkCSharpLocals(doc, signature, entryId, declarationId, true, derive);
+export function inferCSharpLocalForEdit(doc: GraphDocument, signature: NativeParameter[], entryId: string, declarationId: string, derive = false, callEnvironment?: NativeCallEnvironment) {
+  const result = walkCSharpLocals(doc, signature, entryId, declarationId, true, derive, undefined, callEnvironment);
   const binding = [...result.bindings.values()].find(item => item.definitionId === declarationId);
   if (!binding) throw new CSharpGraphExpressionError('LOCAL_BINDING');
   return binding.fact;
 }
 
 /** Explicit edit-time inference only; ordinary saved generation uses strict mirrors. */
-export function inferCSharpScalarBindingsForEdit(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough: boolean, derivedFacts: Map<string, CSharpScalarFact>) {
-  const result = walkCSharpLocals(doc, signature, entryId, undefined, allowFallthrough, true, derivedFacts);
+export function inferCSharpScalarBindingsForEdit(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough: boolean, derivedFacts: Map<string, CSharpScalarFact>, callEnvironment?: NativeCallEnvironment) {
+  const result = walkCSharpLocals(doc, signature, entryId, undefined, allowFallthrough, true, derivedFacts, callEnvironment);
   if (result.endReachable && !allowFallthrough) throw new CSharpGraphExpressionError('LOCAL_FLOW');
   return result;
 }

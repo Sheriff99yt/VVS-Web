@@ -6,6 +6,7 @@ import { csharpScalarAssignable, type CSharpScalarFact } from './csharpScalarSem
 import { NATIVE_EXPRESSION_KINDS } from './nativeExpressions';
 import { projectCSharpScalarLocals } from './csharpScalarProjection';
 import { CSharpIntegerError } from './csharpIntegerSemantics';
+import { NativeScalarCallFailure } from './nativeScalarCalls';
 
 /** Recompute deduction only during an explicit edit. Failed deduction commits no dependent mirrors. */
 export function reconcileCSharpScalarInferences<TDocument extends GraphDocument>(input: { functions: FunctionSymbol[]; variables: VariableSymbol[]; documents: Record<string, TDocument> }) {
@@ -25,15 +26,16 @@ export function reconcileCSharpScalarInferences<TDocument extends GraphDocument>
       const result = definition.data.properties.nativeReturnType;
       if (result !== 'void' && (typeof result !== 'string' || !Object.hasOwn(CSHARP_SCALAR_PINS, result))) throw new CSharpGraphExpressionError('LOCAL_TYPE');
       const facts = new Map<string, CSharpScalarFact>();
-      const flow = inferCSharpScalarBindingsForEdit(doc, signature, entry.id, result === 'void', facts);
+      const callEnvironment = { functions: input.functions, documents };
+      const flow = inferCSharpScalarBindingsForEdit(doc, signature, entry.id, result === 'void', facts, callEnvironment);
       for (const path of flow.returns) {
         const node = doc.nodes.find(node => node.id === path.id)!;
         const values = doc.edges.filter(edge => edge.target === node.id && ['return_val', 'value'].includes(String(edge.targetHandle)));
         if (result === 'void') { if (values.length) throw new CSharpGraphExpressionError('RETURN_PINS'); continue; }
         if (values.length !== 1 || !values[0].sourceHandle) throw new CSharpGraphExpressionError('RETURN_PINS');
-        csharpScalarAssignable(inferCSharpGraphValueExpression(doc, signature, entry.id, values[0].source, values[0].sourceHandle!, path.overflowContext, flow.visited, new Set(), path.bindings, path.reachable, true, facts), result as import('./nativeSignatures').CSharpScalarType);
+        csharpScalarAssignable(inferCSharpGraphValueExpression(doc, signature, entry.id, values[0].source, values[0].sourceHandle!, path.overflowContext, flow.visited, new Set(), path.bindings, path.reachable, true, facts, { ...callEnvironment, shadowedNames: path.shadowedNames }), result as import('./nativeSignatures').CSharpScalarType);
       }
-      if (doc.nodes.some(node => ([...NATIVE_EXPRESSION_KINDS, 'variable_get'].includes(String(node.data.kindId))) && !flow.visited.has(node.id))
+      if (doc.nodes.some(node => ([...NATIVE_EXPRESSION_KINDS, 'variable_get', 'vvs.project.call_function'].includes(String(node.data.kindId))) && !flow.visited.has(node.id))
         || doc.nodes.filter(node => node.data.kindId === 'var_define').length !== flow.declarations.size) throw new CSharpGraphExpressionError('LOCAL_FLOW');
       const updates = new Map<string, { type: import('./nativeSignatures').CSharpScalarType }>();
       for (const [id, binding] of flow.declarations) {
@@ -62,7 +64,7 @@ export function reconcileCSharpScalarInferences<TDocument extends GraphDocument>
     }
     return { functions: input.functions, variables, documents, diagnostics: [] as string[] };
   } catch (error) {
-    if (!(error instanceof CSharpIntegerError) && !(error instanceof CSharpGraphExpressionError)) throw error;
+    if (!(error instanceof CSharpIntegerError) && !(error instanceof CSharpGraphExpressionError) && !(error instanceof NativeScalarCallFailure)) throw error;
     return { functions: input.functions, variables: input.variables, documents: input.documents, diagnostics: [error.message] };
   }
 }

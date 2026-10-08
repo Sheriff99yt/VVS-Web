@@ -14,8 +14,8 @@ export interface NativeExpressionSettings {
 export const NATIVE_OPERATORS = {
   csharp: ['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '>>>', '==', '!=', '<', '<=', '>', '>=', '&&', '||'],
   go: ['+', '-', '*', '/', '%', '&', '|', '^', '&^', '<<', '>>', '&&', '||'],
-  javascript: ['+', '-', '*', '/', '%', '**', '==', '!=', '===', '!==', '<', '<=', '>', '>=', '&', '|', '^', '<<', '>>', '>>>', 'in', 'instanceof'],
-  python: ['+', '-', '*', '/', '//', '%', '**', '==', '!=', '<', '<=', '>', '>=', '&', '|', '^', '<<', '>>', 'in', 'not in', 'is', 'is not'],
+  javascript: ['+', '-', '*', '/', '%', '**', '==', '!=', '===', '!==', '<', '<=', '>', '>=', '&', '|', '^', '<<', '>>', '>>>', 'in', 'instanceof', '&&', '||', '??'],
+  python: ['+', '-', '*', '/', '//', '%', '**', '==', '!=', '<', '<=', '>', '>=', '&', '|', '^', '<<', '>>', 'in', 'not in', 'is', 'is not', 'and', 'or'],
   cpp: ['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '==', '!=', '<', '<=', '>', '>=', '&&', '||'],
   rust: ['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '==', '!=', '<', '<=', '>', '>=', '&&', '||'],
   gdscript: ['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '==', '!=', '<', '<=', '>', '>=', 'and', 'or', '&&', '||'],
@@ -71,6 +71,7 @@ export function nativeExpressionProblem(data: VVSNodeData, language: string): st
   if (s.form === 'overflow' && (s.language !== 'csharp' || !['checked', 'unchecked'].includes(s.payload))) return 'C# overflow expression requires an explicit checked or unchecked context.';
   if (s.form === 'parentheses' && s.language !== 'csharp') return 'Native parentheses need reviewed target semantics.';
   if (['binary', 'unary', 'conversion'].includes(s.form) && !(s.language === 'csharp' ? ['csharp-integer', 'csharp-bool'].includes(s.domain) : s.language === 'go' ? ['go-integer', 'go-number', 'go-bool', 'go-string'].includes(s.domain) : ['', 'unknown', 'number'].includes(s.domain))) return 'Unreviewed native operator evidence domain.';
+  if (s.form === 'binary' && (s.language === 'javascript' && ['&&', '||', '??'].includes(s.operator) || s.language === 'python' && ['and', 'or'].includes(s.operator)) && s.domain !== 'unknown') return 'Dynamic conditional operators retain their native operand result without a scalar type claim.';
   if (s.language === 'csharp' && (s.domain === 'csharp-bool' && (s.form === 'conversion' || s.form === 'unary' && s.operator !== '!' || s.form === 'binary' && !['==', '!=', '<', '<=', '>', '>=', '&&', '||', '&', '|', '^'].includes(s.operator)) || s.domain === 'csharp-integer' && ['!', '==', '!=', '<', '<=', '>', '>=', '&&', '||'].includes(s.operator))) return 'C# operator does not match its native result domain.';
   if (s.language === 'go' && ((s.domain === 'go-bool' && !(s.form === 'unary' ? s.operator === '!' : s.form === 'binary' && ['&&', '||'].includes(s.operator))) || (s.domain === 'go-string' && !(s.form === 'binary' && s.operator === '+')))) return 'Native boolean/string evidence must match its operator.';
   if (s.language === 'go' && ['!', '&&', '||'].includes(s.operator) && s.domain !== 'go-bool') return 'Native boolean operators require boolean evidence.';

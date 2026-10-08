@@ -9,6 +9,7 @@ import { NativeScalarFailure, type NativeScalarLanguage } from './nativeScalarCo
 import { nativeSignatureProblem } from './nativeSignatures';
 import { nativeScalarSignaturePin } from './nativeScalarSignatures';
 import { classHomeGraphId } from './symbols';
+import { NativeScalarCallFailure } from './nativeScalarCalls';
 
 /** Whole-project definition/body/slot ownership for the reviewed scalar function domain. */
 export function validateNativeScalarSignatureBodies(input: AnalyzeProjectInput): Diagnostic[] {
@@ -26,7 +27,7 @@ export function validateNativeScalarSignatureBodies(input: AnalyzeProjectInput):
     if (!symbol || !overload || !body || symbol.binding !== 'module' || !input.classes?.some(owner => owner.id === symbol.classId && owner.isGlobalScope && classHomeGraphId(owner) === homeId) || node.data.properties?.functionName !== symbol.name || definitions.filter(item => item.node.data.graphBinding?.symbolId === symbol.id).length !== 1) { error('NATIVE_SCALAR_FUNCTION_OWNER', 'Native scalar function requires one definition, global module ownership and its declared body graph.'); continue; }
     if (symbol.flags?.async || symbol.flags?.virtual || symbol.flags?.abstract || symbol.flags?.override || node.data.properties?.isAsync || node.data.properties?.isVirtual || node.data.properties?.isAbstract || node.data.properties?.isOverride || node.data.properties?.role && node.data.properties.role !== 'function') { error('NATIVE_SCALAR_FUNCTION_CONTEXT', 'These function roles/modifiers require another native contract.'); continue; }
     try {
-      const analysis = analyzeNativeScalarFunctionGraph(node.data, body, language);
+      const analysis = analyzeNativeScalarFunctionGraph(node.data, body, language, input);
       for (const local of analysis.locals ?? []) {
         const matches = (input.variables ?? []).filter(variable => variable.id === local.id);
         const variable = matches[0];
@@ -39,7 +40,7 @@ export function validateNativeScalarSignatureBodies(input: AnalyzeProjectInput):
       if (overload.returnType !== (unit ? 'void' : nativeScalarSignaturePin(analysis.signature.nativeReturnType, language))) throw new NativeScalarFunctionGraphFailure('SYMBOL_RETURN');
       if (body.metadata?.targetLanguage && body.metadata.targetLanguage !== language) throw new NativeScalarFunctionGraphFailure('BODY_LANGUAGE');
     } catch (failure) {
-      if (!(failure instanceof NativeScalarFunctionGraphFailure) && !(failure instanceof NativeConstantGraphFailure) && !(failure instanceof NativeScalarFailure) && !(failure instanceof NativeRuntimeGraphFailure) && !(failure instanceof NativeRuntimeTypeFailure) && !(failure instanceof NativeScalarLocalFailure)) throw failure;
+      if (!(failure instanceof NativeScalarFunctionGraphFailure) && !(failure instanceof NativeConstantGraphFailure) && !(failure instanceof NativeScalarFailure) && !(failure instanceof NativeRuntimeGraphFailure) && !(failure instanceof NativeRuntimeTypeFailure) && !(failure instanceof NativeScalarLocalFailure) && !(failure instanceof NativeScalarCallFailure)) throw failure;
       error('NATIVE_SCALAR_FUNCTION_BODY', failure.message);
     }
   }

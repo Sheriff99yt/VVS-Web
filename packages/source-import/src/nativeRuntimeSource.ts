@@ -22,6 +22,8 @@ export async function analyzeNativeRuntimeSource(source: string, language: Nativ
     for (const signature of headers.signatures) {
       const record: typeof records[number] = { owner: Object.freeze({ start: signature.start, end: signature.end, name: signature.name, nativeReturnType: signature.nativeReturnType }) };
       try {
+        const bindingDiagnostic = bindings.diagnostics.find(item => item.start !== undefined && item.start >= signature.start && item.end !== undefined && item.end <= signature.end);
+        if (bindingDiagnostic) throw new ImportFailure(bindingDiagnostic.code, bindingDiagnostic.message, { start: bindingDiagnostic.start!, end: bindingDiagnostic.end! });
         const fn = children(tree.rootNode).find(node => node.startIndex === signature.start && node.endIndex === signature.end);
         const body = fn?.childForFieldName('body');
         if (!body || children(body).length !== 1) fail(signature.bodySpan, 'BODY_CONTEXT');
@@ -38,7 +40,7 @@ export async function analyzeNativeRuntimeSource(source: string, language: Nativ
           const slot = binding ? signature.parameters.findIndex(p => p.start === binding.start && p.end === binding.end) : -1;
           if (slot < 0) return fail(span(node), 'PARAMETER_BINDING');
           return { kind: 'parameter', slot, nativeType: signature.parameters[slot].nativeType, declaration: Object.freeze({ start: binding!.start, end: binding!.end }) };
-        }, 'NATIVE_RUNTIME_SOURCE', expressionBudget);
+        }, 'NATIVE_RUNTIME_SOURCE', expressionBudget, { signatures: headers.signatures, shadowed: () => false });
         record.expression = read(value!);
         const inferred = inferNativeScalarSourceExpression(record.expression, language, signature.nativeReturnType);
         if (!inferred.referenceCount) fail(record.expression, 'PARAMETER_REQUIRED');

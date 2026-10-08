@@ -6,7 +6,7 @@ import {
 } from '@vvs/graph-types';
 import { resolve } from '@vvs/syntax-registry';
 import { ImportFailure, IMPORT_LIMITS, type ClassImportPlan, type ExpressionPlan, type MappingEvidence, type StatementPlan } from './contracts';
-import { assertEagerExpressionCalls } from './expressionEvaluation';
+import { expressionCallSites } from './expressionEvaluation';
 
 /** Transactional deterministic builder. Only typed plans, never parser AST or editor state. */
 export function materializeImportPlan(plan: ClassImportPlan, options: { containerId?: string; classId?: string; functions?: FunctionSymbol[]; variables?: ProjectSnapshot['variables']; sourceBindingGroups?: boolean } = {}): ProjectSnapshot {
@@ -126,14 +126,14 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
       const called = [...snapshot.functions, ...(options.functions ?? [])].find(fn => fn.id === value.functionId);
       if (!called || (!value.nativeArguments && called.overloads[0].parameters.length !== value.args.length)) throw new ImportFailure('CALL_CLOSURE', 'Calls need an exact same-file function signature.', value);
       const call = spawn(body, 'vvs.project.call_function', (++column) * 240, row + 160, value);
-      if (expressionOwned) call.data.properties = { ...call.data.properties, callPlacement: 'expression' };
+      call.data.properties = { ...call.data.properties, callPlacement: expressionOwned ? 'expression' : 'statement', nativeCallLanguage: plan.context.language };
       call.data = applyFunctionCallBinding(call.data, called, 'o1');
       call.data.properties = { ...call.data.properties, isSuper: value.isSuper ?? false, isSuperConstructor: value.isSuperConstructor ?? false };
       const imported = plan.imports?.flatMap(item => item.bindings).find(binding => binding.functionId === called.id);
       if (imported) call.data.properties = { ...call.data.properties, importedName: imported.local };
       if (value.nativeArguments) {
         call.data.properties = { ...call.data.properties, nativeCallLanguage: plan.context.language, nativeArgumentCount: value.args.length, ...(value.nativeArgumentNames ? { nativeArgumentNames: value.nativeArgumentNames } : {}) };
-        call.data.inputs = [call.data.inputs.find(pin => pin.type === 'execution')!, ...value.args.map((_, index) => ({ id: `arg-${index}`, label: value.nativeArgumentNames?.[index] || `Argument ${index + 1}`, type: value.args[index].kind === 'literal' ? ({ number: 'data_number', string: 'data_string', boolean: 'data_boolean', unknown: 'data_any' } as const)[value.args[index].valueType] : 'data_any' as const, required: true }))];
+        call.data.inputs = [...call.data.inputs.filter(pin => pin.type === 'execution'), ...value.args.map((_, index) => ({ id: `arg-${index}`, label: value.nativeArgumentNames?.[index] || `Argument ${index + 1}`, type: value.args[index].kind === 'literal' ? ({ number: 'data_number', string: 'data_string', boolean: 'data_boolean', unknown: 'data_any' } as const)[value.args[index].valueType] : 'data_any' as const, required: true }))];
       }
       value.args.forEach((argument, index) => expression(argument, call, value.nativeArguments ? `arg-${index}` : called.overloads[0].parameters[index].id, row + 160));
       if (!expressionOwned) pendingCalls.push(call);
@@ -142,7 +142,9 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
     function expression(value: ExpressionPlan, target: GraphNode, pin: string, row: number): void {
       if (value.kind === 'literal') { target.data.inlineValues[pin] = value.value; return; }
       if (value.kind === 'native') {
-        if (plan.context.language !== 'go') assertEagerExpressionCalls(value);
+        // Keep each call at its actual operand path. This bounded walk checks
+        // occurrence/conditional structure without hoisting or inferring effects.
+        expressionCallSites(value);
         const kind = value.form === 'scalar' ? 'expr_native_literal' : ['binary', 'unary', 'conversion', 'parentheses', 'overflow'].includes(value.form) ? 'expr_native_operator' : ['index', 'member', 'slice'].includes(value.form) ? 'expr_native_access' : 'expr_native_collection';
         const native = spawn(body, kind, (++column) * 240, row + 160, value);
         native.data.properties = { ...native.data.properties, nativeLanguage: value.language, nativeForm: value.form, nativeDomain: value.domain ?? (value.valueType === 'number' && ['binary', 'unary', 'conversion'].includes(value.form) ? 'number' : 'unknown'), payload: value.payload ?? '', memberName: value.name ?? '', operator: value.operator ?? '', ...(value.targetType ? { nativeTargetType: value.targetType } : {}), operandCount: value.operands.length };
@@ -159,7 +161,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
         wire(body, conversion, 'result', target, pin, value.valueType === 'string' ? 'data_string' : 'data_number'); return;
       }
       if (value.kind === 'call') {
-        const call = callNode(value, row, plan.context.language === 'go');
+        const call = callNode(value, row, true);
         const output = call.data.outputs.find(pin => pin.type !== 'execution');
         if (!output) throw new ImportFailure('CALL_RETURN_MISSING', 'The function has no return pin.', value);
         wire(body, call, output.id, target, pin, output.type); return;

@@ -5,6 +5,7 @@ import { parseNativeTree } from './nativeParser';
 import { nativeConditionalSyntax } from './nativeControlSyntax';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import { nativeScalarSourceConversion } from './nativeScalarSourceExpression';
+import { nativeScalarSourceCallSyntax } from './nativeScalarSourceCalls';
 
 type Diagnostic = SourceSpan & { code: string; status: 'invalid' | 'unsafe' | 'unsupported'; message: string };
 export interface NativeInitializationRead extends SourceSpan { bindingId: string; initialized: boolean }
@@ -61,6 +62,13 @@ export async function analyzeNativeInitialization(source: string, language: Nati
     if (node.type === 'identifier') { if (!(language === 'cpp' && discarded)) read(node, flow); return; }
     const conversion = nativeScalarSourceConversion(node, language);
     if (conversion) { expression(conversion.operand, flow); return; }
+    const call = nativeScalarSourceCallSyntax(node, language);
+    if (call) {
+      // Only supplied ordinary scalar arguments are traversed. Exact callee
+      // binding/type and visible graph ownership remain independent gates.
+      for (const arg of call.args) expression(arg, flow);
+      return;
+    }
     if (literalKinds.has(node.type)) return;
     if (wrappers.has(node.type)) {
       const operands = children(node);

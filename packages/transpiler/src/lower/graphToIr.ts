@@ -305,7 +305,7 @@ function resolveNodeOutputExpr(
   }
 
   if (isCallFunctionNode(node, kindId)) {
-    const fields = lowerCallFields(node, ctx);
+    const fields = lowerCallFields(node, ctx, depth);
     if (fields) {
       return { kind: 'CallExpr', ...fields };
     }
@@ -563,18 +563,19 @@ function selectedCallOverloadId(node: GraphNode): string | undefined {
 function callFunctionArgExprs(
   node: GraphNode,
   fn: FunctionSymbol | undefined,
-  ctx: LowerContext
+  ctx: LowerContext,
+  depth: number
 ): IrExpr[] {
   const overloadId = selectedCallOverloadId(node);
   const overload =
     (fn && overloadId ? fn.overloads.find((o) => o.id === overloadId) : undefined) ??
     fn?.overloads[0];
-  if (node.data.properties?.nativeArgumentCount !== undefined) return node.data.inputs.filter(pin => pin.type !== 'execution').map(pin => resolvePinValueExpr(node, pin.id, ctx, 0));
+  if (node.data.properties?.nativeArgumentCount !== undefined) return node.data.inputs.filter(pin => pin.type !== 'execution').map(pin => resolvePinValueExpr(node, pin.id, ctx, depth));
   if (overload) {
-    return overload.parameters.map((p) => resolvePinValueExpr(node, p.id, ctx, 0));
+    return overload.parameters.map((p) => resolvePinValueExpr(node, p.id, ctx, depth));
   }
   const paramIds = node.data.inputs.filter((p) => p.type !== 'execution').map((p) => p.id);
-  return paramIds.map((pinId) => resolvePinValueExpr(node, pinId, ctx, 0));
+  return paramIds.map((pinId) => resolvePinValueExpr(node, pinId, ctx, depth));
 }
 
 /** Define / Implement / entry / Return reuse call_function binding for symbol link only. */
@@ -632,7 +633,7 @@ type CallFields = {
   parentClassName?: string;
 };
 
-function lowerCallFields(node: GraphNode, ctx: LowerContext): CallFields | null {
+function lowerCallFields(node: GraphNode, ctx: LowerContext, depth = 0): CallFields | null {
   if (!node.data.linkedGraphId && !node.data.graphBinding?.symbolId) return null;
   const { functions } = ctx;
   const graphId = node.data.graphBinding?.symbolId ?? node.data.linkedGraphId ?? '';
@@ -648,7 +649,7 @@ function lowerCallFields(node: GraphNode, ctx: LowerContext): CallFields | null 
   const inheritedDepth = inheritedMemberDepth(fn?.classId, ctx);
   const inheritedCall = inheritedDepth > 0;
   const staticCall = fn?.binding === 'static' || fn?.binding === 'module';
-  const args = callFunctionArgExprs(node, fn, ctx);
+  const args = callFunctionArgExprs(node, fn, ctx, depth);
   const isSuper = nodeWantsSuper(node) && Boolean(activeParentClassName(ctx));
   return {
     sourceGraphNodeId: node.id,
@@ -1487,7 +1488,7 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
     const errors = validateSourceClassPassOwnership({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }
-  if (Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.metadata?.gdscriptSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.properties?.sourceFunctionDefinitionVersion !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
+  if (String(ctx.targetLanguage) !== 'json' && Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.metadata?.gdscriptSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.properties?.sourceFunctionDefinitionVersion !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined || node.data.properties?.callPlacement === 'expression' || node.data.properties?.nativeCallLanguage !== undefined))) {
     const errors = validateControlFlowSemantics({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }

@@ -16,6 +16,10 @@ The explicit `native-local-source` stage checks handwritten Rust/C++/GDScript ty
 
 ## Plan once per batch
 
+Direct-call/evaluation delivery uses the explicit `direct-call-native,direct-call-browser,direct-call-pages-browser` stages with the shared `packages,web,source-import-types,lint,goldens,code-panel,build,pages-build` gates selected once. `--retry-direct-calls=<language>/<id>,...` retains exact source/tool/compiler artifacts; `--retry-package-tests=` and `--retry-web-tests=` select failed or new tests. Browser repair uses `--direct-call-production-languages=` / `--direct-call-pages-languages=` to retain passing target/profile records. These opt-in stages do not duplicate default suites; freshly failed dependencies skip artifact consumers. See [the complete dependency group](design/native_direct_call_evaluation_batch.md).
+
+Use `--test-file-manifest=<json-path>` to select explicit affected `packages` and `web` test files in the combined runner. Their stage logs name the checks actually run; unchanged broad-suite results remain retained evidence. Failed/new case patterns still apply to these files on repair.
+
 Group related roadmap items that share contracts, modules, fixtures or build prerequisites. For each batch record:
 
 For reverse-import work, apply [the eight-language feature-wave plan](design/reverse_import_cross_language_batches.md): combine shared fixes and ready native implementations across languages, with explicit prerequisites for every remaining adapter. Do not complete languages serially by default or infer one language's semantics from another's passing tests.

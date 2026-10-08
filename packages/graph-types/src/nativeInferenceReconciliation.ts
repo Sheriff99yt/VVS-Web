@@ -9,6 +9,7 @@ import { fixedNativeRustInitializer } from './nativeInferredExpressions';
 import { nativeScalarSignaturePin } from './nativeScalarSignatures';
 import { syncTypeFieldsFromRef } from './typeRef';
 import { nativeSignature } from './nativeSignatures';
+import { readDirectScalarCall } from './nativeScalarCalls';
 
 /** Reconcile only the requested function's actual flow. Invalid native operands
  * or group deductions retain the entire authored edit and old mirrors, with a
@@ -27,7 +28,7 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
     const language = definition.data.properties?.nativeSignatureLanguage as NativeScalarLanguage;
     if (!original || !['cpp', 'rust', 'gdscript'].includes(language)) throw new Error('NATIVE_INFERENCE_RECONCILIATION_OWNER');
     if (!original.nodes.some(node => node.data.properties?.nativeInferenceMode)) return unchanged();
-    const flow = inspectNativeScalarFunctionFlow(definition.data, original, language);
+    const flow = inspectNativeScalarFunctionFlow(definition.data, original, language, input);
     // The inspector transaction's ownership check also rejects foreign indexes
     // and cross-document references. Its cloned result is deliberately unused.
     for (const binding of flow.locals ?? []) if (binding.inferenceMode) transactNativeScalarLocal(input, binding.declarationId, {});
@@ -46,7 +47,7 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
       if (edges.length !== 1) throw new Error('NATIVE_INFERENCE_RECONCILIATION_VALUE');
       const edge = edges[0];
       const context: NativeRuntimeGraphContext = { entryId: flow.entryId, symbolId: ownerId!, parameters: flow.signature.parameters as NativeRuntimeGraphContext['parameters'],
-        returnType: expectedType, inferInitializer: inferred, locals: [...visible.values()] };
+        returnType: expectedType, inferInitializer: inferred, locals: [...visible.values()], callEnvironment: { ...input, documents } };
       if (edge.source === flow.entryId) {
         const parameter = context.parameters.find(parameter => parameter.id === edge.sourceHandle);
         if (!parameter || visible.has(parameter.name)) throw new Error('NATIVE_INFERENCE_RECONCILIATION_PARAMETER');
@@ -56,7 +57,7 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
       let visits = 0;
       const dynamic = (id: string, active = new Set<string>()): boolean => {
         if (++visits > 4096 || active.size > 128 || active.has(id)) throw new Error('NATIVE_INFERENCE_RECONCILIATION_CYCLE');
-        if (id === flow.entryId || nodes.get(id)?.data.kindId === 'variable_get') return true;
+        if (id === flow.entryId || ['variable_get', 'vvs.project.call_function'].includes(String(nodes.get(id)?.data.kindId))) return true;
         active.add(id);
         try { return doc.edges.filter(edge => edge.target === id && edge.data?.pinType !== 'execution').some(edge => dynamic(edge.source, active)); }
         finally { active.delete(id); }
@@ -111,15 +112,40 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
         if (derive(id, 'val', parameter.nativeType, false) !== parameter.nativeType) throw new Error('NATIVE_INFERENCE_RECONCILIATION_ASSIGNMENT_TYPE');
       } else if (node.data.kindId === 'flow_branch' && node.data.properties?.nativeControlLanguage === language) {
         if (derive(id, 'condition', 'bool', false) !== 'bool') throw new Error('NATIVE_INFERENCE_RECONCILIATION_CONDITION');
-      } else if (node.data.kindId === 'flow_return' && node.data.inputs.some(port => port.id === 'val')) derive(id, 'val', flow.signature.nativeReturnType, false);
+      } else if (node.data.kindId === 'vvs.project.call_function') {
+        const call = readDirectScalarCall(doc, id, language, { ...input, documents, shadowedNames: [...flow.signature.parameters.map(parameter => parameter.name), ...visible.keys()] }, 'statement');
+        for (const parameter of call.parameters) if (derive(id, parameter.id, parameter.nativeType!, false) !== parameter.nativeType) throw new Error('NATIVE_INFERENCE_RECONCILIATION_CALL_ARGUMENT');
+      } else if (node.data.kindId === 'flow_return' && node.data.inputs.some(port => port.id === 'val')) {
+        // Deduce the authored value without rolling back valid local mirrors
+        // solely because its declared Return type still needs an author edit.
+        // Strict generation separately checks actual return assignability.
+        derive(id, 'val', flow.signature.nativeReturnType, false);
+      }
     }
     for (const [id, type] of groupTypes) {
       const group = doc.nodes.find(node => node.id === id)!;
       group.data.properties = { ...group.data.properties, nativeType: type };
     }
-    inspectNativeScalarFunctionFlow(definition.data, doc, language);
+    inspectNativeScalarFunctionFlow(definition.data, doc, language, { ...input, documents });
     return { variables, documents, diagnostics: [] as string[] };
   } catch (error) { return unchanged([error instanceof Error ? error.message : String(error)]); }
+}
+
+/** Recompute every native caller from its actual current Define and operands.
+ * The complete dependent mirror update is atomic; an invalid deduction keeps
+ * the authored documents and prior indexes for diagnosis/recovery. */
+export function reconcileNativeScalarCallInferences<TDocument extends GraphDocument>(input: {
+  variables: VariableSymbol[]; functions: FunctionSymbol[]; documents: Record<string, TDocument>;
+}) {
+  let variables = input.variables, documents = input.documents;
+  const definitions = Object.values(documents).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'function_implement'
+    && ['cpp', 'rust', 'gdscript'].includes(String(node.data.properties?.nativeSignatureLanguage)));
+  for (const definition of definitions) {
+    const next = reconcileNativeScalarInferences({ ...input, variables, documents }, definition.id);
+    if (next.diagnostics.length) return { variables: input.variables, documents: input.documents, diagnostics: next.diagnostics };
+    variables = next.variables; documents = next.documents;
+  }
+  return { variables, documents, diagnostics: [] as string[] };
 }
 
 

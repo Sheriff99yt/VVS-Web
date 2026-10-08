@@ -15,7 +15,7 @@ import { resolveImportableGraphName } from '@/lib/projectNodeCatalog';
 import { CallNodeOverloadPanel } from './RightSidebar/CallNodeOverloadPanel';
 import { SwitchNodePanel } from './RightSidebar/SwitchNodePanel';
 import { applyDefinePropertyToVariable, resolveVariableForNode } from '@/lib/variableHelpers';
-import { resolveFunctionForNode, applyFunctionCallBinding } from '@/lib/functionHelpers';
+import { resolveFunctionForNode } from '@/lib/functionHelpers';
 import { normalizeNodeData, resolveNodeKindId } from '@/lib/nodeKind';
 import { getNodeKindDefinition } from '@/lib/nodeRegistry';
 import {
@@ -129,7 +129,7 @@ function GraphFloatingDetailsPanel() {
     updateCSharpLocalInitializer,
     renameFunction,
     updateNativeScalarSignature, updateNativeScalarExpression, updateCSharpScalarSignature, updateCSharpScalarLocal, updateCSharpScalarExpression,
-    updateNativeControl,
+    updateNativeControl, updateFunctionCall,
     updateNativeScalarLocal,
     updateNativeScalarGroup,
     renameEvent,
@@ -434,18 +434,18 @@ function GraphFloatingDetailsPanel() {
       catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
       return;
     }
-    let patch = normalizeNodeData({
+    if (nodeData.data.kindId === 'vvs.project.call_function' && key === 'callPlacement') {
+      try { setLocalStyleError(updateFunctionCall(selectedNodeId, { placement: value as 'expression' | 'statement' })[0] ?? null); }
+      catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+      return;
+    }
+    const patch = normalizeNodeData({
       ...nodeData.data,
       properties: {
         ...(nodeData.data.properties ?? {}),
         [key]: value,
       },
     });
-    if (nodeData.data.kindId === 'vvs.project.call_function' && key === 'callPlacement') {
-      const func = resolveFunctionForNode(nodeData.data, functions);
-      if (func) patch = applyFunctionCallBinding(patch, func);
-      setEdges(edges => edges.filter(edge => (edge.source !== selectedNodeId || patch.outputs.some(pin => pin.id === edge.sourceHandle)) && (edge.target !== selectedNodeId || patch.inputs.some(pin => pin.id === edge.targetHandle))));
-    }
     updateNodeData(selectedNodeId, {
       properties: patch.properties,
       inputs: patch.inputs,
@@ -573,7 +573,7 @@ function GraphFloatingDetailsPanel() {
     .filter(() => !['native_declaration_group', 'source_binding_group'].includes(nodeKindId ?? ''))
     .filter(field => nodeData?.data.properties?.sourceBindingOwner !== true || !['type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind'].includes(field.key))
     .filter(field => !nodeData || !nativeScalarLocalEditorProfile(nodeData.data) || !['name', 'type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind', 'nativeLocalStyle', 'nativeType', 'nativeAuthoredType', 'nativeMutable'].includes(field.key))
-    .filter(field => field.key !== 'callPlacement' || targetLanguage === 'go' || nodeData?.data.properties?.callPlacement === 'expression')
+    .filter(field => field.key !== 'callPlacement' || targetLanguage !== 'verse' || nodeData?.data.properties?.callPlacement === 'expression')
     .filter(field => !['csharp', 'cpp', 'rust', 'gdscript'].includes(targetLanguage) || !['variable_set', 'parameter_set'].includes(nodeKindId ?? '') || field.key !== 'prefix' || ['++', '--'].includes(String(nodeData?.data.properties?.assignmentOperator)));
   const boundVariable = nodeData ? resolveVariableForNode(nodeData.data, variables) : undefined;
   const isCommentNode = nodeData?.type === 'vvs_comment_node';
@@ -850,6 +850,12 @@ function GraphFloatingDetailsPanel() {
               func={boundFunction}
               nodeData={nodeData.data}
               onApply={(patch) => updateNodeData(selectedNodeId, patch)}
+              functions={functions}
+              documents={graphDocuments ?? undefined}
+              onEdit={targetLanguage !== 'verse' ? edit => {
+                try { setLocalStyleError(updateFunctionCall(selectedNodeId, edit)[0] ?? null); }
+                catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+              } : undefined}
             />
           ) : null}
 

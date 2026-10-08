@@ -20,6 +20,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`source-owned 
       expect(source.slice(tree.start, tree.end)).toBe(tree.slot ? 'b' : 'a');
       expect(source.slice(tree.declaration.start, tree.declaration.end)).toContain(tree.slot ? 'b' : 'a');
     } else if (tree.kind === 'binary') { walk(tree.left); walk(tree.right); }
+    else if (tree.kind === 'call') tree.args.forEach(walk);
     else if (tree.kind !== 'literal') walk(tree.operand);
   };
   for (const record of report.records) { walk(record.expression!); expect(record.fact!.values).toBe('unknown'); }
@@ -27,7 +28,12 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`source-owned 
   const changed = source.replace('a + b', 'a + MissingValue');
   const rejected = await analyzeNativeRuntimeSource(changed, language);
   expect(rejected.source).toBe(changed); expect(rejected.sourceSha256).not.toBe(report.sourceSha256);
-  expect(rejected.records[0].fact).toBeUndefined(); expect(rejected.records[0].diagnostic!.code).toContain('PARAMETER_BINDING');
+  const missingStart = changed.indexOf('MissingValue');
+  expect(rejected.records[0].expression).toBeUndefined(); expect(rejected.records[0].fact).toBeUndefined();
+  expect(rejected.records[0].diagnostic).toMatchObject({ code: `${language.toUpperCase()}_UNSUPPORTED_UNRESOLVED_NAME`,
+    start: missingStart, end: missingStart + 'MissingValue'.length });
+  expect(rejected.records.slice(1).map(record => record.diagnostic)).toEqual([undefined, undefined]);
+  expect(rejected.records.slice(1).map(record => record.fact)).toEqual(report.records.slice(1).map(record => record.fact));
 });
 test('Rust runtime peer context, out-of-range literals and discarded expressions', async () => {
   const valid = await analyzeNativeRuntimeSource('fn compare(a: i8) -> bool { a < 127 }', 'rust');

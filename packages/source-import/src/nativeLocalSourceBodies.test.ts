@@ -22,6 +22,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const fixture 
       expect(Object.isFrozen(value.declaration)).toBe(true);
       expect(fixture.source.slice(value.declaration.start, value.declaration.end)).toContain(fixture.source.slice(value.start, value.end));
     } else if (value.kind === 'binary') { walk(value.left); walk(value.right); }
+    else if (value.kind === 'call') value.args.forEach(walk);
     else if (value.kind !== 'literal') walk(value.operand);
   };
   for (const record of report.records) {
@@ -29,7 +30,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) for (const fixture 
     expect(record.statements!.at(-1)!.kind).toBe('return');
     for (const statement of record.statements!) {
       expect(Object.isFrozen(statement)).toBe(true);
-      if (statement.kind === 'pass' || statement.kind === 'bare-return') throw new Error('Expected a value statement in retained typed fixtures');
+      if (statement.kind !== 'declaration' && statement.kind !== 'assignment' && statement.kind !== 'parameter-assignment' && statement.kind !== 'return') throw new Error('Expected a value statement in retained typed fixtures');
       expect(statement.fact.values).toBe('unknown');
       walk(statement.kind === 'declaration' ? statement.initializer : statement.value);
     }

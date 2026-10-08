@@ -3,7 +3,7 @@ import { ImportFailure, IMPORT_LIMITS, type SourceSpan } from './contracts';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import type { NativeLocalSourceStatement } from './nativeLocalSourceBodies';
 import type { NativeScalarSourceExpression } from './nativeScalarSourceExpression';
-import { materializeNativeRuntimeExpression } from './nativeRuntimeMaterialize';
+import { materializeNativeRuntimeExpression, nativeRuntimeMaterializationContext } from './nativeRuntimeMaterialize';
 
 type Endpoint = { id: string; handle: string };
 type Region = { endpoint: Endpoint; terminal: boolean };
@@ -42,6 +42,7 @@ export function materializeNativeControlBody(statements: readonly NativeLocalSou
     active.add(tree);
     try {
       if (tree.kind === 'binary') return Object.freeze({ ...tree, left: remap(tree.left, active, depth + 1), right: remap(tree.right, active, depth + 1) });
+      if (tree.kind === 'call') return Object.freeze({ ...tree, args: Object.freeze(tree.args.map(arg => remap(arg, active, depth + 1))) });
       if (tree.kind !== 'literal' && tree.kind !== 'parameter') return Object.freeze({ ...tree, operand: remap(tree.operand, active, depth + 1) });
       return tree;
     } finally { active.delete(tree); }
@@ -158,6 +159,18 @@ export function materializeNativeControlBody(statements: readonly NativeLocalSou
         region = { endpoint: { id, handle: 'exec_out' }, terminal: false }; continue;
       }
       const id = nextId('statement');
+      if (statement.kind === 'call-statement') {
+        const expression = materializeNativeRuntimeExpression(remap(statement.call), language, doc, { ...context, locals: [...visible.values()] }, sourceSha256, nextId('call-statement'), 'statement');
+        doc = expression.document;
+        const call = doc.nodes.find(node => node.id === expression.rootId)!;
+        // Runtime construction already allocated the root's visible slot.
+        // Keep it there so the next statement reserves a distinct column.
+        call.position = { x: (doc.nodes.length - 1) * 260, y: depth * 180 };
+        call.data.properties = { ...call.data.properties, sourceOrigin: origin(statement) };
+        connect(region.endpoint, expression.rootId, statement);
+        region = { endpoint: { id: expression.rootId, handle: 'exec_out' }, terminal: false };
+        continue;
+      }
       if (statement.kind === 'empty' || statement.kind === 'pass' || statement.kind === 'bare-return') {
         const unit = context.returnType === (language === 'rust' ? '()' : 'void');
         if (statement.kind === 'empty' ? language !== 'cpp' : statement.kind === 'pass' ? language !== 'gdscript' : !unit) fail(statement, 'UNIT_STATEMENT_CONTEXT');
@@ -198,8 +211,9 @@ export function materializeNativeControlBody(statements: readonly NativeLocalSou
   };
   sequence(statements, { id: context.entryId, handle: 'exec_out' }, 0);
   try {
-    analyzeNativeControlFunctionGraph(definition, doc, language);
-    analyzeNativeScalarFunctionGraph(definition, doc, language);
+    const environment = nativeRuntimeMaterializationContext(context, doc).callEnvironment;
+    analyzeNativeControlFunctionGraph(definition, doc, language, environment);
+    analyzeNativeScalarFunctionGraph(definition, doc, language, environment);
   } catch (error) {
     throw new ImportFailure('NATIVE_LOCAL_MATERIALIZE_SAVED_GRAPH', error instanceof Error ? error.message : String(error), start);
   }

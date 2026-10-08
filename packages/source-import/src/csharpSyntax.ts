@@ -22,6 +22,13 @@ export function normalizedCSharpSyntax(source: string): string {
     switch (node.type) {
       case 'integer_literal': return ['integer', node.text];
       case 'boolean_literal': return ['boolean', node.text];
+      case 'invocation_expression': {
+        const callee = field(node, 'function');
+        if (callee.type !== 'identifier') return fail(callee);
+        const arguments_ = children(field(node, 'arguments'));
+        if (arguments_.some(argument => argument.type !== 'argument' || children(argument).length !== 1 || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type)))) return fail(node);
+        return ['call', identifier(callee), arguments_.map(argument => expression(children(argument)[0]))];
+      }
       case 'identifier': return ['identifier', identifier(node)];
       case 'parenthesized_expression': return parts.length === 1 ? expression(parts[0]) : fail(node);
       case 'prefix_unary_expression': {
@@ -80,6 +87,7 @@ export function normalizedCSharpSyntax(source: string): string {
       case 'checked_statement': return parts.length === 1 && parts[0].type === 'block' ? ['scope', node.children[0].text, children(parts[0]).map(normalize)] : fail(node);
       case 'expression_statement': {
         if (parts.length !== 1) return fail(node);
+        if (parts[0].type === 'invocation_expression') return ['call-statement', expression(parts[0])];
         if (['prefix_unary_expression', 'postfix_unary_expression'].includes(parts[0].type)) {
           const update = parts[0], target = children(update)[0];
           const operator = update.children.find(child => ['++', '--'].includes(child.text))?.text;

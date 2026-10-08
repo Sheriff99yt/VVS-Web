@@ -13,7 +13,7 @@ def validate_fixture_paths(fixtures):
     require(len({path.casefold() for path in paths}) == len(paths), 'Native fixture paths collide on a case-insensitive filesystem')
 
 
-def main(fixtures_name='native_scalar_cases.json', output_name='native-scalars', selected_cases=None):
+def main(fixtures_name='native_scalar_cases.json', output_name='native-scalars', selected_cases=None, *, clang_ast=False, rust_mir=False):
     OUTPUT = ROOT / ('scratch/' + output_name)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     fixtures_path = Path(fixtures_name) if Path(fixtures_name).is_absolute() else Path(__file__).with_name(fixtures_name)
@@ -42,8 +42,13 @@ def main(fixtures_name='native_scalar_cases.json', output_name='native-scalars',
             path = OUTPUT / (language + '-' + case['id'] + {'cpp':'.cpp','rust':'.rs','gdscript':'.gd'}[language])
             if language == 'cpp':
                 command = [clang,'--target=x86_64-pc-windows-msvc','-std=c++17','-nostdinc','-nostdinc++','-fsyntax-only','-fno-color-diagnostics',path]
+                if clang_ast:
+                    command[-1:-1] = ['-Xclang', '-ast-dump=json']
             elif language == 'rust':
                 command = [TOOLS/'rust/bin/rustc.exe','--sysroot',TOOLS/'rust','--edition=2021','--target=x86_64-pc-windows-msvc','--crate-type=lib','--crate-name=trusted_scalars','--emit=metadata','--error-format=json','-o',OUTPUT/'trusted.rmeta',path]
+                if rust_mir:
+                    command[command.index('--emit=metadata')] = '--emit=mir'
+                    command[command.index('-o') + 1] = OUTPUT / ('rust-' + case['id'] + '.mir')
             else:
                 command = [TOOLS/'godot/Godot_v4.5.2-stable_win64_console.exe','--headless','--path',project,'--check-only','--script',path]
             if selected_cases is not None and key not in selected_cases:

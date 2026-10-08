@@ -11,6 +11,9 @@ export interface CSharpIntegralBinding extends SourceSpan {
 }
 export interface CSharpBoundCall extends SourceSpan {
   methodId: string; name: string; parameterTypes: CSharpScalarType[];
+  resultType: CSharpScalarType | 'void'; placement: 'expression' | 'statement';
+  callee: SourceSpan & { declaration: SourceSpan; ownerStart: number };
+  arguments: (SourceSpan & { parameterName: string; parameterType: CSharpScalarType; expressionType: CSharpScalarType })[];
 }
 /** Lexical ownership is source evidence, never an editable graph or receipt. */
 export interface CSharpIntegralScope extends SourceSpan {
@@ -34,6 +37,7 @@ export interface CSharpIntegralBindingReport {
   references: CSharpIntegralReference[];
   flow: CSharpBindingFlow[];
   observations: CSharpBindingObservation[];
+  calls: CSharpBoundCall[];
   diagnostics: (ImportDiagnostic & { status: 'invalid' | 'unsupported' })[];
 }
 /** Assignment evidence for a source statement, not a visible graph mapping. */
@@ -94,7 +98,7 @@ function betterTarget(argument: CSharpScalarFact, a: CSharpScalarType, b: CSharp
 export async function analyzeCSharpIntegralBindings(source: string): Promise<CSharpIntegralBindingReport> {
   checkSourceBudget(source); await loadCSharpParser();
   const tree = parseCSharpTree(source);
-  const report: CSharpIntegralBindingReport = { analysisOnly: true, scope: 'predefined-scalar-method-bindings', bindings: [], scopes: [], references: [], flow: [], observations: [], diagnostics: [] };
+  const report: CSharpIntegralBindingReport = { analysisOnly: true, scope: 'predefined-scalar-method-bindings', bindings: [], scopes: [], references: [], flow: [], observations: [], calls: [], diagnostics: [] };
   const started = performance.now();
   const record = (error: unknown, node: SyntaxNode) => {
     if (!(error instanceof ImportFailure) && !(error instanceof CSharpIntegerError)) throw error;
@@ -159,6 +163,35 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
         if (fact.type !== 'bool') return invalid('CONDITION_TYPE', 'A predefined Boolean value is required.', node);
         return fact;
       };
+      function invocation(node: SyntaxNode, env: Environment, context: CSharpOverflowContext, placement: CSharpBoundCall['placement']) {
+        const callee = node.childForFieldName('function')!;
+        if (callee.type !== 'identifier') return unsupported('CALL_TARGET', callee);
+        const name = identifier(callee);
+        if (visibleBinding(env, name) || hasReserved(env, name)) return invalid('CALL_LOCAL', 'A local value is not a native method binding.', callee);
+        if (unavailable.has(`${signature.owner}:${name}`)) return unsupported('OVERLOAD_CONTEXT', callee);
+        const argumentNodes = children(node.childForFieldName('arguments')!).map(argument => {
+          if (argument.type !== 'argument' || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type))) return unsupported('ARGUMENT_MODE', argument);
+          return children(argument)[0];
+        });
+        const args = argumentNodes.map(argument => expression(argument, env, context));
+        const named = signatures.filter(candidate => candidate.owner === signature.owner && candidate.name === name);
+        if (!named.length) return unsupported('CALL_BINDING', callee);
+        const candidates = named.filter(candidate => candidate.parameters.length === args.length && candidate.parameters.every((parameter, index) => canAssign(args[index], parameter.type)));
+        const best = candidates.filter(candidate => candidates.every(other => {
+          if (candidate === other) return true;
+          const comparisons = args.map((arg, index) => betterTarget(arg, candidate.parameters[index].type, other.parameters[index].type));
+          return comparisons.every(value => value >= 0) && comparisons.some(value => value > 0);
+        }));
+        if (best.length !== 1) return invalid('OVERLOAD_RESOLUTION', 'A unique applicable native method is required.', node);
+        const target = best[0];
+        if (target.returns === 'object') return unsupported('CALL_VALUE', node);
+        if (target.returns === 'void' && placement !== 'statement') return invalid('CALL_UNIT_VALUE', 'A void invocation cannot supply a value.', node);
+        const call: CSharpBoundCall = { ...span(node), methodId: target.id, name, parameterTypes: target.parameters.map(parameter => parameter.type), resultType: target.returns, placement,
+          callee: { ...span(callee), declaration: span(target.node.childForFieldName('name')!), ownerStart: target.owner },
+          arguments: argumentNodes.map((argument, index) => ({ ...span(argument), parameterName: target.parameters[index].name, parameterType: target.parameters[index].type, expressionType: args[index].type })) };
+        calls.push(call); report.calls.push(call);
+        return target.returns === 'void' ? undefined : { type: target.returns } as CSharpScalarFact;
+      }
       const expression = (node: SyntaxNode, env: Environment, context: CSharpOverflowContext): CSharpScalarFact => {
         if (performance.now() - started > IMPORT_LIMITS.elapsedMs) throw new ImportFailure('CSHARP_BINDING_BUDGET', 'Binding analysis exceeded its time budget.', span(node));
         switch (node.type) {
@@ -194,30 +227,7 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
             if (!['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '>>>'].includes(operator)) return unsupported('NON_INTEGRAL_OPERATOR', node);
             return csharpIntegerBinary(operator as CSharpIntegerOperator, a, b, context);
           }
-          case 'invocation_expression': {
-            const callee = node.childForFieldName('function')!;
-            if (callee.type !== 'identifier') return unsupported('CALL_TARGET', callee);
-            const name = identifier(callee);
-            if (visibleBinding(env, name) || hasReserved(env, name)) return invalid('CALL_LOCAL', 'A local value is not a native method binding.', callee);
-            if (unavailable.has(`${signature.owner}:${name}`)) return unsupported('OVERLOAD_CONTEXT', callee);
-            const args = children(node.childForFieldName('arguments')!).map(argument => {
-              if (argument.type !== 'argument' || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type))) return unsupported('ARGUMENT_MODE', argument);
-              return expression(children(argument)[0], env, context);
-            });
-            const named = signatures.filter(candidate => candidate.owner === signature.owner && candidate.name === name);
-            if (!named.length) return unsupported('CALL_BINDING', callee);
-            const candidates = named.filter(candidate => candidate.parameters.length === args.length && candidate.parameters.every((parameter, index) => canAssign(args[index], parameter.type)));
-            const best = candidates.filter(candidate => candidates.every(other => {
-              if (candidate === other) return true;
-              const comparisons = args.map((arg, index) => betterTarget(arg, candidate.parameters[index].type, other.parameters[index].type));
-              return comparisons.every(value => value >= 0) && comparisons.some(value => value > 0);
-            }));
-            if (best.length !== 1) return invalid('OVERLOAD_RESOLUTION', 'A unique applicable native method is required.', node);
-            const target = best[0];
-            if (target.returns === 'object' || target.returns === 'void' || target.returns === 'bool') return unsupported('CALL_VALUE', node);
-            calls.push({ ...span(node), methodId: target.id, name, parameterTypes: target.parameters.map(parameter => parameter.type) });
-            return { type: target.returns };
-          }
+          case 'invocation_expression': return invocation(node, env, context, 'expression')!;
           default: return unsupported('EXPRESSION', node);
         }
       };
@@ -281,6 +291,7 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
           }
           if (statement.type === 'expression_statement') {
             const assignment = children(statement)[0];
+            if (assignment?.type === 'invocation_expression') { invocation(assignment, env, context, 'statement'); return env.reachable; }
             const update = ['prefix_unary_expression', 'postfix_unary_expression'].includes(assignment?.type ?? '');
             const operator = update ? assignment.children.find(child => ['++', '--'].includes(child.text))?.text : assignment?.childForFieldName('operator')?.text;
             if (!operator || !CSHARP_ASSIGNMENT_OPERATORS.includes(operator as CSharpAssignmentOperator) || !update && assignment?.type !== 'assignment_expression') return unsupported('ASSIGNMENT_OPERATOR', statement);
@@ -350,11 +361,14 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
     report.flow.forEach(flow => { Object.freeze(flow.entryAssignedBindingIds); Object.freeze(flow.exitAssignedBindingIds); if (flow.condition) Object.freeze(flow.condition); Object.freeze(flow); });
     report.observations.forEach(observation => {
       Object.freeze(observation.expression); Object.freeze(observation.converted); Object.freeze(observation.initializer);
-      observation.calls.forEach(call => { Object.freeze(call.parameterTypes); Object.freeze(call); });
       Object.freeze(observation.calls); Object.freeze(observation);
     });
+    report.calls.forEach(call => {
+      Object.freeze(call.parameterTypes); Object.freeze(call.callee.declaration); Object.freeze(call.callee);
+      call.arguments.forEach(Object.freeze); Object.freeze(call.arguments); Object.freeze(call);
+    });
     report.diagnostics.forEach(Object.freeze);
-    Object.freeze(report.bindings); Object.freeze(report.scopes); Object.freeze(report.references); Object.freeze(report.flow); Object.freeze(report.observations); Object.freeze(report.diagnostics);
+    Object.freeze(report.bindings); Object.freeze(report.scopes); Object.freeze(report.references); Object.freeze(report.flow); Object.freeze(report.observations); Object.freeze(report.calls); Object.freeze(report.diagnostics);
     return Object.freeze(report);
   } finally { tree.delete(); }
 }
