@@ -6,6 +6,8 @@ import { normalizeFunctionSymbols, normalizeVariableSymbols, createClassSymbol, 
 import type { GraphContainer } from './symbols';
 import type { GraphNode } from './nodes';
 import { migrateTextShapedAlignment } from './fidelityMigration';
+import { createPythonNodeSuites } from './pythonSuiteCreation';
+import { createPythonClassSuite } from './pythonClassCreation';
 import { migratePythonClassBodyOwnership } from './pythonClassBodyMigration';
 import { normalizeTargetFileExtensions } from './targetFileExtensions';
 
@@ -267,16 +269,15 @@ function createEntryHandlerDefineNode(entry: ProjectEventDefinition): GraphNode 
 /** Bootstrap class home graph with explicit program entry (no hidden on_start). */
 export function createClassHomeBootstrap(
   cls: ClassSymbol,
-  entry?: ProjectEventDefinition
+  entry?: ProjectEventDefinition,
+  language: TargetLanguage = 'javascript'
 ): { entry: ProjectEventDefinition; document: GraphDocument } {
   const programEntry =
     entry ?? createProgramEntryEvent({ id: `evt-start-${cls.id}`, classId: cls.id });
   const classDefine = createStarterClassDefineNode(cls);
   const entryMember = createEntryMemberDefineNode(programEntry);
   const entryHandler = createEntryHandlerDefineNode(programEntry);
-  return {
-    entry: programEntry,
-    document: {
+  const document: GraphDocument = {
       nodes: [classDefine, entryMember, entryHandler],
       edges: [
         {
@@ -289,17 +290,17 @@ export function createClassHomeBootstrap(
           data: { pinType: 'execution' },
         },
       ],
-    },
   };
+  return { entry: programEntry, document: createPythonClassSuite(createPythonNodeSuites(document, [entryHandler.id], language), classDefine.id, cls, language) };
 }
 
-export function createEmptyProjectSnapshot(): ProjectSnapshot {
+export function createEmptyProjectSnapshot(language: TargetLanguage = 'python'): ProjectSnapshot {
   const moduleName = 'Untitled';
   const mainClass = createClassSymbol(moduleName, {
     id: MAIN_CLASS_ID,
     containerId: MAIN_GRAPH_CONTAINER_ID,
   });
-  const { entry, document } = createClassHomeBootstrap(mainClass);
+  const { entry, document } = createClassHomeBootstrap(mainClass, undefined, language);
   return {
     version: 3,
     savedAt: new Date().toISOString(),
@@ -314,7 +315,7 @@ export function createEmptyProjectSnapshot(): ProjectSnapshot {
       { id: MAIN_GRAPH_CONTAINER_ID, type: 'container', name: PROJECT_MAP_CONTAINER_NAME },
     ],
     activeGraphTab: MAIN_GRAPH_CONTAINER_ID,
-    targetLanguage: 'python',
+    targetLanguage: language,
     autoCompile: true,
     autoSave: false,
     documents: {

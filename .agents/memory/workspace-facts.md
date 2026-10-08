@@ -1,3 +1,8 @@
+## Current class/handler creation checkpoint (October 8, 2026)
+
+- Blank/Start, class lifecycles/bootstrap/Declare, event spawning and agent creation use explicit Python bodies/ownership guards. Distinct class/body positions, actual class home and guarded On ownership survive history/reload/deletion. Native environment starters seed their real target through `createEmptyProjectSnapshot(language)`; the combined package gate includes environment-template tests. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_class_handler_creation.md).
+- Final package4654/web1492/lint99/native221 exact retained/both builds/three focused workflows per artifact pass; initial API/goldens/extraction retained. Function-definition/body-tab creation, strict remaining placeholders/native retargeting and all-eight scope remain open. Legacy compatibility is excluded; broader failures remain separate.
+
 ## Current control creation checkpoint (October 8, 2026)
 
 - Pure `createPythonNodeSuites` initializes only explicit new owners and preserves guarded deletion/invalid wires. Canvas menu uses one graph-history transaction for owner/defaults/pending connection; current document and lowered suite guards remain strict. Actual menu/history/deletion/reload workflows pass on production/Pages. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_created_control_suites.md).

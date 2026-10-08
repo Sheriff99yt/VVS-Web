@@ -1781,12 +1781,14 @@ function GraphCanvasInner() {
         position: flowPosition,
         data: normalizeNodeData(buildEventNodeData(event, 'define')),
       };
-      setNodesWithHistory((nds) => [...nds, newNode]);
+      const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
+      const created = createPythonNodeSuites({ nodes: [...nodes, newNode], edges }, [nodeId], language);
+      setGraphWithHistory(`Define ${event.name}`, created.nodes, created.edges);
       setSelection({ type: 'node', id: nodeId });
       setSelectedNodeIds([nodeId]);
       setEventMenu(null);
     },
-    [getDocuments, setNodesWithHistory, setSelection, setSelectedNodeIds]
+    [getDocuments, activeGraphTab, targetLanguage, nodes, edges, setGraphWithHistory, setSelection, setSelectedNodeIds]
   );
 
   const handleDeclareClass = useCallback(
@@ -1796,7 +1798,7 @@ function GraphCanvasInner() {
         setClassMenu(null);
         return;
       }
-      const next = insertClassDefineNode(documents, cls, activeGraphTab);
+      const next = insertClassDefineNode(documents, cls, activeGraphTab, targetLanguage);
       patchAllDocuments(() => next);
       
       const targetTabId = activeGraphTab ?? classGraphTabId(cls);
@@ -1813,6 +1815,7 @@ function GraphCanvasInner() {
       setCompileState,
       setActiveClassId,
       activeGraphTab,
+      targetLanguage,
       setSelection,
     ]
   );
@@ -2418,14 +2421,16 @@ function GraphCanvasInner() {
         position: flowPosition,
         data: buildEventNodeData(projectEvent, detail.role),
       };
-      setNodesWithHistory((nds) => nds.concat(newNode));
+      const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
+      const created = createPythonNodeSuites({ nodes: [...nodes, newNode], edges }, [nodeId], language);
+      setGraphWithHistory(`Add ${newNode.data.label}`, created.nodes, created.edges);
       setSelection({ type: 'node', id: nodeId });
       setSelectedNodeIds([nodeId]);
     };
 
     window.addEventListener(SPAWN_EVENT_NODE_EVENT, onSpawnEventNode);
     return () => window.removeEventListener(SPAWN_EVENT_NODE_EVENT, onSpawnEventNode);
-  }, [events, screenToFlowPosition, setNodesWithHistory, setSelection, setSelectedNodeIds]);
+  }, [events, screenToFlowPosition, getDocuments, activeGraphTab, targetLanguage, nodes, edges, setGraphWithHistory, setSelection, setSelectedNodeIds]);
 
   React.useEffect(() => {
     const onSpawnFunctionCall = (event: Event) => {

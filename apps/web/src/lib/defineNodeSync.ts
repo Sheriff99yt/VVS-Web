@@ -9,6 +9,9 @@ import type {
   VVSNodeData,
 } from '@/types/graph';
 import {
+  createPythonClassSuite,
+  createPythonNodeSuites,
+  type TargetLanguage,
   defineNodeSymbolId,
   findDefineNodesForSymbol,
   findMemberChainTail,
@@ -516,7 +519,8 @@ export function insertProgramEntryHandlerNode(
   documents: Record<string, GraphDocument>,
   cls: ClassSymbol,
   event: ProjectEventDefinition,
-  targetTabId?: string
+  targetTabId?: string,
+  language: TargetLanguage = 'javascript'
 ): Record<string, GraphDocument> {
   const tabId = targetTabId ?? classHomeGraphId(cls);
   const doc = documents[tabId] ?? { nodes: [], edges: [] };
@@ -543,7 +547,7 @@ export function insertProgramEntryHandlerNode(
   const node: VVSNode = {
     id: `entry-handler-${event.id}`,
     type: 'vvs_standard_node',
-    position: { x: 80, y: 160 },
+    position: { x: doc.nodes.find(node => graphClassDefineMatchesClass(node, cls))?.position.x ?? 80, y: 160 },
     data: {
       ...handlerData,
       resolvedPorts: { inputs: handlerData.inputs, outputs: handlerData.outputs },
@@ -552,14 +556,15 @@ export function insertProgramEntryHandlerNode(
 
   return {
     ...documents,
-    [tabId]: { ...doc, nodes: [...doc.nodes, node] },
+    [tabId]: createPythonNodeSuites({ ...doc, nodes: [...doc.nodes, node] }, [node.id], doc.metadata?.targetLanguage ?? language),
   };
 }
 
 export function insertClassDefineNode(
   documents: Record<string, GraphDocument>,
   cls: ClassSymbol,
-  activeGraphTab?: string
+  activeGraphTab?: string,
+  language: TargetLanguage = 'javascript'
 ): Record<string, GraphDocument> {
   const tabId = activeGraphTab ?? classHomeGraphId(cls);
   const doc = documents[tabId] ?? { nodes: [], edges: [] };
@@ -569,7 +574,7 @@ export function insertClassDefineNode(
   const node: VVSNode = {
     id: `class-define-${cls.id}`,
     type: 'vvs_standard_node',
-    position: { x: 80, y: 40 },
+    position: { x: doc.nodes.length ? Math.max(...doc.nodes.map(node => node.position.x)) + 300 : 80, y: 40 },
     data: {
       ...nodeData,
       resolvedPorts: { inputs: nodeData.inputs, outputs: nodeData.outputs },
@@ -577,7 +582,7 @@ export function insertClassDefineNode(
   };
   return {
     ...documents,
-    [tabId]: { ...doc, nodes: [...doc.nodes, node] },
+    [tabId]: createPythonClassSuite({ ...doc, nodes: [...doc.nodes, node] }, node.id, cls, doc.metadata?.targetLanguage ?? language),
   };
 }
 
@@ -860,23 +865,23 @@ export function bootstrapClassHomeDocuments(
   documents: Record<string, GraphDocument>,
   cls: ClassSymbol,
   entry: ProjectEventDefinition,
-  activeGraphTab: string
+  _activeGraphTab: string,
+  language: TargetLanguage = 'javascript'
 ): Record<string, GraphDocument> {
-  const targetTabId = activeGraphTab ?? classHomeGraphId(cls);
+  const targetTabId = classHomeGraphId(cls);
   const existing = documents[targetTabId];
   const empty = !existing || (existing.nodes.length === 0 && existing.edges.length === 0);
 
-  // Legacy path: when the target is the class home graph and it's empty,
-  // use the full bootstrap (class_define + event handler chain).
+  // New classes are created in their actual home, even when a function tab is active.
   if (empty && targetTabId === classHomeGraphId(cls)) {
-    const { document } = createClassHomeBootstrap(cls, entry);
+    const { document } = createClassHomeBootstrap(cls, entry, existing?.metadata?.targetLanguage ?? language);
     return { ...documents, [targetTabId]: document as unknown as GraphDocument };
   }
 
   let next = { ...documents };
-  next = insertClassDefineNode(next, cls, targetTabId);
+  next = insertClassDefineNode(next, cls, targetTabId, language);
   next = insertDefineNodeForEvent(next, cls, entry, targetTabId);
-  next = insertProgramEntryHandlerNode(next, cls, entry, targetTabId);
+  next = insertProgramEntryHandlerNode(next, cls, entry, targetTabId, language);
   return next;
 }
 

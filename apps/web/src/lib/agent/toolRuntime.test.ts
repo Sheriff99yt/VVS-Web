@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { createEmptyProjectSnapshot } from '@vvs/graph-types';
+import { createEmptyProjectSnapshot, MAIN_GRAPH_CONTAINER_ID } from '@vvs/graph-types';
 import { buildCanvasContext } from './canvasContext';
 import { LEFTOVER_UNSPAWNABLE_KINDS } from './leftoverKinds';
 import { callTool, listAgentTools } from './toolRuntime';
@@ -81,8 +81,8 @@ describe('in-page agent tool runtime', () => {
     expect(inlineNode.data.inlineValues?.in_str).toBe('from pin');
   });
 
-  test('add_node auto-wires to free On start exec_out and skips when already wired', async () => {
-    const snapshot = createEmptyProjectSnapshot();
+  test('JavaScript add_node auto-wires a native free On output and preserves existing wires', async () => {
+    const snapshot = createEmptyProjectSnapshot('javascript');
     const handler = entryHandler(snapshot);
     expect(handler).toBeDefined();
     expect(execEdgesFrom(snapshot, handler!.id)).toHaveLength(0);
@@ -114,6 +114,17 @@ describe('in-page agent tool runtime', () => {
     expect(laterEdges).toHaveLength(1);
     expect(laterEdges[0]?.target).toBe(firstNode.id);
     expect(laterEdges.some((edge) => edge.target === secondNode.id)).toBe(false);
+  });
+
+  test('add_node preserves the visible Python Start default and skips occupied handler outputs', async () => {
+    const snapshot = createEmptyProjectSnapshot(), handler = entryHandler(snapshot)!;
+    const initialEdges = execEdgesFrom(snapshot, handler.id);
+    expect(initialEdges).toHaveLength(1);
+    expect(snapshot.documents[MAIN_GRAPH_CONTAINER_ID].nodes.find(node => node.id === initialEdges[0].target)?.data.kindId).toBe('source_pass');
+    const added = await callTool('add_node', { kind_id: 'action_print', message: 'hello' }, { snapshot, allowWrites: true });
+    expect(added.ok).toBe(true);
+    expect((added.data as { wiredFrom?: unknown }).wiredFrom).toBeUndefined();
+    expect(execEdgesFrom(added.snapshot!, handler.id)).toEqual(initialEdges);
   });
 
   test('get_graph and add_node operate on a fixture snapshot', async () => {

@@ -164,6 +164,7 @@ describe('new curated environment packs', () => {
     const snapshot = createProjectFromEnvironment(id);
     expect(snapshot?.environmentId).toBe(id);
     expect(snapshot?.targetLanguage).toBe(target);
+    expect(Object.values(snapshot!.documents).flatMap(doc => doc.nodes).some(node => node.data.properties?.sourcePassLanguage === 'python')).toBe(target === 'python');
 
     const categories = expandEnvironmentSymbols({
       environmentId: id,

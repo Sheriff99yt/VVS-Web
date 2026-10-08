@@ -1585,7 +1585,7 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
       assertVisibleSuite(functionBodies[overload?.graphTabId ?? fn?.id ?? ''], owner.id);
     }
   }
-  if (ctx.targetLanguage === 'python' && rawDocuments[ctx.tabId ?? 'main']?.metadata?.pythonSuiteVersion === 1) {
+  if (ctx.targetLanguage === 'python' && (rawDocuments[ctx.tabId ?? 'main']?.metadata?.pythonSuiteVersion === 1 || rawDocuments[ctx.tabId ?? 'main']?.nodes.some(node => node.data.properties?.sourceSuiteLanguage === 'python' || node.data.properties?.sourceClassLanguage === 'python'))) {
     for (const handler of eventHandlers) assertVisibleSuite(handler.body, handler.sourceGraphNodeId);
     for (const member of memberBuild.members) if (member.kind === 'EventDecl' && member.handlerSourceGraphNodeId) assertVisibleSuite(member.body, member.handlerSourceGraphNodeId);
   }

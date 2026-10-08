@@ -163,7 +163,7 @@ export function useSymbolLifecycle() {
       setClasses((list) => [...list, cls]);
       setEvents((list) => [...list, entry]);
       const documents = getDocuments() ?? {};
-      applyDocuments(bootstrapClassHomeDocuments(documents, cls, entry, activeGraphTab), {
+      applyDocuments(bootstrapClassHomeDocuments(documents, cls, entry, activeGraphTab, targetLanguage), {
         preserveHistory: true,
       });
 
@@ -187,6 +187,7 @@ export function useSymbolLifecycle() {
       setActiveGraphTab,
       setActiveClassId,
       setSelection,
+      targetLanguage,
       activeGraphTab,
       recordSymbolHistory,
     ]

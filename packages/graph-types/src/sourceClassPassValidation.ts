@@ -30,7 +30,7 @@ export function validateSourceClassPassOwnership(input: AnalyzeProjectInput): Di
         if (node.data.kindId !== 'class_define' || p.sourceClassLanguage !== 'python' || language !== 'python' || !cls || cls.isGlobalScope || classHomeGraphId(cls) !== tabId) error(node, 'SOURCE_CLASS_OWNER', 'An authored Python class requires its actual class definition and home graph.');
         else {
           const ids = collectMemberDefineNodeIds(doc, cls, input.variables ?? [], input.functions, input.events);
-          if (!ids.some(id => id !== node.id && ['source_pass', 'function_implement', 'var_define'].includes(String(nodes.get(id)?.data.kindId)) && nodes.get(id)?.data.properties?.declarationOnly !== true)) error(node, 'PYTHON_CLASS_BODY_REQUIRED', 'A Python class requires a visible class-body statement; place Pass for an empty class.');
+          if (!ids.some(id => { const member = nodes.get(id); if (!member || id === node.id || member.data.properties?.declarationOnly === true) return false; if (['source_pass', 'function_implement', 'var_define'].includes(String(member.data.kindId))) return true; return member.data.kindId === 'event_member_define' && doc.nodes.some(handler => handler.data.kindId === 'event_define' && handler.data.properties?.eventId === defineNodeSymbolId(member)); })) error(node, 'PYTHON_CLASS_BODY_REQUIRED', 'A Python class requires a visible class-body statement; place Pass for an empty class.');
         }
       }
       if (p.sourceBodyLanguage !== undefined && (p.sourceBodyLanguage !== 'python' || language !== 'python' || node.data.kindId !== 'function_implement')) error(node, 'SOURCE_BODY_OWNER', 'An authored Python method body requires its actual Function Define.');

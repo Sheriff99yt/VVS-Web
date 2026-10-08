@@ -1,3 +1,9 @@
+## Verified current class/handler creation (October 8, 2026)
+
+The [creation packet](python_class_handler_creation.md) adds visible Python blank/Start/class/On/agent defaults with strict actual ownership and persistent deletion blocking. Native environment starters are created in their actual target; the combined package gate now covers environment templates. [Exact evidence](../current_state.md): package4654/web1492/lint99/native221 retained/both builds/three focused workflows per artifact pass; initial API/goldens/extraction retained.
+
+Next: function-definition/body-tab creation, remaining unversioned placeholders and native retarget transactions. Update current projects/examples without adding legacy compatibility. All independent native contracts and the full eight-language objective remain active; inventory counts and broader failures are unchanged.
+
 ## Verified current control creation (October 8, 2026)
 
 The [creation transaction packet](python_created_control_suites.md) adds scoped, once-only Python required-body defaults and persistent owner guards. Canvas menu creation commits node/defaults/pending wire atomically; current document controls and actual lowered bodies remain strict after deletion. [Final evidence](../current_state.md): package4567/web1487, both builds and two expanded class workflows per artifact pass; initial API/lint99/goldens/extraction/native221 exact reuse retained.

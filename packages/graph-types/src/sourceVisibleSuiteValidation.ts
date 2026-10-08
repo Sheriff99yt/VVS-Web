@@ -28,11 +28,13 @@ export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnos
     if (home.metadata?.pythonSuiteVersion !== undefined && (home.metadata.pythonSuiteVersion !== 1 || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_SUITE_VERSION', message: 'Python document suites require version 1 and their Python target.', tabId: homeId });
     for (const node of home.nodes) if (node.data.properties?.sourceSuiteLanguage !== undefined && (node.data.properties.sourceSuiteLanguage !== 'python' || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'SOURCE_SUITE_LANGUAGE', message: 'Created Python suites require their Python target.', tabId: homeId, nodeId: node.id });
     if (language !== 'python' && language !== 'gdscript') continue;
+    const classIds = new Set(home.nodes.filter(node => node.data.kindId === 'class_define' && node.data.properties?.sourceClassOwnershipVersion === 1).map(node => node.data.properties?.symbolId ?? node.data.properties?.classId));
+    const classHandlers = home.nodes.filter(node => node.data.kindId === 'event_define' && classIds.has(input.events.find(event => event.id === node.data.properties?.eventId)?.classId)).map(node => node.id);
     for (const node of home.nodes) {
-      if (home.metadata?.pythonSuiteVersion !== 1 && node.data.properties?.sourceSuiteLanguage !== 'python') continue;
+      if (home.metadata?.pythonSuiteVersion !== 1 && node.data.properties?.sourceSuiteLanguage !== 'python' && !classHandlers.includes(node.id)) continue;
       if ((node.data.kindId === 'function_entry' || node.data.kindId === 'event_define') && !firstStatements(home, node.id, 'exec_out').length) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_BODY_REQUIRED', message: 'A versioned Python body requires a visible statement; place Pass for an empty body.', tabId: homeId, nodeId: node.id });
     }
-    validateRequiredControls(home, homeId, home.nodes.filter(node => home.metadata?.pythonSuiteVersion === 1 || node.data.properties?.sourceSuiteLanguage === 'python').map(node => node.id), diagnostics);
+    validateRequiredControls(home, homeId, home.nodes.filter(node => home.metadata?.pythonSuiteVersion === 1 || node.data.properties?.sourceSuiteLanguage === 'python' || classHandlers.includes(node.id)).map(node => node.id), diagnostics);
     for (const owner of home.nodes) {
       const p = owner.data.properties;
       if (owner.data.kindId !== 'function_implement') continue;

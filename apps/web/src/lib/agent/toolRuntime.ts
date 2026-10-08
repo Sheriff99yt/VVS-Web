@@ -1,3 +1,4 @@
+import { createPythonNodeSuites } from '@vvs/graph-types';
 import {
   classHomeGraphId,
   createClassSymbol,
@@ -238,7 +239,9 @@ function addNode(
     }
   }
 
-  return { node, snapshot: next, tabId, wiredFrom };
+  const created = createPythonNodeSuites(documentForTab(next, tabId), [node.id], doc.metadata?.targetLanguage ?? snapshot.targetLanguage);
+  next = patchDocument(next, tabId, created);
+  return { node: created.nodes.find(createdNode => createdNode.id === node.id)!, snapshot: next, tabId, wiredFrom };
 }
 
 function removeNode(snapshot: ProjectSnapshot, args: Record<string, unknown>): { snapshot: ProjectSnapshot; tabId: string } {
@@ -289,7 +292,8 @@ function addClass(snapshot: ProjectSnapshot, args: Record<string, unknown>): { s
     snapshot.documents as Record<string, import('@/lib/graphDefaults').GraphDocument>,
     cls,
     entry,
-    snapshot.activeGraphTab
+    snapshot.activeGraphTab,
+    snapshot.targetLanguage
   );
   return {
     class: cls,

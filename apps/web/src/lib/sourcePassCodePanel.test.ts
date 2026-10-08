@@ -1,5 +1,7 @@
+import { spawnSync } from 'node:child_process';
+import { bootstrapClassHomeDocuments, insertClassDefineNode } from './defineNodeSync';
 import { expect, test } from 'bun:test';
-import { createPythonNodeSuites, editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-types';
+import { createEmptyProjectSnapshot, createClassSymbol, createProgramEntryEvent, MAIN_GRAPH_CONTAINER_ID, createPythonNodeSuites, editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-types';
 import cases from '../../../../packages/source-import/test/source-pass-cases.json';
 import saved from '../../../../packages/source-import/test/source-pass-graphs.fixture.json';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
@@ -163,4 +165,30 @@ test('created nested Python control suites own Code-panel spans and saved deleti
   expect(emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!).files).toEqual(result.files);
   const changed = project.documents[bodyId]; changed.nodes = changed.nodes.filter(node => node.id !== created.id); changed.edges = changed.edges.filter(edge => edge.target !== created.id && edge.source !== created.id);
   expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('SOURCE_SUITE_REQUIRED');
+});
+
+test('current Python blank project and additional class handlers own Code-panel Pass lines', () => {
+  const project = createEmptyProjectSnapshot();
+  const added = createClassSymbol('Added', { id: 'added', containerId: MAIN_GRAPH_CONTAINER_ID });
+  const entry = createProgramEntryEvent({ id: 'added-start', classId: added.id });
+  project.classes.push(added); project.events.push(entry);
+  project.documents = bootstrapClassHomeDocuments(project.documents, added, entry, 'some-function', 'python');
+  const result = emitProjectLikeCodePanel(project);
+  const passes = project.documents[MAIN_GRAPH_CONTAINER_ID].nodes.filter(node => node.data.kindId === 'source_pass');
+  expect(passes).toHaveLength(3); // Existing Start, new empty-class default and new Start.
+  for (const pass of passes) expect(result.sourceMap[pass.id]).toHaveLength(1);
+  const native = spawnSync('python', ['-X', 'utf8', '-c', 'import sys; assert sys.version_info[:2]==(3,11); compile(sys.stdin.read(), "current.py", "exec")'], { input: result.files[0].content, encoding: 'utf8' });
+  expect(native.status, native.stderr).toBe(0);
+  const doc = project.documents[MAIN_GRAPH_CONTAINER_ID]; doc.nodes = doc.nodes.filter(node => node.id !== passes[2].id); doc.edges = doc.edges.filter(edge => edge.target !== passes[2].id);
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('PYTHON_BODY_REQUIRED');
+});
+
+test('current Python empty class Declare has a visible class Pass and deletion blocks after reload', () => {
+  const project = createEmptyProjectSnapshot(), cls = createClassSymbol('Empty', { id: 'empty', containerId: MAIN_GRAPH_CONTAINER_ID });
+  project.classes.push(cls); project.documents = insertClassDefineNode(project.documents, cls, MAIN_GRAPH_CONTAINER_ID, 'python');
+  const doc = project.documents[MAIN_GRAPH_CONTAINER_ID], pass = doc.nodes.find(node => node.data.properties?.ownerClassId === cls.id)!;
+  const result = emitProjectLikeCodePanel(project);
+  expect(result.sourceMap[pass.id]).toHaveLength(1);
+  doc.nodes = doc.nodes.filter(node => node.id !== pass.id); doc.edges = doc.edges.filter(edge => edge.target !== pass.id);
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('PYTHON_CLASS_BODY_REQUIRED');
 });

@@ -10,6 +10,7 @@ export * from './transpile';
 export * from './snapshot';
 export * from './pythonClassBodyMigration';
 export * from './pythonSuiteCreation';
+export * from './pythonClassCreation';
 export * from './fidelityMigration';
 export * from './analyze';
 export * from './symbolRefs';

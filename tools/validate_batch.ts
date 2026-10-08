@@ -10,7 +10,7 @@ const steps: [string, string[]][] = [
   ['coverage-ledger', ['bun', 'packages/source-import/scripts/report-coverage.ts', '--write']],
   ['csharp-native', ['bun', 'packages/source-import/scripts/validate-csharp-native.ts', '--write']],
   ['source-import-types', ['bun', 'packages/source-import/scripts/check-types.ts']],
-  ['packages', ['bun', 'test', 'packages/syntax-packs', 'packages/transpiler', 'packages/graph-types', 'packages/language-profiles', 'packages/syntax-registry', 'packages/source-import']],
+  ['packages', ['bun', 'test', 'packages/syntax-packs', 'packages/transpiler', 'packages/graph-types', 'packages/language-profiles', 'packages/syntax-registry', 'packages/source-import', 'packages/environment-templates']],
   ['server-build', ['go', 'build', './...']],
   ['server-tests', ['go', 'test', './...']],
   ['web', ['bun', 'run', '--filter', 'web', 'test']],

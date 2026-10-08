@@ -147,6 +147,7 @@ def verify_binding_groups(browser, base_url):
 
 def verify_class_pass(browser, base_url):
     verify_explicit_pass(browser, base_url, classes_only=True)
+    verify_python_creation(browser, base_url)
 
 
 def verify_explicit_pass(browser, base_url, classes_only=False):
@@ -432,3 +433,56 @@ def verify_return_forms(browser, base_url):
         assert not errors, errors
         context.close()
         print('Return form lifecycle PASS: ' + language, flush=True)
+
+
+def verify_python_creation(browser, base_url):
+    context = browser.new_context()
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(base_url + '/', wait_until='networkidle')
+    page.get_by_role('button', name=re.compile(r'^New blank(?: project)?$')).first.click()
+    page.wait_for_url('**/editor?**', wait_until='networkidle')
+    page.get_by_role('dialog').filter(has=page.locator('#graph-help-title')).get_by_role('button', name='Close', exact=True).click()
+    code = page.locator('.cm-content').first
+    expect(code).to_contain_text('class Untitled', timeout=30000)
+    expect(code).to_contain_text('pass', timeout=30000)
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+    page.keyboard.press('Control+s')
+    page.wait_for_function("() => Object.keys(localStorage).some(key => key.startsWith('vvs_project_') && JSON.parse(localStorage.getItem(key)).projectDetails.moduleName === 'Untitled')")
+    baseline = page.evaluate("() => Object.keys(localStorage).filter(key => key.startsWith('vvs_project_')).map(key => JSON.parse(localStorage.getItem(key))).find(project => project.projectDetails.moduleName === 'Untitled')")
+    project_id = baseline['projectId']
+    home_id = next(iter(baseline['documents']))
+    first_pass = next(node for node in baseline['documents'][home_id]['nodes'] if node['data']['kindId'] == 'source_pass')
+    page.get_by_role('button', name='New class', exact=True).click()
+    page.get_by_placeholder('Class name', exact=True).fill('Added')
+    page.get_by_placeholder('Class name', exact=True).press('Enter')
+    expect(code).to_contain_text('class Added', timeout=30000)
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+    page.keyboard.press('Control+z')
+    expect(code).not_to_contain_text('class Added', timeout=30000)
+    page.keyboard.press('Control+Shift+z')
+    expect(code).to_contain_text('class Added', timeout=30000)
+    page.keyboard.press('Control+s')
+    page.wait_for_function("id => JSON.parse(localStorage.getItem('vvs_project_' + id)).classes.some(cls => cls.name === 'Added')", arg=project_id)
+    current = page.evaluate("id => JSON.parse(localStorage.getItem('vvs_project_' + id))", project_id)
+    assert sum(node['data']['kindId'] == 'source_pass' for doc in current['documents'].values() for node in doc['nodes']) == 3
+    page.reload(wait_until='networkidle')
+    expect(code).to_contain_text('class Added', timeout=30000)
+    page.get_by_role('button', name='View', exact=True).click()
+    page.get_by_role('button', name='Zoom to fit all', exact=True).click()
+    page.evaluate("() => new Promise(resolve => { let stable=0, prior='', frames=0; const tick=()=>{ const next=document.querySelector('.react-flow__viewport')?.style.transform || ''; stable=next===prior?stable+1:0; prior=next; if(stable>=6 || ++frames>300) resolve(); else requestAnimationFrame(tick); }; requestAnimationFrame(tick); })")
+    page.locator('.react-flow__node[data-id="' + first_pass['id'] + '"]').click()
+    page.keyboard.press('Delete')
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+    page.keyboard.press('Control+s')
+    page.wait_for_function("args => !JSON.parse(localStorage.getItem('vvs_project_' + args[0])).documents[args[1]].nodes.some(node => node.id === args[2])", arg=[project_id, home_id, first_pass['id']])
+    page.reload(wait_until='networkidle')
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+    assert not page.evaluate("args => JSON.parse(localStorage.getItem('vvs_project_' + args[0])).documents[args[1]].nodes.some(node => node.id === args[2])", [project_id, home_id, first_pass['id']])
+    page.evaluate("snapshot => localStorage.setItem('vvs_project_' + snapshot.projectId, JSON.stringify(snapshot))", current)
+    page.reload(wait_until='networkidle')
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+    assert not errors, errors
+    context.close()
+    print('Current Python creation lifecycle PASS: blank/Start/class/history/deletion/reload', flush=True)

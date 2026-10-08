@@ -34,7 +34,7 @@ export function createProjectFromEnvironment(environmentId: string): ProjectSnap
   const manifest = loadEnvironmentManifest(environmentId);
   if (!manifest) return null;
 
-  const snapshot = createEmptyProjectSnapshot();
+  const snapshot = createEmptyProjectSnapshot(manifest.defaultTarget);
   const moduleName = manifest.module.defaultName;
   const surface = resolveApiSurface(manifest, manifest.defaultTarget);
 

@@ -9,6 +9,7 @@ import {
   insertDefineNodeForVariable,
   insertClassDefineNode,
   insertProgramEntryHandlerNode,
+  bootstrapClassHomeDocuments,
   syncDefineNodesForClass,
   relocateClassHomeGraph,
   insertDefineNodeForFunction,
@@ -450,4 +451,27 @@ describe('defineNodeSync', () => {
       true
     );
   });
+});
+
+it('current Python class creation stays in its home when a function tab is active', () => {
+  const cls = createClassSymbol('Added', { id: 'added-class', containerId: MAIN_GRAPH_CONTAINER_ID });
+  const entry = { id: 'added-start', name: 'start', classId: cls.id, parameters: [] };
+  const original = { 'active-function': { nodes: [], edges: [] } };
+  const next = bootstrapClassHomeDocuments(original, cls, entry, 'active-function', 'python');
+  expect(next['active-function']).toEqual(original['active-function']);
+  const home = next[MAIN_GRAPH_CONTAINER_ID]!;
+  expect(home.nodes.find(node => node.data.kindId === 'class_define')?.data.properties?.sourceClassLanguage).toBe('python');
+  expect(home.nodes.filter(node => node.data.kindId === 'source_pass')).toHaveLength(1);
+  const repeated = bootstrapClassHomeDocuments(next, cls, entry, 'active-function', 'python');
+  expect(repeated).toEqual(next);
+});
+
+it('fresh Python class Declare and On each create a visible guarded default', () => {
+  const cls = createClassSymbol('Added', { id: 'added-class', containerId: MAIN_GRAPH_CONTAINER_ID });
+  const entry = { id: 'added-start', name: 'start', classId: cls.id, parameters: [] };
+  const declared = insertClassDefineNode({ [MAIN_GRAPH_CONTAINER_ID]: { nodes: [], edges: [] } }, cls, MAIN_GRAPH_CONTAINER_ID, 'python');
+  const next = insertProgramEntryHandlerNode(declared, cls, entry, MAIN_GRAPH_CONTAINER_ID, 'python');
+  expect(next[MAIN_GRAPH_CONTAINER_ID].nodes.filter(node => node.data.kindId === 'source_pass')).toHaveLength(2);
+  expect(next[MAIN_GRAPH_CONTAINER_ID].edges).toHaveLength(2);
+  expect(insertProgramEntryHandlerNode(next, cls, entry, MAIN_GRAPH_CONTAINER_ID, 'python')).toBe(next);
 });

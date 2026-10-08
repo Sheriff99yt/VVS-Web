@@ -34,6 +34,7 @@ export function useClassLifecycle() {
     events,
     setEvents,
     setOpenTabs,
+    targetLanguage,
     activeGraphTab,
     setActiveGraphTab,
     setProjectDetails,
@@ -54,7 +55,7 @@ export function useClassLifecycle() {
       setClasses((list) => [...list, cls]);
       setEvents((list) => [...list, entry]);
       patchAllDocuments(
-        (docs) => bootstrapClassHomeDocuments(docs, cls, entry, activeGraphTab),
+        (docs) => bootstrapClassHomeDocuments(docs, cls, entry, activeGraphTab, targetLanguage),
         { preserveHistory: true }
       );
       const container = graphContainers.find((c) => c.id === containerId);
@@ -66,6 +67,7 @@ export function useClassLifecycle() {
       return cls;
     },
     [
+      targetLanguage,
       activeGraphTab,
       graphContainers,
       patchAllDocuments,
