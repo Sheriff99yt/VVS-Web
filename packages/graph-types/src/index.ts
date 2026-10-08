@@ -25,6 +25,8 @@ export * from './normalizeGraphNodeData';
 export * from './nativeExpressions';
 export * from './targetFileExtensions';
 export * from './graphCodegen';
+export * from './graphRetarget';
+export * from './functionBodyOwnershipValidation';
 export * from './functionBindings';
 export * from './eventBinding';
 export * from './graphCommands';

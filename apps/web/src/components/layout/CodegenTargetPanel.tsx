@@ -178,7 +178,10 @@ export function GraphCodegenPanel() {
           <p className="text-[10px] text-zinc-600 mt-1 leading-relaxed">
             {usesProjectDefaults
               ? `Using project defaults (${projectDefaults.targetLanguage} · .${targetFileExtension}).`
-              : 'Custom language and extension for this graph only.'}
+              : 'Custom language and extension.'}
+          </p>
+          <p className="text-[10px] text-zinc-600 mt-1 leading-relaxed">
+            Defined function bodies share their host graph’s language.
           </p>
         </div>
         {!usesProjectDefaults ? (

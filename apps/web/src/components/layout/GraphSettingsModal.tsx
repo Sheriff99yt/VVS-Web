@@ -213,6 +213,7 @@ export function GraphSettingsModal() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
+                aria-label="Close settings"
                 className="p-1 rounded text-zinc-500 hover:text-zinc-300 hover:bg-zinc-900 shrink-0"
               >
                 <X size={14} />

@@ -1,3 +1,8 @@
+## Native graph retarget checkpoint (October 8, 2026)
+
+- Pure `patchGraphCodegenContext` and graph-settings history transaction update actual hosts/existing owned bodies together; no native translation, reconstruction or unrelated override changes. [Packet](../../docs/design/graph_native_retarget_transactions.md), [current evidence](../../docs/current_state.md).
+- Final package4675/web1499/API/lint99/goldens/extraction/native229 exact retained/both builds/three expanded workflows per artifact pass. Separate five fresh pinned Godot syntax contrasts confirm generic class indentation is invalid and empty script roots differ from inner-class suites. Next project-default/agent retargeting, [GDScript creation contexts](../../docs/design/gdscript_class_context_prerequisites.md) and independent native control admission. Full eight-language scope remains incomplete; legacy compatibility excluded.
+
 ## Optional-suite presence checkpoint (October 8, 2026)
 
 - IR25 retains authored else/default/catch/finally presence from actual wires. Required native indentation bodies check effective statements and actual output; direct imports share language gating. Unsupported exception clauses block; Rosetta negative cases have no fake successful golden. See [current state](../../docs/current_state.md) and [packet](../../docs/design/optional_suite_presence.md).

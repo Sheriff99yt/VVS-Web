@@ -3,13 +3,12 @@ import { useProject } from '@/contexts/ProjectContext';
 import { useGraphWorkspace } from '@/contexts/GraphWorkspaceContext';
 import { useGraphDocuments } from '@/hooks/useGraphDocuments';
 import { isOrgOnlyGraphTab } from '@/lib/graphTabs';
-import { defaultTabMetadata } from '@/lib/graphDefaults';
 import {
+  patchGraphCodegenContext,
   resolveGraphCodegenSettings,
   type ProjectCodegenDefaults,
   type TargetLanguage,
 } from '@vvs/graph-types';
-import type { GraphTab } from '@/contexts/ProjectContext';
 
 export function useProjectCodegenDefaults(): ProjectCodegenDefaults {
   const { targetLanguage, targetFileExtensions } = useProject();
@@ -28,21 +27,15 @@ export function resolveTabCodegenSettings(
   return resolveGraphCodegenSettings(metadata, defaults);
 }
 
-function documentTabType(tabType: GraphTab['type'] | undefined): 'main' | 'function' | 'container' {
-  if (tabType === 'main' || tabType === 'class') return 'main';
-  if (tabType === 'container') return 'container';
-  return 'function';
-}
-
 /** Resolved codegen target for the active graph tab (or an explicit tab id). */
 export function useActiveGraphCodegenSettings(tabId?: string | null) {
   const projectDefaults = useProjectCodegenDefaults();
-  const { activeGraphTab, openTabs, markTabDirty, setCompileState, classes } = useProject();
+  const { activeGraphTab, markTabDirty, setCompileState, classes, functions } = useProject();
   const documents = useGraphDocuments();
   const {
     getActiveTabMetadata,
-    updateActiveTabMetadata,
     patchAllDocuments,
+    pushHistory,
     subscribeMetadata,
   } = useGraphWorkspace();
   const resolvedTabId = tabId ?? activeGraphTab;
@@ -80,40 +73,20 @@ export function useActiveGraphCodegenSettings(tabId?: string | null) {
   const applyMetadataPatch = useCallback(
     (patch: Partial<import('@/lib/graphDefaults').GraphTabMetadata>) => {
       if (isOrgGraph) return;
-      if (resolvedTabId === activeGraphTab) {
-        updateActiveTabMetadata(patch);
-        return;
-      }
-      const tabMeta = openTabs.find((tab) => tab.id === resolvedTabId);
-      patchAllDocuments?.(
+      pushHistory('Change graph codegen settings');
+      patchAllDocuments(
         (docs) => {
-          const doc = docs[resolvedTabId];
-          if (!doc) return docs;
-          const base =
-            doc.metadata ??
-            defaultTabMetadata(
-              documentTabType(tabMeta?.type),
-              tabMeta?.name ?? 'Graph',
-              projectDefaults
-            );
-          return {
-            ...docs,
-            [resolvedTabId]: {
-              ...doc,
-              metadata: { ...base, ...patch },
-            },
-          };
+          return patchGraphCodegenContext(docs, resolvedTabId, functions, projectDefaults, patch).documents;
         },
-        { affectedTabIds: [resolvedTabId] }
+        { preserveHistory: true }
       );
     },
     [
       isOrgGraph,
       resolvedTabId,
-      activeGraphTab,
-      updateActiveTabMetadata,
       patchAllDocuments,
-      openTabs,
+      pushHistory,
+      functions,
       projectDefaults,
     ]
   );
@@ -152,13 +125,12 @@ export function useActiveGraphCodegenSettings(tabId?: string | null) {
     (extension: string) => {
       if (isOrgGraph) return;
       applyMetadataPatch({
-        targetLanguage: settings.targetLanguage,
         targetFileExtension: extension,
       });
       markCodegenDirty();
       bump();
     },
-    [isOrgGraph, settings.targetLanguage, applyMetadataPatch, markCodegenDirty]
+    [isOrgGraph, applyMetadataPatch, markCodegenDirty]
   );
 
   const resetGraphCodegenToProjectDefaults = useCallback(() => {

@@ -1,3 +1,9 @@
+## Verified explicit graph native retargeting (October 8, 2026)
+
+The [graph retarget transaction](design/graph_native_retarget_transactions.md) changes host/owned body contexts atomically, preserving authored native guards, invalid saved states and unrelated overrides. [Exact evidence](current_state.md): package4675/web1499/API/lint99/goldens/extraction/native229 exact retained/both builds/three expanded workflows per artifact pass. Five fresh Godot syntax contrasts expose a confirmed generic class indentation gap; [next creation prerequisites](design/gdscript_class_context_prerequisites.md).
+
+Next: project-default/agent retarget transactions, native GDScript script/inner-class creation and independent native controls. All wider eight-language semantics/mappings/project/dependency/reimport and Verse prerequisites remain open. Inventory counts unchanged; legacy compatibility excluded.
+
 ## Verified optional-suite presence and effective bodies (October 8, 2026)
 
 The [optional-suite packet](design/optional_suite_presence.md) retains authored else/default/catch/finally presence in IR25 and both emit paths. Required native indentation bodies reject routing-only/gated/comment-only output; unsupported exception clauses block explicitly. Current Rosetta fixtures verify negative cases without fake goldens. [Exact evidence](current_state.md): package4665/web1498, both builds/three expanded workflows per artifact and native229 (6 fresh syntax contrasts,223 exact retained) pass; initial API/lint99/goldens/extraction retained.
