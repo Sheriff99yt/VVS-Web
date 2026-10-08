@@ -1,0 +1,247 @@
+{
+  "cpp": [
+    {
+      "id": "composed",
+      "source": "int select(int input, bool flag) { int value = input; if (flag) { const int step = input + 1; value = step; } else if (input < 0) { value = 0; } else { int step = input + 2; value = step; } if (value > 4) { return value; } return input; }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "nested-joins",
+      "source": "// 🧭 λ control source\nint nested(int input, bool flag) { int value = input; if (flag) { if (input > 1) { value = input + 1; } else { value = 1; } } else { value = 0; } return value; }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "all-return",
+      "source": "int choose(int input, bool flag) { if (flag) return input; else return 0; }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "return-path",
+      "source": "int live(int input, bool flag) { int value = input; if (flag) { return input; } else { value = 2; } return value; }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "block-local",
+      "source": "int scoped(int input) { int value = input; { int inner = value + 1; value = inner; } return value; }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "empty-unit",
+      "source": "void unit(bool flag) { if (flag) { } else { return; } }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "scope-escape",
+      "source": "int escaped(bool flag) { if (flag) { int inner = 1; } return inner; }\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "UNRESOLVED_NAME"
+    },
+    {
+      "id": "readonly",
+      "source": "int readonly(bool flag) { const int value = 1; if (flag) { value = 2; } return value; }\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "READONLY_ASSIGNMENT"
+    },
+    {
+      "id": "native-truth",
+      "source": "int truth(int input) { if (input) return input; else return 0; }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT"
+    },
+    {
+      "id": "deferred-join",
+      "source": "int deferred(bool flag) { int value; if (flag) { value = 1; } else { value = 2; } return value; }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "TYPED_INITIALIZER_REQUIRED"
+    },
+    {
+      "id": "implicit-width",
+      "source": "int width(int input, bool flag) { short value = 0; if (flag) { value = input; } return input; }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT"
+    },
+    {
+      "id": "unreachable-tail",
+      "source": "int dead(int input, bool flag) { if (flag) return input; else return 0; int value = input; return value; }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "UNREACHABLE"
+    }
+  ],
+  "rust": [
+    {
+      "id": "composed",
+      "source": "fn select(input: i32, flag: bool) -> i32 { let mut value: i32 = input; if flag { let step: i32 = input + 1; value = step; } else if input < 0 { value = 0; } else { let step: i32 = input + 2; value = step; } if value > 4 { return value; } input }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "nested-joins",
+      "source": "// 🧭 λ control source\nfn nested(input: i32, flag: bool) -> i32 { let mut value: i32 = input; if flag { if input > 1 { value = input + 1; } else { value = 1; } } else { value = 0; } value }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "all-return",
+      "source": "fn choose(input: i32, flag: bool) -> i32 { if flag { return input; } else { return 0; } }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "return-path",
+      "source": "fn live(input: i32, flag: bool) -> i32 { let mut value: i32 = input; if flag { return input; } else { value = 2; } value }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "block-local",
+      "source": "fn scoped(input: i32) -> i32 { let mut value: i32 = input; { let inner: i32 = value + 1; value = inner; } value }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "empty-unit",
+      "source": "fn unit(flag: bool) { if flag { } else { return; } }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "tail-branch",
+      "source": "fn tail(input: i32, flag: bool) -> i32 { if flag { let value: i32 = input + 1; value } else if input < 0 { return 0; } else { input + 2 } }\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "scope-escape",
+      "source": "fn escaped(flag: bool) -> i32 { if flag { let inner: i32 = 1; } inner }\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "UNRESOLVED_NAME"
+    },
+    {
+      "id": "readonly",
+      "source": "fn readonly(flag: bool) -> i32 { let value: i32 = 1; if flag { value = 2; } value }\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "READONLY_ASSIGNMENT"
+    },
+    {
+      "id": "native-truth",
+      "source": "fn truth(input: i32) -> i32 { if input { input } else { 0 } }\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT"
+    },
+    {
+      "id": "deferred-join",
+      "source": "fn deferred(flag: bool) -> i32 { let value: i32; if flag { value = 1; } else { value = 2; } value }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "TYPED_INITIALIZER_REQUIRED"
+    },
+    {
+      "id": "value-initializer",
+      "source": "fn expression(input: i32, flag: bool) -> i32 { let value: i32 = if flag { input } else { 0 }; value }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "UNSUPPORTED"
+    },
+    {
+      "id": "unreachable-tail",
+      "source": "fn dead(input: i32, flag: bool) -> i32 { if flag { return input; } else { return 0; } let value: i32 = input; value }\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "UNREACHABLE"
+    }
+  ],
+  "gdscript": [
+    {
+      "id": "composed",
+      "source": "func select(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        const step: int = 1\n        value = input + step\n    elif input < 0:\n        value = 0\n    else:\n        var step: int = input + 2\n        value = step\n    if value > 4:\n        return value\n    return input\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "nested-joins",
+      "source": "# 🧭 λ control source\nfunc nested(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        if input > 1:\n            value = input + 1\n        else:\n            value = 1\n    else:\n        value = 0\n    return value\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "all-return",
+      "source": "func choose(input: int, flag: bool) -> int:\n    if flag:\n        return input\n    else:\n        return 0\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "return-path",
+      "source": "func live(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        return input\n    else:\n        value = 2\n    return value\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "block-local",
+      "source": "func scoped(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        var inner: int = value + 1\n        value = inner\n    return value\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "empty-unit",
+      "source": "func unit(flag: bool) -> void:\n    if flag:\n        pass\n    else:\n        return\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "scope-escape",
+      "source": "func escaped(flag: bool) -> int:\n    if flag:\n        var inner: int = 1\n    return inner\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "UNRESOLVED_NAME"
+    },
+    {
+      "id": "readonly",
+      "source": "func readonly(flag: bool) -> int:\n    const value: int = 1\n    if flag:\n        value = 2\n    return value\n",
+      "valid": false,
+      "mapped": false,
+      "diagnostic": "READONLY_ASSIGNMENT"
+    },
+    {
+      "id": "native-truth",
+      "source": "func truth(input: int) -> int:\n    if input:\n        return input\n    else:\n        return 0\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT"
+    },
+    {
+      "id": "deferred-join",
+      "source": "func deferred(flag: bool) -> int:\n    var value: int\n    if flag:\n        value = 1\n    else:\n        value = 2\n    return value\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "TYPED_INITIALIZER_REQUIRED"
+    },
+    {
+      "id": "elif-only-path",
+      "source": "func elif_path(input: int) -> int:\n    var value: int = input\n    if input > 0:\n        return input\n    elif input < 0:\n        value = 1\n    else:\n        value = 2\n    return value\n",
+      "valid": true,
+      "mapped": true
+    },
+    {
+      "id": "unreachable-tail",
+      "source": "func dead(input: int, flag: bool) -> int:\n    if flag:\n        return input\n    else:\n        return 0\n    var value: int = input\n    return value\n",
+      "valid": true,
+      "mapped": false,
+      "diagnostic": "UNREACHABLE"
+    }
+  ]
+}

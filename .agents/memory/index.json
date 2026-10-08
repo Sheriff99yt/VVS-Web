@@ -1,7 +1,7 @@
 {
   "version": 1,
   "lastUpdated": "2026-10-08",
-  "latestReverseImportBatch": "C# native branch source-owned admission: nested live joins/returned paths/constants/dead arms/sibling scopes/checked contexts/multiple returns/empty arms.30 fresh compile-only inputs; initial738 green+14 focused repaired,2 new tests/API/both builds/production+Pages branch worker/invalid saved reload/recovery/reimport pass. Other native/unit evidence retained; broader historical failures uncertified. Full all-eight goal active; next native control contracts, C# unreachable/Boolean bindings/loops, environment parents/classes/project/dependency/Verse prerequisites. Local commits only.",
+  "latestReverseImportBatch": "C++/Rust/GDScript nested source-body prerequisites:37 independent native inputs/20 supported trees, exact block kinds/scopes/ordered arms/joins/Rust tails. Final6 focused tests pass/37 filtered;3 changed native inputs/34 exact retained. Existing18 local-body and45 initialization contrasts retained; API types pass. Graph/worker admission blocked; next shared saved CFG/type/scope guards, visible mappings/lowering/inspector/lifecycle. C# branch graph evidence retained. All eight-language scope active; local commits only.",
   "codeVisualMasterPlan": "docs/design/code_visual_master_plan.md",
   "codeVisualCoverage": "docs/design/code_visual_coverage.json",
   "productDirection": "text-shaped-graphs",
@@ -88,7 +88,8 @@
   "nativeLocalTransactionContract": "docs/design/native_local_transaction_contract.md",
   "nativeLocalSourceAdmissionContract": "docs/design/native_local_source_admission_contract.md",
   "reverseImportBindingIdentityAudit": "docs/design/reverse_import_binding_identity_audit.md",
-  "nextReverseImportBatch": "docs/design/native_inferred_initialization_batch.md",
+  "nextReverseImportBatch": "docs/design/native_control_source_contract.md",
   "nativeDeclarationGroupsBatch": "docs/design/native_declaration_groups_batch.md",
-  "nativeInferredInitializationBatch": "docs/design/native_inferred_initialization_batch.md"
+  "nativeInferredInitializationBatch": "docs/design/native_inferred_initialization_batch.md",
+  "nativeControlSourceContract": "docs/design/native_control_source_contract.md"
 }

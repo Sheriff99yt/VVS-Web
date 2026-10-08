@@ -31,6 +31,9 @@ const steps: [string, string[]][] = [
   ['native-source-graphs', ['bun', 'apps/web/scripts/validate_native_source_graphs.ts']],
   ['native-runtime-types', ['bun', 'packages/source-import/scripts/validate-native-runtime-types.ts']],
   ['native-local-inference', ['bun', 'packages/source-import/scripts/validate-native-local-inference.ts']],
+  ['native-control-retained', ['bun', 'packages/source-import/scripts/validate-native-local-source.ts', '--retry-native=']],
+  ['native-control-units', ['bun', 'test', 'packages/source-import/src/nativeControlSourceBodies.test.ts']],
+  ['native-control-source', ['bun', 'packages/source-import/scripts/validate-native-control-source.ts', '--write']],
   ['native-local-source', ['bun', 'packages/source-import/scripts/validate-native-local-source.ts']],
   ['native-constant-graphs', ['bun', 'apps/web/scripts/validate_native_constant_graphs.ts']],
   ['native-scalar-names', ['bun', 'packages/source-import/scripts/validate-native-scalar-names.ts']],
@@ -73,6 +76,10 @@ if (process.argv.includes('--scalar-only')) for (const name of ['native-browser'
 }
 const branchTestRetry = process.argv.find(argument => argument.startsWith('--retry-csharp-branch-tests='))?.slice('--retry-csharp-branch-tests='.length);
 if (branchTestRetry) steps.find(step => step[0] === 'csharp-branch-units')![1].push('--test-name-pattern', branchTestRetry);
+const controlRetry = process.argv.find(argument => argument.startsWith('--retry-native-control-source='))?.slice('--retry-native-control-source='.length);
+if (controlRetry !== undefined) steps.find(step => step[0] === 'native-control-source')![1].push(`--retry-native=${controlRetry}`);
+const controlTestRetry = process.argv.find(argument => argument.startsWith('--retry-native-control-tests='))?.slice('--retry-native-control-tests='.length);
+if (controlTestRetry) steps.find(step => step[0] === 'native-control-units')![1].push('--test-name-pattern', controlTestRetry);
 const constantRetry = process.argv.find(argument => argument.startsWith('--retry-native-constants='))?.slice('--retry-native-constants='.length);
 if (constantRetry) steps.find(step => step[0] === 'native-constants')![1].push(`--retry-native=${constantRetry}`);
 const signatureRetry = process.argv.find(argument => argument.startsWith('--retry-native-signatures='))?.slice('--retry-native-signatures='.length);
@@ -105,6 +112,7 @@ const results = previous.filter(result => !selectedNames?.includes(result.name))
 // contracts or artifact preparation already failed. Only fresh selected gates
 // are prerequisites; retained historical failures describe different evidence.
 const prerequisites: Record<string, string[]> = {
+  'native-control-source': ['source-import-types'],
   'csharp-branch-native': ['csharp-branch-units', 'source-import-types'],
   'csharp-branch-browser': ['build', 'csharp-branch-units', 'csharp-branch-native', 'source-import-types'],
   'csharp-branch-pages-browser': ['pages-build', 'csharp-branch-units', 'csharp-branch-native', 'source-import-types'],
@@ -139,7 +147,7 @@ const prerequisites: Record<string, string[]> = {
   'docs-artifacts': ['pages-build'],
 };
 const freshResults = new Map<string, number>();
-for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['csharp-branch-units', 'csharp-branch-native', 'csharp-branch-browser', 'csharp-branch-pages-browser', 'class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
+for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['native-control-retained', 'native-control-units', 'native-control-source', 'csharp-branch-units', 'csharp-branch-native', 'csharp-branch-browser', 'csharp-branch-pages-browser', 'class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
   const failed = (prerequisites[name] ?? []).filter(required => freshResults.has(required) && freshResults.get(required) !== 0);
   if (failed.length) {
     writeFileSync(join(directory, `${name}.log`), `Skipped: failed batch prerequisites ${failed.join(', ')}.\n`);

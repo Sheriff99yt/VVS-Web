@@ -1,7 +1,8 @@
 import type { Node as SyntaxNode } from 'web-tree-sitter';
-import { IMPORT_LIMITS, type SourceSpan } from './contracts';
+import { ImportFailure, IMPORT_LIMITS, type SourceSpan } from './contracts';
 import { analyzeNativeLocalBindings, type NativeLocalBinding } from './nativeLocalBindings';
 import { parseNativeTree } from './nativeParser';
+import { nativeConditionalSyntax } from './nativeControlSyntax';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import { nativeScalarSourceConversion } from './nativeScalarSourceExpression';
 
@@ -129,17 +130,14 @@ export async function analyzeNativeInitialization(source: string, language: Nati
       return;
     }
     if (['if_statement', 'if_expression'].includes(node.type)) {
-      const condition = field(node, 'condition'); if (!condition) { add(node, 'UNSUPPORTED_INITIALIZATION_CONDITION', 'unsupported', 'No reviewed condition is available.'); return; }
-      expression(condition, flow);
-      const arms = children(node).filter(child => child.id !== condition.id);
-      const paths: Flow[] = [];
-      for (const arm of arms) {
-        const path = fork(flow);
-        if (arm.type === 'else_clause') { for (const child of children(arm)) statement(child, path); }
-        else statement(arm, path);
-        paths.push(path);
+      const shape = nativeConditionalSyntax(node, language);
+      const paths: Flow[] = [], unmatched = fork(flow);
+      for (const arm of shape.arms) {
+        expression(arm.condition, unmatched);
+        const path = fork(unmatched); statement(arm.body, path); paths.push(path);
       }
-      if (arms.length === 1) paths.push(fork(flow));
+      if (shape.alternative) { const path = fork(unmatched); statement(shape.alternative, path); paths.push(path); }
+      else paths.push(unmatched);
       join(flow, paths); return;
     }
     if (node.type === 'empty_statement' || node.type === 'pass_statement') return;
@@ -155,7 +153,10 @@ export async function analyzeNativeInitialization(source: string, language: Nati
         declarations.push({ start: binding.start, end: binding.end, bindingId: binding.id, origin: 'parameter' });
         if (!scalarType(language, binding.declaredType)) add(fn, 'UNSUPPORTED_INITIALIZATION_TYPE', 'unsupported', 'This parameter requires native non-scalar contracts.');
       }
-      block(body, flow);
+      try { block(body, flow); } catch (failure) {
+        if (!(failure instanceof ImportFailure)) throw failure;
+        diagnostics.push({ ...failure.span, code: failure.code, status: 'unsupported', message: failure.message });
+      }
     }
     return Object.freeze({ analysisOnly: true, language, domain: 'ordinary-scalar-local-initialization', graphAdmission: 'blocked', nativeValueStatus: 'unvalidated',
       declarations: Object.freeze(declarations.map(item => Object.freeze(item))), reads: Object.freeze(reads.map(item => Object.freeze(item))), diagnostics: Object.freeze(diagnostics.map(item => Object.freeze(item))) });

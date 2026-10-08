@@ -25,6 +25,7 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
     return tree;
   };
   for (const [index, statement] of statements.entries()) {
+    if (statement.kind === 'branch' || statement.kind === 'block' || statement.kind === 'empty') return fail(statement, 'CONTROL_MAPPING_REQUIRED');
     if (statement.kind === 'declaration' && statement.inferenceMode && !inferredDeclarations) fail(statement, 'INFERRED_DECLARATION_MAPPING_REQUIRED');
     const sameGroup = (other: NativeLocalSourceStatement) => statement.kind === 'declaration' && other.kind === 'declaration'
       && other.declarationGroup.start === statement.declarationGroup.start && other.declarationGroup.end === statement.declarationGroup.end;

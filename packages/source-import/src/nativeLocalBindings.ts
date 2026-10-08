@@ -2,6 +2,7 @@ import type { Node as SyntaxNode } from 'web-tree-sitter';
 import { ImportFailure, IMPORT_LIMITS, type SourceSpan, type ImportDiagnostic } from './contracts';
 import { checkSourceBudget } from './parser';
 import { loadNativeParser, parseNativeTree } from './nativeParser';
+import { nativeConditionalSyntax } from './nativeControlSyntax';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 
 export interface NativeLocalBinding extends SourceSpan {
@@ -141,13 +142,14 @@ export async function analyzeNativeLocalBindings(source: string, language: Nativ
       return;
     }
     if (['if_statement', 'if_expression'].includes(node.type)) {
-      const condition = field(node, 'condition'); if (!condition) return fail(node, 'UNSUPPORTED_CONDITION');
-      expression(condition, environment);
-      for (const child of children(node)) if (child.id !== condition.id) {
-        if (['compound_statement', 'block', 'body', 'if_statement', 'if_expression'].includes(child.type)) statement(child, environment);
-        else if (['else_clause', 'elif_clause'].includes(child.type)) for (const nested of children(child)) statement(nested, environment);
-        else return fail(child, 'UNSUPPORTED_EMBEDDED_STATEMENT');
+      const shape = nativeConditionalSyntax(node, language);
+      for (const arm of shape.arms) {
+        expression(arm.condition, environment);
+        // Every arm receives its actual block scope. Embedded statements have
+        // no declarations in this reviewed domain and retain their owner.
+        statement(arm.body, environment);
       }
+      if (shape.alternative) statement(shape.alternative, environment);
       return;
     }
     if (node.type === 'empty_statement' || language === 'gdscript' && node.type === 'pass_statement') return;

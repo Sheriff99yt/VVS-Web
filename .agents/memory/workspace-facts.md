@@ -549,3 +549,7 @@ Typed/Inferred local/group transactions, inspectors and production/Pages active 
 ## Native deduction editing boundary
 
 `reconcileNativeScalarInferences` owns function-scoped inferred deduction/mirror/port coordination. `deriveNativeConstantGraphForEdit` and `deriveNativeRuntimeGraphForEdit` derive output domains for editing; strict analyzers remain the generation gate. Native signature and authored expression property inspectors use these transactions. Production/Pages nine-case inferred editing/reload/reimport matrices pass. Central wire/typed-local triggers and inferred source worker admission remain next; see [current state](../../docs/current_state.md).
+
+## Native nested source-body checkpoint (October 8, 2026)
+
+Opt-in C++/Rust/GDScript source trees retain actual nested scopes, ordered native branch arms, initialized bindings and typed Rust tails; direct materialization/worker admission stays blocked. Exact evidence and the shared visible-graph follow-up: [control contract](../../docs/design/native_control_source_contract.md) and [current state](../../docs/current_state.md). Final focused checks retain green suites:6 tests/37 filtered,3 changed native inputs/34 retained;18 local-body cases and45 initialization contrasts reuse matching native facts. No application rebuild or target execution. Full eight-language scope remains active; local commits only.
