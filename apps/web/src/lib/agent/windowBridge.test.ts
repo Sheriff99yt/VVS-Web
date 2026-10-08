@@ -40,4 +40,15 @@ describe('window.vvs.agent bridge', () => {
     expect(window.vvs?.tools).toBe(api);
     expect(window.vvs?.agent?.listTools().map((t) => t.name)).toEqual([...AGENT_TOOL_NAMES]);
   });
+
+  test('codegen settings dispatch one complete snapshot with every affected tab to the history host', async () => {
+    const applied: Array<{ next: ProjectSnapshot; label: string; tabs?: string[] }> = [];
+    setAgentBridgeHost({ getSnapshot: () => snapshot, getAllowWrites: () => true, applySnapshot: (next, label, extras) => applied.push({ next, label, tabs: extras?.dirtyTabIds }) });
+    await createAgentBridge().callTool('set_codegen_settings', { scope: 'project', target_language: 'rust' });
+    expect(applied).toHaveLength(1);
+    expect(applied[0].label).toBe('Agent set_codegen_settings');
+    expect(applied[0].next.targetLanguage).toBe('rust');
+    expect(applied[0].tabs).toContain(snapshot.activeGraphTab);
+    expect(snapshot.targetLanguage).toBe('python');
+  });
 });

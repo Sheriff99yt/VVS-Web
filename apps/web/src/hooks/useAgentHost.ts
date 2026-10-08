@@ -183,6 +183,7 @@ export function useAgentHost(): void {
     });
     const dirtyTabId = extras?.dirtyTabId ?? snapshot.activeGraphTab;
     p.markTabDirty(dirtyTabId);
+    for (const tabId of extras?.dirtyTabIds ?? []) p.markTabDirty(tabId);
     p.setCompileState('dirty');
     if (extras?.selectNodeId) {
       const nodeId = extras.selectNodeId;

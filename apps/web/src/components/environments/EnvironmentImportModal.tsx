@@ -16,6 +16,7 @@ import { SearchableSelect } from '@/components/ui/SearchableSelect';
 import { VvsApi } from '@/lib/api';
 import { linkEnvironmentManifest } from '@/lib/environmentCatalog';
 import { useProject } from '@/contexts/ProjectContext';
+import { useProjectCodegenTransactions } from '@/hooks/useProjectCodegenTransactions';
 import { useProjectFolder } from '@/contexts/ProjectFolderContext';
 import { writeJsonFile, ensureDirPath } from '@/lib/projectFolder/fsAccess';
 import { VVS_DIR } from '@vvs/graph-types';
@@ -51,8 +52,8 @@ export function EnvironmentImportModal({ open, onClose, onImported }: Environmen
     targetLanguage,
     setEnvironmentLink,
     setProjectDetails,
-    setTargetLanguage,
   } = useProject();
+  const { setProjectTargetLanguage } = useProjectCodegenTransactions();
   const { isFolderProject, folderHandle } = useProjectFolder();
 
   const [rawText, setRawText] = useState('');
@@ -167,7 +168,7 @@ export function EnvironmentImportModal({ open, onClose, onImported }: Environmen
         ...prev,
         ...link.projectDetails,
       }));
-      setTargetLanguage(link.targetLanguage);
+      setProjectTargetLanguage(link.targetLanguage);
 
       onImported?.(preview);
       handleClose();

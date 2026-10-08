@@ -54,6 +54,17 @@ export const AGENT_TOOLS: readonly AgentToolDef[] = [
     parameters: [],
   },
   {
+    name: 'set_codegen_settings',
+    description: 'Change project defaults or a graph native context atomically with its actual owned function bodies. Preserves authored nodes and native guards; does not translate source.',
+    safety: 'write',
+    parameters: [
+      { name: 'scope', type: 'string', description: 'project or graph', required: true },
+      { name: 'target_language', type: 'string', description: 'python, javascript, cpp, rust, gdscript, csharp, go, verse or json', required: true },
+      { name: 'file_extension', type: 'string', description: 'Optional supported extension without a leading dot' },
+      { name: 'tab_id', type: 'string', description: 'Graph tab id; graph scope defaults to the active tab' },
+    ],
+  },
+  {
     name: 'add_class',
     description: 'Create a class with a program-entry bootstrap on the live canvas.',
     safety: 'write',

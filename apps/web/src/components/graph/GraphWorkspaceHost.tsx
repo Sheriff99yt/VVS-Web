@@ -67,6 +67,8 @@ export function GraphWorkspaceHost({
     setActiveClassId,
     targetLanguage,
     targetFileExtensions,
+    setTargetLanguage,
+    setTargetFileExtensions,
   } = useProject();
 
   const { registerWorkspace } = useGraphWorkspace();
@@ -96,6 +98,8 @@ export function GraphWorkspaceHost({
   const projectDetailsRef = useLatestRef(projectDetails);
   const openTabsRef = useLatestRef(openTabs);
   const activeGraphTabRef = useLatestRef(activeGraphTab);
+  const targetLanguageRef = useLatestRef(targetLanguage);
+  const targetFileExtensionsRef = useLatestRef(targetFileExtensions);
 
   const markHistoryTabDirty = useCallback(
     (reveal: { tabId: string } | string | null) => {
@@ -141,6 +145,8 @@ export function GraphWorkspaceHost({
       documents: docs,
       openTabs: openTabsRef.current,
       activeGraphTab: activeGraphTabRef.current,
+      targetLanguage: targetLanguageRef.current,
+      targetFileExtensions: targetFileExtensionsRef.current,
     };
   }, [
     variablesRef,
@@ -151,6 +157,8 @@ export function GraphWorkspaceHost({
     projectDetailsRef,
     openTabsRef,
     activeGraphTabRef,
+    targetLanguageRef,
+    targetFileExtensionsRef,
   ]);
 
   const applyProjectSlice = useCallback(
@@ -162,6 +170,8 @@ export function GraphWorkspaceHost({
       setClasses(structuredClone(slice.classes));
       setActiveClassId(slice.activeClassId);
       setProjectDetails(structuredClone(slice.projectDetails));
+      setTargetLanguage(slice.targetLanguage);
+      setTargetFileExtensions(structuredClone(slice.targetFileExtensions));
       setOpenTabs(structuredClone(slice.openTabs));
       tabSyncApiRef.current?.replaceDocumentsForHistory(slice.documents, slice.activeGraphTab);
       setActiveGraphTab(slice.activeGraphTab);
@@ -174,6 +184,8 @@ export function GraphWorkspaceHost({
       setClasses,
       setActiveClassId,
       setProjectDetails,
+      setTargetLanguage,
+      setTargetFileExtensions,
       setOpenTabs,
       setActiveGraphTab,
     ]

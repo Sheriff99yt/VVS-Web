@@ -7,7 +7,7 @@ import type {
 } from '@/types/graph';
 import type { GraphDocument } from '@/lib/graphDefaults';
 import type { GraphTab } from '@/contexts/ProjectContext';
-import type { ClassSymbol } from '@vvs/graph-types';
+import type { ClassSymbol, TargetLanguage, TargetFileExtensions } from '@vvs/graph-types';
 
 export interface GraphHistoryEntryMeta {
   id: string;
@@ -38,6 +38,8 @@ export interface ProjectHistorySlice {
   documents: Record<string, GraphDocument>;
   openTabs: GraphTab[];
   activeGraphTab: string;
+  targetLanguage: TargetLanguage;
+  targetFileExtensions: TargetFileExtensions;
 }
 
 export interface GraphHistorySnapshot {

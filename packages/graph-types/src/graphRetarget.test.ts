@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { createEmptyProjectSnapshot, normalizeProjectSnapshot } from './snapshot';
 import { applyFunctionEntryBinding } from './functionBindings';
-import { patchGraphCodegenContext } from './graphRetarget';
+import { patchGraphCodegenContext, patchProjectCodegenDefaults } from './graphRetarget';
 import { validateFunctionBodyOwnership } from './functionBodyOwnershipValidation';
 import type { FunctionSymbol, TargetLanguage } from './symbols';
 
@@ -69,4 +69,46 @@ test('retarget does not reconstruct missing bodies, repair entries or select con
   const conflict = patchGraphCodegenContext(project.documents, project.activeGraphTab, project.functions, project, { targetLanguage: 'rust' });
   expect(conflict.documents['body-second']).toBe(project.documents['body-second']);
   expect(validateFunctionBodyOwnership({ ...project, documents: conflict.documents }).map(d => d.code)).toContain('FUNCTION_BODY_LANGUAGE');
+});
+
+for (const from of languages) test(`${from} project defaults update owned native contexts while preserving explicit hosts across all eight targets`, () => {
+  const project = fixture(from), hostId = project.activeGraphTab;
+  expect(patchProjectCodegenDefaults(project.documents, project.functions, project, project).documents).toBe(project.documents);
+  for (const to of languages.filter(language => language !== from)) {
+    const defaults = { targetLanguage: to, targetFileExtensions: { cpp: 'h' } };
+    const moved = patchProjectCodegenDefaults(project.documents, project.functions, project, defaults);
+    const saved = normalizeProjectSnapshot(JSON.parse(JSON.stringify({ ...project, ...defaults, documents: moved.documents })))!;
+    expect(validateFunctionBodyOwnership(saved)).toEqual([]);
+    expect(moved.documents.unrelated).toBe(project.documents.unrelated);
+    expect(moved.documents[hostId]).toBe(project.documents[hostId]);
+    expect(moved.affectedTabIds).toContain(hostId);
+    for (const id of ['body-first', 'body-second']) {
+      expect(moved.documents[id].nodes).toBe(project.documents[id].nodes);
+      expect(moved.documents[id].edges).toBe(project.documents[id].edges);
+      expect(moved.documents[id].metadata?.targetLanguage).toBeUndefined();
+      expect(moved.documents[id].metadata?.sourceFileName).toBe('original.source');
+    }
+    const pinned = structuredClone(project);
+    pinned.documents[hostId].metadata = { moduleName: '', extendsType: '', description: '', ...pinned.documents[hostId].metadata, targetLanguage: from };
+    delete pinned.documents['body-first'].metadata!.targetLanguage;
+    const retained = patchProjectCodegenDefaults(pinned.documents, pinned.functions, pinned, defaults);
+    expect(retained.documents[hostId]).toBe(pinned.documents[hostId]);
+    expect(retained.documents['body-first'].metadata?.targetLanguage).toBe(from);
+    expect(validateFunctionBodyOwnership({ ...pinned, ...defaults, documents: retained.documents })).toEqual([]);
+  }
+});
+
+test('default extension edits and ambiguous/missing bodies retain authored invalid state', () => {
+  const project = fixture('javascript');
+  delete project.documents['body-first'];
+  project.documents['body-second'].nodes[0].data.graphBinding!.symbolId = 'foreign';
+  const defaults = { targetLanguage: 'javascript' as const, targetFileExtensions: { javascript: 'mjs' } };
+  const extension = patchProjectCodegenDefaults(project.documents, project.functions, project, defaults);
+  expect(extension.affectedTabIds).toContain(project.activeGraphTab);
+  expect(extension.documents['body-first']).toBeUndefined();
+  expect(validateFunctionBodyOwnership({ ...project, ...defaults, documents: extension.documents }).map(d => d.code)).toContain('FUNCTION_BODY_OWNER');
+  project.documents.otherHost = { ...project.documents[project.activeGraphTab], metadata: { ...project.documents[project.activeGraphTab].metadata!, targetLanguage: 'python' } };
+  const ambiguous = patchProjectCodegenDefaults(project.documents, project.functions, project, { targetLanguage: 'go' });
+  expect(ambiguous.documents['body-second']).toBe(project.documents['body-second']);
+  expect(validateFunctionBodyOwnership({ ...project, targetLanguage: 'go', documents: ambiguous.documents }).map(d => d.code)).toContain('FUNCTION_BODY_LANGUAGE');
 });

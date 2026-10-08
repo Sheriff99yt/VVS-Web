@@ -1,3 +1,8 @@
+## Project-default/agent retarget checkpoint (October 8, 2026)
+
+- `patchProjectCodegenDefaults` and `useProjectCodegenTransactions` update inherited host/body contexts while preserving explicit host overrides. Project history includes/restores default language/extensions. Hosted `set_codegen_settings` uses shared project/graph transactions, existing write gate and complete affected-tab dirty tracking. Snapshot/history loading retains raw setters. [Packet](../../docs/design/project_default_retarget_transactions.md), [current evidence](../../docs/current_state.md).
+- Final package4684/web1510/lint99/native229 exact retained/both builds/three expanded workflows per artifact pass; initial API/goldens/extraction retained. Agent graph reads/prompt context report effective graph language separately from defaults. Next native GDScript creation/defaults and independent controls; full environment import atomicity and broader all-eight/Verse scope remain open. Legacy compatibility excluded.
+
 ## Native graph retarget checkpoint (October 8, 2026)
 
 - Pure `patchGraphCodegenContext` and graph-settings history transaction update actual hosts/existing owned bodies together; no native translation, reconstruction or unrelated override changes. [Packet](../../docs/design/graph_native_retarget_transactions.md), [current evidence](../../docs/current_state.md).

@@ -14,6 +14,7 @@ import {
 import { listSyntaxPacks } from '@vvs/syntax-packs';
 import { SearchableSelect } from '@/components/ui/SearchableSelect';
 import { useActiveGraphCodegenSettings } from '@/hooks/useGraphCodegenSettings';
+import { useProjectCodegenTransactions } from '@/hooks/useProjectCodegenTransactions';
 
 const TARGET_OPTIONS = [
   { value: 'python', label: 'Python' },
@@ -37,10 +38,9 @@ function activeCapabilities(
 export function ProjectCodegenDefaultsPanel() {
   const {
     targetLanguage,
-    setTargetLanguage,
     targetFileExtensions,
-    setTargetFileExtensions,
   } = useProject();
+  const { setProjectTargetLanguage, setProjectTargetFileExtension } = useProjectCodegenTransactions();
 
   const extensionOptions = useMemo(
     () =>
@@ -63,8 +63,7 @@ export function ProjectCodegenDefaultsPanel() {
           Project defaults
         </p>
         <p className="text-[10px] text-zinc-600 mt-1 leading-relaxed">
-          New graphs start with this language and extension. Existing graphs keep their own settings
-          until you change them.
+          Graphs using project defaults follow these settings. Explicit graph overrides remain.
         </p>
       </div>
 
@@ -72,7 +71,7 @@ export function ProjectCodegenDefaultsPanel() {
         <label className="text-[11px] font-medium text-zinc-400">Default language</label>
         <SearchableSelect
           value={targetLanguage}
-          onChange={(value) => setTargetLanguage(value as TargetLanguage)}
+          onChange={(value) => setProjectTargetLanguage(value as TargetLanguage)}
           options={[...TARGET_OPTIONS]}
           placeholder="Select language…"
         />
@@ -82,12 +81,7 @@ export function ProjectCodegenDefaultsPanel() {
         <label className="text-[11px] font-medium text-zinc-400">Default file extension</label>
         <SearchableSelect
           value={currentExtension}
-          onChange={(ext) =>
-            setTargetFileExtensions((prev) => ({
-              ...prev,
-              [targetLanguage]: ext,
-            }))
-          }
+          onChange={setProjectTargetFileExtension}
           options={extensionOptions}
           placeholder="Select extension…"
           searchable={extensionOptions.length > 1}

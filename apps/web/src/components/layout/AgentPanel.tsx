@@ -99,7 +99,7 @@ export function AgentPanel({
               Tools run on the live canvas. Enable writes to edit.
             </p>
           </div>
-          <button type="button" onClick={onClose} className="text-zinc-500 hover:text-zinc-300">
+          <button type="button" aria-label="Close agent" onClick={onClose} className="text-zinc-500 hover:text-zinc-300">
             ✕
           </button>
         </div>
@@ -222,7 +222,7 @@ export function AgentPanel({
               />
               <span>
                 Allow <span className="text-amber-300/90">agent writes</span> (add/remove nodes, connect
-                pins, add class). Off by default. This checkbox gates the TypeScript runtime, including{' '}
+                pins, add class, change codegen settings). Off by default. This checkbox gates the TypeScript runtime, including{' '}
                 <span className="font-mono">/tool</span>.
               </span>
             </label>

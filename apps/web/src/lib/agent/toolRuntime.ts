@@ -4,11 +4,16 @@ import {
   createClassSymbol,
   createProgramEntryEvent,
   applyWireConnection,
+  patchGraphCodegenContext,
+  patchProjectCodegenDefaults,
+  resolveGraphCodegenSettings,
+  TARGET_FILE_EXTENSIONS,
   type GraphDocument,
   type GraphEdge,
   type GraphNode,
   type PinType,
   type ProjectSnapshot,
+  type TargetLanguage,
 } from '@vvs/graph-types';
 import {
   defaultPropertiesFromSchema,
@@ -17,6 +22,7 @@ import {
 } from '@vvs/syntax-registry';
 import { listSyntaxPacks } from '@vvs/syntax-packs';
 import { bootstrapClassHomeDocuments } from '@/lib/defineNodeSync';
+import { isOrgOnlyGraphTab } from '@/lib/graphTabs';
 import { emitProjectLikeCodePanelOffThread } from '@/lib/emitProjectCode';
 import { normalizeNodeData } from '@/lib/nodeKind';
 import { coerceInlineValue } from '@/lib/pinInlineWidget';
@@ -36,6 +42,7 @@ export interface ToolCallResult {
   data?: unknown;
   snapshot?: ProjectSnapshot;
   affectedTabId?: string;
+  affectedTabIds?: string[];
 }
 
 function asString(value: unknown): string | undefined {
@@ -317,7 +324,8 @@ function getGraph(snapshot: ProjectSnapshot, args: Record<string, unknown>) {
     activeClassId: snapshot.activeClassId,
     tabId,
     classId: asString(args.class_id) ?? '',
-    targetLanguage: snapshot.targetLanguage,
+    targetLanguage: resolveGraphCodegenSettings(doc.metadata, snapshot).targetLanguage,
+    projectTargetLanguage: snapshot.targetLanguage,
     moduleName: snapshot.projectDetails.moduleName,
     nodes: doc.nodes,
     edges: doc.edges,
@@ -367,6 +375,31 @@ export async function callTool(
         return { ok: true, write: false, data: getGraph(snapshot, safeArgs) };
       case 'generate_code':
         return { ok: true, write: false, data: await emitProjectLikeCodePanelOffThread(snapshot) };
+      case 'set_codegen_settings': {
+        const scope = requireString(safeArgs, 'scope');
+        if (scope !== 'project' && scope !== 'graph') throw new Error('scope must be project or graph');
+        const language = requireString(safeArgs, 'target_language');
+        if (!Object.hasOwn(TARGET_FILE_EXTENSIONS, language)) throw new Error('Unsupported target_language');
+        const targetLanguage = language as TargetLanguage;
+        const extension = safeArgs.file_extension === undefined ? undefined : requireString(safeArgs, 'file_extension');
+        if (extension !== undefined && !TARGET_FILE_EXTENSIONS[targetLanguage].includes(extension)) throw new Error('Unsupported file_extension for target_language');
+        let next: ProjectSnapshot, affectedTabIds: string[];
+        if (scope === 'project') {
+          const targetFileExtensions = extension === undefined ? snapshot.targetFileExtensions : { ...snapshot.targetFileExtensions, [targetLanguage]: extension };
+          const result = patchProjectCodegenDefaults(snapshot.documents, snapshot.functions, snapshot, { targetLanguage, targetFileExtensions });
+          affectedTabIds = result.affectedTabIds;
+          next = { ...snapshot, targetLanguage, targetFileExtensions, documents: result.documents };
+        } else {
+          const tabId = resolveTabId(snapshot, safeArgs);
+          documentForTab(snapshot, tabId);
+          if (isOrgOnlyGraphTab(tabId, snapshot.classes)) throw new Error('Organizational graphs do not generate code');
+          const targetFileExtension = extension ?? resolveGraphCodegenSettings(undefined, { ...snapshot, targetLanguage }).targetFileExtension;
+          const result = patchGraphCodegenContext(snapshot.documents, tabId, snapshot.functions, snapshot, { targetLanguage, targetFileExtension });
+          affectedTabIds = result.affectedTabIds;
+          next = { ...snapshot, documents: result.documents };
+        }
+        return { ok: true, write: true, snapshot: next, affectedTabIds, data: { scope, targetLanguage, affectedTabIds } };
+      }
       case 'add_class': {
         const result = addClass(snapshot, safeArgs);
         return {

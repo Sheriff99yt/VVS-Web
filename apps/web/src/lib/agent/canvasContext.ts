@@ -1,4 +1,5 @@
 import type { ProjectSnapshot } from '@vvs/graph-types';
+import { resolveGraphCodegenSettings } from '@vvs/graph-types';
 import type { AgentTranscriptItem } from './agentStatusStore';
 import type { AgentChatMessage } from './protocol';
 
@@ -41,7 +42,8 @@ export function buildCanvasContext(
   return [
     'Live canvas context (source of truth for this run):',
     `module: ${snapshot.projectDetails.moduleName || '(unnamed)'}`,
-    `language: ${snapshot.targetLanguage}`,
+    `language: ${resolveGraphCodegenSettings(doc?.metadata, snapshot).targetLanguage}`,
+    `projectDefaultLanguage: ${snapshot.targetLanguage}`,
     `activeTab: ${activeTab}`,
     `openTabs: ${openTabs}`,
     `classes: ${classes}`,

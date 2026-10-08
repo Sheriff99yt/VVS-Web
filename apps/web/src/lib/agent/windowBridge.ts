@@ -6,6 +6,7 @@ import type { VvsAgentBridge } from './protocol';
 export interface AgentApplyExtras {
   selectNodeId?: string;
   dirtyTabId?: string;
+  dirtyTabIds?: string[];
 }
 
 export interface AgentBridgeHost {
@@ -43,6 +44,7 @@ export async function invokeAgentTool(
   if (result.snapshot) {
     const extras: AgentApplyExtras = {};
     if (result.affectedTabId) extras.dirtyTabId = result.affectedTabId;
+    if (result.affectedTabIds) extras.dirtyTabIds = result.affectedTabIds;
     if (name === 'add_node') {
       const node = (result.data as { node?: { id?: string } } | undefined)?.node;
       if (node?.id) extras.selectNodeId = node.id;

@@ -56,6 +56,10 @@ function formatAddNodeResult(result: unknown): string {
 
 /** Human-first tool transcript line; failures are formatted by the caller. */
 export function formatAgentToolResult(name: string, result: unknown): string {
+  if (name === 'set_codegen_settings') {
+    const settings = asRecord(result);
+    return `Updated ${settings?.scope === 'project' ? 'project defaults' : 'graph language'} to ${settings?.targetLanguage ?? 'selected language'}.`;
+  }
   if (name === 'generate_code') return formatGenerateCodeResult(result);
   if (name === 'add_node') return formatAddNodeResult(result);
   if (name === 'remove_node') {

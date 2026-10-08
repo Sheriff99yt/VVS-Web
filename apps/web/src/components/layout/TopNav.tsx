@@ -1011,7 +1011,7 @@ export function TopNav({ activeTab }: TopNavProps) {
 
           {agentPanelAllowed ? (
             <Tooltip content="Agent" placement="bottom">
-              <button type="button" onClick={() => setShowAgentPanel(true)} className={iconBtnClass}>
+              <button type="button" aria-label="Agent" onClick={() => setShowAgentPanel(true)} className={iconBtnClass}>
                 <Bot size={14} />
               </button>
             </Tooltip>

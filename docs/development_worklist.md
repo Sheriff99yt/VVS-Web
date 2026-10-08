@@ -1,3 +1,9 @@
+## Verified project-default and hosted agent retargeting (October 8, 2026)
+
+The [defaults/agent packet](design/project_default_retarget_transactions.md) adds inherited host/body context transactions, complete default-language/extension history, hosted graph/project settings and effective agent language context. [Exact evidence](current_state.md): package4684/web1510/lint99/native229 exact retained/both builds/three expanded workflows per artifact pass; initial API/goldens/extraction retained.
+
+Next: [native GDScript creation contexts](design/gdscript_class_context_prerequisites.md), visible native defaults and independent control admission. All wider eight-language semantics/mappings/inspectors/projects/dependencies/fidelity/reimport and Verse prerequisites remain required. Full environment import atomicity is separate; inventory counts unchanged and legacy compatibility excluded.
+
 ## Verified explicit graph native retargeting (October 8, 2026)
 
 The [graph retarget transaction](design/graph_native_retarget_transactions.md) changes host/owned body contexts atomically, preserving authored native guards, invalid saved states and unrelated overrides. [Exact evidence](current_state.md): package4675/web1499/API/lint99/goldens/extraction/native229 exact retained/both builds/three expanded workflows per artifact pass. Five fresh Godot syntax contrasts expose a confirmed generic class indentation gap; [next creation prerequisites](design/gdscript_class_context_prerequisites.md).

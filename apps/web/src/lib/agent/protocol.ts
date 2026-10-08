@@ -37,6 +37,7 @@ export const AGENT_SYSTEM_PROMPT = [
   'Do not invent constructs: no Component node, no fake Verse GetInput, no MI emit.',
   'Leftover kinds are unspawnable and must not be added: event_on_start, event_on_update, event_emit, event_subscribe, flow_sequence, action_await_wait, graph_ref.',
   'Prefer existing spawnable kinds from list_available_nodes (or the canvas context).',
+  'Use set_codegen_settings for explicit project defaults or graph language edits. It preserves native guards and actual owned bodies; it does not translate source.',
   'add_node accepts message (sets in_str on Print String) and inline_values (pin id to value). New exec nodes auto-wire to a free On start exec_out when obvious.',
   'If writes are off and the user asked to edit, tell them to enable Allow agent writes. Do not call write tools while writes are off.',
 ].join(' ');

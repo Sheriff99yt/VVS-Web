@@ -17,6 +17,8 @@ describe('graphHistory project slice', () => {
     },
     openTabs: [{ id: 'main', type: 'main', name: 'Main' }],
     activeGraphTab: 'main',
+    targetLanguage: 'python',
+    targetFileExtensions: { python: 'py' },
   };
 
   test('cloneProjectSlice deep-copies arrays and documents', () => {
@@ -26,6 +28,8 @@ describe('graphHistory project slice', () => {
     expect(copy.documents.main).not.toBe(slice.documents.main);
     copy.variables[0]!.name = 'mutated';
     expect(slice.variables[0]!.name).toBe('score');
+    copy.targetFileExtensions.python = 'pyi';
+    expect(slice.targetFileExtensions.python).toBe('py');
   });
 
   test('cloneGraphSnapshot attaches project when provided', () => {

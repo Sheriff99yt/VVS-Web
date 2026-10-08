@@ -167,7 +167,7 @@ describe('in-page agent tool runtime', () => {
     expect(Array.isArray(data.files)).toBe(true);
   });
 
-  test('window-facing tool list includes the v1 runtime names', () => {
+  test('window-facing tool list exposes the current native settings and canvas runtime names', () => {
     const names = listAgentTools().map((t) => t.name);
     expect(names).toEqual([
       'list_available_nodes',
@@ -175,6 +175,7 @@ describe('in-page agent tool runtime', () => {
       'list_classes',
       'get_graph',
       'generate_code',
+      'set_codegen_settings',
       'add_class',
       'add_node',
       'remove_node',

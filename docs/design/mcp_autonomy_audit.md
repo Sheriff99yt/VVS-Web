@@ -29,6 +29,7 @@ Same names as Go MCP where they map. Runtime: `apps/web/src/lib/agent/`.
 | `add_node` | write | Spawn a registry kind; leftover kinds refused |
 | `remove_node` | write | Delete a graph node |
 | `connect_pins` | write | Wire two pins |
+| `set_codegen_settings` | write | Set project defaults or a graph context atomically with owned bodies; preserve native guards and the agent write gate |
 
 `add_node` refuses leftover kinds (`SPAWN_EXCLUDED_KINDS` / `LEFTOVER_UNSPAWNABLE_KINDS`).
 `/tool name json` works without an LLM key.
