@@ -1,4 +1,4 @@
-import { GO_SCALAR_PINS, CSHARP_INTEGRAL_PINS, canonicalNativeScalarSignatureType, nativeScalarInferenceSpelling } from '@vvs/graph-types';
+import { GO_SCALAR_PINS, CSHARP_SCALAR_PINS, canonicalNativeScalarSignatureType, nativeScalarInferenceSpelling } from '@vvs/graph-types';
 import type {
   IrAssignVariable,
   IrAwaitWait,
@@ -485,7 +485,7 @@ export function createStmtPrinters(
           return printFromTemplate(ctx, s.nativeInferenceMode ? 'DeclareNativeInferredLocal' : 'DeclareNativeScalarLocal', { name: s.name, type: s.nativeAuthoredType, qualifier: s.nativeMutable ? '' : 'const ', mutability: s.nativeMutable ? 'mut ' : '', keyword: s.nativeMutable ? 'var' : 'const', value: printExpr(s.initializer, ctx) });
         }
         if (s.nativeLocalStyle.startsWith('csharp-')) {
-          if (family !== 'csharp' || !s.initializer && s.nativeLocalStyle !== 'csharp-typed' || !s.nativeType || (s.nativeLocalStyle === 'csharp-var' ? s.nativeType !== 'var' : !Object.hasOwn(CSHARP_INTEGRAL_PINS, s.nativeType)) || (s.nativeLocalStyle === 'csharp-const') !== (s.declarationKind === 'const')) throw new Error('NATIVE_CSHARP_LOCAL_INVALID');
+          if (family !== 'csharp' || !s.initializer && s.nativeLocalStyle !== 'csharp-typed' || !s.nativeType || (s.nativeLocalStyle === 'csharp-var' ? s.nativeType !== 'var' : !Object.hasOwn(CSHARP_SCALAR_PINS, s.nativeType)) || (s.nativeLocalStyle === 'csharp-const') !== (s.declarationKind === 'const')) throw new Error('NATIVE_CSHARP_LOCAL_INVALID');
           if (!s.initializer) return printFromTemplate(ctx, 'DeclareCSharpUninitialized', { name: s.name, type: s.nativeType });
           return printFromTemplate(ctx, s.nativeLocalStyle === 'csharp-const' ? 'DeclareCSharpConstant' : 'DeclareCSharpLocal', { name: s.name, type: s.nativeType, value: printExpr(s.initializer, ctx) });
         }

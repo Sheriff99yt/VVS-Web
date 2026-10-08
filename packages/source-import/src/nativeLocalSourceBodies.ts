@@ -13,6 +13,7 @@ import { inferNativeLocalInitializer } from './nativeLocalInference';
 export type NativeLocalSourceStatement = Readonly<SourceSpan & (
   { kind: 'declaration'; binding: Readonly<NativeLocalBinding>; nativeType: string; authoredType: string; inferenceMode?: 'cpp-auto' | 'rust-let' | 'gdscript-inferred'; declarationGroup: Readonly<SourceSpan>; initializer: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
   | { kind: 'assignment'; bindingId: string; target: Readonly<SourceSpan>; nativeType: string; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
+  | { kind: 'parameter-assignment'; slot: number; declaration: Readonly<SourceSpan>; target: Readonly<SourceSpan>; nativeType: string; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
   | { kind: 'block'; syntaxKind: string; scopeId: string; tail: boolean; statements: readonly NativeLocalSourceStatement[]; completes: boolean }
   | { kind: 'branch'; style: 'statement' | 'rust-tail'; arms: readonly Readonly<SourceSpan & { condition: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact>; body: NativeLocalSourceStatement }>[]; alternative?: NativeLocalSourceStatement; completes: boolean }
   | { kind: 'empty' }
@@ -133,17 +134,21 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
               const left = node.childForFieldName('left'), right = node.childForFieldName('right');
               if (!left || !right || left.type !== 'identifier' || source.slice(left.endIndex, right.startIndex).trim() !== '=') fail(span(node), 'ASSIGNMENT_CONTEXT');
               const reference = bindings.references.find(item => item.start === left!.startIndex && item.end === left!.endIndex && item.access === 'write');
-              const binding = reference && bindings.bindings.find(item => item.id === reference.bindingId && item.kind === 'local');
-              const nativeType = binding && localTypes.get(binding.id);
-              if (!binding || !nativeType || !binding.mutable) fail(span(left!), 'ASSIGNMENT_OWNER');
+              const binding = reference && bindings.bindings.find(item => item.id === reference.bindingId);
+              const slot = binding?.kind === 'parameter' ? signature.parameters.findIndex(parameter => parameter.start === binding.start && parameter.end === binding.end) : -1;
+              const nativeType = binding?.kind === 'parameter' && slot >= 0 ? signature.parameters[slot].nativeType : binding && localTypes.get(binding.id);
+              if (!binding || !nativeType || !binding.mutable || binding.kind === 'parameter' && (slot < 0 || !signature.parameters[slot].mutable)) fail(span(left!), 'ASSIGNMENT_OWNER');
               const inferred = typed(right!, nativeType!);
-              statements.push(Object.freeze({ ...span(node), kind: 'assignment', bindingId: binding!.id, target: Object.freeze(span(left!)), nativeType: nativeType!, value: inferred.expression, fact: inferred.fact }));
+              const value = { ...span(node), target: Object.freeze(span(left!)), nativeType: nativeType!, value: inferred.expression, fact: inferred.fact };
+              statements.push(binding!.kind === 'parameter'
+                ? Object.freeze({ ...value, kind: 'parameter-assignment', slot, declaration: Object.freeze({ start: binding!.start, end: binding!.end }) })
+                : Object.freeze({ ...value, kind: 'assignment', bindingId: binding!.id }));
               continue;
             }
             const explicit = ['return_statement', 'return_expression'].includes(node.type);
             if (!options.controlBodies && index !== sourceStatements.length - 1 || !explicit && (!tailContext || language !== 'rust') || !explicit && original.type === 'expression_statement' && original.text.trimEnd().endsWith(';')) fail(span(original), 'RETURN_CONTEXT');
             const value = explicit ? children(node)[0] : node;
-            if (!value && unit && explicit && (language === 'gdscript' || options.controlBodies)) {
+            if (!value && unit && explicit) {
               statements.push(Object.freeze({ ...span(original), kind: 'bare-return', style: 'explicit' }));
               continue;
             }
@@ -154,7 +159,7 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
           return Object.freeze(statements);
         };
         const statements = sequence(body!, language === 'rust');
-        if (!complete(statements.at(-1)) && !(language === 'gdscript' && unit && statements.length) && !(options.controlBodies && unit)) fail(signature.bodySpan, 'RETURN_REQUIRED');
+        if (!complete(statements.at(-1)) && !(unit && statements.length) && !(options.controlBodies && unit)) fail(signature.bodySpan, 'RETURN_REQUIRED');
         const checkTrivia = (node: SyntaxNode): void => { if (comments.has(node.type)) fail(span(node), 'COMMENT_MAPPING_REQUIRED'); for (const child of node.namedChildren) checkTrivia(child); };
         checkTrivia(body!);
         record.statements = Object.freeze(statements);

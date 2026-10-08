@@ -11,9 +11,10 @@ from source_import_native_local_checks import verify_native_local_imports
 from source_import_native_group_checks import verify_native_group_imports
 from source_import_native_inference_checks import verify_native_inference_edits
 from source_import_native_control_checks import verify_native_control_imports
+from source_import_binding_write_checks import verify_binding_write_imports
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
-    verify = verify_native_control_imports if '--native-controls-only' in sys.argv else verify_csharp_branches if '--csharp-branches-only' in sys.argv else verify_gdscript_creation if '--gdscript-creation-only' in sys.argv else verify_class_pass if '--class-pass-only' in sys.argv else verify_binding_groups if '--binding-groups-only' in sys.argv else verify_native_inference_edits if '--inference-only' in sys.argv else verify_native_group_imports if '--groups-only' in sys.argv else verify_native_local_imports if '--locals-only' in sys.argv else verify_native_runtime_imports if '--runtime-only' in sys.argv else partial(verify_native_scalar_imports, include_runtime='--scalar-only' not in sys.argv)
+    verify = verify_binding_write_imports if '--binding-writes-only' in sys.argv else verify_native_control_imports if '--native-controls-only' in sys.argv else verify_csharp_branches if '--csharp-branches-only' in sys.argv else verify_gdscript_creation if '--gdscript-creation-only' in sys.argv else verify_class_pass if '--class-pass-only' in sys.argv else verify_binding_groups if '--binding-groups-only' in sys.argv else verify_native_inference_edits if '--inference-only' in sys.argv else verify_native_group_imports if '--groups-only' in sys.argv else verify_native_local_imports if '--locals-only' in sys.argv else verify_native_runtime_imports if '--runtime-only' in sys.argv else partial(verify_native_scalar_imports, include_runtime='--scalar-only' not in sys.argv)
     verify(browser, os.environ.get('VVS_TEST_URL', 'http://localhost:3137'))
     browser.close()

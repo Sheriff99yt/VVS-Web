@@ -46,7 +46,7 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
       previous = groupId!; flowHandle = 'declarations_exec';
     }
     if (statement.kind === 'pass' || statement.kind === 'bare-return') {
-      if (language !== 'gdscript' || statement.kind === 'bare-return' && (context.returnType !== 'void' || index !== statements.length - 1)) fail(statement, 'UNIT_STATEMENT_CONTEXT');
+      if (statement.kind === 'pass' ? language !== 'gdscript' : context.returnType !== (language === 'rust' ? '()' : 'void') || index !== statements.length - 1) fail(statement, 'UNIT_STATEMENT_CONTEXT');
       const id = `${context.symbolId}-statement-${index}`, pass = statement.kind === 'pass';
       const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: (doc.nodes.length + 1) * 260, y: 0 }, data: {
         kindId: pass ? 'source_pass' : 'flow_return', label: pass ? 'Pass' : 'Return', category: 'Flow', inlineValues: {},
@@ -83,6 +83,16 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
       doc.nodes.push(node);
       identities.set(statement.binding.id, symbolId);
       locals.push(nativeScalarLocalBinding(node, language, context.symbolId)); valueHandle = 'value';
+    } else if (statement.kind === 'parameter-assignment') {
+      const parameter = context.parameters[statement.slot], overloadId = definition.graphBinding?.overloadId;
+      if (!parameter || !parameter.mutable || parameter.nativeType !== statement.nativeType || !overloadId || visible.some(binding => binding.name === parameter.name)) fail(statement, 'PARAMETER_SOURCE_OWNER');
+      node.data.kindId = 'parameter_set'; node.data.label = `Set parameter ${parameter.name}`; node.data.category = 'Parameters';
+      node.data.graphBinding = { kind: 'parameter_ref', symbolId: context.symbolId, overloadId, parameterId: parameter.id };
+      node.data.properties = { ...node.data.properties, functionId: context.symbolId, overloadId, parameterId: parameter.id, parameterName: parameter.name,
+        assignmentOperator: '=', nativeParameterLanguage: language, nativeType: parameter.nativeType, nativeMutable: parameter.mutable,
+        sourceTargetOrigin: origin(statement.target), sourceDeclarationOrigin: origin(statement.declaration) };
+      node.data.inputs = [{ id: 'exec_in', label: '', type: 'execution' }, { id: 'val', label: 'Value', type, required: true }];
+      node.data.outputs = [{ id: 'exec_out', label: '', type: 'execution' }]; doc.nodes.push(node);
     } else if (statement.kind === 'assignment') {
       const symbolId = identities.get(statement.bindingId), binding = locals.find(binding => binding.id === symbolId);
       if (!binding) fail(statement, 'ASSIGNMENT_SOURCE_OWNER');

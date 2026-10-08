@@ -1,7 +1,7 @@
 import type { GraphDocument, VariableSymbol } from './symbols';
-import { CSHARP_INTEGRAL_PINS } from './nativeSignatures';
+import { CSHARP_SCALAR_PINS, type CSharpScalarType } from './nativeSignatures';
 import { CSharpGraphExpressionError } from './csharpGraphExpressions';
-import type { CSharpIntegerType } from './csharpIntegerSemantics';
+import { projectCSharpScalarLocals } from './csharpScalarProjection';
 
 /** Declarators stay visible; the group owns their shared keyword/type and order. */
 export function csharpGroupDeclarations(doc: GraphDocument, groupId: string) {
@@ -22,17 +22,23 @@ export function csharpGroupDeclarations(doc: GraphDocument, groupId: string) {
 }
 
 /** Pure atomic projection for a shared type/readonly inspector edit. */
-export function editCSharpDeclarationGroup<TDocument extends GraphDocument>(doc: TDocument, variables: VariableSymbol[], groupId: string, nativeType: CSharpIntegerType, groupStyle: 'typed' | 'const') {
-  if (!Object.hasOwn(CSHARP_INTEGRAL_PINS, nativeType) || !['typed', 'const'].includes(groupStyle)) throw new CSharpGraphExpressionError('GROUP_TYPE');
+export function editCSharpDeclarationGroup<TDocument extends GraphDocument>(doc: TDocument, variables: VariableSymbol[], groupId: string, nativeType: CSharpScalarType, groupStyle: 'typed' | 'const') {
+  if (!Object.hasOwn(CSHARP_SCALAR_PINS, nativeType) || !['typed', 'const'].includes(groupStyle)) throw new CSharpGraphExpressionError('GROUP_TYPE');
   const members = csharpGroupDeclarations(doc, groupId);
-  const ids = new Set(members.map(node => node.id));
   const symbols = new Set(members.map(node => node.data.properties?.symbolId));
-  if (symbols.size !== members.length || members.some(node => !variables.some(variable => variable.id === node.data.properties?.symbolId))) throw new CSharpGraphExpressionError('GROUP_BINDING');
+  if (symbols.size !== members.length || members.some(node => variables.filter(variable => variable.id === node.data.properties?.symbolId).length !== 1)) throw new CSharpGraphExpressionError('GROUP_BINDING');
+  const indexes = members.map(node => variables.find(variable => variable.id === node.data.properties?.symbolId)!);
+  if (doc.metadata?.targetLanguage !== undefined && doc.metadata.targetLanguage !== 'csharp'
+    || indexes.some((variable, index) => {
+      const p = members[index].data.properties ?? {};
+      return variable.name !== p.name || variable.type !== p.type || variable.scopedNodeId !== p.scopeOwnerId
+        || variable.defaultValue !== undefined || !variable.graphTabId || variable.graphTabId !== indexes[0].graphTabId
+        || variable.classId !== indexes[0].classId || (variable.flags?.readonly ?? false) !== (p.nativeLocalStyle === 'csharp-const');
+    })) throw new CSharpGraphExpressionError('GROUP_BINDING');
   const isConst = groupStyle === 'const';
-  return {
-    document: { ...doc, nodes: doc.nodes.map(node => node.id === groupId
-      ? { ...node, data: { ...node.data, properties: { ...node.data.properties, nativeType, groupStyle } } }
-      : ids.has(node.id) ? { ...node, data: { ...node.data, properties: { ...node.data.properties, nativeType, nativeLocalStyle: isConst ? 'csharp-const' : 'csharp-typed', isConst, declarationKind: isConst ? 'const' : 'var' } } } : node) } as TDocument,
-    variables: variables.map(variable => symbols.has(variable.id) ? { ...variable, flags: { ...variable.flags, readonly: isConst } } : variable),
-  };
+  const document = { ...doc, nodes: doc.nodes.map(node => node.id === groupId
+    ? { ...node, data: { ...node.data, properties: { ...node.data.properties, nativeType, groupStyle } } } : node) } as TDocument;
+  return projectCSharpScalarLocals(document, variables, new Map(members.map(node => [String(node.data.properties?.symbolId), {
+    type: nativeType, properties: { nativeType, nativeLocalStyle: isConst ? 'csharp-const' : 'csharp-typed', isConst, declarationKind: isConst ? 'const' : 'var' },
+  }])));
 }

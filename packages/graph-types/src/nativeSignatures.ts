@@ -10,8 +10,10 @@ export function sameGoScalarType(left: unknown, right: unknown): boolean {
   return canonical(left) !== undefined && canonical(left) === canonical(right);
 }
 export const CSHARP_INTEGRAL_PINS = { sbyte: 'data_number', byte: 'data_number', short: 'data_number', ushort: 'data_number', int: 'data_number', uint: 'data_number', long: 'data_number', ulong: 'data_number', char: 'data_number' } as const;
-export const CSHARP_RETURN_PINS = { ...CSHARP_INTEGRAL_PINS, bool: 'data_boolean' } as const;
-export type CSharpSignatureType = keyof typeof CSHARP_INTEGRAL_PINS;
+export const CSHARP_SCALAR_PINS = { ...CSHARP_INTEGRAL_PINS, bool: 'data_boolean' } as const;
+export const CSHARP_RETURN_PINS = CSHARP_SCALAR_PINS;
+export type CSharpScalarType = keyof typeof CSHARP_SCALAR_PINS;
+export type CSharpSignatureType = CSharpScalarType;
 const CSHARP_RESERVED_NAMES = new Set('abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using virtual void volatile while'.split(' '));
 export function validCSharpBindingName(name: string): boolean {
   return /^@?[A-Za-z_][A-Za-z0-9_]*$/.test(name) && (name.startsWith('@') || !CSHARP_RESERVED_NAMES.has(name));
@@ -35,7 +37,7 @@ export function nativeSignatureProblem(data: VVSNodeData, language: string): str
   if (JSON.stringify(data.inputs.filter(pin => pin.type !== 'execution').map(pin => pin.id)) !== JSON.stringify(defaults)) return 'Native defaults require exactly their ordered visible pins.';
   for (const [index, parameter] of parameters.entries()) {
     if (!(language === 'csharp' ? validCSharpBindingName(parameter.name) : /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(parameter.name)) || (['python', 'go'].includes(language) && parameter.name.includes('$')) || !/^[A-Za-z0-9_-]{1,128}$/.test(parameter.id)) return 'Invalid native parameter binding.';
-    if (language === 'csharp' && (parameter.mode !== 'positional' || parameter.defaultPin || !Object.hasOwn(CSHARP_INTEGRAL_PINS, parameter.nativeType ?? ''))) return 'C# parameters require a reviewed native integral type.';
+    if (language === 'csharp' && (parameter.mode !== 'positional' || parameter.defaultPin || !Object.hasOwn(CSHARP_SCALAR_PINS, parameter.nativeType ?? ''))) return 'C# parameters require a reviewed native Boolean or integral type.';
     if (language === 'go' && GO_RESERVED_NAMES.has(parameter.name)) return 'Go parameters require usable native identifiers.';
     if (language === 'go' && (parameter.mode !== 'positional' || parameter.defaultPin || !Object.hasOwn(GO_SCALAR_PINS, parameter.nativeType ?? ''))) return 'Go parameters require a reviewed native scalar type.';
     if (!['positional', 'rest'].includes(parameter.mode) || (parameter.mode === 'rest' && (index !== parameters.length - 1 || parameter.defaultPin))) return 'Invalid native parameter mode/order.';

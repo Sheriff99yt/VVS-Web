@@ -1,3 +1,9 @@
+## Boolean bindings and scalar parameter writes verified (October 8, 2026)
+
+The [Boolean binding/parameter-write group](native_boolean_bindings_parameter_writes_batch.md) is verified across C#/C++/Rust/GDScript through source ownership, sealed worker admission, canonical native Code-panel output, inspectors, invalid persistence/recovery, history and both reimport choices. [Current state](../current_state.md) records 673 distinct affected units, API/lint 99,84 independent native inputs (only one corrected Godot expectation retried with 83 exact facts retained),27 imports/33 functions/387 emitted owners, both builds once and all 8 browser workflows. Existing Entry/Declare metadata do not require duplicate emitted code. No fixture programs execute; broader historical failures remain uncertified.
+
+The next complete shared dependency group is [direct scalar calls and expression evaluation](native_direct_call_evaluation_batch.md). Exact native callable/result/argument/evaluation ownership and corresponding saved graph, inspector, worker and browser contracts are required together; existing IrCallExpr is the candidate foundation. Wider Boolean compounds/casts, native-valid unmapped conversions/comments/defaults/deferred/effects/loops/types/classes/projects/dependencies and Verse host/validator access remain open. The full eight-language objective remains incomplete, inventory categories unchanged and delivery local commit only/no push.
+
 # MP-03 through MP-07 structural contracts
 
 The approved remaining master-plan batches are delivered in dependency order. No source snippet or opaque parser tree may replace visible callable, binding, control, type, project or trivia nodes. New language adapters need independent pinned grammar and native evidence before acceptance.

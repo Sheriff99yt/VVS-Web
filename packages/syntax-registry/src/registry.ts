@@ -585,11 +585,11 @@ export function list(options: ListRegistryOptions): LibraryCategory[] {
     coreByCategory.set(categoryName, items);
   }
 
-  if (targetLanguage === 'csharp') {
+  if (targetLanguage === 'csharp' || options.nativeControlLanguage === targetLanguage && typeof targetLanguage === 'string' && ['cpp', 'rust', 'gdscript'].includes(targetLanguage)) {
     const items = coreByCategory.get('Set') ?? [];
     for (const fn of options.functions) for (const overload of fn.overloads) {
       if ((overload.graphTabId ?? fn.id) !== options.currentGraphId) continue;
-      for (const parameter of overload.parameters.filter(parameter => parameter.type === 'data_number')) {
+      for (const parameter of overload.parameters.filter(parameter => ['data_number', 'data_boolean'].includes(parameter.type))) {
         const item: SpawnNodeTemplate = { type: 'parameter_set', kindId: 'parameter_set', kindVersion: 1, label: `Set parameter ${parameter.label}`, category: 'Parameters', inputs: [EXEC_IN, { id: 'val', label: 'New Value', type: parameter.type, required: true }], outputs: [EXEC_OUT], graphBinding: { kind: 'parameter_ref', symbolId: fn.id, overloadId: overload.id, parameterId: parameter.id }, properties: { functionId: fn.id, overloadId: overload.id, parameterId: parameter.id, parameterName: parameter.label, assignmentOperator: '=', prefix: false } };
         if (!options.filterPin || item.inputs.some(pin => pinsMatchFilter(pin, options.filterPin))) items.push(item);
       }

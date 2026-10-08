@@ -122,6 +122,22 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   };
   const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
   let previous = context.entryId, returned = false, valueType: string | undefined;
+  const parameterAssignment = (node: GraphDocument['nodes'][number]) => {
+    const data = node.data, p = data.properties ?? {}, ref = data.graphBinding;
+    const parameter = context.parameters.find(parameter => parameter.id === ref?.parameterId);
+    const overloadId = nodes.get(context.entryId)?.data.graphBinding?.overloadId;
+    if (!parameter || !overloadId || ref?.kind !== 'parameter_ref' || ref.symbolId !== context.symbolId || ref.overloadId !== overloadId
+      || p.functionId !== context.symbolId || p.overloadId !== overloadId || p.parameterId !== parameter.id || p.parameterName !== parameter.name
+      || p.nativeParameterLanguage !== language || p.nativeType !== parameter.nativeType || p.nativeMutable !== parameter.mutable
+      || p.assignmentOperator !== '=' || p.prefix !== undefined && p.prefix !== false || visible.has(parameter.name) || !editing && !parameter.mutable) return fail('PARAMETER_ASSIGNMENT_OWNER', node.id);
+    const values = doc.edges.filter(edge => edge.target === node.id && edge.data?.pinType !== 'execution');
+    if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_in', 'execution'], ['val', nativeScalarSignaturePin(parameter.nativeType, language)]])
+      || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']])
+      || values.length !== 1 && !(editing && values.length === 0) || values.some(edge => edge.targetHandle !== 'val')) return fail('PARAMETER_ASSIGNMENT_PORTS', node.id);
+    // An owned draft may have no RHS yet. Header edits project the actual slot
+    // while retaining its missing wire; strict generation still requires one.
+    if (values.length) expression(node.id, 'val', parameter.nativeType);
+  };
   const registerDeclaration = (node: GraphDocument['nodes'][number], groupId?: string) => {
     const binding = nativeScalarLocalBinding(node, language, context.symbolId);
     if (binding.scopeOwnerId !== scopeOwnerId) return fail('DECLARATION_SCOPE_OWNER', node.id);
@@ -201,7 +217,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
           try { body = walk(node.id, 'body_exec', tail, depth + 1); }
           finally { visible = outer; scopeNames = outerNames; scopeOwnerId = outerScope; }
           if (language === 'gdscript' && !body.tree.length || style === 'embedded' && (body.tree.length !== 1 || body.tree[0].kind !== 'statement'
-            || !['flow_return', 'variable_set', 'native_empty'].includes(String(nodes.get(body.tree[0].nodeId)?.data.kindId)))) return fail('CONTROL_SCOPE_BODY', node.id);
+            || !['flow_return', 'variable_set', 'parameter_set', 'native_empty'].includes(String(nodes.get(body.tree[0].nodeId)?.data.kindId)))) return fail('CONTROL_SCOPE_BODY', node.id);
           terminal = body.terminal;
           if (tail && !unit && !terminal) return fail('CONTROL_TAIL_VALUE', node.id);
           tree.push(Object.freeze({ kind: 'scope', nodeId: node.id, style: style as 'block' | 'suite' | 'embedded', tail, body: body.tree }));
@@ -242,7 +258,8 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
             if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_in', 'execution'], ['val', nativeScalarSignaturePin(binding.nativeType, language)]])
               || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']]) || valueEdges.length !== 1 || valueEdges[0].targetHandle !== 'val') return fail('ASSIGNMENT_PORTS', node.id);
             expression(node.id, 'val', binding.nativeType);
-          } else if (data.kindId === 'flow_return') {
+          } else if (data.kindId === 'parameter_set') parameterAssignment(node);
+          else if (data.kindId === 'flow_return') {
             const style = p.nativeReturnStyle;
             if (p.nativeReturnLanguage !== language || !['explicit', 'rust-tail'].includes(String(style))
               || style === 'rust-tail' && (language !== 'rust' || unit || !tailContext)) return fail('CONTROL_RETURN_CONTEXT', node.id);
@@ -304,7 +321,8 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
       if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_in', 'execution'], ['val', nativeScalarSignaturePin(binding.nativeType, language)]])
         || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']]) || valueEdges.length !== 1 || valueEdges[0].targetHandle !== 'val') return fail('ASSIGNMENT_PORTS', node.id);
       expression(node.id, 'val', binding.nativeType);
-    } else if (data.kindId === 'flow_return') {
+    } else if (data.kindId === 'parameter_set') parameterAssignment(node);
+    else if (data.kindId === 'flow_return') {
       const expected = [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])];
       if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify(expected) || data.outputs.length || data.graphBinding
         || valueEdges.length !== (unit ? 0 : 1) || execution.some(edge => edge.source === node.id)) return fail('RETURN_PORTS', node.id);
@@ -315,7 +333,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     previous = node.id;
     if (returned) break;
   }
-  if (!returned && !(unit && statements.length) || !allLocals.length && !statements.some(id => nodes.get(id)?.data.kindId === 'source_pass') || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
+  if (!returned && !(unit && statements.length) || !allLocals.length && !statements.some(id => ['source_pass', 'parameter_set'].includes(String(nodes.get(id)?.data.kindId))) || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
   for (const edge of doc.edges) {
     if (!used.has(edge.source) || !used.has(edge.target) || edge.target === context.entryId || edge.source === previous) return fail('EDGE_OWNERSHIP', edge.target);
     const source = nodes.get(edge.source)!, target = nodes.get(edge.target)!;

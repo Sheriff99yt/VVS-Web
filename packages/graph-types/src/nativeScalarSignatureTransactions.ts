@@ -2,8 +2,9 @@ import type { GraphDocument, FunctionSymbol } from './symbols';
 import type { VVSNodeData } from './nodes';
 import { nativeScalarSignatureEditorProfile } from './nativeScalarSignatureEdits';
 import { nativeScalarSignaturePin, nativeScalarFunctionSignatureProblem } from './nativeScalarSignatures';
-import { applyFunctionImplementBinding, applyFunctionEntryBinding, applyFunctionCallBinding } from './functionBindings';
+import { applyFunctionImplementBinding, applyFunctionEntryBinding, applyFunctionCallBinding, applyParameterSetBinding } from './functionBindings';
 import { nativeSignature } from './nativeSignatures';
+import { inspectNativeScalarFunctionFlow } from './nativeScalarFunctionGraphs';
 
 /** One immutable declaration/symbol/body edit. Retain incompatible wiring for diagnostics. */
 export function transactNativeScalarSignature<TDocument extends GraphDocument>(input: { functions: FunctionSymbol[]; documents: Record<string, TDocument> }, definitionId: string, edited: VVSNodeData) {
@@ -29,9 +30,19 @@ export function transactNativeScalarSignature<TDocument extends GraphDocument>(i
   const bodyId = overload!.graphTabId ?? fn!.id;
   const body = input.documents[bodyId];
   if (!body || body.nodes.filter(node => node.data.kindId === 'function_entry').length !== 1 || body.nodes.find(node => node.data.kindId === 'function_entry')!.data.graphBinding?.symbolId !== fn!.id) fail('BODY');
+  const originalParameters = nativeSignature(original);
+  if (!originalParameters || JSON.stringify(originalParameters.map(parameter => [parameter.id, parameter.name, nativeScalarSignaturePin(parameter.nativeType!, profile!.language)]))
+    !== JSON.stringify(overload!.parameters.map(parameter => [parameter.id, parameter.label, parameter.type]))) fail('BODY_PARAMETERS');
+  // Prove actual slot, Entry and lexical owners while retaining authored invalid
+  // RHS types and readonly writes for recovery. This never grants generation.
+  if (body.nodes.some(node => node.data.kindId === 'parameter_set')) inspectNativeScalarFunctionFlow(original, body, profile!.language);
+  if (Object.entries(input.documents).some(([tabId, doc]) => tabId !== bodyId && doc.nodes.some(node => node.data.kindId === 'parameter_set' && node.data.graphBinding?.symbolId === fn!.id))) fail('PARAMETER_BODY_OWNER');
   const returnType = String(edited.properties!.nativeReturnType);
   const unit = returnType === profile!.unit;
-  const nextFunction: FunctionSymbol = { ...fn!, overloads: [{ ...overload!, parameters: overload!.parameters.map(p => ({ ...p, type: nativeScalarSignaturePin(params.find(parameter => parameter.id === p.id)!.nativeType!, profile!.language)! })), returnType: unit ? 'void' : nativeScalarSignaturePin(returnType, profile!.language)! }] };
+  const nextFunction: FunctionSymbol = { ...fn!, overloads: [{ ...overload!, parameters: overload!.parameters.map(parameter => {
+    const type = nativeScalarSignaturePin(params.find(slot => slot.id === parameter.id)!.nativeType!, profile!.language)!;
+    return { ...parameter, type, ...(parameter.typeRef ? { typeRef: { kind: 'builtin' as const, id: type } } : {}) };
+  }), returnType: unit ? 'void' : nativeScalarSignaturePin(returnType, profile!.language)! }] };
   const documents = structuredClone(input.documents);
   for (const [tabId, doc] of Object.entries(documents)) {
     const previousOutputs = new Map(doc.nodes.map(node => [node.id, new Map(node.data.outputs.map(pin => [pin.id, pin.type]))]));
@@ -39,6 +50,9 @@ export function transactNativeScalarSignature<TDocument extends GraphDocument>(i
       if (node.id === definitionId && tabId === definitions[0].tabId) node.data = applyFunctionImplementBinding(structuredClone(edited), nextFunction, overload!.id);
       else if (node.data.graphBinding?.symbolId === nextFunction.id && node.data.kindId === 'function_entry') node.data = applyFunctionEntryBinding(node.data, nextFunction, overload!.id);
       else if (node.data.graphBinding?.symbolId === nextFunction.id && ['call_function', 'vvs.project.call_function'].includes(String(node.data.kindId))) node.data = applyFunctionCallBinding(node.data, nextFunction, overload!.id);
+      else if (tabId === bodyId && node.data.kindId === 'parameter_set') {
+        node.data = applyParameterSetBinding(node.data, nextFunction, overload!.id, edited);
+      }
       if (tabId === bodyId && node.data.kindId === 'flow_return') node.data = { ...node.data, inputs: [{ id: 'exec_in', label: '', type: 'execution' }, ...(!unit ? [{ id: 'val', label: 'Value', type: nativeScalarSignaturePin(returnType, profile!.language)! }] : [])] };
     }
     for (const edge of doc.edges) {

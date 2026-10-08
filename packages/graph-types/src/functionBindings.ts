@@ -1,4 +1,4 @@
-import { GO_SCALAR_PINS, CSHARP_INTEGRAL_PINS, CSHARP_RETURN_PINS, type GoScalarType, nativeSignature, withNativeParameters } from './nativeSignatures';
+import { GO_SCALAR_PINS, CSHARP_SCALAR_PINS, CSHARP_RETURN_PINS, type GoScalarType, nativeSignature, withNativeParameters } from './nativeSignatures';
 import type { PinDefinition } from './pins';
 import type { FunctionSymbol } from './symbols';
 import type { VVSNodeData } from './nodes';
@@ -11,14 +11,24 @@ const EXEC_OUT: PinDefinition = { id: 'exec_out', label: '', type: 'execution' }
 
 /** Rebind a visible parameter write after signature edits, preserving its
  * statement operator and RHS connections. Deleted slots stay invalid. */
-export function applyParameterSetBinding(data: VVSNodeData, func: FunctionSymbol, overloadId?: string): VVSNodeData {
+export function applyParameterSetBinding(data: VVSNodeData, func: FunctionSymbol, overloadId?: string, definition?: VVSNodeData): VVSNodeData {
   const overload = func.overloads.find(overload => overload.id === (overloadId ?? data.graphBinding?.overloadId));
   const parameter = overload?.parameters.find(parameter => parameter.id === data.graphBinding?.parameterId);
   if (!overload || !parameter) return data;
+  let nativeProperties: Record<string, unknown> = {};
+  const profile = definition && nativeScalarSignatureEditorProfile(definition);
+  if (profile) {
+    const slot = nativeSignature(definition!)?.find(slot => slot.id === parameter.id);
+    if (definition!.kindId !== 'function_implement' || definition!.graphBinding?.kind !== 'call_function'
+      || definition!.graphBinding.symbolId !== func.id || definition!.graphBinding.overloadId !== overload.id
+      || !slot || slot.name !== parameter.label || typeof slot.mutable !== 'boolean'
+      || nativeScalarSignaturePin(String(slot.nativeType), profile.language) !== parameter.type) throw new Error('NATIVE_PARAMETER_SET_BINDING_OWNER');
+    nativeProperties = { nativeParameterLanguage: profile.language, nativeType: slot.nativeType, nativeMutable: slot.mutable };
+  }
   const update = ['++', '--'].includes(String(data.properties?.assignmentOperator));
   return { ...data, kindId: 'parameter_set', label: `Set parameter ${parameter.label}`, category: 'Parameters',
     graphBinding: { kind: 'parameter_ref', symbolId: func.id, overloadId: overload.id, parameterId: parameter.id },
-    properties: { ...data.properties, functionId: func.id, overloadId: overload.id, parameterId: parameter.id, parameterName: parameter.label },
+    properties: { ...data.properties, functionId: func.id, overloadId: overload.id, parameterId: parameter.id, parameterName: parameter.label, ...nativeProperties },
     inputs: update ? [EXEC_IN] : [EXEC_IN, { id: 'val', label: 'New Value', type: parameter.type, required: true }], outputs: [EXEC_OUT] };
 }
 
@@ -171,7 +181,7 @@ export function applyFunctionImplementBinding(
   const goTypes = { data_number: 'float64', data_string: 'string', data_boolean: 'bool' } as const;
   const retainedType = (previous: unknown, pin: string | undefined) => typeof previous === 'string' && pin !== undefined && GO_SCALAR_PINS[previous as GoScalarType] === pin ? previous as GoScalarType : goTypes[pin as keyof typeof goTypes];
   const csharpTypes = data.properties?.nativeSignatureLanguage === 'csharp';
-  const retainedNativeType = (previous: unknown, pin: string | undefined) => csharpTypes ? (typeof previous === 'string' && pin === CSHARP_INTEGRAL_PINS[previous as keyof typeof CSHARP_INTEGRAL_PINS] ? previous as keyof typeof CSHARP_INTEGRAL_PINS : undefined) : retainedType(previous, pin);
+  const retainedNativeType = (previous: unknown, pin: string | undefined) => csharpTypes ? (typeof previous === 'string' && pin === CSHARP_SCALAR_PINS[previous as keyof typeof CSHARP_SCALAR_PINS] ? previous as keyof typeof CSHARP_SCALAR_PINS : undefined) : retainedType(previous, pin);
   const signature = nativeSignature(data);
   const scalarProfile = nativeScalarSignatureEditorProfile(data);
   const retainedScalarType = (previous: unknown, authored: unknown, pin: string | undefined) => scalarProfile && typeof previous === 'string' && typeof authored === 'string' && canonicalNativeScalarSignatureType(authored, scalarProfile.language) === previous && nativeScalarSignaturePin(previous, scalarProfile.language) === pin ? previous as import('./nativeScalarSignatures').NativeScalarSignatureType : undefined;

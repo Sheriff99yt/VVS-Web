@@ -35,7 +35,7 @@ import {
   type ClassSymbol,
 } from '@vvs/graph-types';
 import { openGraphContainerTab } from '@/lib/graphTabs';
-import { editSourcePassPlacement, type SourcePassPlacementEdit, editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
+import { editSourcePassPlacement, type SourcePassPlacementEdit, editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpScalarType, type CSharpLocalStyle, transactCSharpScalarLocal, transactCSharpScalarSignature, transactCSharpScalarExpressionProperty, reconcileCSharpScalarInferences } from '@vvs/graph-types';
 import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
 import { transactNativeControl, type NativeControlEdit } from '@vvs/graph-types';
 
@@ -401,15 +401,16 @@ export function useSymbolLifecycle() {
     applyDocuments({ ...documents, [activeGraphTab]: edit.document }, { preserveHistory: true, selectedNodeId });
   }, [activeGraphTab, getDocuments, variables, recordSymbolHistory, setVariables, applyDocuments]);
 
-  const updateCSharpDeclarationGroup = useCallback((nodeId: string, nativeType: CSharpIntegerType, groupStyle: 'typed' | 'const', selectedNodeId = nodeId) => {
+  const updateCSharpDeclarationGroup = useCallback((nodeId: string, nativeType: CSharpScalarType, groupStyle: 'typed' | 'const', selectedNodeId = nodeId) => {
     const documents = getDocuments();
     const document = documents?.[activeGraphTab];
     if (!documents || !document) return;
     const edit = editCSharpDeclarationGroup(document, variables, nodeId, nativeType, groupStyle);
+    const next = reconcileCSharpScalarInferences({ functions, variables: edit.variables, documents: { ...documents, [activeGraphTab]: edit.document } });
     recordSymbolHistory('Edit C# declaration group');
-    setVariables(edit.variables);
-    applyDocuments({ ...documents, [activeGraphTab]: edit.document }, { preserveHistory: true, selectedNodeId });
-  }, [activeGraphTab, getDocuments, variables, recordSymbolHistory, setVariables, applyDocuments]);
+    setVariables(next.variables);
+    applyDocuments(next.documents, { preserveHistory: true, selectedNodeId });
+  }, [activeGraphTab, getDocuments, functions, variables, recordSymbolHistory, setVariables, applyDocuments]);
 
   const updateCSharpLocalInitializer = useCallback((nodeId: string, enabled: boolean) => {
     const documents = getDocuments(), document = documents?.[activeGraphTab];
@@ -555,6 +556,35 @@ export function useSymbolLifecycle() {
     applyDocuments(inferred.documents, { preserveHistory: true, selectedNodeId: definitionId, viewTabId: activeGraphTab });
   }, [functions, variables, getDocuments, recordSymbolHistory, setFunctions, setVariables, applyDocuments, activeGraphTab]);
 
+  const updateCSharpScalarSignature = useCallback((definitionId: string, edited: VVSNodeData) => {
+    const documents = getDocuments();
+    if (!documents) throw new Error('CSHARP_SCALAR_SIGNATURE_DOCUMENTS');
+    const next = transactCSharpScalarSignature({ functions, variables, documents }, definitionId, edited);
+    recordSymbolHistory('Edit C# function signature');
+    setFunctions(next.functions);
+    setVariables(next.variables);
+    applyDocuments(next.documents, { preserveHistory: true, selectedNodeId: definitionId, viewTabId: activeGraphTab });
+  }, [functions, variables, getDocuments, recordSymbolHistory, setFunctions, setVariables, applyDocuments, activeGraphTab]);
+
+  const updateCSharpScalarLocal = useCallback((nodeId: string, edit: { nativeType?: CSharpScalarType; style?: CSharpLocalStyle }) => {
+    const documents = getDocuments();
+    if (!documents) throw new Error('CSHARP_SCALAR_LOCAL_DOCUMENTS');
+    const next = transactCSharpScalarLocal({ functions, variables, documents }, nodeId, edit);
+    recordSymbolHistory('Edit C# local declaration');
+    setVariables(next.variables);
+    applyDocuments(next.documents, { preserveHistory: true, selectedNodeId: nodeId, viewTabId: activeGraphTab });
+  }, [functions, variables, getDocuments, recordSymbolHistory, setVariables, applyDocuments, activeGraphTab]);
+
+  const updateCSharpScalarExpression = useCallback((nodeId: string, key: string, value: unknown) => {
+    const documents = getDocuments();
+    if (!documents) throw new Error('CSHARP_EXPRESSION_EDIT_DOCUMENTS');
+    const next = transactCSharpScalarExpressionProperty({ functions, variables, documents }, nodeId, key, value);
+    recordSymbolHistory('Edit C# expression');
+    setVariables(next.variables);
+    applyDocuments(next.documents, { preserveHistory: true, selectedNodeId: nodeId, viewTabId: activeGraphTab });
+    return next.diagnostics;
+  }, [functions, variables, getDocuments, recordSymbolHistory, setVariables, applyDocuments, activeGraphTab]);
+
   const updateNativeControl = useCallback((nodeId: string, edit: NativeControlEdit) => {
     const documents = getDocuments();
     if (!documents) throw new Error('NATIVE_CONTROL_EDIT_DOCUMENTS');
@@ -614,6 +644,9 @@ export function useSymbolLifecycle() {
     updateCSharpLocalInitializer,
     renameFunction,
     updateNativeScalarSignature,
+    updateCSharpScalarSignature,
+    updateCSharpScalarLocal,
+    updateCSharpScalarExpression,
     updateNativeScalarExpression,
     updateNativeControl,
     updateNativeScalarLocal,

@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import pins from '../test/native-csharp/pins.json';
 export interface CSharpOracleInput { cases: { id: string; files: { path: string; source: string }[] }[] }
 /** Trusted pinned compile/type oracle. Fixture assemblies are never loaded or executed. */
-export function runPinnedCSharpOracle(fixtures: CSharpOracleInput) {
+export function runPinnedCSharpOracle(fixtures: CSharpOracleInput, options: { cacheFile?: string } = {}) {
   const harness = join(import.meta.dir, '../test/native-csharp');
   const nativeEnvironment = { ...Bun.env, DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1', DOTNET_NOLOGO: '1' };
   if (new Set(fixtures.cases.map(fixture => fixture.id)).size !== fixtures.cases.length) throw new Error('Duplicate native C# fixture identities.');
@@ -28,8 +28,19 @@ export function runPinnedCSharpOracle(fixtures: CSharpOracleInput) {
     }
   }
   if (readdirSync(referenceDirectory).filter(name => name.endsWith('.dll')).length !== Object.keys(pins.references).length) throw new Error('Pinned native reference inventory drift.');
-  command(['dotnet', 'restore', '--configfile', join(harness, 'NuGet.Config'), '--verbosity', 'quiet']);
-  command(['dotnet', 'build', '--no-restore', '--configuration', 'Release', '--verbosity', 'quiet', '-p:UseSharedCompilation=false']);
+  const assembly = join(harness, 'bin/Release/net9.0/NativeValidator.dll');
+  const hash = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
+  const sources = Object.fromEntries(['Program.cs', 'NativeValidator.csproj', 'NuGet.Config', 'pins.json'].map(name => [name, hash(join(harness, name))]));
+  let reuseHarness = false;
+  if (options.cacheFile && existsSync(options.cacheFile) && existsSync(assembly)) {
+    const previous = JSON.parse(readFileSync(options.cacheFile, 'utf8'));
+    reuseHarness = previous.sdk === pins.sdk && JSON.stringify(previous.sources) === JSON.stringify(sources) && previous.assemblySha256 === hash(assembly);
+  }
+  if (!reuseHarness) {
+    command(['dotnet', 'restore', '--configfile', join(harness, 'NuGet.Config'), '--verbosity', 'quiet']);
+    command(['dotnet', 'build', '--no-restore', '--configuration', 'Release', '--verbosity', 'quiet', '-p:UseSharedCompilation=false']);
+    if (options.cacheFile) writeFileSync(options.cacheFile, JSON.stringify({ sdk: pins.sdk, sources, assemblySha256: hash(assembly) }, null, 2) + '\n');
+  }
   const result = Bun.spawnSync(['dotnet', join(harness, 'bin/Release/net9.0/NativeValidator.dll'), referenceDirectory], {
     cwd: harness, env: nativeEnvironment, stdin: Buffer.from(JSON.stringify(fixtures)),
   });

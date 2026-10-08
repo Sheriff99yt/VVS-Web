@@ -7,7 +7,7 @@ import { validateGoScalarBindings } from './goScalarValidation';
 import { validateExpressionCallOwnership } from './expressionCallValidation';
 import { validateNativeScalarSignatureBodies } from './nativeScalarSignatureValidation';
 import { validateSourceFilePaths } from './sourceFileValidation';
-import { GO_ASSIGN_OPERATORS, GO_SCALAR_PINS, CSHARP_INTEGRAL_PINS, CSHARP_RETURN_PINS, validCSharpBindingName, GO_RESERVED_NAMES, nativeSignature, nativeSignatureProblem, nativeCallBindingProblem } from './nativeSignatures';
+import { GO_ASSIGN_OPERATORS, GO_SCALAR_PINS, CSHARP_RETURN_PINS, validCSharpBindingName, GO_RESERVED_NAMES, nativeSignature, nativeSignatureProblem, nativeCallBindingProblem } from './nativeSignatures';
 import type { AnalyzeProjectInput } from './analyze';
 import type { Diagnostic } from './diagnostic';
 import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings } from './nativeExpressions';
@@ -67,9 +67,9 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
         if (!home.nodes.some(candidate => candidate.data.kindId === 'source_package')) error('NATIVE_PACKAGE_MISSING', 'A Go function file needs a visible package clause.');
       }
       if (language === 'csharp') {
-        const types = CSHARP_INTEGRAL_PINS;
+        const types = CSHARP_RETURN_PINS;
         if (!symbol || !validCSharpBindingName(symbol.name) || (properties.role !== undefined && properties.role !== 'function')) error('NATIVE_CSHARP_SIGNATURE_CONTEXT', 'Native C# method requires a supported name and ordinary function role.');
-        if (signature.some((parameter, index) => !parameter.nativeType || overload?.parameters[index]?.type !== types[parameter.nativeType as keyof typeof types])) error('NATIVE_SIGNATURE_TYPE', 'C# integral parameter type must match its visible declaration binding.');
+        if (signature.some((parameter, index) => !parameter.nativeType || overload?.parameters[index]?.type !== types[parameter.nativeType as keyof typeof types])) error('NATIVE_SIGNATURE_TYPE', 'C# scalar parameter type must match its visible declaration binding.');
         const result = properties.nativeReturnType;
         if (!(result === 'void' || Object.hasOwn(CSHARP_RETURN_PINS, String(result))) || overload?.returnType !== (result === 'void' ? 'void' : CSHARP_RETURN_PINS[result as keyof typeof CSHARP_RETURN_PINS])) error('NATIVE_SIGNATURE_TYPE', 'C# result type must match its visible declaration binding.');
         if (symbol?.flags?.async || symbol?.flags?.virtual || symbol?.flags?.abstract || symbol?.flags?.override || properties.isAsync || properties.isVirtual || properties.isAbstract || properties.isOverride || properties.isConst) error('NATIVE_CSHARP_SIGNATURE_CONTEXT', 'These C# method modifiers need their own native signature contract.');
@@ -98,7 +98,8 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     } else if (String(properties.nativeLocalStyle).startsWith('csharp-')) {
       const variable = input.variables?.find(variable => variable.id === properties.symbolId && variable.graphTabId === tabId);
       const owner = input.functions.find(fn => fn.overloads.some(overload => overload.graphTabId === tabId) && Object.values(input.documents).some(document => document.nodes.some(node => node.data.properties?.nativeSignatureLanguage === 'csharp' && node.data.graphBinding?.symbolId === fn.id)));
-      if (language !== 'csharp' || !owner || node.data.kindId !== 'var_define' || !variable || variable.type !== 'data_number' || variable.classId !== owner.classId || variable.scopedNodeId !== properties.scopeOwnerId || variable.scopedNodeId && !doc.nodes.some(node => node.id === variable.scopedNodeId && node.data.kindId === 'csharp_scope') || typeof properties.hasInitializer !== 'boolean' || (properties.hasInitializer ? node.data.inputs.find(pin => pin.id === 'value')?.type !== 'data_number' : node.data.inputs.some(pin => pin.id === 'value'))) error('NATIVE_CSHARP_LOCAL_BINDING', 'C# local declarations require a native method owner and matching visible local index/pins.');
+      const localPin = properties.nativeType === 'var' ? variable?.type : CSHARP_RETURN_PINS[properties.nativeType as keyof typeof CSHARP_RETURN_PINS];
+      if (language !== 'csharp' || !owner || node.data.kindId !== 'var_define' || !variable || !['data_number', 'data_boolean'].includes(String(localPin)) || variable.type !== localPin || variable.classId !== owner.classId || variable.scopedNodeId !== properties.scopeOwnerId || variable.scopedNodeId && !doc.nodes.some(node => node.id === variable.scopedNodeId && node.data.kindId === 'csharp_scope') || typeof properties.hasInitializer !== 'boolean' || (properties.hasInitializer ? node.data.inputs.find(pin => pin.id === 'value')?.type !== localPin : node.data.inputs.some(pin => pin.id === 'value'))) error('NATIVE_CSHARP_LOCAL_BINDING', 'C# local declarations require a native method owner and matching visible local index/pins.');
       if (variable && (properties.name !== variable.name || !validCSharpBindingName(variable.name) || (properties.nativeLocalStyle === 'csharp-const') !== (variable.flags?.readonly === true))) error('NATIVE_CSHARP_LOCAL_BINDING', 'C# local name and readonly index must match its visible declaration.');
     } else if (properties.nativeLocalStyle) {
       const types = GO_SCALAR_PINS;
@@ -309,8 +310,13 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     if (node.data.kindId === 'parameter_set') {
       const fn = input.functions.find(fn => fn.id === node.data.graphBinding?.symbolId);
       const overload = fn?.overloads.find(overload => overload.id === node.data.graphBinding?.overloadId);
-      const owner = Object.values(input.documents).flatMap(doc => doc.nodes).find(owner => owner.data.properties?.nativeSignatureLanguage === 'csharp' && owner.data.graphBinding?.symbolId === fn?.id && owner.data.kindId === 'function_implement');
-      if (language !== 'csharp' || !fn || !overload || (overload.graphTabId ?? fn.id) !== tabId || !owner || !overload.parameters.some(parameter => parameter.id === node.data.graphBinding?.parameterId)) error('NATIVE_CSHARP_PARAMETER_OWNER', 'Parameter writes require their own native method, overload and parameter slot.');
+      const owners = Object.values(input.documents).flatMap(doc => doc.nodes).filter(owner => owner.data.properties?.nativeSignatureLanguage === language
+        && owner.data.graphBinding?.symbolId === fn?.id && owner.data.graphBinding?.overloadId === overload?.id && owner.data.kindId === 'function_implement');
+      const parameter = overload?.parameters.find(parameter => parameter.id === node.data.graphBinding?.parameterId);
+      if (!['csharp', 'cpp', 'rust', 'gdscript'].includes(language) || !fn || !overload || (overload.graphTabId ?? fn.id) !== tabId
+        || owners.length !== 1 || !parameter || node.data.graphBinding?.kind !== 'parameter_ref'
+        || properties.functionId !== fn.id || properties.overloadId !== overload.id || properties.parameterId !== parameter.id
+        || properties.parameterName !== parameter.label) error(language === 'csharp' ? 'NATIVE_CSHARP_PARAMETER_OWNER' : 'NATIVE_SCALAR_PARAMETER_OWNER', 'Parameter writes require their own native function, overload and visible parameter slot.');
     }
     if (node.data.kindId === 'variable_set' && properties.assignmentOperator && properties.assignmentOperator !== '=') {
       if (!['javascript', 'go', 'csharp'].includes(language) || (language === 'go' && properties.prefix === true)) error('ASSIGN_OPERATOR_UNSUPPORTED', 'Explicit compound/update operators currently require JavaScript.');

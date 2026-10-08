@@ -26,7 +26,7 @@ import {
   type EventNodeRole,
 } from '@/lib/eventHelpers';
 import type { ClassSymbol, FunctionSymbol, ProjectEventDefinition, VVSNode, VVSNodeData, VariableSymbol } from '@/types/graph';
-import { applyParameterSetBinding, buildProjectSymbolIndex, isUnresolvedSymbolRef, LOGICAL_DATA_TYPE_DESCRIPTORS, syncClassExtendsFields, CSHARP_INTEGRAL_PINS, CSHARP_ASSIGNMENT_OPERATORS, NATIVE_OPERATORS, csharpLocalStylePatch, inferCSharpLocalForEdit, nativeSignature, type CSharpLocalStyle, type GraphDocument } from '@vvs/graph-types';
+import { applyParameterSetBinding, buildProjectSymbolIndex, isUnresolvedSymbolRef, LOGICAL_DATA_TYPE_DESCRIPTORS, syncClassExtendsFields, CSHARP_INTEGRAL_PINS, CSHARP_SCALAR_PINS, CSHARP_ASSIGNMENT_OPERATORS, NATIVE_OPERATORS, type CSharpLocalStyle } from '@vvs/graph-types';
 import { VariablePropertiesPanel } from './RightSidebar/VariablePropertiesPanel';
 import { EventPropertiesPanel } from './RightSidebar/EventPropertiesPanel';
 import { EventNodeBindingPanel } from './RightSidebar/EventNodeBindingPanel';
@@ -128,7 +128,7 @@ function GraphFloatingDetailsPanel() {
     updateCSharpDeclarationGroup,
     updateCSharpLocalInitializer,
     renameFunction,
-    updateNativeScalarSignature, updateNativeScalarExpression,
+    updateNativeScalarSignature, updateNativeScalarExpression, updateCSharpScalarSignature, updateCSharpScalarLocal, updateCSharpScalarExpression,
     updateNativeControl,
     updateNativeScalarLocal,
     updateNativeScalarGroup,
@@ -160,7 +160,7 @@ function GraphFloatingDetailsPanel() {
 
   const selectedNodeId = selection.type === 'node' ? selection.id : null;
   const nodeData = useNodesData<VVSNode>(selectedNodeId || '');
-  const { updateNodeData, setEdges, getNodes, getEdges } = useReactFlow<VVSNode>();
+  const { updateNodeData, setEdges } = useReactFlow<VVSNode>();
 
   // New selection → show editors immediately (no hover wait). Pin still wins after leave.
   useEffect(() => {
@@ -387,7 +387,10 @@ function GraphFloatingDetailsPanel() {
       const fn = functions.find(fn => fn.id === nodeData.data.graphBinding?.symbolId);
       const overload = fn?.overloads.find(overload => overload.id === nodeData.data.graphBinding?.overloadId);
       if (!fn || !overload?.parameters.some(parameter => parameter.id === value)) return;
-      updateNodeData(selectedNodeId, applyParameterSetBinding({ ...nodeData.data, graphBinding: { ...nodeData.data.graphBinding!, parameterId: String(value) } }, fn, overload.id));
+      const definitions = Object.values(graphDocuments ?? {}).flatMap(doc => doc.nodes).filter(node => node.data.kindId === 'function_implement'
+        && node.data.graphBinding?.symbolId === fn.id && node.data.graphBinding?.overloadId === overload.id);
+      if (definitions.length !== 1) return;
+      updateNodeData(selectedNodeId, applyParameterSetBinding({ ...nodeData.data, graphBinding: { ...nodeData.data.graphBinding!, parameterId: String(value) } }, fn, overload.id, definitions[0].data));
       return;
     }
     if (nodeKindId === 'var_define' && String(nodeData.data.properties?.nativeLocalStyle).startsWith('csharp-') && key === 'hasInitializer') {
@@ -398,29 +401,30 @@ function GraphFloatingDetailsPanel() {
     if (nodeKindId === 'var_define' && nodeData.data.properties?.groupOwnerId && ['nativeType', 'nativeLocalStyle'].includes(key)) {
       const properties = nodeData.data.properties;
       if (value === 'csharp-var') return;
-      updateCSharpDeclarationGroup(String(properties.groupOwnerId), (key === 'nativeType' ? value : properties.nativeType) as import('@vvs/graph-types').CSharpIntegerType, (key === 'nativeLocalStyle' ? value === 'csharp-const' : properties.nativeLocalStyle === 'csharp-const') ? 'const' : 'typed', selectedNodeId);
+      updateCSharpDeclarationGroup(String(properties.groupOwnerId), (key === 'nativeType' ? value : properties.nativeType) as import('@vvs/graph-types').CSharpScalarType, (key === 'nativeLocalStyle' ? value === 'csharp-const' : properties.nativeLocalStyle === 'csharp-const') ? 'const' : 'typed', selectedNodeId);
       return;
     }
     if (nodeKindId === 'csharp_declaration_group' && ['nativeType', 'groupStyle'].includes(key)) {
       const properties = nodeData.data.properties ?? {};
-      updateCSharpDeclarationGroup(selectedNodeId, (key === 'nativeType' ? value : properties.nativeType) as import('@vvs/graph-types').CSharpIntegerType, (key === 'groupStyle' ? value : properties.groupStyle) as 'typed' | 'const');
+      updateCSharpDeclarationGroup(selectedNodeId, (key === 'nativeType' ? value : properties.nativeType) as import('@vvs/graph-types').CSharpScalarType, (key === 'groupStyle' ? value : properties.groupStyle) as 'typed' | 'const');
+      return;
+    }
+    if (nodeKindId === 'var_define' && key === 'nativeType' && String(nodeData.data.properties?.nativeLocalStyle).startsWith('csharp-')) {
+      try { updateCSharpScalarLocal(selectedNodeId, { nativeType: value as import('@vvs/graph-types').CSharpScalarType }); setLocalStyleError(null); }
+      catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
       return;
     }
     if (nodeKindId === 'var_define' && key === 'nativeLocalStyle' && String(nodeData.data.properties?.nativeLocalStyle).startsWith('csharp-')) {
-      const properties = nodeData.data.properties ?? {};
-      const variable = variables.find(item => item.id === properties.symbolId);
-      if (!variable) return;
-      const doc = { nodes: getNodes().map(node => ({ ...node, data: { ...node.data, kindId: resolveNodeKindId(node.data) ?? undefined } })), edges: getEdges() } as GraphDocument;
-      const entry = doc.nodes.find(node => node.data.kindId === 'function_entry');
-      const nativeOwner = entry && Object.values(graphDocuments ?? {}).flatMap(doc => doc.nodes).find(node => node.data.kindId === 'function_implement' && node.data.graphBinding?.symbolId === entry.data.graphBinding?.symbolId && node.data.graphBinding?.overloadId === entry.data.graphBinding?.overloadId);
       try {
-        const inferred = properties.nativeType === 'var' && entry
-          ? inferCSharpLocalForEdit(doc, nativeSignature(nativeOwner?.data ?? entry.data) ?? [], entry.id, selectedNodeId).type
-          : undefined;
-        const patch = csharpLocalStylePatch(properties, value as CSharpLocalStyle, inferred);
-        renameVariable(applyDefinePropertyToVariable(variable, 'isConst', patch.isConst), { nodeId: selectedNodeId, properties: patch });
+        updateCSharpScalarLocal(selectedNodeId, { style: value as CSharpLocalStyle });
         setLocalStyleError(null);
       } catch { setLocalStyleError('Repair this declaration’s initializer or preceding bindings before changing its style.'); }
+      return;
+    }
+    if (['expr_native_literal', 'expr_native_operator'].includes(nodeKindId ?? '')
+      && nodeData.data.properties?.nativeLanguage === 'csharp' && ['payload', 'operator', 'nativeTargetType', 'nativeDomain'].includes(key)) {
+      try { const diagnostics = updateCSharpScalarExpression(selectedNodeId, key, value); setLocalStyleError(diagnostics[0] ?? null); }
+      catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
       return;
     }
     if (['expr_native_literal', 'expr_native_operator'].includes(nodeKindId ?? '')
@@ -570,7 +574,7 @@ function GraphFloatingDetailsPanel() {
     .filter(field => nodeData?.data.properties?.sourceBindingOwner !== true || !['type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind'].includes(field.key))
     .filter(field => !nodeData || !nativeScalarLocalEditorProfile(nodeData.data) || !['name', 'type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind', 'nativeLocalStyle', 'nativeType', 'nativeAuthoredType', 'nativeMutable'].includes(field.key))
     .filter(field => field.key !== 'callPlacement' || targetLanguage === 'go' || nodeData?.data.properties?.callPlacement === 'expression')
-    .filter(field => targetLanguage !== 'csharp' || !['variable_set', 'parameter_set'].includes(nodeKindId ?? '') || field.key !== 'prefix' || ['++', '--'].includes(String(nodeData?.data.properties?.assignmentOperator)));
+    .filter(field => !['csharp', 'cpp', 'rust', 'gdscript'].includes(targetLanguage) || !['variable_set', 'parameter_set'].includes(nodeKindId ?? '') || field.key !== 'prefix' || ['++', '--'].includes(String(nodeData?.data.properties?.assignmentOperator)));
   const boundVariable = nodeData ? resolveVariableForNode(nodeData.data, variables) : undefined;
   const isCommentNode = nodeData?.type === 'vvs_comment_node';
   const isRerouteNode = nodeData?.type === 'vvs_reroute_node';
@@ -909,18 +913,24 @@ function GraphFloatingDetailsPanel() {
                 ...(nodeKindId === 'parameter_set'
                   ? { parameterId: (boundFunction?.overloads.find(overload => overload.id === nodeData.data.graphBinding?.overloadId)?.parameters ?? []).map(parameter => ({ value: parameter.id, label: parameter.label })) }
                   : {}),
+                ...(['cpp', 'rust', 'gdscript'].includes(targetLanguage) && ['variable_set', 'parameter_set'].includes(nodeKindId ?? '')
+                  ? { assignmentOperator: [{ value: '=', label: '=' }] } : {}),
                 ...(targetLanguage === 'csharp' && ['variable_set', 'parameter_set'].includes(nodeKindId ?? '')
-                  ? { assignmentOperator: CSHARP_ASSIGNMENT_OPERATORS.filter(value =>
+                  ? { assignmentOperator: CSHARP_ASSIGNMENT_OPERATORS.filter(value => nodeData.data.inputs.some(pin => pin.id === 'val' && pin.type === 'data_boolean') ? value === '=' :
                     ['++', '--'].includes(String(nodeData.data.properties?.assignmentOperator))
                       ? ['++', '--'].includes(value) : !['++', '--'].includes(value)
                   ).map(value => ({ value, label: value })) }
                   : {}),
                 ...(nodeKindId === 'var_define' && String(nodeData.data.properties?.nativeLocalStyle ?? '').startsWith('csharp-')
                   ? {
-                    nativeType: (nodeData.data.properties?.nativeLocalStyle === 'csharp-var' ? ['var'] : Object.keys(CSHARP_INTEGRAL_PINS)).map(value => ({ value, label: value })),
+                    nativeType: (nodeData.data.properties?.nativeLocalStyle === 'csharp-var' ? ['var'] : Object.keys(CSHARP_SCALAR_PINS)).map(value => ({ value, label: value })),
                     nativeLocalStyle: (nodeData.data.properties?.groupOwnerId ? ['csharp-typed', 'csharp-const'] : nodeData.data.properties?.hasInitializer === false ? ['csharp-typed'] : ['csharp-typed', 'csharp-var', 'csharp-const']).map(value => ({ value, label: value })),
                   }
                   : {}),
+                ...(nodeKindId === 'csharp_declaration_group'
+                  ? { nativeType: Object.keys(CSHARP_SCALAR_PINS).map(value => ({ value, label: value })) } : {}),
+                ...(nodeKindId === 'expr_native_literal' && nodeData.data.properties?.nativeLanguage === 'csharp'
+                  ? { nativeDomain: ['csharp-bool', 'csharp-integer'].map(value => ({ value, label: value })) } : {}),
                 ...(nodeKindId === 'expr_native_operator' && nodeData.data.properties?.nativeLanguage === 'csharp'
                   ? {
                     nativeTargetType: Object.keys(CSHARP_INTEGRAL_PINS).map(value => ({ value, label: value })),
@@ -938,6 +948,11 @@ function GraphFloatingDetailsPanel() {
           {localStyleError ? <p role="alert" className="text-xs text-amber-400">{localStyleError}</p> : null}
 
           <NativeSignaturePanel data={nodeData.data} onChange={next => {
+            if (nodeData.data.kindId === 'function_implement' && nodeData.data.properties?.nativeSignatureLanguage === 'csharp') {
+              try { updateCSharpScalarSignature(selectedNodeId, next); setLocalStyleError(null); }
+              catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+              return;
+            }
             if (nodeData.data.kindId === 'function_implement' && ['cpp', 'rust', 'gdscript'].includes(String(nodeData.data.properties?.nativeSignatureLanguage))) {
               try { updateNativeScalarSignature(selectedNodeId, next); setLocalStyleError(null); }
               catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }

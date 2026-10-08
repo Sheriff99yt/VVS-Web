@@ -1,0 +1,298 @@
+{
+  "cpp": [
+    {
+      "id": "plain",
+      "source": "int write(int input) { input = input + 1; return input; }\n",
+      "valid": true,
+      "functions": [
+        "write"
+      ]
+    },
+    {
+      "id": "boolean",
+      "source": "bool toggle(bool flag, bool other) { flag = other; return flag; }\n",
+      "valid": true,
+      "functions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "unit-write",
+      "source": "void consume(int input) { input = input + 1; }\n",
+      "valid": true,
+      "functions": [
+        "consume"
+      ]
+    },
+    {
+      "id": "inferred-write",
+      "source": "int inferred(int input) { auto value = 1; input = value; return input; }\n",
+      "valid": true,
+      "functions": [
+        "inferred"
+      ]
+    },
+    {
+      "id": "shadow",
+      "source": "int shadow(int input, bool flag) { if (flag) { int input = 1; input = input + 1; } else input = 2; input = input + 3; return input; }\n",
+      "valid": true,
+      "functions": [
+        "shadow"
+      ],
+      "bindingTargets": [
+        {
+          "start": 62,
+          "end": 67,
+          "name": "input",
+          "kind": "local",
+          "declaration": {
+            "start": 51,
+            "end": 56
+          }
+        },
+        {
+          "start": 88,
+          "end": 93,
+          "name": "input",
+          "kind": "parameter",
+          "slot": 0,
+          "declaration": {
+            "start": 15,
+            "end": 20
+          }
+        },
+        {
+          "start": 99,
+          "end": 104,
+          "name": "input",
+          "kind": "parameter",
+          "slot": 0,
+          "declaration": {
+            "start": 15,
+            "end": 20
+          }
+        }
+      ]
+    },
+    {
+      "id": "readonly",
+      "source": "int readonly(const int input) { input = 1; return input; }\n",
+      "valid": false,
+      "mapped": false,
+      "functions": [
+        "readonly"
+      ],
+      "diagnostic": "READONLY_ASSIGNMENT"
+    },
+    {
+      "id": "numeric-conversion",
+      "source": "int conversion(int input, bool flag) { input = flag; return input; }\n",
+      "valid": true,
+      "mapped": false,
+      "functions": [
+        "conversion"
+      ],
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT"
+    },
+    {
+      "id": "browser-module",
+      "source": "int update(int input, bool flag, bool other) { bool enabled = true; if (flag) { bool step = other; if (other) { enabled = step; input = input + 1; } else { enabled = false; input = 1; } } else { bool step = !other; enabled = step; input = 0; } flag = enabled; if (input < 0) { input = 1; } return input; }\nbool toggle(bool flag, bool other) { flag = other; return flag; }\n",
+      "valid": true,
+      "functions": [
+        "update",
+        "toggle"
+      ]
+    },
+    {
+      "id": "unicode-binding-analysis",
+      "source": "// Ω🧭 source offsets\nint write(int input) { input = input + 1; return input; }\n",
+      "valid": true,
+      "mapped": false,
+      "analysisOnly": true,
+      "functions": [
+        "write"
+      ]
+    }
+  ],
+  "rust": [
+    {
+      "id": "plain",
+      "source": "fn write(mut input: i32) -> i32 { input = input + 1; input }\n",
+      "valid": true,
+      "functions": [
+        "write"
+      ]
+    },
+    {
+      "id": "boolean",
+      "source": "fn toggle(mut flag: bool, other: bool) -> bool { flag = other; flag }\n",
+      "valid": true,
+      "functions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "unit-write",
+      "source": "fn consume(mut input: i32) { input = input + 1; }\n",
+      "valid": true,
+      "functions": [
+        "consume"
+      ]
+    },
+    {
+      "id": "inferred-write",
+      "source": "fn inferred(mut input: i32) -> i32 { let value = 1i32; input = value; input }\n",
+      "valid": true,
+      "functions": [
+        "inferred"
+      ]
+    },
+    {
+      "id": "shadow",
+      "source": "fn shadow(mut input: i32, flag: bool) -> i32 { if flag { let mut input: i32 = input + 1; input = input + 1; } else { input = 2; } input = input + 3; input }\n",
+      "valid": true,
+      "functions": [
+        "shadow"
+      ]
+    },
+    {
+      "id": "preceding-shadow",
+      "source": "fn preceding(mut input: i32) -> i32 { input = input + 1; let mut input: i32 = input + 2; input = input + 3; input }\n",
+      "valid": true,
+      "functions": [
+        "preceding"
+      ]
+    },
+    {
+      "id": "readonly",
+      "source": "fn readonly(input: i32) -> i32 { input = 1; input }\n",
+      "valid": false,
+      "mapped": false,
+      "functions": [
+        "readonly"
+      ],
+      "diagnostic": "READONLY_ASSIGNMENT"
+    },
+    {
+      "id": "wrong-type",
+      "source": "fn wrong(mut input: i32, flag: bool) -> i32 { input = flag; input }\n",
+      "valid": false,
+      "mapped": false,
+      "functions": [
+        "wrong"
+      ],
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT"
+    },
+    {
+      "id": "browser-module",
+      "source": "fn update(mut input: i32, mut flag: bool, other: bool) -> i32 { let mut enabled: bool = true; if flag { let step: bool = other; if other { enabled = step; input = input + 1; } else { enabled = false; input = 1; } } else { let step: bool = !other; enabled = step; input = 0; } flag = enabled; if input < 0 { input = 1; } input }\nfn toggle(mut flag: bool, other: bool) -> bool { flag = other; flag }\n",
+      "valid": true,
+      "functions": [
+        "update",
+        "toggle"
+      ]
+    },
+    {
+      "id": "unicode-binding-analysis",
+      "source": "// Ω🧭 source offsets\nfn write(mut input: i32) -> i32 { input = input + 1; input }\n",
+      "valid": true,
+      "mapped": false,
+      "analysisOnly": true,
+      "functions": [
+        "write"
+      ]
+    }
+  ],
+  "gdscript": [
+    {
+      "id": "plain",
+      "source": "func write(input: int) -> int:\n    input = input + 1\n    return input\n",
+      "valid": true,
+      "functions": [
+        "write"
+      ]
+    },
+    {
+      "id": "boolean",
+      "source": "func toggle(flag: bool, other: bool) -> bool:\n    flag = other\n    return flag\n",
+      "valid": true,
+      "functions": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "unit-write",
+      "source": "func consume(input: int) -> void:\n    input = input + 1\n",
+      "valid": true,
+      "functions": [
+        "consume"
+      ]
+    },
+    {
+      "id": "inferred-write",
+      "source": "func inferred(input: int) -> int:\n    var value := 1\n    input = value\n    return input\n",
+      "valid": true,
+      "functions": [
+        "inferred"
+      ]
+    },
+    {
+      "id": "sibling",
+      "source": "func sibling(input: int, flag: bool) -> int:\n    if flag:\n        var step: int = input + 1\n        input = step\n    else:\n        var step: int = input + 2\n        input = step\n    return input\n",
+      "valid": true,
+      "functions": [
+        "sibling"
+      ]
+    },
+    {
+      "id": "shadow",
+      "source": "func shadow(input: int, flag: bool) -> int:\n    if flag:\n        var input: int = 1\n        input = input + 1\n    return input\n",
+      "valid": false,
+      "mapped": false,
+      "functions": [
+        "shadow"
+      ],
+      "diagnostic": "DUPLICATE_LOCAL"
+    },
+    {
+      "id": "wrong-type",
+      "source": "func wrong(input: int, other: String) -> int:\n    input = other\n    return input\n",
+      "valid": false,
+      "mapped": false,
+      "functions": [
+        "wrong"
+      ],
+      "diagnostic": "SIGNATURE"
+    },
+    {
+      "id": "scalar-mismatch",
+      "source": "func mismatch(input: int, flag: bool) -> int:\n    input = flag\n    return input\n",
+      "valid": true,
+      "mapped": false,
+      "functions": [
+        "mismatch"
+      ],
+      "diagnostic": "ASSIGNED_TYPE_CONTEXT",
+      "note": "Godot 4.5.2 accepts this native conversion. Exact scalar graph assignment remains gated until a visible native conversion contract exists."
+    },
+    {
+      "id": "browser-module",
+      "source": "func update(input: int, flag: bool, other: bool) -> int:\n    var enabled: bool = true\n    if flag:\n        var step: bool = other\n        if other:\n            enabled = step\n            input = input + 1\n        else:\n            enabled = false\n            input = 1\n    else:\n        var step: bool = not other\n        enabled = step\n        input = 0\n    flag = enabled\n    if input < 0:\n        input = 1\n    return input\nfunc toggle(flag: bool, other: bool) -> bool:\n    flag = other\n    return flag\n",
+      "valid": true,
+      "functions": [
+        "update",
+        "toggle"
+      ]
+    },
+    {
+      "id": "unicode-binding-analysis",
+      "source": "# Ω🧭 source offsets\nfunc write(input: int) -> int:\n    input = input + 1\n    return input\n",
+      "valid": true,
+      "mapped": false,
+      "analysisOnly": true,
+      "functions": [
+        "write"
+      ]
+    }
+  ]
+}

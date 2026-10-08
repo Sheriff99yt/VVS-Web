@@ -11458,7 +11458,7 @@
         "ok": true,
         "syntaxErrors": []
       },
-      "sourceBinding": "unsupported"
+      "sourceBinding": "supported"
     },
     {
       "id": "binding-unicode-identifier-gap",

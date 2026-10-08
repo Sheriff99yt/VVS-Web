@@ -43,11 +43,16 @@ export * from './goValueSemantics';
 export * from './goRationalSemantics';
 export * from './csharpIntegerSemantics';
 export * from './csharpBooleanSemantics';
+export * from './csharpScalarSemantics';
 
 export * from './csharpGraphExpressions';
 export * from './csharpLocalSemantics';
 export * from './csharpDeclarationGroups';
 export * from './csharpLocalInitializer';
+export * from './csharpScalarSignatureTransactions';
+export * from './csharpScalarInference';
+export * from './csharpScalarLocalTransactions';
+export * from './csharpScalarExpressionTransactions';
 
 export * from './nativeScalarContracts';
 export * from './nativeScalarLiterals';

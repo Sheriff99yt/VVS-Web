@@ -12,6 +12,7 @@ const steps: [string, string[]][] = [
   ['csharp-branch-units', ['bun', 'test', 'packages/source-import/src/csharpBranchGraphs.test.ts', 'packages/source-import/src/csharpBranchBindings.test.ts', 'packages/source-import/src/csharpPlan.test.ts', 'packages/source-import/src/csharpReview.test.ts', 'packages/transpiler/src/csharpLocalGraphs.test.ts', 'packages/source-import/src/csharpBooleanGraphs.test.ts']],
   ['csharp-branch-native', ['bun', 'packages/source-import/scripts/validate-csharp-branches.ts', '--write']],
   ['source-import-types', ['bun', 'packages/source-import/scripts/check-types.ts']],
+  ['binding-write-units', ['bun', 'test', 'packages/source-import/src/nativeParameterWrites.test.ts', 'packages/source-import/src/csharpBooleanBindings.test.ts', 'packages/source-import/src/csharpBindings.test.ts', 'packages/graph-types/src/csharpScalarBindings.test.ts', 'packages/syntax-registry/src/nativeParameterWriteCatalog.test.ts', 'apps/web/src/lib/csharpBooleanBindingCodePanel.test.ts']],
   ['packages', ['bun', 'test', 'packages/syntax-packs', 'packages/transpiler', 'packages/graph-types', 'packages/language-profiles', 'packages/syntax-registry', 'packages/source-import', 'packages/environment-templates']],
   ['server-build', ['go', 'build', './...']],
   ['server-tests', ['go', 'test', './...']],
@@ -39,6 +40,7 @@ const steps: [string, string[]][] = [
   ['native-control-emit', ['bun', 'apps/web/scripts/validate_native_control_emit.ts']],
   ['native-control-admission-units', ['bun', 'test', 'packages/source-import/src/nativeControlMaterialize.test.ts', 'packages/graph-types/src/nativeControlCreation.test.ts', 'packages/graph-types/src/nativeControlEdits.test.ts', 'packages/syntax-registry/src/nativeControlCatalog.test.ts', 'apps/web/src/lib/nativeControlWorker.test.ts', 'apps/web/src/lib/agent/nativeControlTools.test.ts']],
   ['native-control-admission', ['bun', 'apps/web/scripts/validate_native_control_admission.ts']],
+  ['binding-write-native', ['bun', 'apps/web/scripts/validate_binding_writes.ts']],
   ['native-control-source', ['bun', 'packages/source-import/scripts/validate-native-control-source.ts', '--write']],
   ['native-local-source', ['bun', 'packages/source-import/scripts/validate-native-local-source.ts']],
   ['native-constant-graphs', ['bun', 'apps/web/scripts/validate_native_constant_graphs.ts']],
@@ -53,6 +55,7 @@ const steps: [string, string[]][] = [
   ['native-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py']],
   ['native-runtime-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--runtime-only']],
   ['native-control-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--native-controls-only']],
+  ['binding-write-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--binding-writes-only']],
   ['native-group-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--groups-only']],
   ['native-inference-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--inference-only']],
   ['native-local-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--locals-only']],
@@ -66,6 +69,7 @@ const steps: [string, string[]][] = [
   ['native-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py']],
   ['native-runtime-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--runtime-only']],
   ['native-control-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--native-controls-only']],
+  ['binding-write-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--binding-writes-only']],
   ['native-group-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--groups-only']],
   ['native-inference-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--inference-only']],
   ['csharp-branch-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--csharp-branches-only']],
@@ -74,6 +78,16 @@ const steps: [string, string[]][] = [
   ['native-local-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--locals-only']],
 ];
 const selectedNames = process.argv.find(argument => argument.startsWith('--only='))?.slice(7).split(',');
+const bindingWriteTestRetry = process.argv.find(argument => argument.startsWith('--retry-binding-write-tests='))?.slice('--retry-binding-write-tests='.length);
+if (bindingWriteTestRetry) steps.find(step => step[0] === 'binding-write-units')![1].push('--test-name-pattern', bindingWriteTestRetry);
+const bindingWriteRetry = process.argv.find(argument => argument.startsWith('--retry-binding-writes='))?.slice('--retry-binding-writes='.length);
+if (bindingWriteRetry !== undefined) steps.find(step => step[0] === 'binding-write-native')![1].push(`--retry-native=${bindingWriteRetry}`);
+const bindingWriteLanguages = process.argv.find(argument => argument.startsWith('--binding-write-languages='));
+for (const [name, flag] of [['binding-write-browser', '--binding-write-production-languages='], ['binding-write-pages-browser', '--binding-write-pages-languages=']]) {
+  const specific = process.argv.find(argument => argument.startsWith(flag));
+  const selection = specific ? `--binding-write-languages=${specific.slice(flag.length)}` : bindingWriteLanguages;
+  if (selection) steps.find(step => step[0] === name)![1].push(selection);
+}
 const controlBrowserLanguages = process.argv.find(argument => argument.startsWith('--native-control-languages='));
 for (const [name, flag] of [['native-control-browser', '--native-control-production-languages='], ['native-control-pages-browser', '--native-control-pages-languages=']]) {
   const specific = process.argv.find(argument => argument.startsWith(flag));
@@ -126,7 +140,7 @@ if (signatureRetry) steps.find(step => step[0] === 'native-signatures')![1].push
 if (selectedNames?.some(name => !steps.some(step => step[0] === name))) throw new Error('Unknown validation stage');
 // Pages overwrites .next with export/base-path configuration. A partial production
 // browser retry must restore the normal artifact before starting Next's server.
-if (selectedNames?.some(name => ['native-control-browser', 'csharp-branch-browser', 'class-pass-browser', 'binding-group-browser', 'browser-import', 'csharp-browser', 'native-browser', 'native-runtime-browser', 'native-local-browser', 'native-group-browser', 'native-inference-browser'].includes(name)) && !selectedNames.includes('build')) {
+if (selectedNames?.some(name => ['binding-write-browser', 'native-control-browser', 'csharp-branch-browser', 'class-pass-browser', 'binding-group-browser', 'browser-import', 'csharp-browser', 'native-browser', 'native-runtime-browser', 'native-local-browser', 'native-group-browser', 'native-inference-browser'].includes(name)) && !selectedNames.includes('build')) {
   const artifact = join(import.meta.dir, '../apps/web/.next/required-server-files.json');
   const config = existsSync(artifact) ? JSON.parse(readFileSync(artifact, 'utf8')).config : undefined;
   if (!config || config.output === 'export' || config.env?.NEXT_PUBLIC_SITE_BASE_PATH) {
@@ -140,6 +154,9 @@ const results = previous.filter(result => !selectedNames?.includes(result.name))
 // contracts or artifact preparation already failed. Only fresh selected gates
 // are prerequisites; retained historical failures describe different evidence.
 const prerequisites: Record<string, string[]> = {
+  'binding-write-native': ['source-import-types', 'binding-write-units'],
+  'binding-write-browser': ['build', 'binding-write-units', 'binding-write-native', 'source-import-types', 'lint'],
+  'binding-write-pages-browser': ['binding-write-browser', 'pages-build', 'binding-write-units', 'binding-write-native', 'source-import-types', 'lint'],
   'native-control-source': ['source-import-types'],
   'native-control-graph-native': ['source-import-types'],
   'native-control-emit': ['source-import-types', 'packages', 'native-control-emit-units'],
@@ -165,7 +182,7 @@ const prerequisites: Record<string, string[]> = {
   'native-scalar-names': ['packages', 'source-import-types'],
   'native-source-expressions': ['native-constants'],
   'native-bindings': ['native-readiness'],
-  build: ['native-control-admission-units', 'native-control-admission', 'csharp-branch-units', 'csharp-branch-native', 'packages', 'web', 'lint', 'source-import-types', 'native-types', 'csharp-native', 'go-native', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'],
+  build: ['binding-write-units', 'binding-write-native', 'native-control-admission-units', 'native-control-admission', 'csharp-branch-units', 'csharp-branch-native', 'packages', 'web', 'lint', 'source-import-types', 'native-types', 'csharp-native', 'go-native', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'],
   'browser-import': ['build', 'csharp-native', 'packages', 'web'],
   'native-browser': ['build', 'packages', 'web', 'native-source-graphs'],
   'native-runtime-browser': ['build', 'packages', 'web', 'native-source-graphs'],
@@ -176,11 +193,11 @@ const prerequisites: Record<string, string[]> = {
   'native-group-pages-browser': ['pages-build', 'packages', 'web', 'native-source-graphs'],
   'native-local-pages-browser': ['pages-build', 'packages', 'web', 'native-source-graphs'],
   'csharp-browser': ['build', 'csharp-native', 'packages', 'web'],
-  'pages-build': ['native-control-admission-units', 'native-control-admission', 'source-import-types', 'csharp-branch-units', 'csharp-branch-native', 'docs-source', 'build', 'csharp-native', 'packages', 'web', 'lint'],
+  'pages-build': ['binding-write-browser', 'binding-write-units', 'binding-write-native', 'native-control-admission-units', 'native-control-admission', 'source-import-types', 'csharp-branch-units', 'csharp-branch-native', 'docs-source', 'build', 'csharp-native', 'packages', 'web', 'lint'],
   'docs-artifacts': ['pages-build'],
 };
 const freshResults = new Map<string, number>();
-for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['native-control-admission-units', 'native-control-admission', 'native-control-browser', 'native-control-pages-browser', 'native-control-emit', 'native-control-emit-units', 'native-control-graph-native', 'native-control-graph-units', 'native-control-retained', 'native-control-units', 'native-control-source', 'csharp-branch-units', 'csharp-branch-native', 'csharp-branch-browser', 'csharp-branch-pages-browser', 'class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
+for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['binding-write-units', 'binding-write-native', 'binding-write-browser', 'binding-write-pages-browser', 'native-control-admission-units', 'native-control-admission', 'native-control-browser', 'native-control-pages-browser', 'native-control-emit', 'native-control-emit-units', 'native-control-graph-native', 'native-control-graph-units', 'native-control-retained', 'native-control-units', 'native-control-source', 'csharp-branch-units', 'csharp-branch-native', 'csharp-branch-browser', 'csharp-branch-pages-browser', 'class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
   const failed = (prerequisites[name] ?? []).filter(required => freshResults.has(required) && freshResults.get(required) !== 0);
   if (failed.length) {
     writeFileSync(join(directory, `${name}.log`), `Skipped: failed batch prerequisites ${failed.join(', ')}.\n`);
@@ -194,7 +211,7 @@ for (const [name, command] of steps.filter(step => selectedNames ? selectedNames
   let server: ReturnType<typeof Bun.spawn> | undefined;
   let exitCode = 1;
   try {
-    if (name === 'native-control-browser' || name === 'csharp-branch-browser' || name === 'class-pass-browser' || name === 'binding-group-browser' || name === 'browser-import' || name === 'csharp-browser' || name === 'native-browser' || name === 'native-runtime-browser' || name === 'native-local-browser' || name === 'native-group-browser' || name === 'native-inference-browser') {
+    if (name === 'binding-write-browser' || name === 'native-control-browser' || name === 'csharp-branch-browser' || name === 'class-pass-browser' || name === 'binding-group-browser' || name === 'browser-import' || name === 'csharp-browser' || name === 'native-browser' || name === 'native-runtime-browser' || name === 'native-local-browser' || name === 'native-group-browser' || name === 'native-inference-browser') {
       writeFileSync(join(directory, 'browser-server.log'), '');
       server = Bun.spawn(['node', 'node_modules/next/dist/bin/next', 'start', '-p', '3137'], { cwd: join(import.meta.dir, '../apps/web'), stdout: Bun.file(join(directory, 'browser-server.log')), stderr: Bun.file(join(directory, 'browser-server.log')) });
       let ready = false;

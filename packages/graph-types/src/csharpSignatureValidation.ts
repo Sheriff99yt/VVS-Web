@@ -3,7 +3,7 @@ import { inferCSharpLinearLocals } from './csharpLocalSemantics';
 import { NATIVE_EXPRESSION_KINDS } from './nativeExpressions';
 import type { AnalyzeProjectInput } from './analyze';
 import type { Diagnostic } from './diagnostic';
-import { nativeSignature, CSHARP_RETURN_PINS } from './nativeSignatures';
+import { nativeSignature, CSHARP_RETURN_PINS, CSHARP_SCALAR_PINS, type CSharpScalarType } from './nativeSignatures';
 import { csharpIntegerAssignable, CSharpIntegerError, type CSharpIntegerType } from './csharpIntegerSemantics';
 
 /** Native integral static methods with graph-owned branch joins and return expressions.
@@ -27,7 +27,7 @@ export function validateCSharpSignatureBodies(input: AnalyzeProjectInput): Diagn
     if (result === 'void' && doc.nodes.length === 0) continue;
     if (entries.length !== 1 || result !== 'void' && returns.length === 0) { error('NATIVE_CSHARP_BODY_FLOW', 'Native C# method requires one visible entry and a valid return or void completion path.'); continue; }
     const ret = returns[0];
-    if (entries[0].data.properties?.nativeSignatureLanguage !== 'csharp' || (entries[0].data.graphBinding?.symbolId ?? entries[0].data.properties?.symbolId) !== symbol?.id || signature.some(parameter => !entries[0].data.outputs.some(pin => pin.id === parameter.id && pin.type === 'data_number'))) { error('NATIVE_CSHARP_ENTRY_BINDING', 'Native C# entry must match the method and its visible integral parameter pins.', entries[0].id); continue; }
+    if (entries[0].data.properties?.nativeSignatureLanguage !== 'csharp' || (entries[0].data.graphBinding?.symbolId ?? entries[0].data.properties?.symbolId) !== symbol?.id || signature.some(parameter => !entries[0].data.outputs.some(pin => pin.id === parameter.id && pin.type === CSHARP_SCALAR_PINS[parameter.nativeType as CSharpScalarType]))) { error('NATIVE_CSHARP_ENTRY_BINDING', 'Native C# entry must match the method and its visible native scalar parameter pins.', entries[0].id); continue; }
     try {
       const locals = inferCSharpLinearLocals(doc, signature, entries[0].id, result === 'void');
       const visited = locals.visited;

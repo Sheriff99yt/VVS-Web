@@ -1082,7 +1082,7 @@ function lowerStatement(
   if (kindId === 'csharp_declaration_group') {
     const body = buildIrStatements(followExecFromHandle(node.id, 'declarations_exec', nodes, edges), ctx, new Set());
     if (body.length < 2 || body.some(statement => statement.kind !== 'DeclareLocal')) throw new Error('NATIVE_CSHARP_GROUP_BODY');
-    return { kind: 'DeclarationGroup', sourceGraphNodeId: node.id, nativeType: node.data.properties?.nativeType as import('@vvs/graph-types').CSharpIntegerType, isConst: node.data.properties?.groupStyle === 'const', body: body as import('../ir/types').IrDeclareLocal[] };
+    return { kind: 'DeclarationGroup', sourceGraphNodeId: node.id, nativeType: node.data.properties?.nativeType as import('@vvs/graph-types').CSharpScalarType, isConst: node.data.properties?.groupStyle === 'const', body: body as import('../ir/types').IrDeclareLocal[] };
   }
 
   if (kindId === 'native_scope') {
@@ -1144,7 +1144,7 @@ function lowerStatement(
       kind: 'AssignVariable',
       sourceGraphNodeId: node.id,
       assignKind: 'variable_set',
-      nativeLocalLanguage: !parameter ? nodes.find(candidate => resolveNodeKindId(candidate.data) === 'var_define' && candidate.data.properties?.symbolId === symbol?.id)?.data.properties?.nativeLocalLanguage as import('../ir/types').IrAssignVariable['nativeLocalLanguage'] : undefined,
+      nativeLocalLanguage: (parameter ? node.data.properties?.nativeParameterLanguage : nodes.find(candidate => resolveNodeKindId(candidate.data) === 'var_define' && candidate.data.properties?.symbolId === symbol?.id)?.data.properties?.nativeLocalLanguage) as import('../ir/types').IrAssignVariable['nativeLocalLanguage'],
       operator: node.data.properties?.assignmentOperator as import('../ir/types').IrAssignVariable['operator'],
       prefix: node.data.properties?.prefix === true,
       targetName: varName,

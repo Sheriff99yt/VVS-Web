@@ -39,6 +39,37 @@ foreach (var fixture in input.Cases)
     var calls = new List<object>();
     var effects = new List<object>();
     Walk(model.GetOperation(declaration.Initializer) ?? model.GetOperation(expression), [], calls, effects);
+    var bindings = new List<object>();
+    var referencesByBinding = new List<object>();
+    foreach (var sourceTree in trees)
+    {
+        var sourceModel = compilation.GetSemanticModel(sourceTree);
+        foreach (var node in sourceTree.GetRoot().DescendantNodes())
+        {
+            ISymbol? symbol = node is ParameterSyntax parameter ? sourceModel.GetDeclaredSymbol(parameter)
+                : node is VariableDeclaratorSyntax variable ? sourceModel.GetDeclaredSymbol(variable) : null;
+            if (symbol is IParameterSymbol or ILocalSymbol)
+            {
+                var identifier = node is ParameterSyntax parameterNode ? parameterNode.Identifier : ((VariableDeclaratorSyntax)node).Identifier;
+                var nativeType = symbol is IParameterSymbol parameterSymbol ? parameterSymbol.Type : ((ILocalSymbol)symbol).Type;
+                bindings.Add(new { path = sourceTree.FilePath, name = symbol.Name, kind = symbol.Kind.ToString(),
+                    start = identifier.Span.Start, end = identifier.Span.End, nativeType = TypeName(nativeType),
+                    isConst = symbol is ILocalSymbol { IsConst: true }, ordinal = symbol is IParameterSymbol p ? (int?)p.Ordinal : null });
+            }
+            if (node is IdentifierNameSyntax reference && sourceModel.GetSymbolInfo(reference).Symbol is { } referenced
+                && referenced is IParameterSymbol or ILocalSymbol)
+            {
+                var syntax = referenced.DeclaringSyntaxReferences.Single().GetSyntax();
+                var identifier = syntax is ParameterSyntax parameterNode ? parameterNode.Identifier : ((VariableDeclaratorSyntax)syntax).Identifier;
+                var assignment = reference.Parent as AssignmentExpressionSyntax;
+                var access = assignment?.Left == reference ? assignment.IsKind(SyntaxKind.SimpleAssignmentExpression) ? "write" : "read-write"
+                    : reference.Parent is PrefixUnaryExpressionSyntax prefix && (prefix.IsKind(SyntaxKind.PreIncrementExpression) || prefix.IsKind(SyntaxKind.PreDecrementExpression))
+                        || reference.Parent is PostfixUnaryExpressionSyntax postfix && (postfix.IsKind(SyntaxKind.PostIncrementExpression) || postfix.IsKind(SyntaxKind.PostDecrementExpression)) ? "read-write" : "read";
+                referencesByBinding.Add(new { path = sourceTree.FilePath, start = reference.Span.Start, end = reference.Span.End,
+                    declarationPath = syntax.SyntaxTree.FilePath, declarationStart = identifier.Span.Start, declarationEnd = identifier.Span.End, access });
+            }
+        }
+    }
     observations.Add(new {
         id = fixture.Id, ok = emitted.Success, errors, syntaxErrors,
         expressionType = TypeName(types.Type), convertedType = TypeName(types.ConvertedType),
@@ -47,7 +78,7 @@ foreach (var fixture in input.Cases)
         constantAvailable = constant.HasValue,
         constantKind = constant.HasValue ? constant.Value?.GetType().Name ?? "null" : null,
         constant = constant.HasValue ? ConstantText(constant.Value) : null,
-        operation = model.GetOperation(expression)?.Kind.ToString(), calls, effects,
+        operation = model.GetOperation(expression)?.Kind.ToString(), calls, effects, bindings, referencesByBinding,
         conversion = new { implicitConversion = conversion.IsImplicit, userDefined = conversion.IsUserDefined, method = conversion.MethodSymbol?.Name },
         warnings = emitted.Diagnostics.Where(diagnostic => diagnostic.Severity == DiagnosticSeverity.Warning)
             .Select(diagnostic => diagnostic.Id).Distinct().Order(StringComparer.Ordinal).ToArray()

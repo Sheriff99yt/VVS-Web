@@ -8,6 +8,7 @@ import { deriveNativeConstantGraphForEdit } from './nativeConstantGraphs';
 import { fixedNativeRustInitializer } from './nativeInferredExpressions';
 import { nativeScalarSignaturePin } from './nativeScalarSignatures';
 import { syncTypeFieldsFromRef } from './typeRef';
+import { nativeSignature } from './nativeSignatures';
 
 /** Reconcile only the requested function's actual flow. Invalid native operands
  * or group deductions retain the entire authored edit and old mirrors, with a
@@ -103,7 +104,11 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
         visible.set(binding.name, binding);
       } else if (node.data.kindId === 'variable_set') {
         const binding = [...visible.values()].find(binding => binding.id === node.data.graphBinding?.symbolId)!;
-        derive(id, 'val', binding.nativeType, false);
+        if (derive(id, 'val', binding.nativeType, false) !== binding.nativeType) throw new Error('NATIVE_INFERENCE_RECONCILIATION_ASSIGNMENT_TYPE');
+      } else if (node.data.kindId === 'parameter_set') {
+        const parameter = flow.signature.parameters[(nativeSignature(definition.data) ?? []).findIndex(parameter => parameter.id === node.data.graphBinding?.parameterId)];
+        if (!parameter || visible.has(parameter.name)) throw new Error('NATIVE_INFERENCE_RECONCILIATION_PARAMETER_ASSIGNMENT');
+        if (derive(id, 'val', parameter.nativeType, false) !== parameter.nativeType) throw new Error('NATIVE_INFERENCE_RECONCILIATION_ASSIGNMENT_TYPE');
       } else if (node.data.kindId === 'flow_branch' && node.data.properties?.nativeControlLanguage === language) {
         if (derive(id, 'condition', 'bool', false) !== 'bool') throw new Error('NATIVE_INFERENCE_RECONCILIATION_CONDITION');
       } else if (node.data.kindId === 'flow_return' && node.data.inputs.some(port => port.id === 'val')) derive(id, 'val', flow.signature.nativeReturnType, false);

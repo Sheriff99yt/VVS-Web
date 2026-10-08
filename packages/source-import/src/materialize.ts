@@ -184,7 +184,7 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
       }
       if (value.kind === 'parameter') {
         if (value.scopeId !== method.scopeId || !method.parameters.some(p => p.id === value.parameterId)) throw new ImportFailure('SEMANTIC_CLOSURE', 'Parameter read must resolve in its own method scope.', value);
-        wire(body, entry, value.parameterId, target, pin, 'data_any'); return;
+        wire(body, entry, value.parameterId, target, pin, plan.context.language === 'csharp' ? entry.data.outputs.find(output => output.id === value.parameterId)!.type : 'data_any'); return;
       }
       const math = spawn(body, value.kind === 'compare' ? 'expr_compare' : value.nodeKind, (++column) * 240, row + 160, value);
       if (value.kind === 'binary' && value.numberDomain) math.data.properties = { ...math.data.properties, numberDomain: value.numberDomain };

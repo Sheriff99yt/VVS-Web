@@ -2659,8 +2659,9 @@
         {
           "key": "nativeType",
           "type": "enum",
-          "label": "Native type",
+          "label": "Native scalar type",
           "enumValues": [
+            "bool",
             "sbyte",
             "byte",
             "short",

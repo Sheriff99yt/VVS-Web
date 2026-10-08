@@ -72,7 +72,8 @@ function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocume
   const entries = doc.nodes.filter(node => node.data.kindId === 'function_entry');
   if (entries.length !== 1) fail('ENTRY');
   const entry = entries[0];
-  if (entry.data.graphBinding?.symbolId !== symbolId || entry.data.properties?.nativeSignatureLanguage !== language || entry.data.inputs.length || Object.keys(entry.data.inlineValues ?? {}).length) fail('ENTRY_OWNER');
+  if (entry.data.graphBinding?.kind !== 'call_function' || entry.data.graphBinding.symbolId !== symbolId || entry.data.graphBinding.overloadId !== definition.graphBinding?.overloadId
+    || entry.data.properties?.nativeSignatureLanguage !== language || entry.data.inputs.length || Object.keys(entry.data.inlineValues ?? {}).length) fail('ENTRY_OWNER');
   const expected = [['exec_out', 'execution'], ...parameters.map(parameter => [parameter.id, nativeScalarSignaturePin(parameter.nativeType, language)])];
   if (JSON.stringify(entry.data.outputs.map(pin => [pin.id, pin.type])) !== JSON.stringify(expected)) fail('ENTRY_PARAMETERS');
   const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
@@ -81,7 +82,7 @@ function readNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocume
   const ret = returns[0];
   const pass = doc.nodes.find(node => node.data.kindId === 'source_pass');
   if (ret?.data.properties?.nativeReturnStyle !== undefined && !['explicit', 'rust-tail'].includes(String(ret.data.properties.nativeReturnStyle)) || ret?.data.properties?.nativeReturnStyle === 'rust-tail' && (language !== 'rust' || unit)) fail('RETURN_STYLE');
-  if (controls || pass || doc.nodes.some(node => node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
+  if (controls || pass || doc.nodes.some(node => node.data.kindId === 'parameter_set' || node.data.kindId === 'var_define' && node.data.properties?.nativeLocalLanguage !== undefined)) {
     const context = { entryId: entry.id, symbolId: symbolId!, parameters, returnType: signature.nativeReturnType };
     const body = controls ? readNativeControlFunctionBody(doc, language, context, signature, editing)
       : (editing ? inspectNativeLocalFunctionFlow : analyzeNativeLocalFunctionBody)(doc, language, context, signature);

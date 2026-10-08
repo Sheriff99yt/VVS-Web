@@ -1,12 +1,12 @@
 "use client";
 
-import { GO_SCALAR_PINS, CSHARP_INTEGRAL_PINS, CSHARP_RETURN_PINS, type NativeParameter, nativeSignature, withNativeParameters, withNativeCallArguments, nativeScalarSignatureEditorProfile, editNativeScalarParameterType, editNativeScalarReturnType, editNativeScalarParameterMutability, type VVSNodeData } from '@vvs/graph-types';
+import { GO_SCALAR_PINS, CSHARP_RETURN_PINS, type NativeParameter, nativeSignature, withNativeParameters, withNativeCallArguments, nativeScalarSignatureEditorProfile, editNativeScalarParameterType, editNativeScalarReturnType, editNativeScalarParameterMutability, type VVSNodeData } from '@vvs/graph-types';
 
 export function NativeSignaturePanel({ data, onChange }: { data: VVSNodeData; onChange: (data: VVSNodeData) => void }) {
   const parameters = nativeSignature(data);
   const scalarProfile = nativeScalarSignatureEditorProfile(data);
   const typedSignature = !!scalarProfile || ['go', 'csharp'].includes(String(data.properties?.nativeSignatureLanguage));
-  const nativeTypes = data.properties?.nativeSignatureLanguage === 'csharp' ? CSHARP_INTEGRAL_PINS : GO_SCALAR_PINS;
+  const nativeTypes = data.properties?.nativeSignatureLanguage === 'csharp' ? CSHARP_RETURN_PINS : GO_SCALAR_PINS;
   const callCount = data.properties?.nativeArgumentCount;
   if (!parameters && typeof callCount !== 'number') return null;
   if (parameters?.some(parameter => !parameter || typeof parameter.id !== 'string' || typeof parameter.name !== 'string')) return <p className="text-xs text-amber-400">Invalid native signature. Review the graph diagnostics.</p>;

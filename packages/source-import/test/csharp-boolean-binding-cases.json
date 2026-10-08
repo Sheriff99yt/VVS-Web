@@ -1,0 +1,187 @@
+[
+  {
+    "id": "browser-module",
+    "valid": true,
+    "functions": [
+      "Compose",
+      "Early",
+      "Dead",
+      "Change"
+    ],
+    "source": "public class Sample {\n  public static bool Compose(int input, bool flag, bool other) {\n    bool enabled = true;\n    var inferred = flag;\n    const bool yes = true, no = false;\n    bool first = flag, second = other;\n    input = input + 1;\n    flag = !flag;\n    if (input < 0) { bool step = flag; enabled = step && yes; }\n    else { bool step = other; enabled = step || no; }\n    bool joined;\n    if (flag) { joined = first; } else { joined = second; }\n    checked { bool scoped = !inferred; inferred = scoped; }\n    return enabled && joined || inferred;\n  }\n  public static bool Early(bool flag) {\n    bool result;\n    if (flag) { return true; } else { result = false; }\n    return result;\n  }\n  public static bool Dead(bool flag) {\n    bool pending;\n    bool answer = false && pending;\n    pending = flag;\n    return answer || pending;\n  }\n  public static void Change() { var first = true; var second = first; }\n}"
+  },
+  {
+    "id": "bool-parameter-and-local",
+    "valid": true,
+    "functions": [
+      "Flip"
+    ],
+    "source": "public class Sample { public static bool Flip(bool flag) { flag = !flag; bool result = flag; result = !result; return result; } }"
+  },
+  {
+    "id": "bool-const-chain",
+    "valid": true,
+    "functions": [
+      "Constants"
+    ],
+    "source": "public class Sample { public static bool Constants() { const bool yes = true, no = !yes; var result = yes ^ no; return result; } }"
+  },
+  {
+    "id": "bool-eager-operators",
+    "valid": true,
+    "functions": [
+      "Combine"
+    ],
+    "source": "public class Sample { public static bool Combine(bool a, bool b) { bool both = a & b; bool either = a | b; return (both ^ either) == (a != b); } }"
+  },
+  {
+    "id": "bool-absent-group-join",
+    "valid": true,
+    "functions": [
+      "Join"
+    ],
+    "source": "public class Sample { public static bool Join(bool flag) { bool left, right = flag; if (flag) { left = right; } else { left = !right; } return left; } }"
+  },
+  {
+    "id": "bool-escaped-bindings",
+    "valid": true,
+    "functions": [
+      "Escape"
+    ],
+    "source": "public class Sample { public static bool Escape(bool @event) { bool @class = @event; @event = !@class; return @event; } }"
+  },
+  {
+    "id": "bool-void-write",
+    "valid": true,
+    "functions": [
+      "Write"
+    ],
+    "source": "public class Sample { public static void Write(bool flag) { bool local = flag; flag = !local; } }"
+  },
+  {
+    "id": "bool-unknown-mutable-read",
+    "valid": true,
+    "functions": [
+      "Mutable"
+    ],
+    "source": "public class Sample { public static bool Mutable(bool flag) { bool local = true; local = flag; const bool dead = false; bool pending; return local || (dead && pending); } }"
+  },
+  {
+    "id": "reject-bool-to-integer",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static int Bad(bool flag) { int value = flag; return value; } }"
+  },
+  {
+    "id": "reject-integer-to-bool",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad(int input) { bool value = input; return value; } }"
+  },
+  {
+    "id": "reject-bool-parameter-rhs",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad(bool flag) { flag = 1; return flag; } }"
+  },
+  {
+    "id": "reject-integer-parameter-rhs",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static int Bad(int input, bool flag) { input = flag; return input; } }"
+  },
+  {
+    "id": "reject-bool-const-dynamic",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad(bool flag) { const bool value = flag; return value; } }"
+  },
+  {
+    "id": "reject-bool-const-write",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad() { const bool value = true; value = false; return value; } }"
+  },
+  {
+    "id": "reject-bool-missing-join",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad(bool flag) { bool value; if (flag) { value = true; } return value; } }"
+  },
+  {
+    "id": "reject-bool-eager-unassigned",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad() { bool pending; return false & pending; } }"
+  },
+  {
+    "id": "reject-bool-numeric-unary",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad(bool flag) { return ~flag; } }"
+  },
+  {
+    "id": "reject-bool-scope-escape",
+    "valid": false,
+    "functions": [
+      "Bad"
+    ],
+    "source": "public class Sample { public static bool Bad(bool flag) { if (flag) { bool local = true; } return local; } }"
+  },
+  {
+    "id": "unsupported-bool-compound",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Pending"
+    ],
+    "source": "public class Sample { public static bool Pending(bool flag) { flag &= true; return flag; } }"
+  },
+  {
+    "id": "unsupported-bool-call",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Check",
+      "Pending"
+    ],
+    "source": "public class Sample { public static bool Check() { return true; } public static bool Pending(bool flag) { return flag && Check(); } }"
+  },
+  {
+    "id": "unsupported-bool-cast",
+    "valid": true,
+    "supported": false,
+    "functions": [
+      "Pending"
+    ],
+    "source": "public class Sample { public static bool Pending(bool flag) { return (bool)flag; } }"
+  },
+  {
+    "id": "unicode-binding-analysis",
+    "valid": true,
+    "supported": false,
+    "analysisOnly": true,
+    "functions": [
+      "Flip"
+    ],
+    "source": "public class Sample { /* Ω🧭 */ public static bool Flip(bool flag) { bool local = flag; flag = !local; return flag; } }"
+  }
+]

@@ -173,6 +173,18 @@ export function materializeNativeControlBody(statements: readonly NativeLocalSou
       const bindingId = statement.kind === 'assignment' ? identities.get(statement.bindingId) : undefined;
       const binding = bindingId ? [...visible.values()].find(binding => binding.id === bindingId) : undefined;
       if (statement.kind === 'assignment' && (!binding || !binding.mutable || binding.nativeType !== nativeType)) fail(statement, 'ASSIGNMENT_SOURCE_OWNER');
+      if (statement.kind === 'parameter-assignment') {
+        const parameter = context.parameters[statement.slot], overloadId = definition.graphBinding?.overloadId;
+        if (!parameter || !parameter.mutable || parameter.nativeType !== nativeType || !overloadId || visible.has(parameter.name)) fail(statement, 'PARAMETER_SOURCE_OWNER');
+        value(statement.value, nativeType, id, 'val');
+        add(id, statement, { kindId: 'parameter_set', label: `Set parameter ${parameter.name}`, category: 'Parameters', inlineValues: {},
+          inputs: [...exec, { id: 'val', label: 'Value', type: type!, required: true }], outputs: out,
+          graphBinding: { kind: 'parameter_ref', symbolId: context.symbolId, overloadId, parameterId: parameter.id },
+          properties: { functionId: context.symbolId, overloadId, parameterId: parameter.id, parameterName: parameter.name, assignmentOperator: '=',
+            nativeParameterLanguage: language, nativeType: parameter.nativeType, nativeMutable: parameter.mutable,
+            sourceTargetOrigin: origin(statement.target), sourceDeclarationOrigin: origin(statement.declaration) } }, depth);
+        connect(region.endpoint, id, statement); region = { endpoint: { id, handle: 'exec_out' }, terminal: false }; continue;
+      }
       value(statement.value, nativeType, id, 'val');
       const terminal = statement.kind === 'return';
       add(id, statement, { kindId: terminal ? 'flow_return' : 'variable_set', label: terminal ? 'Return' : `Set ${binding!.name}`, category: terminal ? 'Flow Control' : 'Variables', inlineValues: {},

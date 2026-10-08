@@ -1,5 +1,5 @@
 import type { Node as SyntaxNode } from 'web-tree-sitter';
-import { CSHARP_ASSIGNMENT_OPERATORS, type CSharpAssignmentOperator, CSHARP_INTEGRAL_PINS, validCSharpBindingName, NATIVE_OPERATORS, type CSharpSignatureType } from '@vvs/graph-types';
+import { CSHARP_ASSIGNMENT_OPERATORS, type CSharpAssignmentOperator, CSHARP_INTEGRAL_PINS, CSHARP_SCALAR_PINS, validCSharpBindingName, NATIVE_OPERATORS, type CSharpSignatureType } from '@vvs/graph-types';
 import { ImportFailure, IMPORT_LIMITS, type ClassImportPlan, type ExpressionPlan, type MethodPlan, type ParameterPlan, type LocalPlan, type StatementPlan } from './contracts';
 import { checkSourceBudget } from './parser';
 import { loadCSharpParser, parseCSharpTree } from './nativeParser';
@@ -9,8 +9,8 @@ const span = (node: SyntaxNode) => ({ start: node.startIndex, end: node.endIndex
 const children = (node: SyntaxNode) => node.namedChildren;
 const fail = (code: string, node: SyntaxNode): never => { throw new ImportFailure(`CSHARP_PLAN_${code}`, 'This source construct needs its own visible mapping contract.', span(node)); };
 function name(node: SyntaxNode): string { if (!validCSharpBindingName(node.text)) return fail('IDENTIFIER', node); return node.text; }
-function integerType(node: SyntaxNode): CSharpSignatureType {
-  if (node.type !== 'predefined_type' || !Object.hasOwn(CSHARP_INTEGRAL_PINS, node.text)) return fail('TYPE', node);
+function scalarType(node: SyntaxNode): CSharpSignatureType {
+  if (node.type !== 'predefined_type' || !Object.hasOwn(CSHARP_SCALAR_PINS, node.text)) return fail('TYPE', node);
   return node.text as CSharpSignatureType;
 }
 /** Typed source-to-graph planning foundation. This does not issue acceptance receipts. */
@@ -40,11 +40,11 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
       const id = `csharp-method-${index}`, scopeId = id;
       const parameters: ParameterPlan[] = children(method.childForFieldName('parameters')!).map((parameter, parameterIndex) => {
         if (parameter.type !== 'parameter' || children(parameter).some(node => !['predefined_type', 'identifier'].includes(node.type)) || parameter.children.some(child => child.type === '=')) return fail('PARAMETER', parameter);
-        return { ...span(parameter), id: `${id}-parameter-${parameterIndex}`, name: name(parameter.childForFieldName('name')!), scopeId, mode: 'positional', type: 'data_number', nativeType: integerType(parameter.childForFieldName('type')!) };
+        return { ...span(parameter), id: `${id}-parameter-${parameterIndex}`, name: name(parameter.childForFieldName('name')!), scopeId, mode: 'positional', type: CSHARP_SCALAR_PINS[scalarType(parameter.childForFieldName('type')!)], nativeType: scalarType(parameter.childForFieldName('type')!) };
       });
       if (parameters.length > 32 || new Set(parameters.map(p => p.name.replace(/^@/, ''))).size !== parameters.length) return fail('PARAMETER_BINDINGS', method);
       const returnsNode = method.childForFieldName('returns')!;
-      const nativeReturnType = returnsNode.type === 'predefined_type' && ['void', 'bool'].includes(returnsNode.text) ? returnsNode.text as 'void' | 'bool' : integerType(returnsNode);
+      const nativeReturnType = returnsNode.type === 'predefined_type' && ['void', 'bool'].includes(returnsNode.text) ? returnsNode.text as 'void' | 'bool' : scalarType(returnsNode);
       let locals = new Map<string, LocalPlan>(); let localSerial = 0;
       const expression = (node: SyntaxNode, depth = 0): ExpressionPlan => {
         if (++count > IMPORT_LIMITS.nodes || depth > IMPORT_LIMITS.depth || performance.now() - started > IMPORT_LIMITS.elapsedMs) return fail('EXPRESSION_BUDGET', node);
@@ -59,15 +59,19 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
           case 'boolean_literal': return native('scalar', [], { payload: node.text, boolean: true });
           case 'identifier': {
             const local = locals.get(name(node).replace(/^@/, ''));
-            if (local) return { ...span(node), kind: 'local', localId: local.id, scopeId, valueType: 'number' };
+            if (local) return { ...span(node), kind: 'local', localId: local.id, scopeId, valueType: local.valueType };
             const binding = parameters.find(p => p.name.replace(/^@/, '') === name(node).replace(/^@/, ''));
             if (!binding) return fail('REFERENCE', node);
             dependencies.push({ ...span(node), kind: 'parameter-read', scopeId, symbolId: binding.id, resolved: true });
-            return { ...span(node), kind: 'parameter', parameterId: binding.id, scopeId, valueType: 'number' };
+            return { ...span(node), kind: 'parameter', parameterId: binding.id, scopeId, valueType: binding.nativeType === 'bool' ? 'boolean' : 'number' };
           }
           case 'parenthesized_expression': return native('parentheses', [visit(children(node)[0])]);
           case 'checked_expression': return native('overflow', [visit(children(node)[0])], { payload: node.children[0].text });
-          case 'cast_expression': return native('conversion', [visit(node.childForFieldName('value')!)], { targetType: integerType(node.childForFieldName('type')!) });
+          case 'cast_expression': {
+            const type = node.childForFieldName('type')!;
+            if (!Object.hasOwn(CSHARP_INTEGRAL_PINS, type.text)) return fail('NUMERIC_CONVERSION_TYPE', type);
+            return native('conversion', [visit(node.childForFieldName('value')!)], { targetType: type.text });
+          }
           case 'prefix_unary_expression': {
             const operator = node.children[0].text; if (!['+', '-', '~', '!'].includes(operator)) return fail('UNARY', node);
             return native('unary', [visit(children(node)[0])], { operator, boolean: operator === '!' });
@@ -145,12 +149,12 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
         const inferred = typeNode.type === 'implicit_type' && typeNode.text === 'var';
         const value = initialized ? expression(initializer!) : undefined, constant = modifiers.length === 1;
         if (!initialized && (inferred || constant)) return fail('LOCAL_INITIALIZER', variable);
-        const local: LocalPlan = { ...span(variables.length > 1 ? variable : statement), id: `${id}-local-${localSerial++}`, name: name(nameNode), scopeId, nestedScope: nested, valueType: 'number', declarationKind: constant ? 'const' : 'var', nativeLocalStyle: constant ? 'csharp-const' : inferred ? 'csharp-var' : 'csharp-typed', nativeType: inferred ? 'var' : integerType(typeNode) };
+        const local: LocalPlan = { ...span(variables.length > 1 ? variable : statement), id: `${id}-local-${localSerial++}`, name: name(nameNode), scopeId, nestedScope: nested, valueType: inferred ? value!.valueType : scalarType(typeNode) === 'bool' ? 'boolean' : 'number', declarationKind: constant ? 'const' : 'var', nativeLocalStyle: constant ? 'csharp-const' : inferred ? 'csharp-var' : 'csharp-typed', nativeType: inferred ? 'var' : scalarType(typeNode) };
         locals.set(local.name.replace(/^@/, ''), local);
         declarations.push(value ? { ...span(variables.length > 1 ? variable : statement), kind: 'declare', local, value } : { ...span(variables.length > 1 ? variable : statement), kind: 'declare-uninitialized', local });
         }
         if (variables.length === 1) planned.push(declarations[0]);
-        else planned.push({ ...span(statement), kind: 'declaration-group', nativeType: integerType(declaration.childForFieldName('type')!), groupStyle: modifiers.length ? 'const' : 'typed', declarations });
+        else planned.push({ ...span(statement), kind: 'declaration-group', nativeType: scalarType(declaration.childForFieldName('type')!), groupStyle: modifiers.length ? 'const' : 'typed', declarations });
         }
         return { ...span(owner), kind: 'sequence', statements: planned };
       };

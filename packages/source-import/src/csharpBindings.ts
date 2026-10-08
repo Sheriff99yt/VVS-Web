@@ -1,16 +1,16 @@
 import type { Node as SyntaxNode } from 'web-tree-sitter';
-import { CSHARP_INTEGER_TYPES, CSharpIntegerError, csharpIntegralLocal, csharpIntegralMutation, CSHARP_ASSIGNMENT_OPERATORS, type CSharpAssignmentOperator, csharpIntegerLiteral, csharpIntegerNegatedLiteral, csharpIntegerUnary, csharpIntegerBinary, csharpIntegerAssignable, csharpIntegerConvert, type CSharpIntegerFact, type CSharpIntegerType, type CSharpIntegerOperator, type CSharpOverflowContext } from '@vvs/graph-types';
+import { CSHARP_INTEGER_TYPES, CSharpIntegerError, csharpScalarLocal, csharpScalarMutation, csharpScalarAssignable, CSHARP_SCALAR_PINS, type CSharpScalarType, type CSharpScalarFact, CSHARP_ASSIGNMENT_OPERATORS, type CSharpAssignmentOperator, csharpIntegerLiteral, csharpIntegerNegatedLiteral, csharpIntegerUnary, csharpIntegerBinary, csharpIntegerConvert, type CSharpIntegerFact, type CSharpIntegerType, type CSharpIntegerOperator, type CSharpOverflowContext } from '@vvs/graph-types';
 import { ImportFailure, IMPORT_LIMITS, type SourceSpan, type ImportDiagnostic } from './contracts';
 import { checkSourceBudget } from './parser';
 import { loadCSharpParser, parseCSharpTree } from './nativeParser';
 import { csharpIntegerComparison, csharpBooleanBinary, csharpBooleanUnary, type CSharpBooleanFact, type CSharpComparisonOperator } from '@vvs/graph-types';
 
 export interface CSharpIntegralBinding extends SourceSpan {
-  id: string; name: string; scopeId: string; type: CSharpIntegerType; isConst: boolean;
-  fact: CSharpIntegerFact; initialized: boolean; hasInitializer?: boolean;
+  id: string; name: string; scopeId: string; type: CSharpScalarType; isConst: boolean;
+  fact: CSharpScalarFact; initialized: boolean; hasInitializer?: boolean;
 }
 export interface CSharpBoundCall extends SourceSpan {
-  methodId: string; name: string; parameterTypes: CSharpIntegerType[];
+  methodId: string; name: string; parameterTypes: CSharpScalarType[];
 }
 /** Lexical ownership is source evidence, never an editable graph or receipt. */
 export interface CSharpIntegralScope extends SourceSpan {
@@ -23,12 +23,12 @@ export interface CSharpIntegralReference extends SourceSpan {
   overflowContext: CSharpOverflowContext;
 }
 export interface CSharpBindingObservation extends SourceSpan {
-  name: string; methodId: string; initializer: SourceSpan; expression: CSharpIntegerFact;
-  converted: CSharpIntegerFact; declaredType: CSharpIntegerType; calls: CSharpBoundCall[];
+  name: string; methodId: string; initializer: SourceSpan; expression: CSharpScalarFact;
+  converted: CSharpScalarFact; declaredType: CSharpScalarType; calls: CSharpBoundCall[];
 }
 export interface CSharpIntegralBindingReport {
   analysisOnly: true;
-  scope: 'predefined-integral-method-bindings';
+  scope: 'predefined-scalar-method-bindings';
   bindings: CSharpIntegralBinding[];
   scopes: CSharpIntegralScope[];
   references: CSharpIntegralReference[];
@@ -43,7 +43,7 @@ export interface CSharpBindingFlow extends SourceSpan {
   entryAssignedBindingIds: string[]; exitAssignedBindingIds: string[];
   condition?: SourceSpan & CSharpBooleanFact;
 }
-type Signature = { id: string; owner: number; name: string; parameters: { name: string; type: CSharpIntegerType; node: SyntaxNode }[]; returns: CSharpIntegerType | 'bool' | 'object' | 'void'; node: SyntaxNode };
+type Signature = { id: string; owner: number; name: string; parameters: { name: string; type: CSharpScalarType; node: SyntaxNode }[]; returns: CSharpIntegerType | 'bool' | 'object' | 'void'; node: SyntaxNode };
 type Environment = { id: string; parent?: Environment; reserved: Set<string>; bindings: Map<string, CSharpIntegralBinding>; reachable: boolean };
 function forkEnvironment(env: Environment): Environment {
   return { ...env, parent: env.parent && forkEnvironment(env.parent), bindings: new Map([...env.bindings].map(([name, binding]) => [name, { ...binding }])) };
@@ -60,7 +60,11 @@ function identifier(node: SyntaxNode): string {
   if (!/^@?[A-Za-z_][A-Za-z0-9_]*$/.test(node.text)) return unsupported('IDENTIFIER', node);
   return node.text.replace(/^@/, '');
 }
-function nativeType(node: SyntaxNode): CSharpIntegerType {
+function nativeType(node: SyntaxNode): CSharpScalarType {
+  if (node.type !== 'predefined_type' || !Object.hasOwn(CSHARP_SCALAR_PINS, node.text)) return unsupported('TYPE', node);
+  return node.text as CSharpScalarType;
+}
+function integralType(node: SyntaxNode): CSharpIntegerType {
   if (node.type !== 'predefined_type' || !CSHARP_INTEGER_TYPES.includes(node.text as CSharpIntegerType)) return unsupported('TYPE', node);
   return node.text as CSharpIntegerType;
 }
@@ -70,14 +74,15 @@ function visibleBinding(env: Environment, name: string): CSharpIntegralBinding |
 function hasReserved(env: Environment | undefined, name: string): boolean {
   return !!env && (env.reserved.has(name) || hasReserved(env.parent, name));
 }
-function canAssign(fact: CSharpIntegerFact, target: CSharpIntegerType): boolean {
-  try { csharpIntegerAssignable(fact, target); return true; }
+function canAssign(fact: CSharpScalarFact, target: CSharpScalarType): boolean {
+  try { csharpScalarAssignable(fact, target); return true; }
   catch (error) { if (error instanceof CSharpIntegerError) return false; throw error; }
 }
-function betterTarget(argument: CSharpIntegerFact, a: CSharpIntegerType, b: CSharpIntegerType): number {
+function betterTarget(argument: CSharpScalarFact, a: CSharpScalarType, b: CSharpScalarType): number {
   if (a === b) return 0;
   if (argument.type === a) return 1;
   if (argument.type === b) return -1;
+  if (a === 'bool' || b === 'bool') return 0;
   const ab = canAssign({ type: a }, b), ba = canAssign({ type: b }, a);
   if (ab !== ba) return ab ? 1 : -1;
   const signed: Partial<Record<CSharpIntegerType, CSharpIntegerType[]>> = {
@@ -89,7 +94,7 @@ function betterTarget(argument: CSharpIntegerFact, a: CSharpIntegerType, b: CSha
 export async function analyzeCSharpIntegralBindings(source: string): Promise<CSharpIntegralBindingReport> {
   checkSourceBudget(source); await loadCSharpParser();
   const tree = parseCSharpTree(source);
-  const report: CSharpIntegralBindingReport = { analysisOnly: true, scope: 'predefined-integral-method-bindings', bindings: [], scopes: [], references: [], flow: [], observations: [], diagnostics: [] };
+  const report: CSharpIntegralBindingReport = { analysisOnly: true, scope: 'predefined-scalar-method-bindings', bindings: [], scopes: [], references: [], flow: [], observations: [], diagnostics: [] };
   const started = performance.now();
   const record = (error: unknown, node: SyntaxNode) => {
     if (!(error instanceof ImportFailure) && !(error instanceof CSharpIntegerError)) throw error;
@@ -146,10 +151,19 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
         root.bindings.set(parameter.name, binding); report.bindings.push(binding);
         parameterScope.declaredBindingIds.push(binding.id);
       }
-      const expression = (node: SyntaxNode, env: Environment, context: CSharpOverflowContext): CSharpIntegerFact => {
+      const integral = (fact: CSharpScalarFact): CSharpIntegerFact => {
+        if (fact.type === 'bool') throw new CSharpIntegerError('BOOLEAN_ASSIGNMENT');
+        return fact;
+      };
+      const boolean = (fact: CSharpScalarFact, node: SyntaxNode): CSharpBooleanFact => {
+        if (fact.type !== 'bool') return invalid('CONDITION_TYPE', 'A predefined Boolean value is required.', node);
+        return fact;
+      };
+      const expression = (node: SyntaxNode, env: Environment, context: CSharpOverflowContext): CSharpScalarFact => {
         if (performance.now() - started > IMPORT_LIMITS.elapsedMs) throw new ImportFailure('CSHARP_BINDING_BUDGET', 'Binding analysis exceeded its time budget.', span(node));
         switch (node.type) {
           case 'integer_literal': return csharpIntegerLiteral(node.text);
+          case 'boolean_literal': return { type: 'bool', constant: node.text === 'true' };
           case 'identifier': {
             const name = identifier(node), binding = visibleBinding(env, name);
             if (!binding) return hasReserved(env, name) ? invalid('LOCAL_NOT_INITIALIZED', 'A local cannot be read before its declaration.', node) : unsupported('MEMBER_OR_EXTERNAL_BINDING', node);
@@ -159,16 +173,26 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
           }
           case 'parenthesized_expression': return expression(children(node)[0], env, context);
           case 'checked_expression': return expression(children(node)[0], env, node.children[0].text === 'checked' ? 'checked' : 'unchecked');
-          case 'cast_expression': return csharpIntegerConvert(expression(node.childForFieldName('value')!, env, context), nativeType(node.childForFieldName('type')!), context);
+          case 'cast_expression': return csharpIntegerConvert(integral(expression(node.childForFieldName('value')!, env, context)), integralType(node.childForFieldName('type')!), context);
           case 'prefix_unary_expression': {
             const operand = children(node)[0], operator = node.children[0].text;
+            if (operator === '!') return csharpBooleanUnary(boolean(expression(operand, env, context), operand));
             if (!['+', '-', '~'].includes(operator)) return unsupported('UNARY_OPERATOR', node);
-            return operator === '-' && operand.type === 'integer_literal' ? csharpIntegerNegatedLiteral(operand.text, context) : csharpIntegerUnary(operator as '+' | '-' | '~', expression(operand, env, context), context);
+            return operator === '-' && operand.type === 'integer_literal' ? csharpIntegerNegatedLiteral(operand.text, context) : csharpIntegerUnary(operator as '+' | '-' | '~', integral(expression(operand, env, context)), context);
           }
           case 'binary_expression': {
-            const operator = node.childForFieldName('operator')!.text;
+            const operator = node.childForFieldName('operator')!.text, left = node.childForFieldName('left')!, right = node.childForFieldName('right')!;
+            const a = expression(left, env, context);
+            if (['&&', '||'].includes(operator)) {
+              const first = boolean(a, left), rightEnv = forkEnvironment(env);
+              if (operator === '&&' && first.constant === false || operator === '||' && first.constant === true) rightEnv.reachable = false;
+              return csharpBooleanBinary(operator as '&&' | '||', first, boolean(expression(right, rightEnv, context), right));
+            }
+            const b = expression(right, env, context);
+            if (a.type === 'bool' || b.type === 'bool') return csharpBooleanBinary(operator as Parameters<typeof csharpBooleanBinary>[0], boolean(a, left), boolean(b, right));
+            if (['==', '!=', '<', '<=', '>', '>='].includes(operator)) return csharpIntegerComparison(operator as CSharpComparisonOperator, a, b);
             if (!['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '>>>'].includes(operator)) return unsupported('NON_INTEGRAL_OPERATOR', node);
-            return csharpIntegerBinary(operator as CSharpIntegerOperator, expression(node.childForFieldName('left')!, env, context), expression(node.childForFieldName('right')!, env, context), context);
+            return csharpIntegerBinary(operator as CSharpIntegerOperator, a, b, context);
           }
           case 'invocation_expression': {
             const callee = node.childForFieldName('function')!;
@@ -198,29 +222,7 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
         }
       };
       const conditions = new Map<number, SourceSpan & CSharpBooleanFact>();
-      const booleanSyntax = (node: SyntaxNode): boolean => node.type === 'boolean_literal'
-        || node.type === 'parenthesized_expression' && booleanSyntax(children(node)[0])
-        || node.type === 'prefix_unary_expression' && node.children[0].text === '!'
-        || node.type === 'binary_expression' && ['==', '!=', '<', '<=', '>', '>=', '&&', '||'].includes(node.childForFieldName('operator')!.text);
-      const condition = (node: SyntaxNode, env: Environment, context: CSharpOverflowContext): CSharpBooleanFact => {
-        if (node.type === 'boolean_literal') return { type: 'bool', constant: node.text === 'true' };
-        if (node.type === 'parenthesized_expression') return condition(children(node)[0], env, context);
-        if (node.type === 'checked_expression') return condition(children(node)[0], env, node.children[0].text === 'checked' ? 'checked' : 'unchecked');
-        if (node.type === 'prefix_unary_expression' && node.children[0].text === '!') return csharpBooleanUnary(condition(children(node)[0], env, context));
-        if (node.type === 'binary_expression') {
-          const operator = node.childForFieldName('operator')!.text, left = node.childForFieldName('left')!, right = node.childForFieldName('right')!;
-          if (['&&', '||', '&', '|', '^', '==', '!='].includes(operator) && (booleanSyntax(left) || booleanSyntax(right) || ['&&', '||'].includes(operator))) {
-            const a = condition(left, env, context), rightEnv = forkEnvironment(env);
-            if (operator === '&&' && a.constant === false || operator === '||' && a.constant === true) rightEnv.reachable = false;
-            return csharpBooleanBinary(operator as Parameters<typeof csharpBooleanBinary>[0], a, condition(right, rightEnv, context));
-          }
-          if (['==', '!=', '<', '<=', '>', '>='].includes(operator)) return csharpIntegerComparison(operator as CSharpComparisonOperator, expression(left, env, context), expression(right, env, context));
-        }
-        // Resolve integral operands first, so unassigned/name errors retain their
-        // native cause rather than being mistaken for an unsupported Boolean form.
-        expression(node, env, context);
-        return invalid('CONDITION_TYPE', 'An if condition requires a predefined Boolean expression.', node);
-      };
+      const condition = (node: SyntaxNode, env: Environment, context: CSharpOverflowContext): CSharpBooleanFact => boolean(expression(node, env, context), node);
       const step = (statement: SyntaxNode, env: Environment, scope: CSharpIntegralScope, context: CSharpOverflowContext): boolean => {
         const reachable = env.reachable, entryAssignedBindingIds = assignmentIds(env);
         const endReachable = visit(statement, env, scope, context) && reachable;
@@ -272,7 +274,7 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
             if (value) {
               if (signature.returns === 'bool') { condition(value, env, context); return false; }
               const fact = expression(value, env, context);
-              if (signature.returns !== 'object' && signature.returns !== 'void') csharpIntegerAssignable(fact, signature.returns);
+              if (signature.returns !== 'object' && signature.returns !== 'void') csharpScalarAssignable(fact, signature.returns);
               else if (signature.returns === 'void') invalid('RETURN_VALUE', 'A void method cannot return an integral value.', statement);
             }
             return false;
@@ -285,9 +287,10 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
             const left = update ? children(assignment)[0] : assignment.childForFieldName('left')!;
             if (left.type !== 'identifier') return unsupported('ASSIGNMENT_TARGET', left);
             const binding = visibleBinding(env, identifier(left));
-            if (!binding) return invalid('ASSIGNMENT_BINDING', 'Assignment requires a preceding visible integral declaration.', left);
+            if (!binding) return invalid('ASSIGNMENT_BINDING', 'Assignment requires a preceding visible native scalar declaration.', left);
             if (env.reachable && operator !== '=' && !binding.initialized) return invalid('LOCAL_NOT_INITIALIZED', 'Compound assignments and updates read their target before writing.', left);
-            csharpIntegralMutation(binding.type, binding.isConst, operator, update ? undefined : expression(assignment.childForFieldName('right')!, env, context), context);
+            if (binding.type === 'bool' && operator !== '=') return unsupported('BOOLEAN_ASSIGNMENT_OPERATOR', statement);
+            csharpScalarMutation(binding.type, binding.isConst, operator, update ? undefined : expression(assignment.childForFieldName('right')!, env, context), context);
             binding.initialized = true;
             if (operator !== '=') reference(left, env, binding, 'read', context);
             reference(left, env, binding, 'write', context);
@@ -312,8 +315,8 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
             }
             const callStart = calls.length, fact = expression(initializer, env, context);
             const type = inferred ? fact.type : nativeType(typeNode);
-            let local: ReturnType<typeof csharpIntegralLocal>;
-            try { local = csharpIntegralLocal(inferred ? 'var' : type, isConst, fact); }
+            let local: ReturnType<typeof csharpScalarLocal>;
+            try { local = csharpScalarLocal(inferred ? 'var' : type, isConst, fact); }
             catch (error) {
               if (error instanceof CSharpIntegerError && error.message === 'NATIVE_CSHARP_INTEGER_CONST_INITIALIZER') invalid('CONST_INITIALIZER', 'const requires a native constant expression.', initializer);
               throw error;
@@ -336,7 +339,7 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
         else if (body!.type === 'arrow_expression_clause') {
           if (signature.returns === 'bool') { condition(children(body!)[0], root, 'default'); continue; }
           const fact = expression(children(body!)[0], root, 'default');
-          if (signature.returns !== 'object' && signature.returns !== 'void') csharpIntegerAssignable(fact, signature.returns);
+          if (signature.returns !== 'object' && signature.returns !== 'void') csharpScalarAssignable(fact, signature.returns);
           else if (signature.returns === 'void') invalid('RETURN_VALUE', 'An integral expression cannot implement a void method.', body!);
         } else unsupported('METHOD_BODY', body!);
       } catch (error) { record(error, signature.node); }

@@ -1,3 +1,9 @@
+## Boolean bindings and scalar parameter writes verified (October 8, 2026)
+
+- C# Boolean bindings/parameters/typed, var and const groups/plain writes and C++/Rust/GDScript owned scalar parameter writes now pass the complete source/strict saved graph/native Code-panel/worker/inspector/history/reimport group. C# explicit inferred literal edits coordinate dependent mirrors; missing-RHS native setters remain editable and blocked; optional parameter typeRef mirrors update. No hydration repair. [Canonical current state](../../docs/current_state.md) and [evidence](../../docs/design/boolean_parameter_write_evidence.json).
+- Batch evidence:673 distinct affected units (649 initially green retained;20 failures+ 4 new then 16 failures only), API types/lint 99,84 independent native inputs with only corrected Godot expectation recompiled/83 exact facts retained;27 imports/33 functions/387 emitted owners/six edits; both builds once/all 8 browser workflows. Three production passes retained during C# harness-only retry; final .next is Pages export. No target execution. Historical broad browser/docs failures remain unresolved; old broader greens are retained, not fresh certification.
+- Next [direct scalar calls/evaluation](../../docs/design/native_direct_call_evaluation_batch.md) as one full 8 readiness/dependency group. Wider conversions/Boolean compounds-casts/default-deferred/calls/effects/loops/types/classes/projects/dependencies/native comments and authoritative Verse access remain required. Godot Boolean→integer is native-valid but still unmapped. Full goal incomplete; local commits/no push, current examples/no legacy repair.
+
 ## Native control source admission checkpoint (October 8, 2026)
 
 - C++/Rust/GDScript recursive native control worker admission and owned creation/inspectors/history/reimport are verified; this supersedes older source-worker/raw-catalog gates below. Canonical facts and exact fresh/retained evidence are in [current state](../../docs/current_state.md) and [the closed packet](../../docs/design/native_control_source_admission_batch.md). Native programs never execute; historical broad browser/docs failures remain unresolved.
@@ -16,7 +22,7 @@
 ## GDScript creation/context checkpoint (October 8, 2026)
 
 - Explicit inner/script Class Declare placement, cloned print layouts and actual body-preview ownership; visible native Py/GD defaults are creation-only. Empty script roots need no synthetic Pass; inner classes and required bodies need real statements. Deletion and target/version guards survive reload.
-- Package4688/web1518/API/lint99/Go build-tests/goldens/canonical output/both builds pass. Native239: fresh238 plus one fresh composed Code-panel input with238 exact retained. Three established Python workflows per artifact retained; focused GDScript context/history/create/deletion/reload passes both. All handles terminal; local commit only.
+- Package4688/web1518/API/lint 99/Go build-tests/goldens/canonical output/both builds pass. Native239: fresh238 plus one fresh composed Code-panel input with238 exact retained. Three established Python workflows per artifact retained; focused GDScript context/history/create/deletion/reload passes both. All handles terminal; local commit only.
 - Next environment-owned parent binding (RefCounted/project-only parent gap), native controls and reverse-import classes. Broader all-eight contracts/Verse remain open; inventories unchanged. See [packet](../../docs/design/gdscript_class_context_delivery.md).
 
 ## Project-default/agent retarget checkpoint (October 8, 2026)
@@ -27,12 +33,12 @@
 ## Native graph retarget checkpoint (October 8, 2026)
 
 - Pure `patchGraphCodegenContext` and graph-settings history transaction update actual hosts/existing owned bodies together; no native translation, reconstruction or unrelated override changes. [Packet](../../docs/design/graph_native_retarget_transactions.md), [current evidence](../../docs/current_state.md).
-- Final package4675/web1499/API/lint99/goldens/extraction/native229 exact retained/both builds/three expanded workflows per artifact pass. Separate five fresh pinned Godot syntax contrasts confirm generic class indentation is invalid and empty script roots differ from inner-class suites. Next project-default/agent retargeting, [GDScript creation contexts](../../docs/design/gdscript_class_context_prerequisites.md) and independent native control admission. Full eight-language scope remains incomplete; legacy compatibility excluded.
+- Final package4675/web1499/API/lint 99/goldens/extraction/native229 exact retained/both builds/three expanded workflows per artifact pass. Separate five fresh pinned Godot syntax contrasts confirm generic class indentation is invalid and empty script roots differ from inner-class suites. Next project-default/agent retargeting, [GDScript creation contexts](../../docs/design/gdscript_class_context_prerequisites.md) and independent native control admission. Full eight-language scope remains incomplete; legacy compatibility excluded.
 
 ## Optional-suite presence checkpoint (October 8, 2026)
 
 - IR25 retains authored else/default/catch/finally presence from actual wires. Required native indentation bodies check effective statements and actual output; direct imports share language gating. Unsupported exception clauses block; Rosetta negative cases have no fake successful golden. See [current state](../../docs/current_state.md) and [packet](../../docs/design/optional_suite_presence.md).
-- Final package4665/web1498/both builds/three expanded workflows per artifact/native229 (6 fresh syntax contrasts,223 exact retained) pass; initial API/lint99/goldens/extraction retained. Next GDScript creation/class/handler contexts, native retargeting and independent native control admission. Full eight-language scope remains incomplete; legacy compatibility excluded.
+- Final package4665/web1498/both builds/three expanded workflows per artifact/native229 (6 fresh syntax contrasts,223 exact retained) pass; initial API/lint 99/goldens/extraction retained. Next GDScript creation/class/handler contexts, native retargeting and independent native control admission. Full eight-language scope remains incomplete; legacy compatibility excluded.
 
 ## Native empty-body fidelity checkpoint (October 8, 2026)
 
@@ -42,7 +48,7 @@
 ## Current function Define/body creation checkpoint (October 8, 2026)
 
 - Define and missing overload bodies are created atomically in the actual native owner/home; body-scoped IDs avoid collisions. Versioned all-eight ownership guards block missing/foreign/colliding bodies; saved absence never reconstructs statements. See [current state](../../docs/current_state.md) and [packet](../../docs/design/function_definition_body_creation.md).
-- Final package4655/web1494, both builds/three expanded workflows per artifact pass; API/lint99/goldens/extraction/native221 retained. Remaining placeholders/native retargeting and full eight-language semantics/projects remain open; current examples replace legacy compatibility work.
+- Final package4655/web1494, both builds/three expanded workflows per artifact pass; API/lint 99/goldens/extraction/native221 retained. Remaining placeholders/native retargeting and full eight-language semantics/projects remain open; current examples replace legacy compatibility work.
 
 ## Current class/handler creation checkpoint (October 8, 2026)
 
@@ -52,80 +58,80 @@
 ## Current control creation checkpoint (October 8, 2026)
 
 - Pure `createPythonNodeSuites` initializes only explicit new owners and preserves guarded deletion/invalid wires. Canvas menu uses one graph-history transaction for owner/defaults/pending connection; current document and lowered suite guards remain strict. Actual menu/history/deletion/reload workflows pass on production/Pages. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_created_control_suites.md).
-- Final package4567/web1487/both builds/two expanded class workflows per artifact pass; initial API/lint99/goldens/extraction/native221 exact reuse retained. Current On/class/bootstrap/drop paths, retargeting/remaining placeholders and all-eight scope remain active. Legacy compatibility is not a requirement; broader failures separate.
+- Final package4567/web1487/both builds/two expanded class workflows per artifact pass; initial API/lint 99/goldens/extraction/native221 exact reuse retained. Current On/class/bootstrap/drop paths, retargeting/remaining placeholders and all-eight scope remain active. Legacy compatibility is not a requirement; broader failures separate.
 
 ## Pass placement/body guard checkpoint (October 8, 2026)
 
 ## Reverse-import checkpoint: visible source-owned suites (October 8, 2026)
 
-- Source-owned Python/GDScript bodies now validate reachable statements and lowered required suites; terminal routing cannot trigger hidden Pass. Valid Python execution reroutes retain function-body traversal/output/spans. Shared assignment-group target distinction repaired. Final package4561/web1485/native221 exact reuse/both builds/two expanded class workflows per artifact pass; initial API/lint99/goldens/extraction retained. See [current state](../../docs/current_state.md) and [the suite packet](../../docs/design/source_owned_visible_suites.md). Full generic migration and all-eight scope remain active; broader failures separate.
+- Source-owned Python/GDScript bodies now validate reachable statements and lowered required suites; terminal routing cannot trigger hidden Pass. Valid Python execution reroutes retain function-body traversal/output/spans. Shared assignment-group target distinction repaired. Final package4561/web1485/native221 exact reuse/both builds/two expanded class workflows per artifact pass; initial API/lint 99/goldens/extraction retained. See [current state](../../docs/current_state.md) and [the suite packet](../../docs/design/source_owned_visible_suites.md). Full generic migration and all-eight scope remain active; broader failures separate.
 
 ## Reverse-import checkpoint: legacy Python class ownership (October 8, 2026)
 
-- Versioned ownership-only load migration for eligible old Python class imports; no statement recreation, malformed/downgraded guards stay blocking, new method Define retains the guard. Actual legacy save/load tested on production/Pages; package4552/web1482/API/lint99/native221 exact reuse/goldens/extraction/both builds pass. See [current state](../../docs/current_state.md) and [the migration packet](../../docs/design/python_class_body_ownership_migration.md). Generic creation/load/retarget/strict empty-body migration and full eight-language scope remain active.
+- Versioned ownership-only load migration for eligible old Python class imports; no statement recreation, malformed/downgraded guards stay blocking, new method Define retains the guard. Actual legacy save/load tested on production/Pages; package4552/web1482/API/lint 99/native221 exact reuse/goldens/extraction/both builds pass. See [current state](../../docs/current_state.md) and [the migration packet](../../docs/design/python_class_body_ownership_migration.md). Generic creation/load/retarget/strict empty-body migration and full eight-language scope remain active.
 
 - Native Pass inspector edits body/class placement and actual Python class owner through pure transactions/project history without rewiring or dropping payloads. All new Python class imports guard class/method bodies even without class-level Pass. Class-Pass members now have distinct ordered positions. See [current state](../../docs/current_state.md) and [packet](../../docs/design/pass_placement_and_body_guard_batch.md).
-- Package4546/web1480, API/lint99, canonical outputs, both builds and two expanded class workflows per artifact pass. Browser scope Undo/Redo, invalid saved reload/recovery, actual reconnect and both reimport choices pass; fresh CPython AST/compile and exact retained native221, no fixture execution. Feedback100:77/23, foundational25/135 and bidirectional120 unchanged; broader failures stay separate. All jobs terminal.
+- Package4546/web1480, API/lint 99, canonical outputs, both builds and two expanded class workflows per artifact pass. Browser scope Undo/Redo, invalid saved reload/recovery, actual reconnect and both reimport choices pass; fresh CPython AST/compile and exact retained native221, no fixture execution. Feedback100:77/23, foundational25/135 and bidirectional120 unchanged; broader failures stay separate. All jobs terminal.
 - Next: persistent generic body migration boundary + creation/load + strict empty-body emit together; no reinsertion after deletion. Older saved imports without markers, generic/structured placeholders, native class/receiver/default/signature/type/control/lexical/domain/effect/projects and Verse remain full-goal requirements.
 
 ## Python class Pass checkpoint (October 8, 2026)
 
 - Class-body Pass owns an actual ordered Python class chain and member-indented spans; IR24 adds Pass members without saved-schema migration. Four sealed examples, provenance-free/persistence/reimport and independent CPython AST/compile evidence pass. New class-Pass plans guard sole class/method bodies; comment-only fields do not count. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_class_pass_ownership.md).
-- Browser feedback exposed two-step Delete history; one atomic graph commit now restores both nodes/wires on Undo/Redo through GraphWorkspaceHost and the existing inference/project reconciliation. Fresh web1477/API/lint99/both builds/two focused class workflows per artifact pass; package4539/goldens/extraction retained from the initial batch, focused49/403 verifies final repairs. Native221 exact retained; no fixture execution. Broader expanded group and historical failures stay separate; all jobs terminal.
+- Browser feedback exposed two-step Delete history; one atomic graph commit now restores both nodes/wires on Undo/Redo through GraphWorkspaceHost and the existing inference/project reconciliation. Fresh web1477/API/lint 99/both builds/two focused class workflows per artifact pass; package4539/goldens/extraction retained from the initial batch, focused49/403 verifies final repairs. Native221 exact retained; no fixture execution. Broader expanded group and historical failures stay separate; all jobs terminal.
 - Next: generic empty-body placeholder migration, older Python class/method guard migration and authoring placement/owner edits. Full all-eight result/control/lexical/domain/effect/project/dependency/Verse scope active; feedback100:77/23, foundational25/135 and bidirectional120 unchanged.
 
 ## GDScript statement sequence checkpoint (October 8, 2026)
 
 - Native GDScript Pass sequences now preserve typed/inferred locals, assignment, explicit valued/bare Return and natural unit endings. Strict saved readers retain payload/flow/binding/type guards and no hidden terminal statements. See [current state](../../docs/current_state.md) and [batch](../../docs/design/source_pass_sequences_batch.md).
-- Package4529/web1471, API/lint99, canonical output, both builds and nine focused workflows per artifact pass. Native221:15 fresh Godot contrasts/206 exact retained; no fixture execution. Feedback100:77/23, foundational25/135 and uncertified bidirectional120 unchanged. All jobs terminal, historical broad failures remain open.
+- Package4529/web1471, API/lint 99, canonical output, both builds and nine focused workflows per artifact pass. Native221:15 fresh Godot contrasts/206 exact retained; no fixture execution. Feedback100:77/23, foundational25/135 and uncertified bidirectional120 unchanged. All jobs terminal, historical broad failures remain open.
 - Next: Python class-member Pass ownership/empty-class plans and generic placeholder migration. Wider all-eight-language result/control/lexical/domain/effect/project/dependency contracts and authoritative Verse access remain required; full goal active.
 
 ## Return form lifecycle checkpoint (October 8, 2026)
 
 - JS/Python Return inspector/clear transactions preserve node variants and execution effects, reject unintended payload loss, persist incomplete value form with blocking generation and support atomic project history. Language/ports/presence guards survive provenance removal and signature refresh. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_return_form_edits.md).
-- Package4512/web1466, API/lint99, canonical output, both builds and six focused workflows per artifact pass; independent Acorn/CPython AST/compile checks fresh. Native206 exact retained inputs, no fixture execution. Focused5/52 pure tests verify wires; feedback100:77/23, foundational25/135 and bidirectional120 unchanged. All jobs terminal; historical broad failures remain open.
+- Package4512/web1466, API/lint 99, canonical output, both builds and six focused workflows per artifact pass; independent Acorn/CPython AST/compile checks fresh. Native206 exact retained inputs, no fixture execution. Focused5/52 pure tests verify wires; feedback100:77/23, foundational25/135 and bidirectional120 unchanged. All jobs terminal; historical broad failures remain open.
 - Next: shared explicit Pass/body ownership and generic placeholder migration (Python class-body Pass, GDScript statement sequences). Wider result/signature/type consistency, multiresult/control/lexical/domain/effect/projects and authoritative Verse access remain full-goal requirements.
 
 ## Explicit Pass checkpoint (October 8, 2026)
 
 - source_pass / IR23 owns native Python and GDScript Pass output. Python statement positions and ready GDScript single-unit bodies import visibly; sole-body deletion blocks instead of synthesizing a replacement. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_pass_and_return_forms_batch.md).
-- Package4507/web1464, API/lint99, canonical output, both builds and four focused workflows per artifact pass. Native206:3 fresh Godot contrasts /203 exact retained; fresh CPython AST/compile only. Feedback100:77 supported/23 unresolved; foundational25/135 unchanged; 120 bidirectional seed records stay uncertified. All jobs terminal; historical broad failures remain open.
+- Package4507/web1464, API/lint 99, canonical output, both builds and four focused workflows per artifact pass. Native206:3 fresh Godot contrasts /203 exact retained; fresh CPython AST/compile only. Feedback100:77 supported/23 unresolved; foundational25/135 unchanged; 120 bidirectional seed records stay uncertified. All jobs terminal; historical broad failures remain open.
 - Next: JS/Python Return form inspector/atomic history/port transactions, wider GDScript pass sequences, Python class-body pass and generic placeholder migration. Full eight-language scope remains active, including result/control/lexical/domain/effect/project contracts and Verse host access.
 
 ## Source function endings checkpoint (October 8, 2026)
 
 - JS/Python authored bare Return uses execution-only ports across binding refresh, persistence and reimport. Natural function endings retain actual statements; empty JS bodies belong to visible Function Define. Mixed result paths do not infer void or fabricate defaults. See [current state](../../docs/current_state.md) and [packet](../../docs/design/source_function_endings_batch.md).
-- Package4498/web1459, API/lint99, canonical output, both builds and JS/Python lifecycle workflows per artifact pass. Independent Acorn/CPython compile-only evidence is fresh; other native contracts are unchanged. Feedback100:76 supported/24 unresolved; foundational25/135 unchanged. Broader historical failures remain open, full goal active, all jobs terminal.
+- Package4498/web1459, API/lint 99, canonical output, both builds and JS/Python lifecycle workflows per artifact pass. Independent Acorn/CPython compile-only evidence is fresh; other native contracts are unchanged. Feedback100:76 supported/24 unresolved; foundational25/135 unchanged. Broader historical failures remain open, full goal active, all jobs terminal.
 - Next ready scope: visible Python pass and Return form editing with graph-native guards; continue all-eight feature matrices. Wider result inference, unreachable code, native bodies, trivia/lexical/domain/projects and authoritative Verse host access remain open.
 
 ## Structured comment ownership checkpoint (October 8, 2026)
 
 - Group children and loop header/index comments retain lexical ownership; every physical line uses its pack prefix. Native C++/Rust/GDScript accepts validated decorative boxes while rejecting disguised executable nodes/edges. JS multiline comment-only reimport survives block-to-line printing. See [current state](../../docs/current_state.md) and [packet](../../docs/design/structured_comment_ownership_batch.md).
-- Package4476/web1441, API/lint99, canonical output, both builds and both artifact lifecycle matrices pass. Native203:6 fresh generated/uncommented contrasts,197 exact retained; no fixture execution. Focused9 Code-panel/single-file lint adds independent CPython evidence. Wider historical failures remain unresolved; full eight-language goal active.
+- Package4476/web1441, API/lint 99, canonical output, both builds and both artifact lifecycle matrices pass. Native203:6 fresh generated/uncommented contrasts,197 exact retained; no fixture execution. Focused9 Code-panel/single-file lint adds independent CPython evidence. Wider historical failures remain unresolved; full eight-language goal active.
 - Paths: lower/userComments.ts, emit/userComments.ts and sinkStatements.ts; nativeScalarFunctionGraphs decorative projection; three binding-comment graph fixtures. Remaining: source trivia for other adapters, expression/inline/trailing ownership, directives, terminal/lexical/group/domain/project scope and authoritative Verse access. All runners terminal at closure.
 
 ## Binding lexical edit checkpoint (October 8, 2026)
 
 - JS block/Python function-wide group name checks now preserve actual binding identities, Unicode domains, legal shadowing and repeated targets. Rename rejects before history/index writes; lowering checks groups without native expressions. See [current state](../../docs/current_state.md) and [lexical packet](../../docs/design/source_binding_lexical_edits.md).
-- Package4462/web1432, API/lint99, canonical output, both builds and two lifecycle workflows per artifact pass. Native197 exact retained; no new native compiler inputs or fixture execution. Full goal remains active; broader historical failures remain unresolved.
+- Package4462/web1432, API/lint 99, canonical output, both builds and two lifecycle workflows per artifact pass. Native197 exact retained; no new native compiler inputs or fixture execution. Full goal remains active; broader historical failures remain unresolved.
 - Paths: graph-types/sourceBindingLexicalValidation.ts and pinned pythonIdentifierRanges.ts; symbolLifecycle.prepareVariableRename; seventeen source-binding graph fixtures. Next: ordinary locals, terminal shapes, comments, membership/domain/project scope and Python class Program policy. All runners terminal at closure.
 
 ## Reviewed binding group lifecycle checkpoint (October 7, 2026)
 
 - JS/Python verified ordered-binding source now passes sealed/worker admission and inspector/history/persistence/reimport. See [current state](../../docs/current_state.md) and [contract](../../docs/design/source_binding_groups_contract.md); full eight-language goal remains active.
-- Package4450/web1412, API/lint99, canonical goldens/Code-panel, both builds and two lifecycle workflows per artifact pass. Native197 retained exactly; no source execution. Feedback95:72supported/23unresolved; seed25/135 unchanged. Broader historical failures remain unresolved.
+- Package4450/web1412, API/lint 99, canonical goldens/Code-panel, both builds and two lifecycle workflows per artifact pass. Native197 retained exactly; no source execution. Feedback95:72supported/23unresolved; seed25/135 unchanged. Broader historical failures remain unresolved.
 - Rename preserves owned value/value-free ports and mirrors; live preview blocks const-group writes. Paths: SourceBindingGroupPanel, useSymbolLifecycle group transaction, sourceBindingGroupAdmission tests. Next: membership, comments, arbitrary domain/inference reconciliation and broader shared language/project scope. All validation jobs terminated after batch closure.
 
 ## Visible binding group foundation checkpoint (October 7, 2026)
 
 - Opt-in JS/Python group materialization, graph readers, IR22/packs and pure JS keyword transaction now pass saved/native AST/Code-panel checks. Public acceptance stays gated; full goal remains active. See [current state](../../docs/current_state.md) and [binding RFC](../../docs/design/source_binding_groups_contract.md).
-- Package4423/web1385, API/lint99, goldens/extraction, both builds and focused rejection browser checks pass; native197 retained exactly. No fixture execution. Next: inspectors/type/effect reconciliation, composed fixtures, comment fidelity, history/persistence/reimport.
+- Package4423/web1385, API/lint 99, goldens/extraction, both builds and focused rejection browser checks pass; native197 retained exactly. No fixture execution. Next: inspectors/type/effect reconciliation, composed fixtures, comment fidelity, history/persistence/reimport.
 - Paths: graph-types/sourceBindingGroups.ts; source-import/test/source-binding-group-graphs.fixture.json; IR22 BindingGroup; JS/Python Source* pack templates. No live validation job remains after batch closure.
 
 ## Ordered source binding prerequisite checkpoint (October 7, 2026)
 
 - JS ordered declarators and Python single-RHS target chains have transient source plans and precise atomic graph-review rejection. Full graph/IR/edit/reimport ownership remains required; see [current state](../../docs/current_state.md) and [contract](../../docs/design/source_binding_groups_contract.md).
-- Package4411/web1376, API/lint99, both builds and focused binding rejection browser matrices pass. Native197 and existing emit/native lifecycle evidence retained; no fixture execution. Full goal active, broader historical failures unresolved.
+- Package4411/web1376, API/lint 99, both builds and focused binding rejection browser matrices pass. Native197 and existing emit/native lifecycle evidence retained; no fixture execution. Full goal active, broader historical failures unresolved.
 - Paths: source-import sourceBindingGroups tests/contracts and source-binding-group-cases.json; focused binding-group-browser/binding-group-pages-browser stages. All validation jobs terminated; no live runner.
 
 ## Visible inferred graph/IR checkpoint (October 7, 2026)
@@ -158,7 +164,7 @@ C++ typed initialized comma declarations now import as a visible group owner wit
 ## Native local worker admission and lifecycle verified (October 7, 2026)
 
 - Native sealed review/worker previews enable localStatements:true; ordinary typed local Library modules now pass actual production/Pages rename, readonly/type recovery, invalid-type reload/recovery, save/reload and reimport conflicts. Public analysis previews remain explicit opt-in; unsupported groups/contexts reject atomically.
-- Shared UI declaration lookup resolves symbolId (seven adapter regressions); native local transactions synchronize structured typeRef/domain mirrors. Verified4,353 package/1,307 web/API/lint99/production+Pages builds; native53 (3 fresh incoming/50 retained, then all53 retained on final repair). No fixture execution or full-language certification.
+- Shared UI declaration lookup resolves symbolId (seven adapter regressions); native local transactions synchronize structured typeRef/domain mirrors. Verified4,353 package/1,307 web/API/lint 99/production+Pages builds; native53 (3 fresh incoming/50 retained, then all53 retained on final repair). No fixture execution or full-language certification.
 - Contract: [local admission/lifecycle](../../docs/design/native_local_source_admission_contract.md); explicit focused stages native-local-browser/native-local-pages-browser. Remaining declaration groups/inference/control/effects/types/projects and Verse access stay open.
 
 ## Native local inspector transaction checkpoint (October 7, 2026)
@@ -170,7 +176,7 @@ C++ typed initialized comma declarations now import as a visible group owner wit
 ## Native local graphs and Code-panel checkpoint (October 7, 2026)
 
 - Opt-in typed scalar locals now connect source ownership, visible graph analysis, IR v19 and canonical Code-panel output for Rust/C++/GDScript. Actual snapshot normalization preserves files/maps; optional false readonly index flags use existing loader semantics.
-- Verified4347 package/1294 web/public types/production build; native source/graph47 inputs include8 new local modules and39 established inputs, all47 exactly retained on the final loader repair. Runtime75/local-source18/initialization45 unchanged evidence remains retained. No local worker/browser acceptance claim.
+- Verified4347 package/1294 web/public types/production build; native source/graph47 inputs include8 new local modules and39 established inputs, all 47 exactly retained on the final loader repair. Runtime75/local-source18/initialization45 unchanged evidence remains retained. No local worker/browser acceptance claim.
 - Contract: [native local graph/Code-panel](../../docs/design/native_local_graph_code_panel_contract.md); continue [local inspector and admission batch](../../docs/design/native_local_graph_batch.md). All-eight-language audit and wider scope remain open.
 
 ## Native local source-body ownership verified (October 7, 2026)
