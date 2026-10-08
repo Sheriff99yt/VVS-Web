@@ -1,10 +1,9 @@
 // ===== src/Advanced.gd =====
-class_name Machine
+class Machine:
     var Label = "ok"
     func Diagnose() -> void:
         print(self.Label)
-class_name Sensor
-extends Machine
+class Sensor extends Machine:
     var Operator = ""
     func Diagnose() -> void:
         print("sensor")

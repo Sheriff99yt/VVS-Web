@@ -26,6 +26,7 @@ import {
 import { typeNameForTypeRef } from './emitTypes';
 import { formatEnumMemberAccess, parseLegacyEnumMember } from './enumAccess';
 import { commentPrefixFromPack, memberChainIndentFor } from '../print/template';
+import { gdscriptMemberIndent } from './gdscriptClassContext';
 import { printNativeScalarParameter } from '../print/nativeScalarSignature';
 
 export interface MemberState {
@@ -493,7 +494,7 @@ function appendVariableDecl(
   const val = formatVariableDefault(symbol, ir.targetLanguage, enumType);
 
   const family = targetLanguageToFamily(ir.targetLanguage) ?? 'python';
-  const profile = resolvePrintProfile(family, ir.codegenTarget?.capabilities ?? []);
+  const profile = printContextForIr(ir, '', ir.environmentManifest).profile ?? resolvePrintProfile(family, ir.codegenTarget?.capabilities ?? []);
   const row = requireTemplate(profile, 'VarDefine', ir.targetLanguage);
 
   const mods = resolveModifierSlots(ir.targetLanguage, member.properties, symbol.visibility);
@@ -749,7 +750,8 @@ function appendFunctionDefinition(
       functionNeedsAsync(ir, symbol.id),
       props,
       irClassName(ir),
-      nativeParamList
+      nativeParamList,
+      gdscriptMemberIndent(ir)
     );
 
     const headerStartLine = sink.lineCount + 1;
@@ -930,7 +932,7 @@ export function appendIrMembersInOrder(
 
     switch (member.kind) {
       case 'Pass': {
-        if (ir.targetLanguage !== 'python' || ir.activeClass?.isGlobalScope || !ir.members.some(member => member.kind === 'ClassDecl')) throw new Error('PASS_CLASS_OWNER');
+        if (!['python', 'gdscript'].includes(ir.targetLanguage) || ir.activeClass?.isGlobalScope || !ir.members.some(member => member.kind === 'ClassDecl')) throw new Error('PASS_CLASS_OWNER');
         hooks.onBeforeField?.();
         const ctx = printContextForIr(ir, '');
         const printed = printStatement(member, { ...ctx, indent: memberChainIndentFor(ctx) });
@@ -1037,10 +1039,10 @@ export function appendIrMembersInOrder(
   }
 }
 
-export function tagClassDeclLine(sink: CodeSink, ir: IrModule, classLineStart: number): void {
+export function tagClassDeclLine(sink: CodeSink, ir: IrModule, classLineStart: number, classLineEnd = classLineStart): void {
   const classDecl = ir.members.find((m): m is Extract<IrMemberDecl, { kind: 'ClassDecl' }> => m.kind === 'ClassDecl');
   if (!classDecl) return;
-  sink.tagRange(classDecl.sourceGraphNodeId, classLineStart, classLineStart, `class ${ir.moduleName}`);
+  sink.tagRange(classDecl.sourceGraphNodeId, classLineStart, classLineEnd, `class ${ir.moduleName}`);
 }
 
 /** Tag a structural class shell line (e.g. C++ `public:`, closing `};`) to the class define node. */

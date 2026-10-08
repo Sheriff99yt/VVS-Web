@@ -1140,6 +1140,14 @@
       ],
       "propertySchema": [
         {
+          "key": "gdscriptClassContext",
+          "label": "GDScript class context",
+          "type": "enum",
+          "enumValues": ["inner", "script"],
+          "default": "inner",
+          "description": "Inner class declares an indented body. Script root declares class_name with members at file scope; only one root per file."
+        },
+        {
           "key": "name",
           "label": "Class name",
           "type": "string",

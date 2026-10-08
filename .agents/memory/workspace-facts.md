@@ -1,3 +1,9 @@
+## GDScript creation/context checkpoint (October 8, 2026)
+
+- Explicit inner/script Class Declare placement, cloned print layouts and actual body-preview ownership; visible native Py/GD defaults are creation-only. Empty script roots need no synthetic Pass; inner classes and required bodies need real statements. Deletion and target/version guards survive reload.
+- Package4688/web1518/API/lint99/Go build-tests/goldens/canonical output/both builds pass. Native239: fresh238 plus one fresh composed Code-panel input with238 exact retained. Three established Python workflows per artifact retained; focused GDScript context/history/create/deletion/reload passes both. All handles terminal; local commit only.
+- Next environment-owned parent binding (RefCounted/project-only parent gap), native controls and reverse-import classes. Broader all-eight contracts/Verse remain open; inventories unchanged. See [packet](../../docs/design/gdscript_class_context_delivery.md).
+
 ## Project-default/agent retarget checkpoint (October 8, 2026)
 
 - `patchProjectCodegenDefaults` and `useProjectCodegenTransactions` update inherited host/body contexts while preserving explicit host overrides. Project history includes/restores default language/extensions. Hosted `set_codegen_settings` uses shared project/graph transactions, existing write gate and complete affected-tab dirty tracking. Snapshot/history loading retains raw setters. [Packet](../../docs/design/project_default_retarget_transactions.md), [current evidence](../../docs/current_state.md).

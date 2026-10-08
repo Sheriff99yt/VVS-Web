@@ -59,6 +59,10 @@ const steps: [string, string[]][] = [
   ['native-local-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--locals-only']],
 ];
 const selectedNames = process.argv.find(argument => argument.startsWith('--only='))?.slice(7).split(',');
+if (process.argv.includes('--gdscript-creation-only')) for (const name of ['class-pass-browser', 'class-pass-pages-browser']) {
+  const command = steps.find(step => step[0] === name)![1];
+  command[command.indexOf('--class-pass-only')] = '--gdscript-creation-only';
+}
 const constantRetry = process.argv.find(argument => argument.startsWith('--retry-native-constants='))?.slice('--retry-native-constants='.length);
 if (constantRetry) steps.find(step => step[0] === 'native-constants')![1].push(`--retry-native=${constantRetry}`);
 const signatureRetry = process.argv.find(argument => argument.startsWith('--retry-native-signatures='))?.slice('--retry-native-signatures='.length);

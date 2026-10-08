@@ -1,6 +1,8 @@
 """Actual reviewed JS/Python group import, edit/history, persistence and reimport."""
 from playwright.sync_api import expect
 import re
+import json
+from pathlib import Path
 
 
 def verify_binding_groups(browser, base_url):
@@ -148,6 +150,7 @@ def verify_binding_groups(browser, base_url):
 def verify_class_pass(browser, base_url):
     verify_explicit_pass(browser, base_url, classes_only=True)
     verify_python_creation(browser, base_url)
+    verify_gdscript_creation(browser, base_url)
 
 
 def verify_explicit_pass(browser, base_url, classes_only=False):
@@ -652,3 +655,66 @@ def verify_python_creation(browser, base_url):
     assert not errors, errors
     context.close()
     print('Current Python creation lifecycle PASS: blank/Start/class/Define/body/history/deletion/reload', flush=True)
+
+def verify_gdscript_creation(browser, base_url):
+    context = browser.new_context()
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.goto(base_url + '/', wait_until='networkidle')
+    page.get_by_role('button', name=re.compile(r'^New blank(?: project)?$')).first.click()
+    page.wait_for_url('**/editor?**', wait_until='networkidle')
+    page.get_by_role('dialog').filter(has=page.locator('#graph-help-title')).get_by_role('button', name='Close', exact=True).click()
+    page.keyboard.press('Control+s')
+    page.wait_for_function("() => Object.keys(localStorage).some(k => k.startsWith('vvs_project_'))")
+    baseline = page.evaluate("() => Object.keys(localStorage).filter(k => k.startsWith('vvs_project_')).map(k => JSON.parse(localStorage.getItem(k)))[0]")
+    project_id = baseline['projectId']
+    fixture = json.loads((Path(__file__).resolve().parents[3] / 'scratch/native-source-graphs/gdscript-context-inner-handler.vvs.json').read_text(encoding='utf-8'))
+    fixture['projectId'] = project_id
+    editor_url = page.url
+    page.goto(base_url + '/', wait_until='networkidle')
+    page.evaluate("p => { localStorage.setItem('vvs_project_' + p.projectId, JSON.stringify(p)); sessionStorage.removeItem('vvs_draft_' + p.projectId); }", fixture)
+    page.goto(editor_url, wait_until='networkidle')
+    code = page.locator('.cm-content').first
+    expect(code).to_contain_text('class Probe:', timeout=30000)
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+    home_id = fixture['activeGraphTab']
+    owner = next(n for n in fixture['documents'][home_id]['nodes'] if n['data']['kindId'] == 'class_define')
+    page.locator('.react-flow__node[data-id="' + owner['id'] + '"]').click()
+    page.locator('#gdscriptClassContext').click()
+    page.get_by_role('option', name='script', exact=True).click()
+    expect(code).to_contain_text('class_name Probe', timeout=30000)
+    expect(code).to_contain_text('func on_start() -> void:\n    pass', timeout=30000)
+    page.locator('.react-flow__node[data-id="' + owner['id'] + '"]').click()
+    page.keyboard.press('Control+z')
+    expect(code).to_contain_text('class Probe:', timeout=30000)
+    page.keyboard.press('Control+Shift+z')
+    expect(code).to_contain_text('class_name Probe', timeout=30000)
+    page.keyboard.press('Control+s')
+    page.wait_for_function("id => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).flatMap(d => d.nodes).some(n => n.data.properties?.gdscriptClassContext === 'script')", arg=project_id)
+    page.reload(wait_until='networkidle')
+    expect(code).to_contain_text('class_name Probe', timeout=30000)
+    page.get_by_role('button', name='New function', exact=True).click()
+    page.get_by_placeholder('Function name', exact=True).fill('created_gd_method')
+    page.get_by_placeholder('Function name', exact=True).press('Enter')
+    page.get_by_role('button', name='Missing Define', exact=True).click()
+    expect(code).to_contain_text('func created_gd_method(', timeout=30000)
+    expect(page.locator('.react-flow__node').filter(has_text='Pass').first).to_be_visible(timeout=30000)
+    page.keyboard.press('Control+s')
+    page.wait_for_function("id => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).some(d => d.nodes.some(n => n.data.properties?.sourceFunctionDefinitionVersion === 1))", arg=project_id)
+    current = page.evaluate("id => JSON.parse(localStorage.getItem('vvs_project_' + id))", project_id)
+    fn = next(f for f in current['functions'] if f['name'] == 'created_gd_method')
+    body_id = fn['overloads'][0].get('graphTabId', fn['id'])
+    body_pass = next(n for n in current['documents'][body_id]['nodes'] if n['data']['kindId'] == 'source_pass')
+    page.locator('.react-flow__node[data-id="' + body_pass['id'] + '"]').click()
+    page.keyboard.press('Delete')
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+    page.keyboard.press('Control+s')
+    page.wait_for_function("args => !JSON.parse(localStorage.getItem('vvs_project_' + args[0])).documents[args[1]].nodes.some(n => n.data.kindId === 'source_pass')", arg=[project_id, body_id])
+    page.reload(wait_until='networkidle')
+    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+    saved = page.evaluate("id => JSON.parse(localStorage.getItem('vvs_project_' + id))", project_id)
+    assert not any(n['data']['kindId'] == 'source_pass' for n in saved['documents'][body_id]['nodes'])
+    assert not errors, errors
+    print('GDScript class context edit/history/reload, native function creation and deleted-body reload pass', flush=True)
+    context.close()

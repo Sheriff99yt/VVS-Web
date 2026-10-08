@@ -11,6 +11,7 @@ import {
   resolveModifierSlots,
 } from './shell';
 import { CodeSink } from '../codeSink';
+import { emitClassModule } from './classModule';
 import type { IrEventHandler, IrModule } from '../ir/types';
 
 
@@ -27,6 +28,18 @@ function fn(name: string, flags?: { virtual?: boolean; override?: boolean; abstr
 }
 
 describe('emit shell pack templates', () => {
+  test('GDScript script-root heritage header lines belong to the visible Class Declare', () => {
+    const sink = new CodeSink('Probe.gd');
+    const ir = { targetLanguage: 'gdscript', moduleName: 'Probe', extendsType: 'RefCounted', members: [{ kind: 'ClassDecl', name: 'Probe', sourceGraphNodeId: 'root-class', extendsType: 'RefCounted', properties: { gdscriptClassContext: 'script' } }], imports: [], variables: [], functions: [], projectEvents: [], eventHandlers: [], onStartBody: [], functionBodies: {} } as unknown as IrModule;
+    emitClassModule(sink, ir);
+    expect(sink.content).toBe('class_name Probe\nextends RefCounted');
+    expect(sink.sourceMap['root-class']).toEqual([expect.objectContaining({ startLine: 1, endLine: 2 })]);
+  });
+  test('GDScript class contexts print independent native headers', () => {
+    expect(renderClassModuleOpen('gdscript', 'Probe')).toBe('class Probe:');
+    expect(renderClassModuleOpen('gdscript', 'Probe', 'RefCounted')).toBe('class Probe extends RefCounted:');
+    expect(renderClassModuleOpen('gdscript', 'Probe', 'RefCounted', { gdscriptClassContext: 'script' })).toBe('class_name Probe\nextends RefCounted');
+  });
   test('class module open with extends suffix', () => {
     expect(renderClassModuleOpen('python', 'App', 'Base')).toBe('class App(Base):');
     expect(renderClassModuleOpen('javascript', 'App')).toBe('class App {');
@@ -52,7 +65,7 @@ describe('emit shell pack templates', () => {
     expect(classExtendsSuffix('javascript', 'Parent', extras)).not.toContain('Mixin');
     expect(classExtendsSuffix('csharp', 'Parent', extras)).toBe(' : Parent');
     expect(classExtendsSuffix('csharp', 'Parent', extras)).not.toContain('Mixin');
-    expect(classExtendsSuffix('gdscript', 'Parent', extras)).toBe('\nextends Parent');
+    expect(classExtendsSuffix('gdscript', 'Parent', extras)).toBe(' extends Parent');
     expect(classExtendsSuffix('verse', 'Parent', extras)).toBe('(Parent)');
     expect(classExtendsSuffix('rust', 'Parent', extras)).toBe('');
     expect(classExtendsSuffix('go', 'Parent', extras)).toBe('');

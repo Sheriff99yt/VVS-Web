@@ -882,6 +882,7 @@ function GraphFloatingDetailsPanel() {
           {filteredPropertySchema.filter((field) => !(nodeKindId === 'class_define' && (field.key === 'extendsType' || field.key === 'extendsTypes' || field.key === 'implementsTypes' || field.key === 'form'))).length > 0 ? (
             <PropertySchemaPanel
               kindId={nodeKindId}
+              targetLanguage={targetLanguage}
               fields={filteredPropertySchema.filter((field) => !(nodeKindId === 'class_define' && (field.key === 'extendsType' || field.key === 'extendsTypes' || field.key === 'implementsTypes' || field.key === 'form')))}
               values={(nodeData.data.properties ?? {}) as Record<string, unknown>}
               onChange={handleNodePropertyChange}

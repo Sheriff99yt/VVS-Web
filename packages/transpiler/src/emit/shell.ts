@@ -26,6 +26,7 @@ import { createPrintContext, type PrintContext } from '../print';
 import type { ProjectEnvironmentManifest } from '@vvs/environment-templates';
 import { isFunctionRoleEffective, isModifierEffective } from '@vvs/language-profiles';
 import { assertVisibleSuite } from '../lower/visibleSuites';
+import { applyGdscriptClassContext, gdscriptMemberIndent } from './gdscriptClassContext';
 import { appendIrStatements } from './sinkStatements';
 import { typedParamFragment, typeNameForPin } from './emitTypes';
 
@@ -42,13 +43,13 @@ export function printContextForIr(
 ): PrintContext {
   const target = ir.codegenTarget ?? defaultCodegenTarget(ir.targetLanguage);
   const family = target?.family ?? 'python';
-  return createPrintContext(
+  return applyGdscriptClassContext(ir, createPrintContext(
     family,
     target?.capabilities ?? [],
     indent,
     target?.packLock,
     environmentManifest
-  );
+  ));
 }
 
 function profileFor(lang: TargetLanguage) {
@@ -130,7 +131,7 @@ export function classExtendsSuffix(
     case 'verse':
       return `(${names[0]})`;
     case 'gdscript':
-      return `\nextends ${names[0]}`;
+      return properties?.gdscriptClassContext === 'script' ? `\nextends ${names[0]}` : ` extends ${names[0]}`;
     case 'rust':
       return '';
     default:
@@ -159,7 +160,9 @@ export function renderClassModuleOpen(
       ? 'InterfaceModuleOpen'
       : lang === 'rust' && form === 'trait'
         ? 'TraitModuleOpen'
-        : 'ClassModuleOpen';
+        : lang === 'gdscript' && properties?.gdscriptClassContext === 'script'
+          ? 'ScriptModuleOpen'
+          : 'ClassModuleOpen';
   return renderShell(lang, templateKey, {
     visibility: mods.visibility,
     abstractKw: form === 'interface' || form === 'trait' ? '' : mods.abstractKw,
@@ -305,6 +308,7 @@ export function appendEventHandlerDefinition(
 
   const slots: Record<string, string> = {
     linePrefix: options?.leadingNewline && sink.lineCount > 0 ? '\n' : '',
+    memberIndent: gdscriptMemberIndent(ir) ?? '    ',
     handler: handler.handlerName,
     paramList: eventHandlerParamList(lang, handler, paramTypes),
     class: ir.activeClass?.name || 'Main',
@@ -564,7 +568,8 @@ export function renderFunctionDefHeader(
   isAsync = false,
   properties?: Record<string, unknown>,
   className?: string,
-  nativeParamList?: string
+  nativeParamList?: string,
+  memberIndent?: string
 ): string {
   if (['cpp', 'rust', 'gdscript'].includes(lang) && properties?.nativeSignatureLanguage === lang) {
     const context = functionModifierProperties(func, properties);
@@ -577,7 +582,8 @@ export function renderFunctionDefHeader(
     };
     const modifiers = properties.nativeModifiers;
     if (modifiers !== undefined && (!Array.isArray(modifiers) || modifiers.some(value => typeof value !== 'string'))) throw new Error('NATIVE_SCALAR_SIGNATURE_MODIFIERS');
-    return printNativeScalarFunctionHeader(signature, 'definition', { modifiers: modifiers as string[] | undefined, explicitUnitReturn: properties.nativeExplicitUnitReturn === true }).text;
+    const header = printNativeScalarFunctionHeader(signature, 'definition', { modifiers: modifiers as string[] | undefined, explicitUnitReturn: properties.nativeExplicitUnitReturn === true }).text;
+    return lang === 'gdscript' ? (memberIndent ?? '') + header : header;
   }
   const merged = functionModifierProperties(func, properties);
   const mods = resolveModifierSlots(lang, merged, func.visibility);
@@ -587,7 +593,8 @@ export function renderFunctionDefHeader(
     const { paramList, comma_params } = constructorParamSlots(func, lang, properties);
     return renderShell(lang, 'ConstructorOpen', {
       ...mods,
-      linePrefix: '    ',
+      linePrefix: lang === 'gdscript' ? '' : '    ',
+      memberIndent: memberIndent ?? '    ',
       visibility: mods.visibility.trim(),
       class: ctorClass,
       paramList,
@@ -613,6 +620,7 @@ export function renderFunctionDefHeader(
     : '';
 
   return renderShell(lang, 'FunctionDefOpen', {
+    memberIndent: memberIndent ?? '    ',
     visibility: mods.visibility,
     staticKw: mods.staticKw,
     abstractKw: mods.abstractKw,

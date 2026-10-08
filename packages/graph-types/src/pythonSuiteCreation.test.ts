@@ -21,7 +21,7 @@ test('visible Python defaults are deterministic, immutable, once-only and preser
 test('source-owned missing bodies and foreign languages never receive migration statements', () => {
   const source = initializePythonDocumentSuites(empty(), 'python', true);
   expect(source.nodes).toHaveLength(1); expect(source.edges).toEqual([]); expect(source.metadata?.pythonSuiteVersion).toBe(1);
-  for (const language of ['javascript', 'csharp', 'go', 'cpp', 'rust', 'gdscript', 'verse'] as const) { const doc = empty(); expect(initializePythonDocumentSuites(doc, language)).toBe(doc); }
+  for (const language of ['javascript', 'csharp', 'go', 'cpp', 'rust', 'verse'] as const) { const doc = empty(); expect(initializePythonDocumentSuites(doc, language)).toBe(doc); }
   const project = normalizeProjectSnapshot(structuredClone(saved['py-empty']))!;
   const doc = project.documents[project.functions[0].id]; delete doc.metadata?.pythonSuiteVersion;
   doc.nodes = doc.nodes.filter(node => node.data.kindId === 'function_entry'); doc.edges = [];
@@ -69,7 +69,7 @@ test('new controls initialize only their own required suites inside an existing 
     const deleted = { ...next, nodes: next.nodes.filter(node => node.data.kindId !== 'source_pass'), edges: [] };
     expect(createPythonNodeSuites(deleted, ['created'], 'python')).toEqual(deleted);
     expect(new Set(next.nodes.map(node => node.id)).size).toBe(next.nodes.length);
-    for (const language of ['javascript', 'csharp', 'go', 'cpp', 'rust', 'gdscript', 'verse'] as const) expect(createPythonNodeSuites(doc, ['created'], language)).toBe(doc);
+    for (const language of ['javascript', 'csharp', 'go', 'cpp', 'rust', 'verse'] as const) expect(createPythonNodeSuites(doc, ['created'], language)).toBe(doc);
   }
 });
 

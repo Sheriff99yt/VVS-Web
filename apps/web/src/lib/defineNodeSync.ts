@@ -478,8 +478,8 @@ export function insertImplementNodeForFunction(
   }
   const data = buildFunctionImplementData(func);
   data.properties = { ...data.properties, sourceFunctionDefinitionVersion: 1 };
-  if (language === 'python') {
-    data.properties = { ...data.properties, sourceBodyLanguage: 'python' };
+  if (language === 'python' || language === 'gdscript') {
+    data.properties = { ...data.properties, sourceBodyLanguage: language };
   }
   const at = position ?? getLastGraphFlowPosition();
   const node: VVSNode = {

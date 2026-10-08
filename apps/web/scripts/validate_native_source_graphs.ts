@@ -13,6 +13,7 @@ import localCases from '../../../packages/source-import/test/native-local-source
 import { previewNativeScalarSourceGraphs } from '@vvs/source-import';
 import { applyWireConnection, reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, transactNativeScalarDeclarationGroup, editNativeScalarParameterType, editNativeScalarReturnType, normalizeProjectSnapshot } from '@vvs/graph-types';
 import { emitProjectLikeCodePanel } from '../src/lib/emitProjectCode';
+import { gdscriptClassContextFixture, GDSCRIPT_CONTEXT_CASES } from '../src/lib/gdscriptClassContextFixtures';
 configureNativeInventoryRuntime();
 const directory = join(import.meta.dir, '../../../scratch/native-source-graphs');
 mkdirSync(directory, { recursive: true });
@@ -310,6 +311,15 @@ for (const language of ['cpp', 'rust'] as const) {
   fixtures[language].push({ id: 'saved-empty-unit-definitions', source: output.files[0].content, valid: true });
 }
 for (const [language, cases] of Object.entries(nativeOptionalSuiteFixtures())) fixtures[language].push(...cases);
+for (const kind of GDSCRIPT_CONTEXT_CASES) {
+  const project = gdscriptClassContextFixture(kind);
+  writeFileSync(join(directory, `gdscript-context-${kind}.vvs.json`), JSON.stringify(project, null, 2) + '\n');
+  const output = emitProjectLikeCodePanel(project);
+  writeFileSync(join(directory, `gdscript-context-${kind}.code-panel.json`), JSON.stringify(output, null, 2) + '\n');
+  fixtures.gdscript.push({ id: `class-context-${kind}`, source: output.files[0].content, valid: true });
+  if (kind === 'script-handler') fixtures.gdscript.push({ id: 'class-context-duplicate-root', source: output.files[0].content.replace('class_name Probe', 'class_name Probe\nclass_name Other'), valid: false });
+  if (kind === 'inner-handler') fixtures.gdscript.push({ id: 'class-context-invalid-root-indent', source: output.files[0].content.replace('class Probe:', 'class_name Probe'), valid: false });
+}
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));
 const compiler = Bun.spawn(['python', '-X', 'utf8', 'tools/validate_native_source_graphs.py', ...(retry ? [retry] : [])], { stdout: 'inherit', stderr: 'inherit' });

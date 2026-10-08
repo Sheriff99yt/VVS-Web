@@ -26,15 +26,16 @@ export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnos
   for (const [homeId, home] of Object.entries(input.documents)) {
     const language = home.metadata?.targetLanguage ?? input.targetLanguage;
     if (home.metadata?.pythonSuiteVersion !== undefined && (home.metadata.pythonSuiteVersion !== 1 || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_SUITE_VERSION', message: 'Python document suites require version 1 and their Python target.', tabId: homeId });
-    for (const node of home.nodes) if (node.data.properties?.sourceSuiteLanguage !== undefined && (node.data.properties.sourceSuiteLanguage !== 'python' || language !== 'python')) diagnostics.push({ level: 'error', source: 'semantic', code: 'SOURCE_SUITE_LANGUAGE', message: 'Created Python suites require their Python target.', tabId: homeId, nodeId: node.id });
+    if (home.metadata?.gdscriptSuiteVersion !== undefined && (home.metadata.gdscriptSuiteVersion !== 1 || language !== 'gdscript')) diagnostics.push({ level: 'error', source: 'semantic', code: 'GDSCRIPT_SUITE_VERSION', message: 'GDScript document suites require version 1 and their native target.', tabId: homeId });
+    for (const node of home.nodes) if (node.data.properties?.sourceSuiteLanguage !== undefined && (!['python', 'gdscript'].includes(String(node.data.properties.sourceSuiteLanguage)) || language !== node.data.properties.sourceSuiteLanguage)) diagnostics.push({ level: 'error', source: 'semantic', code: 'SOURCE_SUITE_LANGUAGE', message: 'Created native suites require their authored target.', tabId: homeId, nodeId: node.id });
     if (language !== 'python' && language !== 'gdscript') continue;
     const classIds = new Set(home.nodes.filter(node => node.data.kindId === 'class_define' && node.data.properties?.sourceClassOwnershipVersion === 1).map(node => node.data.properties?.symbolId ?? node.data.properties?.classId));
     const classHandlers = home.nodes.filter(node => node.data.kindId === 'event_define' && classIds.has(input.events.find(event => event.id === node.data.properties?.eventId)?.classId)).map(node => node.id);
     for (const node of home.nodes) {
-      if (home.metadata?.pythonSuiteVersion !== 1 && node.data.properties?.sourceSuiteLanguage !== 'python' && !classHandlers.includes(node.id)) continue;
-      if ((node.data.kindId === 'function_entry' || node.data.kindId === 'event_define') && !firstStatements(home, node.id, 'exec_out').length) diagnostics.push({ level: 'error', source: 'semantic', code: 'PYTHON_BODY_REQUIRED', message: 'A versioned Python body requires a visible statement; place Pass for an empty body.', tabId: homeId, nodeId: node.id });
+      if (home.metadata?.pythonSuiteVersion !== 1 && home.metadata?.gdscriptSuiteVersion !== 1 && node.data.properties?.sourceSuiteLanguage !== language && !classHandlers.includes(node.id)) continue;
+      if ((node.data.kindId === 'function_entry' || node.data.kindId === 'event_define') && !firstStatements(home, node.id, 'exec_out').length) diagnostics.push({ level: 'error', source: 'semantic', code: requiredBodyCode(language), message: 'A versioned native body requires a visible statement; place Pass for an empty body.', tabId: homeId, nodeId: node.id });
     }
-    validateRequiredControls(home, homeId, home.nodes.filter(node => home.metadata?.pythonSuiteVersion === 1 || node.data.properties?.sourceSuiteLanguage === 'python' || classHandlers.includes(node.id)).map(node => node.id), diagnostics);
+    validateRequiredControls(home, homeId, home.nodes.filter(node => home.metadata?.pythonSuiteVersion === 1 || home.metadata?.gdscriptSuiteVersion === 1 || node.data.properties?.sourceSuiteLanguage === language || classHandlers.includes(node.id)).map(node => node.id), diagnostics);
     for (const owner of home.nodes) {
       const p = owner.data.properties;
       if (owner.data.kindId !== 'function_implement') continue;
@@ -42,7 +43,7 @@ export function validateSourceVisibleSuites(input: AnalyzeProjectInput): Diagnos
       const overload = fn?.overloads.find(overload => overload.id === (owner.data.graphBinding?.overloadId ?? p?.overloadId)) ?? fn?.overloads[0];
       const tabId = overload?.graphTabId ?? fn?.id;
       const body = tabId ? input.documents[tabId] : undefined;
-      if (p?.sourceBodyLanguage !== language && p?.nativeSignatureLanguage !== language && !(language === 'python' && body?.metadata?.pythonSuiteVersion === 1)) continue;
+      if (p?.sourceBodyLanguage !== language && p?.nativeSignatureLanguage !== language && !(language === 'python' && body?.metadata?.pythonSuiteVersion === 1) && !(language === 'gdscript' && body?.metadata?.gdscriptSuiteVersion === 1)) continue;
       const entry = body?.nodes.find(node => node.data.kindId === 'function_entry');
       const error = (nodeId: string, code: string, message: string, location = tabId ?? homeId) => diagnostics.push({ level: 'error', source: 'semantic', code, message, nodeId, tabId: location });
       if (!body || !entry || !firstStatements(body, entry.id, 'exec_out').length) {

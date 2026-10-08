@@ -116,19 +116,22 @@
       "quasi": "# event {name}"
     },
     "ClassModuleOpen": {
-      "quasi": "{prefix}class_name {name}{extendsSuffix}"
+      "quasi": "class {name}{extendsSuffix}:"
+    },
+    "ScriptModuleOpen": {
+      "quasi": "class_name {name}{extendsSuffix}"
     },
     "EventHandlerOpen": {
-      "quasi": "{linePrefix}    func on_{handler}({paramList}) -> void:"
+      "quasi": "{linePrefix}{memberIndent}func on_{handler}({paramList}) -> void:"
     },
     "FunctionDefOpen": {
-      "quasi": "    {staticKw}func {name}({paramList}) -> void:"
+      "quasi": "{memberIndent}{staticKw}func {name}({paramList}) -> void:"
     },
     "BoolLiteralFalse": {
       "quasi": "false"
     },
     "ConstructorOpen": {
-      "quasi": "{linePrefix}func _init({paramList}):"
+      "quasi": "{linePrefix}{memberIndent}func _init({paramList}):"
     },
     "EnumMemberAccess": {
       "quasi": "{enum}.{member}"

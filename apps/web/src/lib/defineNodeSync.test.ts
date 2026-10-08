@@ -488,7 +488,7 @@ it('Define creates every missing overload in its actual native context and prese
     for (const [index, id] of ['body-a', 'body-b'].entries()) {
       expect(next[id].metadata?.targetLanguage).toBe(language);
       expect(next[id].nodes.find(node => node.data.kindId === 'function_entry')?.data.graphBinding?.overloadId).toBe(fn.overloads[index].id);
-      expect(next[id].nodes.some(node => node.data.kindId === 'source_pass')).toBe(language === 'python');
+      expect(next[id].nodes.some(node => node.data.kindId === 'source_pass')).toBe(['python', 'gdscript'].includes(language));
     }
     const ids = ['body-a', 'body-b'].flatMap(id => next[id].nodes.map(node => node.id));
     expect(new Set(ids).size).toBe(ids.length);

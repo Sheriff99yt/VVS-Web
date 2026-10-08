@@ -1,6 +1,6 @@
 // ===== src/Counter.gd =====
 enum Mode { Idle, Run }
-class_name Counter
+class Counter:
     var Total = 0
     var Limit = 3
     var Ready = true

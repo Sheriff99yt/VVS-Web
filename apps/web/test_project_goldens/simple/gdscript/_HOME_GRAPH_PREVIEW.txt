@@ -1,5 +1,5 @@
 // ===== src/Hello.gd =====
-class_name Hello
+class Hello:
     var Name = "Ada"
     func Greet() -> void:
         print(("Hello, " + self.Name))

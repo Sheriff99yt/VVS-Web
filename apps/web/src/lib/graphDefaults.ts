@@ -1,5 +1,5 @@
 import { VVSNode, VVSEdge } from '@/types/graph';
-import { initializePythonDocumentSuites, codegenMetadataSeed, PROJECT_MAP_CONTAINER_NAME, type ProjectCodegenDefaults, type FunctionSymbol } from '@vvs/graph-types';
+import { initializePythonDocumentSuites, codegenMetadataSeed, PROJECT_MAP_CONTAINER_NAME, overloadReturnParameters, type ProjectCodegenDefaults, type FunctionSymbol } from '@vvs/graph-types';
 import { applyFunctionEntryBinding, applyFunctionReturnBinding } from './functionHelpers';
 
 export type GraphTabMetadata = import('@vvs/graph-types').GraphTabMetadata;
@@ -90,7 +90,8 @@ export function createFunctionGraph(
 
       data = applyFunctionEntryBinding(data, func, overload?.id);
       
-      returnData = applyFunctionReturnBinding(
+      const nativeEmptyBody = (codegenDefaults?.targetLanguage === 'python' || codegenDefaults?.targetLanguage === 'gdscript') && overload && overloadReturnParameters(overload).length === 0;
+      if (!nativeEmptyBody) returnData = applyFunctionReturnBinding(
         {
           label: 'Return',
           category: 'Flow Control',

@@ -75,3 +75,4 @@ export * from './sourceReturnForms';
 export * from './sourceBindingLexicalValidation';
 
 export * from './sourcePassPlacement';
+export * from './sourceClassPassValidation';

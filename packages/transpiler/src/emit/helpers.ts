@@ -14,6 +14,7 @@ import {
 } from './shell';
 import { appendIrStatements } from './sinkStatements';
 import { assertVisibleSuite } from '../lower/visibleSuites';
+import { applyGdscriptClassContext } from './gdscriptClassContext';
 
 export { overloadParamNames } from './shell';
 
@@ -39,9 +40,10 @@ export function formatFunctionDefHeader(
   isAsync = false,
   properties?: Record<string, unknown>,
   className?: string,
-  nativeParamList?: string
+  nativeParamList?: string,
+  memberIndent?: string
 ): string {
-  return renderFunctionDefHeader(func, targetLanguage, isAsync, properties, className, nativeParamList);
+  return renderFunctionDefHeader(func, targetLanguage, isAsync, properties, className, nativeParamList, memberIndent);
 }
 
 /** C++ out-of-line `void Class::Name(...) {` — requires FunctionDefOutOfLineOpen pack slot. */
@@ -78,13 +80,13 @@ export function printContextForIr(
 ): PrintContext {
   const target = ir.codegenTarget ?? defaultCodegenTarget(ir.targetLanguage);
   const family = target?.family ?? 'python';
-  return createPrintContext(
+  return applyGdscriptClassContext(ir, createPrintContext(
     family,
     target?.capabilities ?? [],
     indent,
     target?.packLock,
     environmentManifest
-  );
+  ));
 }
 
 export { appendIrStatements } from './sinkStatements';

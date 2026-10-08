@@ -1,3 +1,9 @@
+## GDScript native class-context checkpoint (October 8, 2026)
+
+The [creation/context packet](gdscript_class_context_delivery.md) implements authored script roots and inner classes, native visible defaults, persistent ownership/deletion guards, per-context Code-panel layout and inspector/history/reload. [Exact evidence](../current_state.md): package4688/web1518/API/lint99/Go build-tests/goldens/Code-panel/both builds; native239, including fresh238 then one fresh composed case with238 exact retained; three established Python workflows and a focused GDScript workflow per artifact pass.
+
+Next: native environment parent bindings, independent control admission and reverse-import class grammar/mapping. Godot accepts RefCounted inheritance, while authoring requires a project class; retain EXTENDS_CLASS_MISSING until native binding/inspector/compiler evidence exists. The full eight-language semantic/project/dependency/fidelity/reimport/Verse objective remains active. Inventory counts unchanged; current examples updated and legacy compatibility excluded.
+
 ## Verified project-default and hosted agent retargeting (October 8, 2026)
 
 The [defaults/agent packet](project_default_retarget_transactions.md) adds inherited host/body context transactions, complete default-language/extension history, hosted graph/project settings and effective agent language context. [Exact evidence](../current_state.md): package4684/web1510/lint99/native229 exact retained/both builds/three expanded workflows per artifact pass; initial API/goldens/extraction retained.

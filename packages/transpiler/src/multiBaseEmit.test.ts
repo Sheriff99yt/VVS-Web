@@ -43,6 +43,7 @@ function twoBaseGraph(lang: TargetLanguage) {
             name: 'Child',
             extendsType: 'Parent',
             extendsTypes: ['Parent', 'Mixin'],
+            ...(lang === 'gdscript' ? { gdscriptClassContext: 'script' } : {}),
           },
         },
       },

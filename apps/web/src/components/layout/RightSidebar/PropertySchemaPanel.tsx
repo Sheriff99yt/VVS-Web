@@ -5,6 +5,7 @@ import type { PropertyFieldDefinition } from '@vvs/syntax-registry';
 import { isPropertyFieldVisible } from '@vvs/syntax-registry';
 import { SearchableSelect } from '@/components/ui/SearchableSelect';
 import { DocsInfoIcon } from '@/components/docs/DocsInfoIcon';
+import type { TargetLanguage } from '@vvs/graph-types';
 
 interface PropertySchemaPanelProps {
   fields: PropertyFieldDefinition[];
@@ -12,6 +13,7 @@ interface PropertySchemaPanelProps {
   onChange: (key: string, value: string | number | boolean) => void;
   fieldOptions?: Record<string, Array<{ value: string; label: string; description?: string; group?: string; dimmed?: boolean }>>;
   kindId?: string | null;
+  targetLanguage?: TargetLanguage;
 }
 
 const INLINE_MODIFIER_KEYS = new Set([
@@ -53,9 +55,9 @@ function FieldLabel({
   );
 }
 
-export function PropertySchemaPanel({ fields, values, onChange, fieldOptions, kindId }: PropertySchemaPanelProps) {
+export function PropertySchemaPanel({ fields, values, onChange, fieldOptions, kindId, targetLanguage }: PropertySchemaPanelProps) {
   const visibleFields = fields.filter(
-    (field) => isPropertyFieldVisible(field, values) && !INLINE_MODIFIER_KEYS.has(field.key)
+    (field) => isPropertyFieldVisible(field, values) && !INLINE_MODIFIER_KEYS.has(field.key) && (field.key !== 'gdscriptClassContext' || targetLanguage === 'gdscript')
   );
 
   if (visibleFields.length === 0) return null;

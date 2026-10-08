@@ -1,0 +1,21 @@
+# GDScript class contexts and visible creation defaults
+
+Verified authored-context/default subset; native prerequisites are recorded in [the compiler packet](gdscript_class_context_prerequisites.md). This does not certify reverse-import class grammar or the full language goal.
+
+Class Declare owns `gdscriptClassContext`: `inner` prints `class Name extends Parent:` with members indented once; `script` prints `class_name Name` and root `extends Parent`, with unindented members. One graph remains one file; only one script root is admitted per graph. Body previews resolve the actual class declaration, never a symbol-only fallback. Syntax profiles are cloned for root layout rather than mutating cached packs.
+
+Fresh native creation transactions add connected visible Pass nodes for required Python/GDScript handler/function/control bodies and empty inner classes. GDScript script roots may be empty. Existing guards and authored wires, including invalid ones, prevent recreation. Saving, loading and language retargeting never repair deleted statements. GDScript Try remains unsupported. Other six languages retain their own creation rules.
+
+Lowering uses the effective native family for suite assertions and includes GDScript guards in preflight; it does not alter the IR schema. Analysis independently rejects wrong targets, unknown versions, missing body statements, invalid class context, duplicate roots and foreign class ownership. Inspector placement edits preserve wires.
+
+Verified affected acceptance scope: native creation/ownership/saved mutation tests, Code-panel root/inner class composition with source spans, pinned Godot compile-only checks of actual outputs and invalid contrasts, inspector/history/reload workflows, updated current usability examples/goldens, package/web/API/lint/output/build/browser gates through one combined validation batch. No legacy repair is introduced. All broader eight-language semantic/project/dependency/reimport requirements stay open.
+
+Readiness: Python retains its independent class/suite contract; GDScript has native syntax prerequisites and receives this implementation; JS/C#/Go/C++/Rust retain their independent empty-body semantics; Verse authoritative compiler/host access remains unresolved. Shared infrastructure is changed once, with native target restrictions preserved.
+
+Complex fixture finding: native Godot accepts `extends RefCounted`, but current authoring analysis requires the parent to resolve to a project class. Native environment-owned parent bindings and their inspector/ownership/compiler contract remain a roadmap prerequisite; do not bypass `EXTENDS_CLASS_MISSING` or invent a fake project Class Declare for an engine type. The composed current-model fixture therefore uses a real visible ContextBase and Child, together with a script root, field, handler and method.
+
+Validation: package4,688 (160 files;32,703 assertions), web1,518 (103 files;10,642 assertions), public API types, lint99 existing warnings, Go mirrored registry build/tests, current disk-loaded goldens/Code-panel extraction and production/Pages builds pass. Native238 inputs were freshly checked; a focused composed input adds one fresh check with238 exact retained, total239. Existing Python workflows passed per artifact; GDScript context/history/Define/body/deletion/reload passes per artifact after focused browser fixture repairs. No fixture programs execute in native gates. Green gates remain retained, with only required artifact restoration. Historical broader failures remain uncertified.
+
+The final emitter repair maps both script-root heritage header lines to the owning Class Declare; focused shell23/99 assertions pass. Header ownership is emitter-layer evidence; parent admission still requires the actual native environment/project contract. Remaining context acceptance includes authoritative external/native parent resolution and actual class reverse-import grammar. These are required follow-up items, not certification inferred from header unit tests or generic authored fixtures. Full eight-language scope stays active.
+
+Focused browser retry: `bun tools/validate_batch.ts --only=class-pass-browser,class-pass-pages-browser --gdscript-creation-only` retains established passing Python workflows and builds, restoring the normal production artifact only if Pages overwrote `.next`.

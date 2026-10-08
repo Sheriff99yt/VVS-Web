@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 import sys
 from playwright.sync_api import sync_playwright
 from source_import_native_scalar_checks import verify_native_scalar_imports
-from source_import_binding_group_checks import verify_binding_groups, verify_class_pass
+from source_import_binding_group_checks import verify_binding_groups, verify_class_pass, verify_gdscript_creation
 from source_import_native_runtime_checks import verify_native_runtime_imports
 from source_import_native_local_checks import verify_native_local_imports
 from source_import_native_group_checks import verify_native_group_imports
@@ -33,7 +33,7 @@ thread.start()
 try:
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
-        verify = verify_class_pass if '--class-pass-only' in sys.argv else verify_binding_groups if '--binding-groups-only' in sys.argv else verify_native_inference_edits if '--inference-only' in sys.argv else verify_native_group_imports if '--groups-only' in sys.argv else verify_native_local_imports if '--locals-only' in sys.argv else verify_native_runtime_imports if '--runtime-only' in sys.argv else verify_native_scalar_imports
+        verify = verify_gdscript_creation if '--gdscript-creation-only' in sys.argv else verify_class_pass if '--class-pass-only' in sys.argv else verify_binding_groups if '--binding-groups-only' in sys.argv else verify_native_inference_edits if '--inference-only' in sys.argv else verify_native_group_imports if '--groups-only' in sys.argv else verify_native_local_imports if '--locals-only' in sys.argv else verify_native_runtime_imports if '--runtime-only' in sys.argv else verify_native_scalar_imports
         verify(browser, 'http://127.0.0.1:' + str(server.server_port) + '/VVS-Web')
         browser.close()
 finally:

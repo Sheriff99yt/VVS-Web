@@ -513,6 +513,8 @@ export function createGraphTabId(): string {
 export interface GraphTabMetadata {
   /** Visible Python suite defaults were initialized once; deletion must never reinitialize them. */
   pythonSuiteVersion?: 1;
+  /** Explicit current GDScript creation defaults; saved deletion never reinitializes. */
+  gdscriptSuiteVersion?: 1;
   /** Explicit source-file name for a reviewed file-owned compilation unit. */
   sourceFileName?: string;
   moduleName: string;

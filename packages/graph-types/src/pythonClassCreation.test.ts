@@ -20,8 +20,8 @@ test('current bootstrap contexts retain native body rules across all eight langu
   const cls = createClassSymbol('Current', { id: 'current', containerId: MAIN_GRAPH_CONTAINER_ID });
   for (const language of ['python', 'javascript', 'csharp', 'go', 'cpp', 'rust', 'gdscript', 'verse'] as const) {
     const { document } = createClassHomeBootstrap(cls, undefined, language);
-    expect(document.nodes.filter(node => node.data.kindId === 'source_pass')).toHaveLength(language === 'python' ? 1 : 0);
-    expect(document.nodes.find(node => node.data.kindId === 'class_define')?.data.properties?.sourceClassLanguage).toBe(language === 'python' ? 'python' : undefined);
+    expect(document.nodes.filter(node => node.data.kindId === 'source_pass')).toHaveLength(['python', 'gdscript'].includes(language) ? 1 : 0);
+    expect(document.nodes.find(node => node.data.kindId === 'class_define')?.data.properties?.sourceClassLanguage).toBe(['python', 'gdscript'].includes(language) ? language : undefined);
     expect(createEmptyProjectSnapshot(language).targetLanguage).toBe(language);
   }
 });

@@ -131,6 +131,10 @@ func on_calculate() -> void:
 
 ---
 
+## Authored class placement
+
+Class Declare defaults to an inner class (`class Name:`), with indented members. Its explicit Script root context prints `class_name Name`, with members at file scope. A graph may contain one script root and multiple inner classes; an empty inner class needs a visible Pass. Compiler prerequisites: [class contexts](../../../docs/design/gdscript_class_context_prerequisites.md). The examples below describe native script-root syntax.
+
 ## Control flow, async, memory, namespaces
 
 ```gdscript

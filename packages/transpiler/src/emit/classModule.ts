@@ -41,6 +41,7 @@ import {
 } from './shell';
 import { appendIrStatements } from './sinkStatements';
 import { collectIrEmitNodeIds } from '../lower/userComments';
+import { gdscriptMemberIndent } from './gdscriptClassContext';
 
 function resolveCppClassName(ir: IrModule): string {
   const classDecl = ir.members.find(
@@ -133,7 +134,7 @@ export function emitClassModule(
       appendRustHoistedStatics(sink, ir, state);
     }
     sink.appendRaw(renderClassModuleOpen(lang, ir.moduleName, extendsType, properties));
-    tagClassDeclLine(sink, ir, classLineStart);
+    tagClassDeclLine(sink, ir, classLineStart, lang === 'gdscript' ? sink.lineCount : classLineStart);
     state.classEffective = true;
     state.classOpened = true;
   };
@@ -280,7 +281,7 @@ export function emitFunctionTab(sink: CodeSink, ir: IrModule): void {
       visibility: func.visibility,
       binding: func.binding,
       ...definitionProperties,
-    });
+    }, undefined, undefined, gdscriptMemberIndent(ir));
   const definitionNodeId = nativeOwners[0]?.id;
   if (definitionNodeId) sink.appendTagged({ nodeId: definitionNodeId, text: header });
   else sink.appendRaw(header);

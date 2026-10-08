@@ -2,7 +2,7 @@ import type { GraphNode, GraphEdge, ProjectEventDefinition, ClassSymbol, Functio
 import { isModifierInteractive } from '@vvs/language-profiles';
 import { MAIN_CLASS_ID, MAIN_GRAPH_CONTAINER_ID } from '@vvs/graph-types';
 import { nativeScalarDeclarationGroup, sourceBindingGroup, defineNodeSymbolId } from '@vvs/graph-types';
-import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings, validateControlFlowSemantics } from '@vvs/graph-types';
+import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings, validateControlFlowSemantics, validateSourceClassPassOwnership } from '@vvs/graph-types';
 import { buildExecutionOrder, findAllExecutionHeads } from '../analyze/graphOrder';
 import { assertVisibleSuite } from './visibleSuites';
 import { getInputKind, inputTempVarName } from '../inputHelpers';
@@ -1184,7 +1184,7 @@ export function buildIrStatements(
 
     const lowered = lowerStatement(node, ctx, skipIds);
     if (lowered) {
-      if (node.data.properties?.sourceSuiteLanguage === 'python') assertVisibleSuite([lowered], node.id);
+      if ((ctx.targetLanguage === 'python' || ctx.targetLanguage === 'gdscript') && node.data.properties?.sourceSuiteLanguage === ctx.targetLanguage) assertVisibleSuite([lowered], node.id, ctx.targetLanguage);
       statements.push(lowered);
     }
   }
@@ -1469,7 +1469,11 @@ function appendWaitStdlibImports(
 
 export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
   const rawDocuments = { ...(ctx.documents ?? {}), [ctx.tabId ?? 'main']: { ...ctx.documents?.[ctx.tabId ?? 'main'], nodes: ctx.nodes ?? [], edges: ctx.edges } };
-  if (Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.properties?.sourceFunctionDefinitionVersion !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
+  if (ctx.targetLanguage === 'gdscript') {
+    const errors = validateSourceClassPassOwnership({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
+    if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
+  }
+  if (Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.metadata?.gdscriptSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.properties?.sourceFunctionDefinitionVersion !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined))) {
     const errors = validateControlFlowSemantics({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }
@@ -1585,13 +1589,15 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
       if (owner.data.kindId !== 'function_implement') continue;
       const fn = functions.find(fn => fn.id === defineNodeSymbolId(owner));
       const overload = fn?.overloads.find(overload => overload.id === (owner.data.graphBinding?.overloadId ?? owner.data.properties?.overloadId)) ?? fn?.overloads[0];
-      if (owner.data.properties?.sourceBodyLanguage !== ctx.targetLanguage && owner.data.properties?.nativeSignatureLanguage !== ctx.targetLanguage && !(ctx.targetLanguage === 'python' && documents?.[overload?.graphTabId ?? fn?.id ?? '']?.metadata?.pythonSuiteVersion === 1)) continue;
-      assertVisibleSuite(functionBodies[overload?.graphTabId ?? fn?.id ?? ''], owner.id);
+      const body = documents?.[overload?.graphTabId ?? fn?.id ?? ''];
+      if (owner.data.properties?.sourceBodyLanguage !== ctx.targetLanguage && owner.data.properties?.nativeSignatureLanguage !== ctx.targetLanguage && !(ctx.targetLanguage === 'python' && body?.metadata?.pythonSuiteVersion === 1) && !(ctx.targetLanguage === 'gdscript' && body?.metadata?.gdscriptSuiteVersion === 1)) continue;
+      assertVisibleSuite(functionBodies[overload?.graphTabId ?? fn?.id ?? ''], owner.id, ctx.targetLanguage);
     }
   }
-  if (ctx.targetLanguage === 'python' && (rawDocuments[ctx.tabId ?? 'main']?.metadata?.pythonSuiteVersion === 1 || rawDocuments[ctx.tabId ?? 'main']?.nodes.some(node => node.data.properties?.sourceSuiteLanguage === 'python' || node.data.properties?.sourceClassLanguage === 'python'))) {
-    for (const handler of eventHandlers) assertVisibleSuite(handler.body, handler.sourceGraphNodeId);
-    for (const member of memberBuild.members) if (member.kind === 'EventDecl' && member.handlerSourceGraphNodeId) assertVisibleSuite(member.body, member.handlerSourceGraphNodeId);
+  const guardedHome = rawDocuments[ctx.tabId ?? 'main'];
+  if ((ctx.targetLanguage === 'python' || ctx.targetLanguage === 'gdscript') && (guardedHome?.metadata?.pythonSuiteVersion === 1 || guardedHome?.metadata?.gdscriptSuiteVersion === 1 || guardedHome?.nodes.some(node => node.data.properties?.sourceSuiteLanguage === ctx.targetLanguage || node.data.properties?.sourceClassLanguage === ctx.targetLanguage))) {
+    for (const handler of eventHandlers) assertVisibleSuite(handler.body, handler.sourceGraphNodeId, ctx.targetLanguage);
+    for (const member of memberBuild.members) if (member.kind === 'EventDecl' && member.handlerSourceGraphNodeId) assertVisibleSuite(member.body, member.handlerSourceGraphNodeId, ctx.targetLanguage);
   }
   // Imports on the member chain emit in order via members — only keep orphans in ir.imports.
   // Flow / conditional Import Module nodes emit inside statement bodies — never hoist them.
