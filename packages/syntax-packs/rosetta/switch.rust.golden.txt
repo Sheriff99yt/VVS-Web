@@ -1,6 +1,6 @@
         match 1 {
             0 => {
-                // empty
+                println!("{}", "zero");
             }
             1 => {
                 println!("{}", "one");

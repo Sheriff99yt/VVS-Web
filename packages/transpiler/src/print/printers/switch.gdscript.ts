@@ -1,5 +1,5 @@
 import type { IrSwitch, IrStatement } from '../../ir/types';
-import { blockPlaceholder, nestedIndent } from '../template';
+import { nestedIndent } from '../template';
 import { formatSwitchCaseLabel } from '../blocks';
 import type { PrintContext, PrintedStmt, StmtPrinter } from '../types';
 import { printSwitchSelectBind, SWITCH_SEL_TEMP } from './switchSelectBind';
@@ -19,11 +19,7 @@ export function createGdscriptSwitchPrinter(
         `${ctx.indent}${kw} ${SWITCH_SEL_TEMP} == ${formatSwitchCaseLabel(c, ctx.family)}:`
       );
       const body = printStatements(c.body, inner);
-      lines.push(
-        body.length > 0
-          ? body.map((p) => p.text).join('\n')
-          : `${inner.indent}${blockPlaceholder(ctx)}`
-      );
+      lines.push(...body.map((p) => p.text));
     });
     if (s.defaultBody.length > 0) {
       lines.push(`${ctx.indent}else:`);

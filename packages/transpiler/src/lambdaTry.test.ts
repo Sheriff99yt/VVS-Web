@@ -240,8 +240,9 @@ describe('flow_try print', () => {
           targetLanguage: 'python',
           variables: [],
           functions: [],
-          nodes: [tryNode, finallyPrint],
+          nodes: [tryNode, finallyPrint, printNode('try-print')],
           edges: [
+            { id: 'e-try', source: 'try-1', target: 'try-print', sourceHandle: 'try_exec', targetHandle: 'exec_in', type: 'vvs_standard_edge', data: { pinType: 'execution' } },
             {
               id: 'e-fin',
               source: 'try-1',

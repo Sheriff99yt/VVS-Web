@@ -1,5 +1,5 @@
         var _vvs_sel = 1
         if _vvs_sel == 0:
-            pass
+            print("zero")
         elif _vvs_sel == 1:
             print("one")

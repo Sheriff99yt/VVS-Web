@@ -2,7 +2,7 @@ import type { IrStatement, IrSwitch } from '../../ir/types';
 import { offsetSpans } from '../../codeExpr';
 import { createDefaultExprPrinter } from '../expr';
 import { formatSwitchCaseLabel } from '../blocks';
-import { blockPlaceholder, nestedIndent } from '../template';
+import { nestedIndent } from '../template';
 import type { PrintContext, PrintedStmt, StmtPrinter } from '../types';
 
 export function createVerseSwitchPrinter(
@@ -19,11 +19,7 @@ export function createVerseSwitchPrinter(
     s.cases.forEach((c) => {
       lines.push(`${ctx.indent}if (${selector.text} = ${formatSwitchCaseLabel(c, ctx.family)}):`);
       const body = printStatements(c.body, inner);
-      lines.push(
-        body.length > 0
-          ? body.map((p) => p.text).join('\n')
-          : `${inner.indent}${blockPlaceholder(ctx)}`
-      );
+      lines.push(...body.map((p) => p.text));
     });
     if (s.defaultBody.length > 0) {
       lines.push(`${ctx.indent}else:`);

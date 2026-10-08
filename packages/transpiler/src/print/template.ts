@@ -20,8 +20,9 @@ export function getPackLayout(ctx: PrintContext) {
   return ctx.profile?.layout;
 }
 
-export function blockPlaceholder(ctx: PrintContext): string {
-  return getPackLayout(ctx)?.blockPlaceholder ?? 'pass';
+export function blockPlaceholder(_ctx: PrintContext): string {
+  // Required indentation suites are checked before printing. Native braces stay empty.
+  return '';
 }
 
 export function commentPrefixFromPack(ctx: PrintContext): string {

@@ -20,7 +20,7 @@ export function createCsharpSwitchPrinter(
       const bodyText =
         body.length > 0
           ? body.map((p) => p.text).join('\n')
-          : `${inner.indent}// empty`;
+          : '';
       return `${ctx.indent}    case ${formatSwitchCaseLabel(c, ctx.family)}:\n${bodyText}\n${inner.indent}        break;`;
     });
     const defaultBody = printStatements(s.defaultBody, inner);

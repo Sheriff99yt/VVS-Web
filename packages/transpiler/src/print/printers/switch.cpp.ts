@@ -1,7 +1,7 @@
 import type { IrStatement, IrSwitch } from '../../ir/types';
 import { offsetSpans } from '../../codeExpr';
 import { createDefaultExprPrinter } from '../expr';
-import { blockPlaceholder, nestedIndent } from '../template';
+import { nestedIndent } from '../template';
 import { formatSwitchCaseLabel } from '../blocks';
 import type { PrintContext, PrintedStmt, StmtPrinter } from '../types';
 
@@ -21,8 +21,6 @@ export function createCppSwitchPrinter(
       const body = printStatements(c.body, inner);
       if (body.length > 0) {
         lines.push(body.map((p) => p.text).join('\n'));
-      } else {
-        lines.push(`${inner.indent}    ${blockPlaceholder(ctx)}`);
       }
       lines.push(`${inner.indent}    break;`);
     }

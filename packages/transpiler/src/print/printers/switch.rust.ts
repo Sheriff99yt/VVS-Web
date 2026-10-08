@@ -1,5 +1,5 @@
 import type { IrStatement, IrSwitch } from '../../ir/types';
-import { blockPlaceholder, nestedIndent } from '../template';
+import { nestedIndent } from '../template';
 import { formatSwitchCaseLabel } from '../blocks';
 import { createDefaultExprPrinter } from '../expr';
 import type { PrintContext, PrintedStmt, StmtPrinter } from '../types';
@@ -18,11 +18,7 @@ export function createRustSwitchPrinter(
     for (const c of s.cases) {
       lines.push(`${caseIndent}${formatSwitchCaseLabel(c, ctx.family)} => {`);
       const body = printStatements(c.body, bodyCtx);
-      lines.push(
-        body.length > 0
-          ? body.map((p) => p.text).join('\n')
-          : `${bodyCtx.indent}${blockPlaceholder(ctx)}`
-      );
+      lines.push(...body.map((p) => p.text));
       lines.push(`${caseIndent}}`);
     }
     if (s.defaultBody.length > 0) {

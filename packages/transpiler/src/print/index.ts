@@ -1,4 +1,5 @@
 import type { LanguageFamily } from '@vvs/graph-types';
+import { assertVisibleSuite } from '../lower/visibleSuites';
 import { resolvePrintProfile } from '@vvs/syntax-packs';
 import type { IrStatement, IrStructuredStatement } from '../ir/types';
 import { createDefaultExprPrinter } from './expr';
@@ -48,6 +49,7 @@ export function createPrintContext(
 }
 
 export function printStatement(stmt: IrStatement, ctx: PrintContext): PrintedStmt {
+  if (ctx.family === 'python' || ctx.family === 'gdscript') assertVisibleSuite([stmt], stmt.sourceGraphNodeId);
   const printExpr = createDefaultExprPrinter();
   const key = stmtPrinterKey(stmt);
   const custom = printerRegistry.getStmtPrinter(key, ctx.family);

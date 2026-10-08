@@ -25,7 +25,7 @@ import { handlerBodyIndent } from '../lower/graphToIr';
 import { createPrintContext, type PrintContext } from '../print';
 import type { ProjectEnvironmentManifest } from '@vvs/environment-templates';
 import { isFunctionRoleEffective, isModifierEffective } from '@vvs/language-profiles';
-import { emptyHandlerBodyLine } from './layout';
+import { assertVisibleSuite } from '../lower/visibleSuites';
 import { appendIrStatements } from './sinkStatements';
 import { typedParamFragment, typeNameForPin } from './emitTypes';
 
@@ -333,8 +333,8 @@ export function appendEventHandlerDefinition(
 
   const family = targetLanguageToFamily(lang) ?? 'python';
   const ctx = printContextForIr(ir, handlerBodyIndent(family), ir.environmentManifest);
-  if (handler.body.length === 0) sink.appendRaw(emptyHandlerBodyLine(lang));
-  else
+  if (lang === 'python' || lang === 'gdscript') assertVisibleSuite(handler.body, handlerSourceGraphNodeId);
+  if (handler.body.length > 0)
     appendIrStatements(sink, handler.body, ctx, {
       emitUnsupportedComments: ir.emitUnsupportedComments,
       onBeforeNode: options?.onBeforeFlowNode,

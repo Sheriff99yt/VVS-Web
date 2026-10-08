@@ -13,6 +13,7 @@ import {
   renderFunctionDefOutOfLineHeader,
 } from './shell';
 import { appendIrStatements } from './sinkStatements';
+import { assertVisibleSuite } from '../lower/visibleSuites';
 
 export { overloadParamNames } from './shell';
 
@@ -149,7 +150,7 @@ export function appendFunctionBody(
   sink: CodeSink,
   ir: IrModule,
   funcId: string,
-  emptyLine: string,
+  _emptyLine: string,
   environmentManifest?: ProjectEnvironmentManifest,
   sourceGraphNodeId?: string,
   /** Override pack bodyIndent (e.g. C++ out-of-line uses 4 spaces). */
@@ -158,13 +159,8 @@ export function appendFunctionBody(
 ): void {
   const body = ir.functionBodies[funcId];
   const bodyStartLine = sink.lineCount + 1;
-  if (!body || body.length === 0) {
-    sink.appendRaw(emptyLine);
-    if (sourceGraphNodeId) {
-      sink.tagRange(sourceGraphNodeId, bodyStartLine, bodyStartLine);
-    }
-    return;
-  }
+  if (ir.targetLanguage === 'python' || ir.targetLanguage === 'gdscript') assertVisibleSuite(body, sourceGraphNodeId ?? funcId);
+  if (!body || body.length === 0) return;
   const family = ir.codegenTarget?.family ?? 'python';
   const indent = indentOverride ?? bodyIndent(family);
   const ctx = printContextForIr(ir, indent, environmentManifest);

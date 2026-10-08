@@ -84,7 +84,6 @@ import {
   applyFunctionCallBinding,
   applyFunctionReturnBinding,
   applyFunctionEntryBinding,
-  buildFunctionImplementData,
   FUNCTION_RENAMED_EVENT,
   FUNCTION_OVERLOAD_DRAG_MIME,
   resolveOverloadForCall,

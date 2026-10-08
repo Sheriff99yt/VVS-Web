@@ -1,4 +1,5 @@
 import { CodeSink } from '../codeSink';
+import { assertVisibleSuite } from '../lower/visibleSuites';
 import { offsetSpans } from '../codeExpr';
 import type {
   IrArrayPush,
@@ -83,11 +84,11 @@ function appendBodyOrPlaceholder(
   sink: CodeSink,
   statements: IrStatement[],
   ctx: PrintContext,
-  placeholder: string,
+  _placeholder: string,
   options?: AppendIrStatementsOptions
 ): void {
-  if (statements.length === 0) sink.appendRaw(placeholder);
-  else appendIrStatements(sink, statements, ctx, options);
+  if (ctx.family === 'python' || ctx.family === 'gdscript') assertVisibleSuite(statements, 'structured body');
+  if (statements.length > 0) appendIrStatements(sink, statements, ctx, options);
 }
 
 function appendLeafStatement(sink: CodeSink, stmt: IrStatement, ctx: PrintContext): void {
@@ -468,12 +469,7 @@ function appendSwitch(
       } else {
         sink.appendRaw(`${ctx.indent}  case ${formatSwitchCaseLabel(c, family)}:`);
       }
-      const emptyPlaceholder =
-        family === 'cpp'
-          ? `${inner.indent}    ${blockPlaceholder(ctx)}`
-          : family === 'csharp'
-            ? `${inner.indent}// empty`
-            : `${inner.indent}    // empty`;
+      const emptyPlaceholder = '';
       appendSwitchBody(sink, c.body, inner, emptyPlaceholder, options);
       if (family === 'csharp') {
         sink.appendRaw(`${inner.indent}        break;`);
@@ -658,6 +654,7 @@ export function appendIrStatements(
   printCtx: PrintContext,
   options?: AppendIrStatementsOptions
 ): void {
+  if ((printCtx.family === 'python' || printCtx.family === 'gdscript') && statements.length) assertVisibleSuite(statements, 'statement body');
   const emitComments = options?.emitUnsupportedComments !== false;
   for (const stmt of statements) {
     options?.onBeforeNode?.(stmt.sourceGraphNodeId, printCtx.indent);

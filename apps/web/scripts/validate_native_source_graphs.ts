@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { reviewNativeScalarImportGraph, acceptSourceImportReview } from '@vvs/source-import/validation';
 import { configureNativeInventoryRuntime } from '../../../packages/source-import/test/nativeInventoryRuntime';
+import { nativeScalarProjectFixture } from '../../../packages/transpiler/test/nativeScalarFixtures';
 import { nativeScalarSourceFixtures } from '../../../packages/source-import/test/nativeScalarSourceFixtures';
 import { nativeRuntimeSourceFixtures } from '../../../packages/source-import/test/nativeRuntimeSourceFixtures';
 import { nativeInferredGraphFixtures } from '../../../packages/source-import/test/nativeInferredGraphFixtures';
@@ -294,6 +295,18 @@ for (const fixture of passCases.filter(item => item.language === 'gdscript' && i
   const invalid = fixture.source.replace(/(?:return total|return\n|pass\n$)/, 'return MISSING_BINDING\n');
   if (invalid === fixture.source) throw new Error('PASS_SEQUENCE_CALIBRATION');
   fixtures.gdscript.push({ id: `${fixture.id}-original`, source: fixture.source, valid: true }, { id: `${fixture.id}-generated`, source: output.files[0].content, valid: true }, { id: `${fixture.id}-invalid`, source: invalid, valid: false });
+}
+// Actual saved Code-panel scalar projects include native empty unit definitions.
+// Fresh compiler evidence owns these bytes; do not replace them with hand-written witnesses.
+for (const language of ['cpp', 'rust'] as const) {
+  const path = join(directory, `${language}-empty-unit.vvs.json`);
+  writeFileSync(path, JSON.stringify(nativeScalarProjectFixture(language), null, 2) + '\n');
+  const project = normalizeProjectSnapshot(JSON.parse(readFileSync(path, 'utf8')));
+  if (!project) throw new Error('NATIVE_EMPTY_BODY_SNAPSHOT');
+  const output = emitProjectLikeCodePanel(project);
+  if (output.files.length !== 1 || /\/\/ empty/.test(output.files[0].content)) throw new Error('NATIVE_EMPTY_BODY_FIDELITY');
+  writeFileSync(join(directory, `${language}-empty-unit.code-panel.json`), JSON.stringify(output, null, 2) + '\n');
+  fixtures[language].push({ id: 'saved-empty-unit-definitions', source: output.files[0].content, valid: true });
 }
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));

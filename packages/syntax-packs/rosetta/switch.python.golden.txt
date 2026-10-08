@@ -1,5 +1,5 @@
         match 1:
             case 0:
-                pass
+                print("zero")
             case 1:
                 print("one")

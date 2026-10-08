@@ -1,3 +1,8 @@
+## Native empty-body fidelity checkpoint (October 8, 2026)
+
+- Required Python/GDScript function/handler/control bodies block without actual statements, including unmarked/direct-print IR; native braces no longer acquire empty comments. Current fixtures supply visible bodies and version-3 scalar persistence. See [current state](../../docs/current_state.md) and [packet](../../docs/design/native_empty_body_fidelity.md).
+- Final package4654/web1494/lint99, both builds/three focused workflows per artifact; native223 with2 fresh actual C++/Rust outputs and221 exact retained pass. Next optional-suite presence/ineffective-emission, empty class/GDScript contexts and native retargeting; full eight-language scope remains incomplete, legacy compatibility excluded.
+
 ## Current function Define/body creation checkpoint (October 8, 2026)
 
 - Define and missing overload bodies are created atomically in the actual native owner/home; body-scoped IDs avoid collisions. Versioned all-eight ownership guards block missing/foreign/colliding bodies; saved absence never reconstructs statements. See [current state](../../docs/current_state.md) and [packet](../../docs/design/function_definition_body_creation.md).

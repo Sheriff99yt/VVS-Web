@@ -9,7 +9,7 @@ import {
   functionNeedsAsync,
   printContextForIr,
 } from './helpers';
-import { emptyFunctionBodyLine } from './layout';
+
 import {
   appendCppOutOfLineFunction,
   appendIrMembersInOrder,
@@ -251,7 +251,7 @@ export function emitClassModule(
 export function emitFunctionTab(sink: CodeSink, ir: IrModule): void {
   const func = ir.activeFunction!;
   const lang = ir.targetLanguage;
-  const emptyLine = emptyFunctionBodyLine(lang);
+  const emptyLine = '';
 
   const userCommentState = buildUserCommentEmitState(ir);
   const beforeUserComment = (nodeId: string | undefined, indent = '') => {

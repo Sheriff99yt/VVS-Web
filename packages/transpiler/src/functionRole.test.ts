@@ -96,7 +96,10 @@ function emitRoleMethod(
     nodes: [classNode, fnDefine, fnImpl],
     edges,
     documents: {
-      [funcId]: { nodes: [], edges: [] },
+      [funcId]: { nodes: lang === 'python' || lang === 'gdscript' ? [
+        { id: 'entry-role', type: 'vvs_standard_node', position: { x: 0, y: 0 }, data: { kindId: 'function_entry', label: 'Entry', inputs: [], outputs: [EXEC_OUT], inlineValues: {}, properties: { functionId: funcId }, graphBinding: { kind: 'function_entry', symbolId: funcId, overloadId: 'o1' } } },
+        { id: 'pass-role', type: 'vvs_standard_node', position: { x: 200, y: 0 }, data: { kindId: 'source_pass', label: 'Pass', inputs: [EXEC_IN], outputs: [EXEC_OUT], inlineValues: {}, properties: {} } },
+      ] : [], edges: lang === 'python' || lang === 'gdscript' ? [{ id: 'entry-pass-role', source: 'entry-role', target: 'pass-role', sourceHandle: 'exec_out', targetHandle: 'exec_in', data: { pinType: 'execution' } }] : [] },
     },
     projectEvents: [],
     classes: [{ kind: 'class', id: MAIN_CLASS_ID, name: 'Parent', containerId: MAIN_GRAPH_CONTAINER_ID }],

@@ -256,7 +256,7 @@ test('Python extra overload is (x) Implement — no invented overload syntax', (
     members: [decl],
     functions: [func],
     variables: [],
-    functionBodies: { tab_a: [], tab_b: [] },
+    functionBodies: { tab_a: [{ kind: 'Pass', sourceGraphNodeId: 'pass-a' }], tab_b: [{ kind: 'Pass', sourceGraphNodeId: 'pass-b' }] },
     eventBodies: {},
     environmentManifest: {
       packages: {},

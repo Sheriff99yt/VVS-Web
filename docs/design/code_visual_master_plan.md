@@ -1,3 +1,9 @@
+## Verified native empty-body fidelity (October 8, 2026)
+
+The [empty-body packet](native_empty_body_fidelity.md) removes invented Pass/empty comments from required function/handler/control bodies, including unmarked and direct-print paths. Current examples now supply actual statements/documents; scalar fixtures use version-3 persistence and normalized reload. [Exact evidence](../current_state.md): package4654/web1494/lint99, both builds/three focused workflows per artifact, native223 (2 fresh C++/Rust Code-panel inputs,221 exact retained) pass; canonical goldens/extraction retained.
+
+Next: unmarked optional-suite presence and actual emission after language gating, empty class/GDScript authoring contexts and explicit native retargeting. Current examples replace compatibility work. All wider native contracts and Verse prerequisites remain open; inventory counts are unchanged and the eight-language goal remains incomplete.
+
 ## Verified current function Define/body creation (October 8, 2026)
 
 The [function creation packet](function_definition_body_creation.md) creates actual owned overload bodies and Define together, preserves edited bodies, scopes node IDs by body tab and blocks missing/foreign/native-context ownership across eight languages. Undo/Redo and saved missing-body deletion remain strict without reconstruction. [Exact evidence](../current_state.md): package4655/web1494, both builds and three expanded workflows per artifact pass; earlier API/lint99/goldens/extraction/native221 exact checks retained.

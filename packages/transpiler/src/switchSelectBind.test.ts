@@ -6,7 +6,7 @@ const switchWithInstanceRef: IrSwitch = {
   kind: 'Switch',
   sourceGraphNodeId: 'switch-1',
   selector: { kind: 'InstanceRef', sourceGraphNodeId: 'get-status', name: 'Status' },
-  cases: [{ label: 'OK', body: [] }],
+  cases: [{ label: 'OK', body: [{ kind: 'Print', sourceGraphNodeId: 'case-print', value: { kind: 'Literal', value: 'ok', sourceGraphNodeId: 'case-value' } }] }],
   defaultBody: [],
 };
 

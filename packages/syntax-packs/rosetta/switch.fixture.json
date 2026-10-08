@@ -57,6 +57,22 @@
         "outputs": [{ "id": "exec_out", "label": "", "type": "execution" }],
         "inlineValues": { "in_str": "one" }
       }
+    },
+    {
+      "id": "print-zero",
+      "type": "vvs_standard_node",
+      "position": { "x": 400, "y": 150 },
+      "data": {
+        "label": "Print",
+        "category": "Action",
+        "kindId": "action_print",
+        "inputs": [
+          { "id": "exec_in", "label": "", "type": "execution" },
+          { "id": "in_str", "label": "String", "type": "data_string" }
+        ],
+        "outputs": [{ "id": "exec_out", "label": "", "type": "execution" }],
+        "inlineValues": { "in_str": "zero" }
+      }
     }
   ],
   "edges": [
@@ -73,6 +89,14 @@
       "source": "switch-node",
       "target": "print-one",
       "sourceHandle": "case_1",
+      "targetHandle": "exec_in",
+      "data": { "pinType": "execution" }
+    },
+    {
+      "id": "e-zero",
+      "source": "switch-node",
+      "target": "print-zero",
+      "sourceHandle": "case_0",
       "targetHandle": "exec_in",
       "data": { "pinType": "execution" }
     }

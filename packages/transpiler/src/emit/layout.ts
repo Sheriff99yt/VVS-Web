@@ -1,15 +1,9 @@
-import { resolvePrintProfile } from '@vvs/syntax-packs';
 import type { TargetLanguage } from '@vvs/graph-types';
-import { targetLanguageToFamily } from '@vvs/graph-types';
 
-export function emptyHandlerBodyLine(lang: TargetLanguage): string {
-  const family = targetLanguageToFamily(lang) ?? 'python';
-  const layout = resolvePrintProfile(family).layout;
-  return layout?.emptyHandlerBody ?? `${layout?.handlerBodyIndent ?? '        '}${layout?.blockPlaceholder ?? 'pass'}`;
+/** Native empty braces need no statement; indentation suites need a visible node. */
+function emptyBodyLine(lang: TargetLanguage): string {
+  if (lang === 'python' || lang === 'gdscript') throw new Error('SOURCE_SUITE_REQUIRED: Empty native suite requires a visible statement.');
+  return '';
 }
-
-export function emptyFunctionBodyLine(lang: TargetLanguage): string {
-  const family = targetLanguageToFamily(lang) ?? 'python';
-  const layout = resolvePrintProfile(family).layout;
-  return layout?.emptyFunctionBody ?? `${layout?.bodyIndent ?? '        '}${layout?.blockPlaceholder ?? 'pass'}`;
-}
+export const emptyHandlerBodyLine = emptyBodyLine;
+export const emptyFunctionBodyLine = emptyBodyLine;

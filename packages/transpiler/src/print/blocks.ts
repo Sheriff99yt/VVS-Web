@@ -20,7 +20,6 @@ import {
   type BlockCloseKey,
 } from './blockHelpers';
 import {
-  blockPlaceholder,
   innerIndentUnit,
   isPackDrivenFamily,
   nestedIndent,
@@ -65,7 +64,7 @@ function bodyLines(
   const printed = printBody(stmts, ctx);
   if (printed.length > 0) return printed;
   if (options?.placeholder === false) return [];
-  return [`${ctx.indent}${blockPlaceholder(ctx)}`];
+  return [];
 }
 
 function appendBraceClose(ctx: PrintContext, lines: BlockLineMeta[], key: BlockCloseKey): void {

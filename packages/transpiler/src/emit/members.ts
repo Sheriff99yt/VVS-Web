@@ -15,7 +15,7 @@ import {
 } from './helpers';
 import { printStatement, createDefaultExprPrinter } from '../print';
 import { offsetSpans, type ExprSpan } from '../codeExpr';
-import { emptyFunctionBodyLine } from './layout';
+
 import {
   appendEventHandlerDefinition,
   functionRoleOf,
@@ -637,7 +637,7 @@ function appendFunctionDefinition(
   onBeforeFlowNode?: (sourceGraphNodeId: string, indent: string) => void
 ): void {
   const { symbol } = member;
-  const emptyLine = emptyFunctionBodyLine(ir.targetLanguage);
+  const emptyLine = '';
 
   if (sink.lineCount > 0) sink.appendRaw('');
 

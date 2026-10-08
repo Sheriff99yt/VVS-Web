@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { nativeScalarProjectFixture } from '../../../../packages/transpiler/test/nativeScalarFixtures';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
-import { analyzeProject } from '@vvs/graph-types';
+import { analyzeProject, normalizeProjectSnapshot } from '@vvs/graph-types';
 import goldens from '../../../../packages/transpiler/test/nativeScalarModuleGoldens.json';
 
 for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`saved native scalar project Code panel ${language}`, () => {
@@ -20,7 +20,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`saved native 
     expect(result.sourceMap[`${fn.id}-define`]?.length).toBeGreaterThan(0);
     if (fn.overloads[0].returnType !== 'void') expect(result.sourceMap[`${fn.id}-return`]?.length).toBeGreaterThan(0);
   }
-  expect(emitProjectLikeCodePanel(JSON.parse(JSON.stringify(project))).files[0].content).toBe(code);
+  expect(emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!).files[0].content).toBe(code);
   project.documents['identity-0'].nodes[0].data.graphBinding!.symbolId = 'identity-1';
   expect(() => emitProjectLikeCodePanel(project)).toThrow('NATIVE_SCALAR_FUNCTION_BODY');
 });
