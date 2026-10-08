@@ -84,3 +84,5 @@ The focused class Pass workflows also cover inspector placement changes, invalid
 ## Current project and example contracts
 
 Reverse-import delivery updates project/example fixtures to the current visible graph contract. Legacy project/example compatibility is not a required delivery scope. Do not add load-time repair or preservation branches for old examples; update them instead. Deleted required statements remain blocking and must never be recreated during reload. This does not remove independent native semantics, current saved-state/reimport checks, or any of the eight-language completion requirements.
+
+Scalar lifecycle repairs use `bun tools/validate_batch.ts --only=native-browser,native-pages-browser --scalar-only` to retain separately passing native runtime workflows. The default wrappers still run scalar plus runtime checks. Refresh rejection fixtures when native admission expands: initialized Rust inferred locals are supported, while borrowed-reference function headers still require their own contract. A focused repair does not certify broader browser-import or docs-artifacts stages.

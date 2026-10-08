@@ -63,6 +63,10 @@ if (process.argv.includes('--gdscript-creation-only')) for (const name of ['clas
   const command = steps.find(step => step[0] === name)![1];
   command[command.indexOf('--class-pass-only')] = '--gdscript-creation-only';
 }
+// Retain green runtime workflows when repairing only scalar lifecycle checks.
+if (process.argv.includes('--scalar-only')) for (const name of ['native-browser', 'native-pages-browser']) {
+  steps.find(step => step[0] === name)![1].push('--scalar-only');
+}
 const constantRetry = process.argv.find(argument => argument.startsWith('--retry-native-constants='))?.slice('--retry-native-constants='.length);
 if (constantRetry) steps.find(step => step[0] === 'native-constants')![1].push(`--retry-native=${constantRetry}`);
 const signatureRetry = process.argv.find(argument => argument.startsWith('--retry-native-signatures='))?.slice('--retry-native-signatures='.length);

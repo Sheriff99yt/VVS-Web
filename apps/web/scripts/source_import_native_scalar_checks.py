@@ -4,7 +4,7 @@ import json
 from playwright.sync_api import expect
 
 
-def verify_native_scalar_imports(browser, base_url):
+def verify_native_scalar_imports(browser, base_url, *, include_runtime=True):
     fixtures = json.loads((Path(__file__).resolve().parents[3] / 'packages/source-import/test/native-scalar-browser.fixture.json').read_text(encoding='utf-8'))
     for language, fixture in fixtures.items():
         context = browser.new_context()
@@ -16,7 +16,7 @@ def verify_native_scalar_imports(browser, base_url):
         page.get_by_role('button', name='Import source…').first.click()
         dialog = page.locator('dialog')
         dialog.get_by_label('Language', exact=False).select_option(language)
-        invalid = {'cpp': 'int main() { return 0; }', 'rust': 'fn sample(value:i32)->i32 { let local = value; local }', 'gdscript': 'func _init() -> void:\n    pass\n'}[language]
+        invalid = {'cpp': 'int main() { return 0; }', 'rust': 'fn sample(value: &i32) -> i32 { *value }', 'gdscript': 'func _init() -> void:\n    pass\n'}[language]
         dialog.get_by_label('Original source').fill(invalid)
         dialog.get_by_role('button', name='Analyze source').click()
         expect(dialog.get_by_role('button', name='Preserved outside graph', exact=False)).to_be_visible(timeout=30000)
@@ -148,5 +148,6 @@ def verify_native_scalar_imports(browser, base_url):
         assert not errors, errors
         print(language + ': source retention/upload, worker review/acceptance, coordinated Boolean signature/ports with invalid-edit recovery, Code panel/save/reload and both reimport conflict choices passed', flush=True)
         context.close()
-    from source_import_native_runtime_checks import verify_native_runtime_imports
-    verify_native_runtime_imports(browser, base_url)
+    if include_runtime:
+        from source_import_native_runtime_checks import verify_native_runtime_imports
+        verify_native_runtime_imports(browser, base_url)

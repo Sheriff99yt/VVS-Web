@@ -2,6 +2,7 @@
 import os
 import sys
 from playwright.sync_api import sync_playwright
+from functools import partial
 from source_import_native_scalar_checks import verify_native_scalar_imports
 from source_import_binding_group_checks import verify_binding_groups, verify_class_pass, verify_gdscript_creation
 from source_import_native_runtime_checks import verify_native_runtime_imports
@@ -11,6 +12,6 @@ from source_import_native_inference_checks import verify_native_inference_edits
 
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
-    verify = verify_gdscript_creation if '--gdscript-creation-only' in sys.argv else verify_class_pass if '--class-pass-only' in sys.argv else verify_binding_groups if '--binding-groups-only' in sys.argv else verify_native_inference_edits if '--inference-only' in sys.argv else verify_native_group_imports if '--groups-only' in sys.argv else verify_native_local_imports if '--locals-only' in sys.argv else verify_native_runtime_imports if '--runtime-only' in sys.argv else verify_native_scalar_imports
+    verify = verify_gdscript_creation if '--gdscript-creation-only' in sys.argv else verify_class_pass if '--class-pass-only' in sys.argv else verify_binding_groups if '--binding-groups-only' in sys.argv else verify_native_inference_edits if '--inference-only' in sys.argv else verify_native_group_imports if '--groups-only' in sys.argv else verify_native_local_imports if '--locals-only' in sys.argv else verify_native_runtime_imports if '--runtime-only' in sys.argv else partial(verify_native_scalar_imports, include_runtime='--scalar-only' not in sys.argv)
     verify(browser, os.environ.get('VVS_TEST_URL', 'http://localhost:3137'))
     browser.close()
