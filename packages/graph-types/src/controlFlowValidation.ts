@@ -379,9 +379,9 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
         if (language !== 'csharp' || node.data.properties?.hasInitializer !== false) initialized = new Set([...initialized, symbolId]);
       }
       if (language === 'python' && kind === 'variable_set' && input.variables?.some(variable => variable.id === symbolId && variable.graphTabId)) initialized = new Set([...initialized, symbolId]);
-      if (language !== 'python' && kind === 'variable_set' && input.variables?.some(variable => variable.id === symbolId && variable.graphTabId) && (language === 'go' || language === 'csharp' || node.data.properties?.sourceOrigin) && !(language === 'csharp' && (node.data.properties?.assignmentOperator ?? '=') === '=') && !initialized.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate assignment.');
+      if (!nativeCSharpBody && language !== 'python' && kind === 'variable_set' && input.variables?.some(variable => variable.id === symbolId && variable.graphTabId) && (language === 'go' || language === 'csharp' || node.data.properties?.sourceOrigin) && !(language === 'csharp' && (node.data.properties?.assignmentOperator ?? '=') === '=') && !initialized.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate assignment.');
       if (language === 'csharp' && kind === 'variable_set' && (node.data.properties?.assignmentOperator ?? '=') === '=') {
-        if (!declared.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Assignment requires a preceding visible declaration.');
+        if (!nativeCSharpBody && !declared.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Assignment requires a preceding visible declaration.');
         initialized = new Set([...initialized, symbolId]);
       }
       if (kind === 'flow_break' || kind === 'flow_continue') {
@@ -406,7 +406,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
       if (kind === 'flow_branch') {
         const arms = ['true_exec', 'false_exec'].map(handle => {
           let result: Set<string> | undefined = new Set(initialized);
-          for (const child of exec(id, handle)) if (result) result = walk(child, result, loop);
+          for (const child of exec(id, handle)) if (result) result = walk(child, result, loop, new Set(declared));
           return result;
         }).filter((arm): arm is Set<string> => !!arm);
         if (!arms.length) return undefined;

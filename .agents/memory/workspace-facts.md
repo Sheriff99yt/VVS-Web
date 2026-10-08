@@ -1,3 +1,8 @@
+## Native control admission checkpoint (October 8, 2026)
+
+- C# source-owned branch joins, sibling scopes, per-path returns and condition editing/reload/reimport now verified; see [control packet](../../docs/design/native_control_admission_batch.md) for exact fresh/retained evidence. New focused stages and failed-name filtering avoid repeating green suites.
+- Unreachable tails, Boolean bindings/signatures/calls, loop/effect/project closure and independent remaining native control adapters stay open. All-eight objective active; no push or legacy repair.
+
 ## GDScript creation/context checkpoint (October 8, 2026)
 
 - Explicit inner/script Class Declare placement, cloned print layouts and actual body-preview ownership; visible native Py/GD defaults are creation-only. Empty script roots need no synthetic Pass; inner classes and required bodies need real statements. Deletion and target/version guards survive reload.

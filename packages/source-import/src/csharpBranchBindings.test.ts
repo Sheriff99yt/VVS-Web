@@ -61,9 +61,11 @@ test('a returned branch contributes no assignment path and a dead tail remains r
   expect(dead.every(flow => flow.endReachable === false)).toBe(true);
   expect(report.references.some(reference => reference.access === 'write' && reference.bindingId === report.bindings.find(binding => binding.name === 'Dead')?.id)).toBe(true);
 });
-test('native branch evidence does not bypass the separate visible graph admission gate', async () => {
+test('native branch facts now admit their visible graph while unsupported tails remain gated', async () => {
   const fixture = CSHARP_BRANCH_CASES.find(row => row.id === 'source-branch-both-assign')!;
   expect((await analyzeCSharpIntegralBindings(fixture.files[0].source)).diagnostics).toEqual([]);
-  const review = await reviewCSharpImportGraph(fixture.files[0].source, 'Branches.cs');
-  expect(review.snapshot).toBeUndefined(); expect(review.diagnostics.length).toBeGreaterThan(0);
+  const review = await reviewCSharpImportGraph(fixture.files[0].source.split('\nclass NativeWitness')[0], 'Branches.cs');
+  expect(review.snapshot).toBeDefined(); expect(review.diagnostics).toEqual([]);
+  const tail = await reviewCSharpImportGraph('class Branches { public static int Test(int Input) { return Input; int Dead; Dead++; } }', 'Branches.cs');
+  expect(tail.snapshot).toBeUndefined(); expect(tail.diagnostics.length).toBeGreaterThan(0);
 });

@@ -1,0 +1,4 @@
+{
+  "fileName": "Branches.cs",
+  "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) { int Same = Input; Value = Same; } else { int Same = 0; Value = Same; } var observed = Value; return observed; } public static int Exit(int Input) { int Value; if (Input < 0) return Input; else Value = Input; return Value; } public static bool Valid(int Input) { if (Input < 0) return false; else return Input < 10; } public static void Done(int Input) { if (Input < 0) return; else Input++; } }"
+}

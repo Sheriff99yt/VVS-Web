@@ -1,6 +1,6 @@
 import { csharpGroupDeclarations } from './csharpDeclarationGroups';
 import { csharpIntegerAssignable, csharpIntegerBinary, csharpIntegerConvert, CSharpIntegerError, type CSharpIntegerFact, type CSharpIntegerType, type CSharpIntegerOperator, type CSharpOverflowContext } from './csharpIntegerSemantics';
-import { inferCSharpGraphExpression, CSharpGraphExpressionError, type CSharpGraphLocalBinding } from './csharpGraphExpressions';
+import { inferCSharpGraphExpression, inferCSharpGraphValueExpression, CSharpGraphExpressionError, type CSharpGraphLocalBinding } from './csharpGraphExpressions';
 import { CSHARP_INTEGRAL_PINS, validCSharpBindingName, type NativeParameter } from './nativeSignatures';
 import type { GraphDocument } from './symbols';
 
@@ -67,8 +67,9 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
   const statements: string[] = [];
   const active = new Set<string>([entryId]);
   const declaredIds = new Set<string>();
-  type WalkResult = { bindings: Map<string, CSharpGraphLocalBinding>; visited: Set<string>; statements: string[]; returnId: string | undefined; overflowContext: CSharpOverflowContext; stopped?: boolean };
-  const walk = (start: string, handle: string, bindings: Map<string, CSharpGraphLocalBinding>, ancestors: Set<string>, context: CSharpOverflowContext, ownerId?: string, fallthrough = true, groupId?: string): WalkResult => {
+  const returns: { id: string; bindings: Map<string, CSharpGraphLocalBinding>; overflowContext: CSharpOverflowContext; reachable: boolean }[] = [];
+  type WalkResult = { bindings: Map<string, CSharpGraphLocalBinding>; visited: Set<string>; statements: string[]; returnId: string | undefined; overflowContext: CSharpOverflowContext; stopped?: boolean; endReachable: boolean };
+  const walk = (start: string, handle: string, bindings: Map<string, CSharpGraphLocalBinding>, ancestors: Set<string>, context: CSharpOverflowContext, ownerId?: string, fallthrough = true, groupId?: string, reachable = true): WalkResult => {
     const names = new Set(ancestors), reserved = new Set(ancestors);
     const ownNames = new Set<string>(), scan = new Set<string>();
     let scanId = start, scanHandle = handle;
@@ -88,7 +89,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
     let current = start, output = handle;
   for (;;) {
     const edges = doc.edges.filter(edge => edge.source === current && edge.sourceHandle === output && edge.data?.pinType === 'execution');
-    if (edges.length === 0 && fallthrough) return { bindings, visited, statements, returnId: undefined, overflowContext: context };
+    if (edges.length === 0 && fallthrough) return { bindings, visited, statements, returnId: undefined, overflowContext: context, endReachable: reachable };
     if (edges.length !== 1 || edges[0].sourceHandle !== output || edges[0].targetHandle !== 'exec_in') throw new CSharpGraphExpressionError('LOCAL_FLOW');
     const id = edges[0].target;
     if (active.has(id) || active.size >= 256) throw new CSharpGraphExpressionError('LOCAL_FLOW');
@@ -101,25 +102,46 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
       const declarations = csharpGroupDeclarations(doc, id);
       if (declarations.some(declaration => declaration.data.properties?.nativeType !== properties.nativeType || declaration.data.properties?.nativeLocalStyle !== (properties.groupStyle === 'const' ? 'csharp-const' : 'csharp-typed'))) throw new CSharpGraphExpressionError('GROUP_TYPE');
       active.add(id); statements.push(id); visited.add(id);
-      const child = walk(id, 'declarations_exec', bindings, names, context, ownerId, true, id);
+      const child = walk(id, 'declarations_exec', bindings, names, context, ownerId, true, id, reachable);
       if (child.stopped) return child;
       for (const declaration of declarations) names.add(String(declaration.data.properties?.name).replace(/^@/, ''));
       current = id; output = 'exec_out'; continue;
     }
     if (node.data.kindId === 'flow_return') {
       if (doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution')) throw new CSharpGraphExpressionError('LOCAL_FLOW');
-      active.add(id); return { bindings, visited, statements, returnId: id, overflowContext: context };
+      active.add(id); visited.add(id);
+      returns.push({ id, bindings: new Map(bindings), overflowContext: context, reachable });
+      return { bindings, visited, statements, returnId: id, overflowContext: context, endReachable: false };
     }
     if (node.data.kindId === 'csharp_scope') {
       const overflow = node.data.properties?.overflowContext;
       if (!['default', 'checked', 'unchecked'].includes(String(overflow)) || Object.keys(node.data.inlineValues ?? {}).length || node.data.inputs.length !== 1 || node.data.inputs[0].id !== 'exec_in' || node.data.inputs[0].type !== 'execution' || node.data.outputs.length !== 2 || !['body_exec', 'exec_out'].every(handle => node.data.outputs.some(pin => pin.id === handle && pin.type === 'execution')) || doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution' && !['body_exec', 'exec_out'].includes(String(edge.sourceHandle)))) throw new CSharpGraphExpressionError('SCOPE_PINS');
       active.add(id); statements.push(id); visited.add(id);
-      const child = walk(id, 'body_exec', new Map(bindings), reserved, overflow === 'default' ? context : overflow as CSharpOverflowContext, id);
+      const child = walk(id, 'body_exec', new Map(bindings), reserved, overflow === 'default' ? context : overflow as CSharpOverflowContext, id, true, undefined, reachable);
       if (child.returnId || child.stopped) {
         if (child.returnId && doc.edges.some(edge => edge.source === id && edge.sourceHandle === 'exec_out' && edge.data?.pinType === 'execution')) throw new CSharpGraphExpressionError('SCOPE_UNREACHABLE');
         return child;
       }
       for (const symbolId of bindings.keys()) if (child.bindings.has(symbolId)) bindings.set(symbolId, child.bindings.get(symbolId)!);
+      current = id; output = 'exec_out'; continue;
+    }
+    if (node.data.kindId === 'flow_branch') {
+      if (node.data.inputs.length !== 2 || !node.data.inputs.some(pin => pin.id === 'exec_in' && pin.type === 'execution') || !node.data.inputs.some(pin => pin.id === 'condition' && pin.type === 'data_boolean') || node.data.outputs.length !== 3 || !['true_exec', 'false_exec', 'exec_out'].every(handle => node.data.outputs.some(pin => pin.id === handle && pin.type === 'execution')) || Object.keys(node.data.inlineValues ?? {}).length || doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution' && !['true_exec', 'false_exec', 'exec_out'].includes(String(edge.sourceHandle)))) throw new CSharpGraphExpressionError('BRANCH_PINS');
+      const conditions = doc.edges.filter(edge => edge.target === id && edge.targetHandle === 'condition');
+      if (conditions.length !== 1 || !conditions[0].sourceHandle) throw new CSharpGraphExpressionError('BRANCH_CONDITION');
+      const fact = inferCSharpGraphValueExpression(doc, signature, entryId, conditions[0].source, conditions[0].sourceHandle!, context, visited, new Set(), bindings, reachable);
+      if (fact.type !== 'bool') throw new CSharpGraphExpressionError('BRANCH_CONDITION_TYPE');
+      active.add(id); statements.push(id); visited.add(id);
+      const yes = walk(id, 'true_exec', new Map(bindings), reserved, context, id, true, undefined, reachable && fact.constant !== false);
+      if (yes.stopped) return yes;
+      const no = walk(id, 'false_exec', new Map(bindings), reserved, context, id, true, undefined, reachable && fact.constant !== true);
+      if (no.stopped) return no;
+      const live = [yes, no].filter(path => path.endReachable);
+      for (const [symbolId, binding] of bindings) bindings.set(symbolId, { ...binding, initialized: live.length === 0 || live.every(path => path.bindings.get(symbolId)?.initialized === true) });
+      if (reachable && live.length === 0) {
+        if (doc.edges.some(edge => edge.source === id && edge.sourceHandle === 'exec_out' && edge.data?.pinType === 'execution')) throw new CSharpGraphExpressionError('BRANCH_UNREACHABLE');
+        return { bindings, visited, statements, returnId: yes.returnId ?? no.returnId, overflowContext: context, endReachable: false };
+      }
       current = id; output = 'exec_out'; continue;
     }
     if (doc.edges.some(edge => edge.source === id && edge.data?.pinType === 'execution' && edge.sourceHandle !== 'exec_out')) throw new CSharpGraphExpressionError('LOCAL_FLOW');
@@ -134,12 +156,12 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
       } else if (!binding || node.data.graphBinding?.kind !== 'variable_ref' || properties.symbolId !== symbolId || properties.variableName !== binding.name) throw new CSharpGraphExpressionError('LOCAL_ASSIGNMENT_BINDING');
       const operator = String(properties.assignmentOperator ?? '=');
       const update = operator === '++' || operator === '--';
-      if (binding?.initialized === false && operator !== '=') throw new CSharpGraphExpressionError('LOCAL_NOT_INITIALIZED');
+      if (reachable && binding?.initialized === false && operator !== '=') throw new CSharpGraphExpressionError('LOCAL_NOT_INITIALIZED');
       if (!CSHARP_ASSIGNMENT_OPERATORS.includes(operator as CSharpAssignmentOperator) || properties.prefix !== undefined && typeof properties.prefix !== 'boolean' || !update && properties.prefix === true) throw new CSharpGraphExpressionError('LOCAL_ASSIGNMENT_OPERATOR');
       if (node.data.inputs.length !== (update ? 1 : 2) || !node.data.inputs.some(pin => pin.id === 'exec_in' && pin.type === 'execution') || !update && !node.data.inputs.some(pin => pin.id === 'val' && pin.type === 'data_number') || node.data.outputs.length !== 1 || node.data.outputs[0].id !== 'exec_out' || node.data.outputs[0].type !== 'execution' || Object.keys(node.data.inlineValues ?? {}).length) throw new CSharpGraphExpressionError('LOCAL_ASSIGNMENT_PINS');
       const values = doc.edges.filter(edge => edge.target === id && edge.targetHandle === 'val');
       if (update ? values.length !== 0 : values.length !== 1 || !values[0].sourceHandle) throw new CSharpGraphExpressionError('LOCAL_ASSIGNMENT_VALUE');
-      const fact = update ? undefined : inferCSharpGraphExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings);
+      const fact = update ? undefined : inferCSharpGraphExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings, reachable);
       csharpIntegralMutation(parameter ? parameter.nativeType as CSharpIntegerType : binding!.fact.type, declaration?.data.properties?.nativeLocalStyle === 'csharp-const', operator, fact, context);
       if (!parameter && binding && typeof symbolId === 'string') bindings.set(symbolId, { ...binding, initialized: true });
       active.add(id); statements.push(id); visited.add(id); current = id; output = 'exec_out';
@@ -163,14 +185,15 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
     const initialized = properties.hasInitializer === true;
     if (typeof properties.hasInitializer !== 'boolean' || Object.keys(node.data.inlineValues ?? {}).length || (initialized ? values.length !== 1 || !values[0].sourceHandle || !node.data.inputs.some(pin => pin.id === 'value' && pin.type === 'data_number') : values.length !== 0 || node.data.inputs.some(pin => pin.id === 'value') || style !== 'csharp-typed')) throw new CSharpGraphExpressionError('LOCAL_INITIALIZER');
     const local = initialized
-      ? csharpIntegralLocal(type as CSharpIntegerType | 'var', isConst, inferCSharpGraphExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings))
+      ? csharpIntegralLocal(type as CSharpIntegerType | 'var', isConst, inferCSharpGraphExpression(doc, signature, entryId, values[0].source, values[0].sourceHandle!, context, visited, new Set(), bindings, reachable))
       : { read: { type: type as CSharpIntegerType } };
     declaredIds.add(symbolId); bindings.set(symbolId, { name, definitionId: id, fact: local.read, initialized });
     names.add(name.replace(/^@/, '')); visited.add(id); current = id; output = 'exec_out';
-    if (id === stopAfter) return { bindings, visited, statements, returnId: undefined, overflowContext: context, stopped: true };
+    if (id === stopAfter) return { bindings, visited, statements, returnId: undefined, overflowContext: context, stopped: true, endReachable: reachable };
   }
   };
-  return walk(entryId, 'exec_out', new Map(), new Set(signature.map(parameter => parameter.name.replace(/^@/, ''))), 'default', undefined, allowFallthrough);
+  const result = walk(entryId, 'exec_out', new Map(), new Set(signature.map(parameter => parameter.name.replace(/^@/, ''))), 'default', undefined, true);
+  return { ...result, returns, returnId: result.returnId ?? returns[0]?.id };
 }
 
 type CSharpLocalWalk = ReturnType<typeof walkCSharpLocals>;
@@ -178,7 +201,7 @@ export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativePar
 export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough: boolean): CSharpLocalWalk;
 export function inferCSharpLinearLocals(doc: GraphDocument, signature: NativeParameter[], entryId: string, allowFallthrough = false): CSharpLocalWalk {
   const result = walkCSharpLocals(doc, signature, entryId, undefined, allowFallthrough);
-  if (!result.returnId && !allowFallthrough) throw new CSharpGraphExpressionError('LOCAL_FLOW');
+  if (result.endReachable && !allowFallthrough) throw new CSharpGraphExpressionError('LOCAL_FLOW');
   return result;
 }
 

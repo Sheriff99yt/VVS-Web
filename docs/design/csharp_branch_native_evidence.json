@@ -1,0 +1,1021 @@
+{
+  "scope": "C# branch source-owned saved graph outputs; not all-language certification",
+  "native": {
+    "roslynFileVersion": "4.1400.26.6401",
+    "runtime": "9.0.12",
+    "language": "CSharp12",
+    "target": "X64",
+    "nullable": "Enable"
+  },
+  "pins": "packages/source-import/test/native-csharp/pins.json",
+  "inputs": [
+    {
+      "id": "source-branch-both-assign/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) { Value = Input; } else { Value = 0; } var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "95885fffb51ae10547267eb8d5fd2c316d1ef7d1077c4a7896a5d2e6facfd265"
+    },
+    {
+      "id": "source-branch-both-assign/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((Input > 0)) {\n            {\n                Value = Input;\n            }\n        } else {\n            {\n                Value = 0;\n            }\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "4f4380bbd2437c986f4f1aef2e0404e78f6e0c79a356c289552c130fd6ce31b7"
+    },
+    {
+      "id": "source-branch-return-path-excluded/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) { return Input; } else { Value = 0; } var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "1acd2e59117377608d344f1cacb64e24c6182ca15d79d5aaf09fffc25b1973af"
+    },
+    {
+      "id": "source-branch-return-path-excluded/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((Input > 0)) {\n            {\n                return Input;\n            }\n        } else {\n            {\n                Value = 0;\n            }\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "5c9ea283dec9fef527e97cc1b56ce2d273ada340f876296a4d4df6f70ed332f6"
+    },
+    {
+      "id": "source-branch-else-return-path-excluded/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) Value = Input; else return 0; var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "a4ea03b0c2aec1ccd72983172aa3cc8e090bcdffb7c92c2a8ccf4c0ce61b47a4"
+    },
+    {
+      "id": "source-branch-else-return-path-excluded/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((Input > 0)) {\n            Value = Input;\n        } else {\n            return 0;\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "b473ee555a375a53d397e26d01883a19921fac9543054e4f4ab08583f9357c8d"
+    },
+    {
+      "id": "source-branch-both-return/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { if (Input > 0) return Input; else return 0; } }\nclass NativeWitness { static void Check() { int observed = 0; } }"
+        }
+      ],
+      "sha256": "46a192b00eb26eda9facf6f23b30b3e152f4e6895a3ff8c896f22aa2527d37ba"
+    },
+    {
+      "id": "source-branch-both-return/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        if ((Input > 0)) {\n            return Input;\n        } else {\n            return 0;\n        }\n    }\n}\nclass NativeWitness { static void Check() { int observed = 0; } }"
+        }
+      ],
+      "sha256": "903f5b68077fce5a85f6565be82b06050760d6cc41d1a020dda9e7367974ccbd"
+    },
+    {
+      "id": "source-branch-constant-true-assign/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (true) Value = Input; var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "e9ee2a4eb08c7d011a23b62934811c39207af39055e6b881a68503b84fc71b7a"
+    },
+    {
+      "id": "source-branch-constant-true-assign/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if (true) {\n            Value = Input;\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "dd351efee8df15646733ea0ca5fb76f4defeed8888a55d44ca865eee04f21eb2"
+    },
+    {
+      "id": "source-branch-constant-false-else/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (false) { Value++; } else { Value = Input; } var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "554827a0d252934b9dcf5e81438ee3216937955388fb9b9993b40bd390e2730e"
+    },
+    {
+      "id": "source-branch-constant-false-else/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if (false) {\n            {\n                Value++;\n            }\n        } else {\n            {\n                Value = Input;\n            }\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "fdfe9c586f0bba06b53de220c041065a6ee4652bd003dfcd98175790932dde29"
+    },
+    {
+      "id": "source-branch-constant-comparison/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (1U < 2L) Value = Input; var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "18c73a1c8f7e65b37c780d23b141e3d06a80186705d897c78e35fc69bcf05c6e"
+    },
+    {
+      "id": "source-branch-constant-comparison/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((1U < 2L)) {\n            Value = Input;\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "7067d9a81db20a024e9f337b4a1d65d7345a62f4c23db3f22504e277a566e546"
+    },
+    {
+      "id": "source-branch-nested-merge/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) { if (Input > 1) Value = Input; else Value = 1; } else { Value = 0; } var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "87aff7edadcadf7188bbef45629021c2e8b447e61511bcdf6d6450d0db820d55"
+    },
+    {
+      "id": "source-branch-nested-merge/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((Input > 0)) {\n            {\n                if ((Input > 1)) {\n                    Value = Input;\n                } else {\n                    Value = 1;\n                }\n            }\n        } else {\n            {\n                Value = 0;\n            }\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "c66fc403ab925d1ab0e6bdb8217165d29b4daa208b4cb59dd8de7955dcf295e5"
+    },
+    {
+      "id": "source-branch-sibling-branch-locals/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) { int Same = Input; Value = Same; } else { int Same = 0; Value = Same; } var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "55c8579cb241f485bc2e0021b5294238bcf548cb0576125703aa01b59435d37b"
+    },
+    {
+      "id": "source-branch-sibling-branch-locals/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((Input > 0)) {\n            {\n                int Same = Input;\n                Value = Same;\n            }\n        } else {\n            {\n                int Same = 0;\n                Value = Same;\n            }\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "7f47af6214842fa661f991620a707e7c09b88940969f42cf29b3fcf6ba66e263"
+    },
+    {
+      "id": "source-branch-short-circuit-dead-read/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (false && Value > 0) return 0; var observed = Input; return observed; } }"
+        }
+      ],
+      "sha256": "514491441e3f2917d1a85428c5d8fc5aabd23c8c0554e8b57c8464f25498d9ea"
+    },
+    {
+      "id": "source-branch-short-circuit-dead-read/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((false && (Value > 0))) {\n            return 0;\n        }\n        var observed = Input;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "99bdc76ce01799b900002d736505f0a9f0940b933a31bc073cb6b188ed43ec9c"
+    },
+    {
+      "id": "source-branch-logical-composed/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (!(Input < 0) && ((Input < 10) | false)) Value = Input; else Value = 0; var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "766c1181fe26b4a5937348e70c064c37054f0549e0bb5cc82c447f7d2ab2e3f6"
+    },
+    {
+      "id": "source-branch-logical-composed/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if (((!((Input < 0))) && ((((Input < 10)) | false)))) {\n            Value = Input;\n        } else {\n            Value = 0;\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "0123406df4a2f94d0b514cf2aa362844b6e79e0e84bc2fe085243de77f19b307"
+    },
+    {
+      "id": "source-branch-constant-logical/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (!(1 > 2) && (true ^ false)) Value = Input; var observed = Value; return observed; } }"
+        }
+      ],
+      "sha256": "ed98a2c32d9600dcc0d13873b16f0d52a18564e9bcd1e8fe0b0dfefa470b8af6"
+    },
+    {
+      "id": "source-branch-constant-logical/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if (((!((1 > 2))) && ((true ^ false)))) {\n            Value = Input;\n        }\n        var observed = Value;\n        return observed;\n    }\n}"
+        }
+      ],
+      "sha256": "e19fda1e1e95713402fba9c676e60331c95bdb5910a94655707575d40347cd43"
+    },
+    {
+      "id": "composed-checked-return-joins/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(byte Input) { int Value; if (Input > 2) { checked { int Inner = Input + 1; Value = Inner; } } else if (Input == 0) { return 0; } else { Value = Input; } return Value; } public static bool Valid(int Input) { if (Input < 0) return false; else return Input < 10; } public static void Done(int Input) { if (Input < 0) return; else Input++; } }\nclass NativeWitness { static void Check() { int observed = 0; } }"
+        }
+      ],
+      "sha256": "caeaa79e4af5b70f64f16af6afe45577c19ed9281c5d9a5f166459866dd5bb63"
+    },
+    {
+      "id": "composed-checked-return-joins/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(byte Input) {\n        int Value;\n        if ((Input > 2)) {\n            {\n                checked {\n                    int Inner = (Input + 1);\n                    Value = Inner;\n                }\n            }\n        } else {\n            if ((Input == 0)) {\n                {\n                    return 0;\n                }\n            } else {\n                {\n                    Value = Input;\n                }\n            }\n        }\n        return Value;\n    }\n    public static bool Valid(int Input) {\n        if ((Input < 0)) {\n            return false;\n        } else {\n            return (Input < 10);\n        }\n    }\n    public static void Done(int Input) {\n        if ((Input < 0)) {\n            return;\n        } else {\n            Input++;\n        }\n    }\n}\nclass NativeWitness { static void Check() { int observed = 0; } }"
+        }
+      ],
+      "sha256": "64d1d7dd7f4c8a0a0013551d24ab8e7912296a3273eeb42b45dce78ae6b1f874"
+    },
+    {
+      "id": "visible-empty-arm/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static void Test(int Input) { if (Input > 0) { } else { Input++; } if (Input < 0) { Input--; } else { } } }\nclass NativeWitness { static void Check() { int observed = 0; } }"
+        }
+      ],
+      "sha256": "371ee395e8239aa7cf01e773656e410078ce18d412e9da535e441230865df184"
+    },
+    {
+      "id": "visible-empty-arm/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static void Test(int Input) {\n        if ((Input > 0)) {\n            {\n            }\n        } else {\n            {\n                Input++;\n            }\n        }\n        if ((Input < 0)) {\n            {\n                Input--;\n            }\n        } else {\n            {\n            }\n        }\n    }\n}\nclass NativeWitness { static void Check() { int observed = 0; } }"
+        }
+      ],
+      "sha256": "6ba583f296ec0795cdc256bb86e4e51b12b32253628096f26502db7cd74fe068"
+    },
+    {
+      "id": "browser-branch-composition/original",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches { public static int Test(int Input) { int Value; if (Input > 0) { int Same = Input; Value = Same; } else { int Same = 0; Value = Same; } var observed = Value; return observed; } public static int Exit(int Input) { int Value; if (Input < 0) return Input; else Value = Input; return Value; } public static bool Valid(int Input) { if (Input < 0) return false; else return Input < 10; } public static void Done(int Input) { if (Input < 0) return; else Input++; } }"
+        }
+      ],
+      "sha256": "8a794fe0ad7847135ed998e62d2e2ebda362ac6aaf9621f0d1dedfbfee54db6e"
+    },
+    {
+      "id": "browser-branch-composition/saved-generated",
+      "files": [
+        {
+          "path": "Branches.cs",
+          "source": "class Branches {\n    public static int Test(int Input) {\n        int Value;\n        if ((Input > 0)) {\n            {\n                int Same = Input;\n                Value = Same;\n            }\n        } else {\n            {\n                int Same = 0;\n                Value = Same;\n            }\n        }\n        var observed = Value;\n        return observed;\n    }\n    public static int Exit(int Input) {\n        int Value;\n        if ((Input < 0)) {\n            return Input;\n        } else {\n            Value = Input;\n        }\n        return Value;\n    }\n    public static bool Valid(int Input) {\n        if ((Input < 0)) {\n            return false;\n        } else {\n            return (Input < 10);\n        }\n    }\n    public static void Done(int Input) {\n        if ((Input < 0)) {\n            return;\n        } else {\n            Input++;\n        }\n    }\n}"
+        }
+      ],
+      "sha256": "3465ff6bfaf8bd1cd0bc2ee477667441c28249c960442977ef76ab6ec4a46376"
+    }
+  ],
+  "observations": [
+    {
+      "id": "source-branch-both-assign/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-both-assign/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-return-path-excluded/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-return-path-excluded/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-else-return-path-excluded/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-else-return-path-excluded/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-both-return/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": true,
+      "constantKind": "Int32",
+      "constant": "0",
+      "operation": "Literal",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0219"
+      ]
+    },
+    {
+      "id": "source-branch-both-return/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": true,
+      "constantKind": "Int32",
+      "constant": "0",
+      "operation": "Literal",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0219"
+      ]
+    },
+    {
+      "id": "source-branch-constant-true-assign/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-constant-true-assign/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-constant-false-else/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0162"
+      ]
+    },
+    {
+      "id": "source-branch-constant-false-else/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0162"
+      ]
+    },
+    {
+      "id": "source-branch-constant-comparison/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-constant-comparison/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-nested-merge/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-nested-merge/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-sibling-branch-locals/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-sibling-branch-locals/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-short-circuit-dead-read/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "ParameterReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-short-circuit-dead-read/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "ParameterReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-logical-composed/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-logical-composed/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-constant-logical/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "source-branch-constant-logical/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "composed-checked-return-joins/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": true,
+      "constantKind": "Int32",
+      "constant": "0",
+      "operation": "Literal",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0219"
+      ]
+    },
+    {
+      "id": "composed-checked-return-joins/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": true,
+      "constantKind": "Int32",
+      "constant": "0",
+      "operation": "Literal",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0219"
+      ]
+    },
+    {
+      "id": "visible-empty-arm/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": true,
+      "constantKind": "Int32",
+      "constant": "0",
+      "operation": "Literal",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0219"
+      ]
+    },
+    {
+      "id": "visible-empty-arm/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": true,
+      "constantKind": "Int32",
+      "constant": "0",
+      "operation": "Literal",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": [
+        "CS0219"
+      ]
+    },
+    {
+      "id": "browser-branch-composition/original",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    },
+    {
+      "id": "browser-branch-composition/saved-generated",
+      "ok": true,
+      "errors": [],
+      "syntaxErrors": [],
+      "expressionType": "int",
+      "convertedType": "int",
+      "declaredType": "int",
+      "nullableAnnotation": "NotAnnotated",
+      "nullableFlow": "NotNull",
+      "constantAvailable": false,
+      "constantKind": null,
+      "constant": null,
+      "operation": "LocalReference",
+      "calls": [],
+      "effects": [],
+      "conversion": {
+        "implicitConversion": true,
+        "userDefined": false,
+        "method": null
+      },
+      "warnings": []
+    }
+  ]
+}

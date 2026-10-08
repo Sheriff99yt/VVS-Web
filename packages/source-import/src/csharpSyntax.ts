@@ -63,6 +63,18 @@ export function normalizedCSharpSyntax(source: string): string {
       case 'parameter':
         if (parts.some(child => !['predefined_type', 'identifier'].includes(child.type)) || node.children.some(child => child.type === '=')) return fail(node);
         return ['parameter', field(node, 'type').text, identifier(field(node, 'name'))];
+      case 'if_statement': {
+        const arm = (body: SyntaxNode) => {
+          let items = body.type === 'block' ? children(body) : [body];
+          // The branch's braces contain the actual visible lexical scope. A
+          // sole default block adds no sibling lifetime/declaration boundary.
+          // Preserve checked scopes and blocks mixed with other statements.
+          while (items.length === 1 && items[0].type === 'block') items = children(items[0]);
+          return items.map(normalize);
+        };
+        const alternative = node.childForFieldName('alternative');
+        return ['if', expression(field(node, 'condition')), arm(field(node, 'consequence')), alternative ? arm(alternative) : null];
+      }
       case 'return_statement': return parts.length === 0 ? ['return'] : parts.length === 1 ? ['return', expression(parts[0])] : fail(node);
       case 'block': return ['scope', 'default', children(node).map(normalize)];
       case 'checked_statement': return parts.length === 1 && parts[0].type === 'block' ? ['scope', node.children[0].text, children(parts[0]).map(normalize)] : fail(node);

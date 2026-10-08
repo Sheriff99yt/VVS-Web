@@ -347,8 +347,11 @@ export function materializeImportPlan(plan: ClassImportPlan, options: { containe
       }
       const branch = spawn(body, 'flow_branch', (++column) * 240, row, value);
       expression(value.condition, branch, 'condition', row); connectExecution(from, output, branch);
+      const previousOwner = csharpScopeOwner;
+      if (plan.context.language === 'csharp') csharpScopeOwner = branch.id;
       statement(value.consequent, branch, 'true_exec', row);
       if (value.alternate) statement(value.alternate, branch, 'false_exec', row + 340);
+      csharpScopeOwner = previousOwner;
       return branch;
     }
     if (signatureOwner && (plan.context.language === 'csharp' || ['javascript', 'python', 'go'].includes(plan.context.language) && plan.unitKind === 'standalone-function' || method.parameters.some(parameter => parameter.default || parameter.mode === 'rest'))) {

@@ -81,9 +81,9 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
         }
       };
       const body = method.childForFieldName('body')!;
-      const terminates = (statement: StatementPlan): boolean => statement.kind === 'return' || statement.kind === 'scope' && terminates(statement.body) || statement.kind === 'sequence' && !!statement.statements.length && terminates(statement.statements.at(-1)!);
+      const terminates = (statement: StatementPlan): boolean => statement.kind === 'return' || statement.kind === 'branch' && !!statement.alternate && terminates(statement.consequent) && terminates(statement.alternate) || statement.kind === 'scope' && terminates(statement.body) || statement.kind === 'sequence' && !!statement.statements.length && terminates(statement.statements.at(-1)!);
       const planStatements = (owner: SyntaxNode, nested = false): StatementPlan => {
-        const statements = owner.type === 'arrow_expression_clause' ? [owner] : children(owner);
+        const statements = ['block', 'arrow_expression_clause'].includes(owner.type) ? owner.type === 'arrow_expression_clause' ? [owner] : children(owner) : [owner];
         const planned: StatementPlan[] = [];
         for (const statement of statements) {
           if (planned.length && terminates(planned.at(-1)!)) return fail('UNREACHABLE_REGION', statement);
@@ -93,6 +93,24 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
             const overflowContext = statement.type === 'block' ? 'default' : statement.children[0].text === 'checked' ? 'checked' : 'unchecked';
             const scope: StatementPlan = { ...span(statement), kind: 'scope', overflowContext, body: planStatements(block, true) };
             locals = previous; planned.push(scope); continue;
+          }
+          if (statement.type === 'if_statement') {
+            const condition = expression(statement.childForFieldName('condition')!);
+            if (condition.valueType !== 'boolean') return fail('CONDITION_TYPE', statement);
+            const arm = (node: SyntaxNode): StatementPlan => {
+              const previous = locals; locals = new Map(previous);
+              // The branch owns its native block. Nested authored blocks still
+              // receive separate visible scope nodes, preserving declaration spaces.
+              const body = planStatements(node, true);
+              const result: StatementPlan = node.type === 'block'
+                ? { ...span(node), kind: 'scope', overflowContext: 'default', body } : body;
+              locals = previous; return result;
+            };
+            const alternate = statement.childForFieldName('alternative');
+            planned.push({ ...span(statement), kind: 'branch', condition,
+              consequent: arm(statement.childForFieldName('consequence')!),
+              ...(alternate ? { alternate: arm(alternate) } : {}) });
+            continue;
           }
           if (statement.type === 'return_statement' || statement.type === 'arrow_expression_clause') {
             const valueNode = children(statement)[0];
@@ -137,7 +155,6 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
         return { ...span(owner), kind: 'sequence', statements: planned };
       };
       const plannedBody = planStatements(body);
-      if (nativeReturnType !== 'void' && !terminates(plannedBody)) return fail('STATEMENTS', body);
       return { ...span(method), id, scopeId, name: methodName, role: 'method', isStatic: true, parameters, nativeReturnType, returnType: nativeReturnType === 'void' ? 'void' : nativeReturnType === 'bool' ? 'data_boolean' : 'data_number', body: plannedBody };
     });
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(source));

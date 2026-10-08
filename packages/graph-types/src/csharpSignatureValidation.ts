@@ -1,4 +1,4 @@
-import { inferCSharpGraphExpression, inferCSharpGraphValueExpression, CSharpGraphExpressionError } from './csharpGraphExpressions';
+import { inferCSharpGraphValueExpression, CSharpGraphExpressionError } from './csharpGraphExpressions';
 import { inferCSharpLinearLocals } from './csharpLocalSemantics';
 import { NATIVE_EXPRESSION_KINDS } from './nativeExpressions';
 import type { AnalyzeProjectInput } from './analyze';
@@ -6,7 +6,7 @@ import type { Diagnostic } from './diagnostic';
 import { nativeSignature, CSHARP_RETURN_PINS } from './nativeSignatures';
 import { csharpIntegerAssignable, CSharpIntegerError, type CSharpIntegerType } from './csharpIntegerSemantics';
 
-/** Initial graph integration: integral static methods with graph-owned return expressions.
+/** Native integral static methods with graph-owned branch joins and return expressions.
  * Other body forms require their own native facts before they can use this signature.
  */
 export function validateCSharpSignatureBodies(input: AnalyzeProjectInput): Diagnostic[] {
@@ -21,28 +21,29 @@ export function validateCSharpSignatureBodies(input: AnalyzeProjectInput): Diagn
     if (!doc) { error('NATIVE_CSHARP_BODY_MISSING', 'Native C# method requires its visible body graph.'); continue; }
     const result = definition.data.properties.nativeReturnType;
     if (result !== 'void' && !Object.hasOwn(CSHARP_RETURN_PINS, String(result))) continue;
-    if (doc.nodes.some(node => !['function_entry', 'flow_return', 'var_define', 'variable_get', 'variable_set', 'parameter_set', 'csharp_scope', 'csharp_declaration_group', ...NATIVE_EXPRESSION_KINDS].includes(String(node.data.kindId)) && !['vvs_comment_node', 'vvs_reroute_node'].includes(node.type))) { error('NATIVE_CSHARP_BODY_UNSUPPORTED', 'This C# body needs its native value and evaluation contract.'); continue; }
+    if (doc.nodes.some(node => !['function_entry', 'flow_return', 'var_define', 'variable_get', 'variable_set', 'parameter_set', 'csharp_scope', 'csharp_declaration_group', 'flow_branch', ...NATIVE_EXPRESSION_KINDS].includes(String(node.data.kindId)) && !['vvs_comment_node', 'vvs_reroute_node'].includes(node.type))) { error('NATIVE_CSHARP_BODY_UNSUPPORTED', 'This C# body needs its native value and evaluation contract.'); continue; }
     const entries = doc.nodes.filter(node => node.data.kindId === 'function_entry');
     const returns = doc.nodes.filter(node => node.data.kindId === 'flow_return');
     if (result === 'void' && doc.nodes.length === 0) continue;
-    if (entries.length !== 1 || returns.length > 1 || result !== 'void' && returns.length !== 1) { error('NATIVE_CSHARP_BODY_FLOW', 'Native C# method requires one visible entry and a valid return or void completion path.'); continue; }
+    if (entries.length !== 1 || result !== 'void' && returns.length === 0) { error('NATIVE_CSHARP_BODY_FLOW', 'Native C# method requires one visible entry and a valid return or void completion path.'); continue; }
     const ret = returns[0];
     if (entries[0].data.properties?.nativeSignatureLanguage !== 'csharp' || (entries[0].data.graphBinding?.symbolId ?? entries[0].data.properties?.symbolId) !== symbol?.id || signature.some(parameter => !entries[0].data.outputs.some(pin => pin.id === parameter.id && pin.type === 'data_number'))) { error('NATIVE_CSHARP_ENTRY_BINDING', 'Native C# entry must match the method and its visible integral parameter pins.', entries[0].id); continue; }
-    const executionEdges = doc.edges.filter(edge => edge.data?.pinType === 'execution');
-    const returnPins = (ret?.data.inputs ?? []).filter(pin => pin.type !== 'execution');
-    if (result !== 'void' && (returnPins.length !== 1 || !['return_val', 'value'].includes(returnPins[0].id))) { error('NATIVE_CSHARP_BODY_FLOW', 'C# method requires one return value pin.'); continue; }
-    const edges = doc.edges.filter(edge => ret && edge.target === ret.id && ['return_val', 'value'].includes(String(edge.targetHandle)));
-    if (result === 'void' ? edges.length || Object.keys(ret?.data.inlineValues ?? {}).length : edges.length !== 1 || !edges[0].sourceHandle || Object.keys(ret?.data.inlineValues ?? {}).length) { error('NATIVE_CSHARP_RETURN_UNSUPPORTED', 'C# return must match its declared native result.', ret?.id ?? entries[0].id); continue; }
     try {
       const locals = inferCSharpLinearLocals(doc, signature, entries[0].id, result === 'void');
-      if (locals.returnId !== ret?.id || executionEdges.length !== locals.statements.length + (ret ? 1 : 0) || doc.nodes.filter(node => ['var_define', 'variable_set', 'parameter_set', 'csharp_scope', 'csharp_declaration_group'].includes(String(node.data.kindId))).length !== locals.statements.length) throw new CSharpGraphExpressionError('LOCAL_FLOW');
       const visited = locals.visited;
-      if (result !== 'void') {
+      const executed = new Set([...locals.statements, ...locals.returns.map(value => value.id)]);
+      if (doc.edges.filter(edge => edge.data?.pinType === 'execution').length !== executed.size || returns.some(node => !executed.has(node.id)) || doc.nodes.some(node => ['var_define', 'variable_set', 'parameter_set', 'csharp_scope', 'csharp_declaration_group', 'flow_branch'].includes(String(node.data.kindId)) && !executed.has(node.id))) throw new CSharpGraphExpressionError('LOCAL_FLOW');
+      for (const path of locals.returns) {
+        const node = doc.nodes.find(node => node.id === path.id)!;
+        const pins = node.data.inputs.filter(pin => pin.type !== 'execution');
+        const edges = doc.edges.filter(edge => edge.target === node.id && ['return_val', 'value'].includes(String(edge.targetHandle)));
+        if (Object.keys(node.data.inlineValues ?? {}).length || (result === 'void' ? pins.length || edges.length : pins.length !== 1 || !['return_val', 'value'].includes(pins[0].id) || edges.length !== 1 || !edges[0].sourceHandle)) throw new CSharpGraphExpressionError('RETURN_PINS');
+        if (result === 'void') continue;
+        const fact = inferCSharpGraphValueExpression(doc, signature, entries[0].id, edges[0].source, edges[0].sourceHandle!, path.overflowContext, visited, new Set(), path.bindings, path.reachable);
         if (result === 'bool') {
-          const fact = inferCSharpGraphValueExpression(doc, signature, entries[0].id, edges[0].source, edges[0].sourceHandle!, locals.overflowContext, visited, new Set(), locals.bindings);
-          if (fact.type !== 'bool' || returnPins[0].type !== 'data_boolean') throw new CSharpGraphExpressionError('BOOLEAN_RETURN');
+          if (fact.type !== 'bool' || pins[0].type !== 'data_boolean') throw new CSharpGraphExpressionError('BOOLEAN_RETURN');
         } else {
-          const fact = inferCSharpGraphExpression(doc, signature, entries[0].id, edges[0].source, edges[0].sourceHandle!, locals.overflowContext, visited, new Set(), locals.bindings);
+          if (fact.type === 'bool' || pins[0].type !== 'data_number') throw new CSharpGraphExpressionError('INTEGER_RETURN');
           csharpIntegerAssignable(fact, result as CSharpIntegerType);
         }
       }
