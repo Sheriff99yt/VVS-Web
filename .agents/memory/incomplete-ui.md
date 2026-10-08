@@ -1,3 +1,8 @@
+## Native control emission checkpoint (October 8, 2026)
+
+- Strict authored C++/Rust/GDScript Scope/Empty/Branch generation and IR26 native output are verified; 58 distinct new Code-panel tests and 37 native inputs pass with focused repair/exact reuse. See [packet](../../docs/design/native_control_ir_rfc.md) for exact evidence and retained broader failures.
+- Next atomic control body creation/inspectors, source materialization/worker receipt, invalid saved-state recovery and both reimport choices across all three adapters. Raw Scope/Empty spawn catalog rows remain withheld. Full-eight goal active; local commits only.
+
 ## Native inference admission checkpoint (October 7, 2026)
 
 - Direct authored inferred source now passes native worker/sealed admission in the verified C++/Rust/GDScript scalar subset. Current evidence: [current state](../../docs/current_state.md) and [inference packet](../../docs/design/native_inferred_initialization_batch.md).

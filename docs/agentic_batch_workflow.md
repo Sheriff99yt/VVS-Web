@@ -6,6 +6,8 @@ For a runtime-admission-only browser repair, select `native-runtime-browser,nati
 
 Applies to project development and documentation work. Preserve the user's full scope, required fidelity checks and authorization boundaries. Batch size follows dependencies and reviewability; a small task can be one small batch.
 
+Authored native control emission uses `native-control-emit-units,native-control-emit`: disk-loaded canonical Code-panel owners and independent compile/check-only originals/generated/edited controls. Repairs select `--retry-native-control-emit-tests=<failed-name-pattern>` and `--retry-native-control-emit=<language>/<id>,...`; matching unchanged native inputs stay retained. `--retry-package-tests=<failed-name-pattern>` filters the shared package stage. New or materially changed cases receive their first focused check; passing unchanged cases do not repeat during repairs. Keep [IR26 emission evidence](design/native_control_ir_rfc.md) distinct from source-worker and browser lifecycle certification.
+
 The explicit `native-local-source` stage checks handwritten Rust/C++/GDScript typed local/body sequences against pinned compile-only evidence and the established initialization observations. `--retry-native-local-source=` retains exact unchanged inputs; selected changed/new cases require compiler work. The initialization consumer's `--reuse-native` verifies actual bytes, commands, profiles and current tool pins before using retained results. Source sequence facts do not enable local graph or worker admission. See [the source-body contract](design/native_local_source_body_contract.md).
 
 ## Plan once per batch

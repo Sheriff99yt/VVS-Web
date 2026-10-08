@@ -35,6 +35,7 @@ import {
 } from '../print/template';
 import { printSwitchSelectBind, SWITCH_SEL_TEMP } from '../print/printers/switchSelectBind';
 import type { PrintContext } from '../print/types';
+import { nativeScopeLayout, assertNativeBranchLayout } from '../print/nativeControl';
 import { typeNameForPin } from './emitTypes';
 import type { TargetLanguage } from '@vvs/graph-types';
 import { isNodeEffectiveForLanguage } from '@vvs/language-profiles';
@@ -107,6 +108,7 @@ function appendIfBranch(
   ctx: PrintContext,
   options?: AppendIrStatementsOptions
 ): void {
+  if (stmt.nativeControl) { appendNativeIfBranch(sink, stmt, ctx, options); return; }
   const printExpr = createDefaultExprPrinter();
   const condPrinted = printExpr(stmt.condition, ctx);
   const inner = innerIndentCtx(ctx);
@@ -135,6 +137,26 @@ function appendIfBranch(
     sink.appendRaw(`${ctx.indent}// if (${condPrinted.text})`);
   }
   sink.tagRange(stmt.sourceGraphNodeId, startLine, sink.lineCount, 'if');
+}
+
+function appendNativeIfBranch(sink: CodeSink, stmt: IrIfBranch, ctx: PrintContext, options?: AppendIrStatementsOptions, elif = false): void {
+  assertNativeBranchLayout(stmt, ctx);
+  const startLine = sink.lineCount + 1;
+  const condition = createDefaultExprPrinter()(stmt.condition, ctx);
+  const header = printFromTemplate(ctx, elif ? 'NativeElifHeader' : 'NativeIfHeader', { condition });
+  sink.appendTagged({ nodeId: stmt.sourceGraphNodeId, text: header.text, expressionSpans: header.expressionSpans });
+  appendIrStatements(sink, stmt.trueBody, ctx, options);
+  if (stmt.falseBody.length) {
+    const alternative = stmt.falseBody[0];
+    if (ctx.family === 'gdscript' && alternative.kind === 'IfBranch') {
+      options?.onBeforeNode?.(alternative.sourceGraphNodeId, ctx.indent);
+      appendNativeIfBranch(sink, alternative, ctx, options, true);
+    } else {
+      sink.appendRaw(printFromTemplate(ctx, 'NativeElse', {}).text);
+      appendIrStatements(sink, stmt.falseBody, ctx, options);
+    }
+  }
+  sink.tagRange(stmt.sourceGraphNodeId, startLine, sink.lineCount, elif ? 'elif' : 'if');
 }
 
 function appendForLoop(
@@ -596,6 +618,14 @@ function appendTry(
 }
 
 function appendScopeBlock(sink: CodeSink, stmt: IrScopeBlock, ctx: PrintContext, options?: AppendIrStatementsOptions): void {
+  if (stmt.nativeLanguage) {
+    const layout = nativeScopeLayout(stmt, ctx), startLine = sink.lineCount + 1;
+    if (layout === 'block') sink.appendRaw(printFromTemplate(ctx, 'NativeScopeOpen', {}).text);
+    appendIrStatements(sink, stmt.body, innerIndentCtx(ctx), options);
+    if (layout === 'block') sink.appendRaw(printFromTemplate(ctx, 'NativeScopeClose', {}).text);
+    sink.tagRange(stmt.sourceGraphNodeId, startLine, sink.lineCount, 'scope');
+    return;
+  }
   if (ctx.family !== 'csharp') throw new Error('NATIVE_CSHARP_SCOPE_LANGUAGE');
   const startLine = sink.lineCount + 1;
   sink.appendRaw(printFromTemplate(ctx, 'ScopeOpen', { context: stmt.overflowContext === 'default' ? '' : `${stmt.overflowContext} ` }).text);

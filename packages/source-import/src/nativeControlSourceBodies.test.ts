@@ -61,3 +61,16 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`native nested
   };
   report.records[0].statements!.forEach(visit);
 });
+
+for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`native source block tail context remains authored: ${language}`, async () => {
+  const source = cases[language].find(item => item.id === (language === 'rust' ? 'tail-branch' : 'all-return'))!.source;
+  const report = await analyzeNativeLocalSourceBodies(source, language, { controlBodies: true });
+  expect(report.records[0].diagnostic).toBeUndefined();
+  const branch = report.records[0].statements![0];
+  expect(branch.kind).toBe('branch');
+  if (branch.kind !== 'branch') throw new Error('Expected actual authored branch');
+  for (const arm of branch.arms) {
+    expect(arm.body.kind).toBe('block');
+    if (arm.body.kind === 'block') expect(arm.body.tail).toBe(language === 'rust');
+  }
+});

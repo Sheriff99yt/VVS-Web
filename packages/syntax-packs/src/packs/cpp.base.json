@@ -16,6 +16,11 @@
     "emptyFunctionBody": "        // empty"
   },
   "templates": {
+    "NativeIfHeader": {"quasi": "if ({condition})"},
+    "NativeElse": {"quasi": "else"},
+    "NativeScopeOpen": {"quasi": "{"},
+    "NativeScopeClose": {"quasi": "}"},
+    "NativeEmptyStatement": {"quasi": ";"},
     "DeclareNativeInferredLocal": { "quasi": "{qualifier}auto {name} = {value};" },
     "DeclareNativeScalarLocal": {
       "quasi": "{qualifier}{type} {name} = {value};"

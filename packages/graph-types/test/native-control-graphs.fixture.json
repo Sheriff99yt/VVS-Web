@@ -284,7 +284,8 @@
               "nativeOwnerId": "sample",
               "nativeType": "int",
               "nativeAuthoredType": "int",
-              "nativeMutable": true
+              "nativeMutable": true,
+              "scopeOwnerId": "left"
             },
             "inlineValues": {}
           }
@@ -592,7 +593,8 @@
               "nativeOwnerId": "sample",
               "nativeType": "int",
               "nativeAuthoredType": "int",
-              "nativeMutable": false
+              "nativeMutable": false,
+              "scopeOwnerId": "right"
             },
             "inlineValues": {}
           }
@@ -1579,7 +1581,8 @@
               "nativeOwnerId": "sample",
               "nativeType": "i32",
               "nativeAuthoredType": "i32",
-              "nativeMutable": true
+              "nativeMutable": true,
+              "scopeOwnerId": "left"
             },
             "inlineValues": {}
           }
@@ -1887,7 +1890,8 @@
               "nativeOwnerId": "sample",
               "nativeType": "i32",
               "nativeAuthoredType": "i32",
-              "nativeMutable": false
+              "nativeMutable": false,
+              "scopeOwnerId": "right"
             },
             "inlineValues": {}
           }
@@ -2874,7 +2878,8 @@
               "nativeOwnerId": "sample",
               "nativeType": "int",
               "nativeAuthoredType": "int",
-              "nativeMutable": true
+              "nativeMutable": true,
+              "scopeOwnerId": "left"
             },
             "inlineValues": {}
           }
@@ -3182,7 +3187,8 @@
               "nativeOwnerId": "sample",
               "nativeType": "int",
               "nativeAuthoredType": "int",
-              "nativeMutable": true
+              "nativeMutable": true,
+              "scopeOwnerId": "right"
             },
             "inlineValues": {}
           }

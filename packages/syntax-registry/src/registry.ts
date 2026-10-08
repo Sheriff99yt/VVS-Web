@@ -32,6 +32,7 @@ export type NodeSemantics =
   | 'expr.compare'
   | 'source.directive'
   | 'source.pass'
+  | 'source.empty'
   | 'source.package'
   | 'variable.get'
   | 'variable.set'
@@ -551,6 +552,9 @@ export function list(options: ListRegistryOptions): LibraryCategory[] {
   const { namingConvention, targetLanguage } = options;
 
   for (const kind of listCoreKinds()) {
+    // Saved native controls are printable; spawning still needs an atomic
+    // function-owned scope/body transaction before these rows can be offered.
+    if (kind.kindId === 'native_scope' || kind.kindId === 'native_empty') continue;
     if (kind.kindId === 'parameter_set') continue; // Bound rows are supplied by the owning signature.
     if (kind.kindId === 'function_define' && !functionDeclareIsSpawnable(targetLanguage)) {
       continue;

@@ -18,6 +18,9 @@
     }
   },
   "templates": {
+    "NativeIfHeader": {"quasi": "if {condition}:"},
+    "NativeElse": {"quasi": "else:"},
+    "NativeElifHeader": {"quasi": "elif {condition}:"},
     "Pass": { "quasi": "pass" },
     "DeclareNativeInferredLocal": { "quasi": "var {name} := {value}" },
     "DeclareNativeScalarLocal": { "quasi": "{keyword} {name}: {type} = {value}" },

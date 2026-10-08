@@ -49,7 +49,7 @@ export function transactNativeScalarLocal<TDocument extends GraphDocument>(input
   const indexed = input.variables.filter(variable => variable.id === binding.id);
   if (declared.length !== 1 || indexed.length !== 1 || indexed[0].name !== binding.name
     || indexed[0].type !== nativeScalarSignaturePin(binding.nativeType, profile!.language)
-    || indexed[0].graphTabId !== tabId || indexed[0].classId !== fn.classId
+    || indexed[0].graphTabId !== tabId || indexed[0].classId !== fn.classId || indexed[0].scopedNodeId !== binding.scopeOwnerId
     || (indexed[0].flags?.readonly ?? false) !== !binding.mutable || indexed[0].defaultValue !== undefined) fail('INDEX_OWNER');
   if (!edit || Object.keys(edit).some(key => !['name', 'authoredType', 'mutable'].includes(key))) fail('EDIT');
   const name = edit.name ?? binding.name, authoredType = edit.authoredType ?? binding.authoredType;

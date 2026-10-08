@@ -31,7 +31,7 @@ export function validateNativeScalarSignatureBodies(input: AnalyzeProjectInput):
         const matches = (input.variables ?? []).filter(variable => variable.id === local.id);
         const variable = matches[0];
         if (matches.length !== 1 || variable.name !== local.name || variable.type !== nativeScalarSignaturePin(local.nativeType, language)
-          || variable.graphTabId !== bodyId || variable.classId !== symbol.classId || (variable.flags?.readonly ?? false) !== !local.mutable || variable.defaultValue !== undefined) throw new NativeScalarLocalFailure('SYMBOL_OWNER', local.declarationId);
+          || variable.graphTabId !== bodyId || variable.classId !== symbol.classId || variable.scopedNodeId !== local.scopeOwnerId || (variable.flags?.readonly ?? false) !== !local.mutable || variable.defaultValue !== undefined) throw new NativeScalarLocalFailure('SYMBOL_OWNER', local.declarationId);
       }
       const params = node.data.properties?.nativeParameters as { id: string; name: string; nativeType: string }[];
       if (JSON.stringify(params.map(parameter => [parameter.id, parameter.name, nativeScalarSignaturePin(parameter.nativeType, language)])) !== JSON.stringify(overload.parameters.map(parameter => [parameter.id, parameter.label, parameter.type]))) throw new NativeScalarFunctionGraphFailure('SYMBOL_PARAMETERS');

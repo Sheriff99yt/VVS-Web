@@ -13,7 +13,7 @@ import { inferNativeLocalInitializer } from './nativeLocalInference';
 export type NativeLocalSourceStatement = Readonly<SourceSpan & (
   { kind: 'declaration'; binding: Readonly<NativeLocalBinding>; nativeType: string; authoredType: string; inferenceMode?: 'cpp-auto' | 'rust-let' | 'gdscript-inferred'; declarationGroup: Readonly<SourceSpan>; initializer: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
   | { kind: 'assignment'; bindingId: string; target: Readonly<SourceSpan>; nativeType: string; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
-  | { kind: 'block'; syntaxKind: string; scopeId: string; statements: readonly NativeLocalSourceStatement[]; completes: boolean }
+  | { kind: 'block'; syntaxKind: string; scopeId: string; tail: boolean; statements: readonly NativeLocalSourceStatement[]; completes: boolean }
   | { kind: 'branch'; style: 'statement' | 'rust-tail'; arms: readonly Readonly<SourceSpan & { condition: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact>; body: NativeLocalSourceStatement }>[]; alternative?: NativeLocalSourceStatement; completes: boolean }
   | { kind: 'empty' }
   | { kind: 'pass' }
@@ -82,7 +82,7 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
               const block = sequence(owner, nativeTail, depth + 1);
               const scope = bindings.scopes.find(item => item.start === owner.startIndex && item.end === owner.endIndex);
               if (['compound_statement', 'block', 'body'].includes(owner.type) && !scope) fail(span(owner), 'BLOCK_SCOPE_OWNER');
-              return Object.freeze({ ...span(owner), kind: 'block', syntaxKind: owner.type, scopeId: scope?.id ?? '', statements: block, completes: complete(block.at(-1)) });
+              return Object.freeze({ ...span(owner), kind: 'block', syntaxKind: owner.type, scopeId: scope?.id ?? '', tail: nativeTail, statements: block, completes: complete(block.at(-1)) });
             };
             if (options.controlBodies && ['if_statement', 'if_expression'].includes(node.type)) {
               const shape = nativeConditionalSyntax(node, language);

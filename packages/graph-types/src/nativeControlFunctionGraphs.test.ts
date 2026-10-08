@@ -20,7 +20,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) {
     expect(JSON.stringify(f.doc)).toBe(before);
     for (const node of f.doc.nodes) delete node.data.properties?.sourceOrigin;
     expect(analyzeNativeControlFunctionGraph(f.definition, JSON.parse(JSON.stringify(f.doc)), language)).toEqual(result);
-    expect(() => analyzeNativeScalarFunctionGraph(f.definition, f.doc, language)).toThrow();
+    expect(analyzeNativeScalarFunctionGraph(f.definition, f.doc, language)).toEqual(result);
   });
 
   test(`native saved controls: ${language} every returned path owns its native type`, () => {
@@ -30,7 +30,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) {
     last.sourceHandle = 'flag'; last.data!.pinType = 'data_boolean';
     expect(() => analyzeNativeControlFunctionGraph(f.definition, changed, language)).toThrow('VALUE_PORT');
     expect(inspectNativeControlFunctionFlow(f.definition, changed, language).valueType).toBeUndefined();
-    expect(() => analyzeNativeScalarFunctionGraph(f.definition, f.doc, language)).toThrow('RETURN_COUNT');
+    expect(analyzeNativeScalarFunctionGraph(f.definition, f.doc, language).valueType).toBe(f.integer);
   });
 
   const mutations: Record<string, (f: ReturnType<typeof composed>) => void> = {
@@ -43,6 +43,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) {
     'condition escape': f => { f.get('escaped-condition', 'left-step', 'step', 'data_boolean'); const edge = f.doc.edges.find(edge => edge.target === 'outer' && edge.targetHandle === 'condition')!; edge.source = 'escaped-condition'; edge.sourceHandle = 'val'; },
     'readonly assignment': f => { const declaration = f.doc.nodes.find(node => node.id === 'value')!; Object.assign(declaration.data.properties!, { nativeMutable: false, isConst: true, declarationKind: 'const' }); },
     'scope owner': f => { f.doc.nodes.find(node => node.id === 'left')!.data.properties!.nativeOwnerId = 'foreign'; },
+    'declaration scope owner': f => { f.doc.nodes.find(node => node.id === 'left-step')!.data.properties!.scopeOwnerId = 'right'; },
     'scope target': f => { f.doc.nodes.find(node => node.id === 'left')!.data.properties!.nativeControlLanguage = 'go'; },
     'scope style': f => { f.doc.nodes.find(node => node.id === 'left')!.data.properties!.nativeScopeStyle = 'checked'; },
     'branch owner': f => { f.doc.nodes.find(node => node.id === 'outer')!.data.properties!.nativeOwnerId = 'foreign'; },
@@ -109,7 +110,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`native saved 
   f.scope('block');
   if (language === 'gdscript') { f.branch('branch', false); f.exec('outer', 'branch'); f.exec('branch', 'block', 'true_exec'); }
   else f.exec('outer', 'block');
-  f.declaration('inner', 'value'); f.exec('block', 'inner', 'body_exec');
+  f.declaration('inner', 'value', 'entry', true, 'block'); f.exec('block', 'inner', 'body_exec');
   if (language === 'gdscript') {
     f.get('outer-get', 'outer', 'value'); f.ret('return', 'outer-get'); f.exec('branch', 'return');
     expect(() => analyzeNativeControlFunctionGraph(f.definition, f.doc, language)).toThrow('DECLARATION_IDENTITY');
@@ -124,7 +125,7 @@ for (const language of ['cpp', 'rust', 'gdscript'] as const) test(`native saved 
 
 for (const language of ['cpp', 'rust'] as const) test(`native saved controls: ${language} shadow initializer resolves its native declaration point`, () => {
   const f = fixture(language); f.declaration('outer', 'value'); f.exec('entry', 'outer'); f.scope('scope'); f.exec('outer', 'scope');
-  f.get('outer-read', 'outer', 'value'); f.declaration('inner', 'value', 'outer-read'); f.exec('scope', 'inner', 'body_exec');
+  f.get('outer-read', 'outer', 'value'); f.declaration('inner', 'value', 'outer-read', true, 'scope'); f.exec('scope', 'inner', 'body_exec');
   f.get('final-read', 'outer', 'value'); f.ret('return', 'final-read'); f.exec('scope', 'return');
   if (language === 'cpp') expect(() => analyzeNativeControlFunctionGraph(f.definition, f.doc, language)).toThrow('SELF_INITIALIZER_CONTEXT');
   else expect(analyzeNativeControlFunctionGraph(f.definition, f.doc, language).statementContexts?.inner.map(local => local.id)).toEqual(['outer']);
@@ -160,5 +161,5 @@ for (const saved of savedGraphs) test(`native fixed saved control fixture: ${sav
   expect(result.controlTree?.length).toBeGreaterThan(0);
   expect(result.valueType).toBe(language === 'rust' ? 'i32' : 'int');
   expect(JSON.stringify(doc)).toBe(before);
-  expect(() => analyzeNativeScalarFunctionGraph(saved.definition as VVSNodeData, doc, language)).toThrow();
+  expect(analyzeNativeScalarFunctionGraph(saved.definition as VVSNodeData, doc, language)).toEqual(result);
 });

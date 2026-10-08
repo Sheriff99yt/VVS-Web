@@ -26,16 +26,19 @@ export interface NativeScalarFunctionGraphAnalysis {
 /** Editing-only flow/ownership inspection. It provides no semantic admission;
  * generation must call analyzeNativeScalarFunctionGraph. */
 export function inspectNativeScalarFunctionFlow(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
-  return readNativeScalarFunctionGraph(definition, doc, language, true);
+  return readNativeScalarFunctionGraph(definition, doc, language, true, hasNativeControls(doc));
 }
 
 /** Definition-owned headers plus bounded identity/constant/empty body ownership. */
 export function analyzeNativeScalarFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
-  return readNativeScalarFunctionGraph(definition, doc, language, false);
+  return readNativeScalarFunctionGraph(definition, doc, language, false, hasNativeControls(doc));
+}
+function hasNativeControls(doc: GraphDocument): boolean {
+  return doc.nodes.some(node => ['native_scope', 'native_empty'].includes(String(node.data.kindId)) || node.data.kindId === 'flow_branch' && node.data.properties?.nativeControlLanguage !== undefined);
 }
 
-/** Nested saved-graph prerequisite. The product reader above stays gated until
- * registry/lowering/inspector and source-worker lifecycle are integrated. */
+/** Explicit nested saved-graph reader, also used by product generation for
+ * authored native controls. Source-worker admission remains separate. */
 export function analyzeNativeControlFunctionGraph(definition: VVSNodeData, doc: GraphDocument, language: NativeScalarLanguage): Readonly<NativeScalarFunctionGraphAnalysis> {
   return readNativeScalarFunctionGraph(definition, doc, language, false, true);
 }

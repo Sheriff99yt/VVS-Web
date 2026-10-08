@@ -1143,7 +1143,10 @@
           "key": "gdscriptClassContext",
           "label": "GDScript class context",
           "type": "enum",
-          "enumValues": ["inner", "script"],
+          "enumValues": [
+            "inner",
+            "script"
+          ],
           "default": "inner",
           "description": "Inner class declares an indented body. Script root declares class_name with members at file scope; only one root per file."
         },
@@ -1170,7 +1173,7 @@
           "label": "Extends",
           "type": "class",
           "default": "",
-          "description": "Parent class from this project. Inherited fields and methods stay on the parent Declare chain \u00e2\u20ac\u201d use Get / Set / Call."
+          "description": "Parent class from this project. Inherited fields and methods stay on the parent Declare chain â€” use Get / Set / Call."
         },
         {
           "key": "visibility",
@@ -1734,7 +1737,7 @@
             "include_system"
           ],
           "default": "module",
-          "description": "module = pack ModuleImport; from = named import; include_system = #include <\u00e2\u20ac\u00a6>"
+          "description": "module = pack ModuleImport; from = named import; include_system = #include <â€¦>"
         },
         {
           "key": "importNames",
@@ -2711,6 +2714,72 @@
       "category": "Flow Control",
       "title": "Pass",
       "semantics": "source.pass",
+      "inputs": [
+        {
+          "id": "exec_in",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec_out",
+          "label": "",
+          "type": "execution"
+        }
+      ]
+    },
+    {
+      "kindId": "native_scope",
+      "kindVersion": 1,
+      "category": "Flow Control",
+      "title": "Native Scope",
+      "semantics": "flow.scope",
+      "inputs": [
+        {
+          "id": "exec_in",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "body_exec",
+          "label": "Body",
+          "type": "execution"
+        },
+        {
+          "id": "exec_out",
+          "label": "",
+          "type": "execution"
+        }
+      ],
+      "propertySchema": [
+        {
+          "key": "nativeScopeStyle",
+          "type": "enum",
+          "label": "Body form",
+          "enumValues": [
+            "block",
+            "suite",
+            "embedded"
+          ],
+          "default": "block"
+        },
+        {
+          "key": "nativeScopeTail",
+          "type": "boolean",
+          "label": "Tail expression",
+          "default": false
+        }
+      ]
+    },
+    {
+      "kindId": "native_empty",
+      "kindVersion": 1,
+      "category": "Flow Control",
+      "title": "Empty Statement",
+      "semantics": "source.empty",
       "inputs": [
         {
           "id": "exec_in",

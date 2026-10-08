@@ -72,6 +72,14 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
     };
     for (const id of flow.statementIds ?? []) {
       const node = doc.nodes.find(node => node.id === id)!;
+      if (flow.statementContexts) {
+        visible.clear();
+        for (const preceding of flow.statementContexts[id] ?? []) {
+          const declaration = doc.nodes.find(candidate => candidate.id === preceding.declarationId)!;
+          const binding = nativeScalarLocalBinding(declaration, language, ownerId!);
+          visible.set(binding.name, binding);
+        }
+      }
       if (node.data.kindId === 'var_define') {
         let binding = nativeScalarLocalBinding(node, language, ownerId!);
         const type = derive(id, 'value', binding.nativeType, !!binding.inferenceMode);
@@ -96,6 +104,8 @@ export function reconcileNativeScalarInferences<TDocument extends GraphDocument>
       } else if (node.data.kindId === 'variable_set') {
         const binding = [...visible.values()].find(binding => binding.id === node.data.graphBinding?.symbolId)!;
         derive(id, 'val', binding.nativeType, false);
+      } else if (node.data.kindId === 'flow_branch' && node.data.properties?.nativeControlLanguage === language) {
+        if (derive(id, 'condition', 'bool', false) !== 'bool') throw new Error('NATIVE_INFERENCE_RECONCILIATION_CONDITION');
       } else if (node.data.kindId === 'flow_return' && node.data.inputs.some(port => port.id === 'val')) derive(id, 'val', flow.signature.nativeReturnType, false);
     }
     for (const [id, type] of groupTypes) {

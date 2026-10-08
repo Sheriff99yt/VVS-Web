@@ -164,6 +164,8 @@ export function nodeEffectiveness(
   if (kindId === 'flow_for' && properties?.headerMode === 'structured') return ['javascript', 'go'].includes(lang) ? 'effective' : 'ineffective';
   if (kindId === 'parameter_set') return lang === 'csharp' ? 'effective' : 'ineffective';
   if (kindId === 'csharp_scope') return lang === 'csharp' ? 'effective' : 'ineffective';
+  if (kindId === 'native_scope') return ['cpp', 'rust', 'gdscript'].includes(lang) && properties?.nativeControlLanguage === lang ? 'effective' : 'ineffective';
+  if (kindId === 'native_empty') return lang === 'cpp' && properties?.nativeControlLanguage === lang ? 'effective' : 'ineffective';
   if (kindId === 'csharp_declaration_group') return lang === 'csharp' ? 'effective' : 'ineffective';
   if (kindId === 'variable_set' && properties?.assignmentOperator && properties.assignmentOperator !== '=') return ['javascript', 'go'].includes(lang) || lang === 'csharp' && (CSHARP_ASSIGNMENT_OPERATORS as readonly string[]).includes(String(properties.assignmentOperator)) ? 'effective' : 'ineffective';
 

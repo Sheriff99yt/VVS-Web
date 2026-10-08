@@ -25,9 +25,8 @@ const observations = savedGraphs.map(saved => {
   if (!fixture?.valid || !fixture.graphSupported) throw new Error('Saved graph native domain witness is missing');
   const before = JSON.stringify(doc);
   const analysis = analyzeNativeControlFunctionGraph(definition, doc, language);
-  let gated = false;
-  try { analyzeNativeScalarFunctionGraph(definition, doc, language); } catch { gated = true; }
-  if (!gated || JSON.stringify(doc) !== before) throw new Error('Nested prerequisite bypassed product admission or mutated saved state');
+  const product = analyzeNativeScalarFunctionGraph(definition, doc, language);
+  if (JSON.stringify(product) !== JSON.stringify(analysis) || JSON.stringify(doc) !== before) throw new Error('Native product reader differs or mutated saved state');
   return { language, nativeCaseId: saved.nativeCaseId, savedGraphSha256: new Bun.CryptoHasher('sha256').update(before).digest('hex'), analysis };
 });
 configureNativeInventoryRuntime();
@@ -59,4 +58,4 @@ if (rustInitialization.diagnostics.length || rustInitialization.reads.some(read 
 const report = { scope: 'Native nested saved CFG/type/scope prerequisites plus independently handwritten compile/check-only domain witnesses; no emitted source comparison or worker/browser certification', native, observations, declarationPointReferences };
 writeFileSync(join(root, 'scratch/native-control-graphs/analysis.json'), JSON.stringify(report, null, 2) + '\n');
 if (process.argv.includes('--write')) writeFileSync(join(root, 'docs/design/native_control_graph_evidence.json'), JSON.stringify(report, null, 2) + '\n');
-console.log(`${count} exact native domain inputs and ${observations.length} fixed saved control graphs checked; product admission remains gated.`);
+console.log(`${count} exact native domain inputs and ${observations.length} fixed saved control graphs checked; worker source admission remains separate.`);

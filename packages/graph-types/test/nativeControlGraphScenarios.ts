@@ -24,8 +24,8 @@ function fixture(language: NativeScalarLanguage, unit = false) {
     const node = add(id, 'flow_branch', { nativeControlLanguage: language, nativeOwnerId: 'sample', nativeControlStyle: tail ? 'rust-tail' : 'statement', nativeHasAlternative: alternative }, [['exec_in', 'execution'], ['condition', 'data_boolean']], [['true_exec', 'execution'], ['false_exec', 'execution'], ['exec_out', 'execution']]);
     value('entry', id, 'condition', 'flag', 'data_boolean'); return node;
   };
-  const declaration = (id: string, name: string, from = 'entry', mutable = true) => {
-    const node = add(id, 'var_define', { symbolId: id, name, type: 'data_number', hasInitializer: true, isConst: !mutable, declarationKind: mutable ? 'let' : 'const', nativeLocalStyle: `${language}-scalar`, nativeLocalLanguage: language, nativeOwnerId: 'sample', nativeType: integer, nativeAuthoredType: integer, nativeMutable: mutable }, [['exec_in', 'execution'], ['value', 'data_number']], [['exec_out', 'execution']]);
+  const declaration = (id: string, name: string, from = 'entry', mutable = true, scopeOwnerId?: string) => {
+    const node = add(id, 'var_define', { symbolId: id, name, type: 'data_number', hasInitializer: true, isConst: !mutable, declarationKind: mutable ? 'let' : 'const', nativeLocalStyle: `${language}-scalar`, nativeLocalLanguage: language, nativeOwnerId: 'sample', nativeType: integer, nativeAuthoredType: integer, nativeMutable: mutable, ...(scopeOwnerId ? { scopeOwnerId } : {}) }, [['exec_in', 'execution'], ['value', 'data_number']], [['exec_out', 'execution']]);
     value(from, id, 'value'); return node;
   };
   const get = (id: string, declarationId: string, name: string, type: PinType = 'data_number') => {
@@ -49,13 +49,13 @@ function composed(language: NativeScalarLanguage) {
   f.declaration('value', 'value'); f.exec('entry', 'value');
   f.branch('outer'); f.exec('value', 'outer');
   f.scope('left'); f.scope('right'); f.exec('outer', 'left', 'true_exec'); f.exec('outer', 'right', 'false_exec');
-  f.declaration('left-step', 'step'); f.exec('left', 'left-step', 'body_exec');
+  f.declaration('left-step', 'step', 'entry', true, 'left'); f.exec('left', 'left-step', 'body_exec');
   f.branch('nested'); f.exec('left-step', 'nested');
   for (const side of ['yes', 'no']) {
     f.scope(side); f.exec('nested', side, side === 'yes' ? 'true_exec' : 'false_exec');
     f.get(`${side}-get`, 'left-step', 'step'); f.assign(`${side}-set`, 'value', 'value', `${side}-get`); f.exec(side, `${side}-set`, 'body_exec');
   }
-  f.declaration('right-step', 'step', 'entry', language === 'gdscript'); f.exec('right', 'right-step', 'body_exec');
+  f.declaration('right-step', 'step', 'entry', language === 'gdscript', 'right'); f.exec('right', 'right-step', 'body_exec');
   f.get('right-get', 'right-step', 'step'); f.assign('right-set', 'value', 'value', 'right-get'); f.exec('right-step', 'right-set');
   f.get('value-get', 'value', 'value'); f.ret('return', 'value-get'); f.exec('outer', 'return');
   return f;

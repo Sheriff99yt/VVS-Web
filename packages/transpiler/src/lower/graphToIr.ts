@@ -527,6 +527,8 @@ const CONTROL_FLOW_KINDS = new Set([
   'flow_switch',
   'flow_sequence',
   'csharp_scope',
+  'native_scope',
+  'native_empty',
   'csharp_declaration_group',
   'source_binding_group',
   'native_declaration_group',
@@ -678,7 +680,8 @@ function stmtKindForNode(node: GraphNode): IrStmtKind | null {
   if (kindId === 'flow_while') return 'WhileLoop';
   if (kindId === 'flow_switch') return 'Switch';
   if (kindId === 'flow_sequence') return 'Sequence';
-  if (kindId === 'csharp_scope') return 'ScopeBlock';
+  if (kindId === 'csharp_scope' || kindId === 'native_scope') return 'ScopeBlock';
+  if (kindId === 'native_empty') return 'EmptyStatement';
   if (kindId === 'source_binding_group') return 'BindingGroup';
   if (kindId === 'csharp_declaration_group' || kindId === 'native_declaration_group') return 'DeclarationGroup';
   if (kindId === 'flow_try') return 'Try';
@@ -890,6 +893,10 @@ function lowerStatement(
 
   if (kindId === 'source_directive') return { kind: 'LanguageDirective', sourceGraphNodeId: node.id, value: String(node.data.properties?.directive ?? '') };
   if (kindId === 'source_pass') return { kind: 'Pass', sourceGraphNodeId: node.id };
+  if (kindId === 'native_empty') {
+    if (node.data.properties?.nativeControlLanguage !== 'cpp' || ctx.targetLanguage !== 'cpp') throw new Error('NATIVE_EMPTY_CONTEXT');
+    return { kind: 'EmptyStatement', sourceGraphNodeId: node.id, nativeLanguage: 'cpp' };
+  }
 
   if (kindId === 'flow_break' || kindId === 'action_break') {
     return {
@@ -929,6 +936,7 @@ function lowerStatement(
       condition,
       trueBody,
       falseBody,
+      ...(node.data.properties?.nativeControlLanguage !== undefined ? { nativeControl: { language: node.data.properties.nativeControlLanguage as 'cpp' | 'rust' | 'gdscript', style: node.data.properties.nativeControlStyle as 'statement' | 'rust-tail' } } : {}),
       ...(wired('false_exec') ? { falseBodyPresent: true } : {}),
     };
   }
@@ -1075,6 +1083,12 @@ function lowerStatement(
     const body = buildIrStatements(followExecFromHandle(node.id, 'declarations_exec', nodes, edges), ctx, new Set());
     if (body.length < 2 || body.some(statement => statement.kind !== 'DeclareLocal')) throw new Error('NATIVE_CSHARP_GROUP_BODY');
     return { kind: 'DeclarationGroup', sourceGraphNodeId: node.id, nativeType: node.data.properties?.nativeType as import('@vvs/graph-types').CSharpIntegerType, isConst: node.data.properties?.groupStyle === 'const', body: body as import('../ir/types').IrDeclareLocal[] };
+  }
+
+  if (kindId === 'native_scope') {
+    const p = node.data.properties ?? {};
+    if (p.nativeControlLanguage !== ctx.targetLanguage || !['cpp', 'rust', 'gdscript'].includes(String(p.nativeControlLanguage))) throw new Error('NATIVE_SCOPE_LANGUAGE');
+    return { kind: 'ScopeBlock', sourceGraphNodeId: node.id, nativeLanguage: p.nativeControlLanguage as 'cpp' | 'rust' | 'gdscript', nativeStyle: p.nativeScopeStyle as 'block' | 'suite' | 'embedded', nativeTail: p.nativeScopeTail === true, body: buildIrStatements(followExecFromHandle(node.id, 'body_exec', nodes, edges), ctx, new Set()) };
   }
 
   if (kindId === 'csharp_scope') {

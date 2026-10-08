@@ -9,7 +9,7 @@ import type {
 } from '@vvs/graph-types';
 
 /** Structured IR schema version (semver major). */
-export const IR_VERSION = 25;
+export const IR_VERSION = 26;
 
 export type IrStmtKind =
   | 'DeclareLocal'
@@ -22,6 +22,7 @@ export type IrStmtKind =
   | 'Switch'
   | 'Sequence'
   | 'ScopeBlock'
+  | 'EmptyStatement'
   | 'DeclarationGroup'
   | 'BindingGroup'
   | 'Print'
@@ -232,6 +233,7 @@ export interface IrIfBranch extends IrBase {
   falseBody: IrStatement[];
   /** Actual authored false execution wire, even when lowering yields no statements. */
   falseBodyPresent?: boolean;
+  nativeControl?: { language: 'cpp' | 'rust' | 'gdscript'; style: 'statement' | 'rust-tail' };
 }
 
 export interface IrForLoop extends IrBase {
@@ -288,11 +290,13 @@ export interface IrSequence extends IrBase {
 }
 
 /** One authored lexical block; overflow context never introduces hidden casts. */
-export interface IrScopeBlock extends IrBase {
+export type IrScopeBlock = IrBase & {
   kind: 'ScopeBlock';
-  overflowContext: 'default' | 'checked' | 'unchecked';
   body: IrStatement[];
-}
+} & ({ overflowContext: 'default' | 'checked' | 'unchecked'; nativeLanguage?: undefined; nativeStyle?: undefined; nativeTail?: undefined }
+  | { nativeLanguage: 'cpp' | 'rust' | 'gdscript'; nativeStyle: 'block' | 'suite' | 'embedded'; nativeTail: boolean; overflowContext?: undefined });
+
+export interface IrEmptyStatement extends IrBase { kind: 'EmptyStatement'; nativeLanguage: 'cpp' }
 
 export type IrDeclarationGroup = IrBase & {
   kind: 'DeclarationGroup';
@@ -435,6 +439,7 @@ export type IrStructuredStatement =
   | IrSwitch
   | IrSequence
   | IrScopeBlock
+  | IrEmptyStatement
   | IrDeclarationGroup
   | IrBindingGroup
   | IrPrint

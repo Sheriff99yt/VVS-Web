@@ -24,6 +24,14 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';
     const error = (code: string, message: string) => diagnostics.push({ level: 'error', source: 'semantic', code, message, tabId, nodeId: node.id });
     const properties = node.data.properties ?? {};
+    if (['native_scope', 'native_empty'].includes(String(node.data.kindId)) || properties.nativeControlLanguage !== undefined) {
+      const entry = doc.nodes.find(candidate => candidate.data.kindId === 'function_entry');
+      const fn = input.functions.find(fn => fn.id === entry?.data.graphBinding?.symbolId && fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === tabId));
+      const definition = fn && Object.values(input.documents).flatMap(document => document.nodes).find(candidate => candidate.data.kindId === 'function_implement' && candidate.data.graphBinding?.symbolId === fn.id && candidate.data.properties?.nativeSignatureLanguage === language);
+      if (!['cpp', 'rust', 'gdscript'].includes(String(language)) || properties.nativeControlLanguage !== language || !fn || !definition
+        || entry?.data.properties?.nativeSignatureLanguage !== language || properties.nativeOwnerId !== fn.id
+        || !['native_scope', 'native_empty', 'flow_branch'].includes(String(node.data.kindId))) error('NATIVE_CONTROL_OWNER', 'Native control constructs require their actual native function definition, body and target.');
+    }
     if (node.data.kindId === 'source_pass' || properties.sourcePassLanguage !== undefined || properties.sourcePassPlacement !== undefined) {
       if (node.data.kindId !== 'source_pass' || !['python', 'gdscript'].includes(language) || (properties.sourcePassLanguage !== undefined && properties.sourcePassLanguage !== language) || node.data.graphBinding || JSON.stringify(node.data.inputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['exec_in', 'execution']]) || JSON.stringify(node.data.outputs.map(pin => [pin.id, pin.type])) !== JSON.stringify([['exec_out', 'execution']]) || Object.keys(node.data.inlineValues ?? {}).length || doc.edges.some(edge => (edge.source === node.id && (edge.sourceHandle !== 'exec_out' || edge.data?.pinType !== 'execution')) || (edge.target === node.id && (edge.targetHandle !== 'exec_in' || edge.data?.pinType !== 'execution')))) error('SOURCE_PASS_INVALID', 'Pass requires a native Python/GDScript statement with execution-only ports and wires.');
     }
@@ -353,6 +361,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
     // treats every operand as eager and must not contradict that native gate.
     const ownedBindings = doc.nodes.some(node => node.data.kindId === 'source_binding_group');
     const nativeCSharpBody = language === 'csharp' && doc.nodes.some(node => node.data.kindId === 'function_entry' && node.data.properties?.nativeSignatureLanguage === 'csharp') && input.functions.some(fn => fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === tabId) && Object.values(input.documents).some(document => document.nodes.some(node => node.data.kindId === 'function_implement' && node.data.properties?.nativeSignatureLanguage === 'csharp' && (node.data.graphBinding?.symbolId ?? node.data.properties?.symbolId) === fn.id)));
+    const nativeScalarBody = ['cpp', 'rust', 'gdscript'].includes(String(language)) && doc.nodes.some(node => node.data.kindId === 'function_entry' && node.data.properties?.nativeSignatureLanguage === language) && input.functions.some(fn => fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === tabId) && Object.values(input.documents).some(document => document.nodes.some(node => node.data.kindId === 'function_implement' && node.data.properties?.nativeSignatureLanguage === language && node.data.graphBinding?.symbolId === fn.id)));
     const exec = (id: string, handle: string) => doc.edges.filter(edge => edge.source === id && edge.sourceHandle === handle && edge.data?.pinType === 'execution').map(edge => edge.target);
     const report = (id: string, code: string, message: string) => diagnostics.push({ level: 'error', source: 'semantic', code, message, tabId, nodeId: id });
     const visited = new Set<string>();
@@ -369,7 +378,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
           const source = byId.get(edge.source);
           const variableId = String(source?.data.graphBinding?.symbolId ?? source?.data.properties?.symbolId ?? '');
           const variable = input.variables?.find(variable => variable.id === variableId);
-          if (!nativeCSharpBody && source?.data.kindId === 'variable_get' && variable?.graphTabId && (language === 'go' || language === 'csharp' || ownedBindings || source.data.properties?.sourceOrigin) && !initialized.has(variableId)) report(source.id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate every read on this execution path.');
+          if (!nativeCSharpBody && !nativeScalarBody && source?.data.kindId === 'variable_get' && variable?.graphTabId && (language === 'go' || language === 'csharp' || ownedBindings || source.data.properties?.sourceOrigin) && !initialized.has(variableId)) report(source.id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate every read on this execution path.');
           reads(edge.source, seen);
         }
       };
@@ -379,9 +388,9 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
         if (language !== 'csharp' || node.data.properties?.hasInitializer !== false) initialized = new Set([...initialized, symbolId]);
       }
       if (language === 'python' && kind === 'variable_set' && input.variables?.some(variable => variable.id === symbolId && variable.graphTabId)) initialized = new Set([...initialized, symbolId]);
-      if (!nativeCSharpBody && language !== 'python' && kind === 'variable_set' && input.variables?.some(variable => variable.id === symbolId && variable.graphTabId) && (language === 'go' || language === 'csharp' || node.data.properties?.sourceOrigin) && !(language === 'csharp' && (node.data.properties?.assignmentOperator ?? '=') === '=') && !initialized.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate assignment.');
+      if (!nativeCSharpBody && !nativeScalarBody && language !== 'python' && kind === 'variable_set' && input.variables?.some(variable => variable.id === symbolId && variable.graphTabId) && (language === 'go' || language === 'csharp' || node.data.properties?.sourceOrigin) && !(language === 'csharp' && (node.data.properties?.assignmentOperator ?? '=') === '=') && !initialized.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Local declaration must dominate assignment.');
       if (language === 'csharp' && kind === 'variable_set' && (node.data.properties?.assignmentOperator ?? '=') === '=') {
-        if (!nativeCSharpBody && !declared.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Assignment requires a preceding visible declaration.');
+        if (!nativeCSharpBody && !nativeScalarBody && !declared.has(symbolId)) report(id, 'LOCAL_NOT_INITIALIZED', 'Assignment requires a preceding visible declaration.');
         initialized = new Set([...initialized, symbolId]);
       }
       if (kind === 'flow_break' || kind === 'flow_continue') {
@@ -396,7 +405,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
           initialized = result;
         }
       }
-      if (kind === 'csharp_scope') {
+      if (kind === 'csharp_scope' || kind === 'native_scope') {
         for (const child of exec(id, 'body_exec')) {
           const result = walk(child, new Set(initialized), loop, new Set(declared));
           if (!result) return undefined;

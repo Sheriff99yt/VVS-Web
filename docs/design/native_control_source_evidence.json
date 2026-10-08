@@ -892,6 +892,7 @@
                     "kind": "block",
                     "syntaxKind": "compound_statement",
                     "scopeId": "cpp:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 76,
@@ -1023,6 +1024,7 @@
                     "kind": "block",
                     "syntaxKind": "compound_statement",
                     "scopeId": "cpp:method:0:scope:2",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 132,
@@ -1059,6 +1061,7 @@
                 "kind": "block",
                 "syntaxKind": "compound_statement",
                 "scopeId": "cpp:method:0:scope:3",
+                "tail": false,
                 "statements": [
                   {
                     "start": 156,
@@ -1197,6 +1200,7 @@
                     "kind": "block",
                     "syntaxKind": "compound_statement",
                     "scopeId": "cpp:method:0:scope:4",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 207,
@@ -1345,6 +1349,7 @@
                     "kind": "block",
                     "syntaxKind": "compound_statement",
                     "scopeId": "cpp:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 89,
@@ -1394,6 +1399,7 @@
                               "kind": "block",
                               "syntaxKind": "compound_statement",
                               "scopeId": "cpp:method:0:scope:2",
+                              "tail": false,
                               "statements": [
                                 {
                                   "start": 106,
@@ -1450,6 +1456,7 @@
                           "kind": "block",
                           "syntaxKind": "compound_statement",
                           "scopeId": "cpp:method:0:scope:3",
+                          "tail": false,
                           "statements": [
                             {
                               "start": 134,
@@ -1491,6 +1498,7 @@
                 "kind": "block",
                 "syntaxKind": "compound_statement",
                 "scopeId": "cpp:method:0:scope:4",
+                "tail": false,
                 "statements": [
                   {
                     "start": 156,
@@ -1597,6 +1605,7 @@
                     "kind": "block",
                     "syntaxKind": "return_statement",
                     "scopeId": "",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 45,
@@ -1633,6 +1642,7 @@
                 "kind": "block",
                 "syntaxKind": "return_statement",
                 "scopeId": "",
+                "tail": false,
                 "statements": [
                   {
                     "start": 64,
@@ -1750,6 +1760,7 @@
                     "kind": "block",
                     "syntaxKind": "compound_statement",
                     "scopeId": "cpp:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 64,
@@ -1786,6 +1797,7 @@
                 "kind": "block",
                 "syntaxKind": "compound_statement",
                 "scopeId": "cpp:method:0:scope:2",
+                "tail": false,
                 "statements": [
                   {
                     "start": 87,
@@ -1905,6 +1917,7 @@
               "kind": "block",
               "syntaxKind": "compound_statement",
               "scopeId": "cpp:method:0:scope:1",
+              "tail": false,
               "statements": [
                 {
                   "start": 49,
@@ -2069,6 +2082,7 @@
                     "kind": "block",
                     "syntaxKind": "compound_statement",
                     "scopeId": "cpp:method:0:scope:1",
+                    "tail": false,
                     "statements": [],
                     "completes": false
                   }
@@ -2080,6 +2094,7 @@
                 "kind": "block",
                 "syntaxKind": "compound_statement",
                 "scopeId": "cpp:method:0:scope:2",
+                "tail": false,
                 "statements": [
                   {
                     "start": 44,
@@ -2325,6 +2340,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 81,
@@ -2456,6 +2472,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:2",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 144,
@@ -2492,6 +2509,7 @@
                 "kind": "block",
                 "syntaxKind": "block",
                 "scopeId": "rust:method:0:scope:3",
+                "tail": false,
                 "statements": [
                   {
                     "start": 164,
@@ -2630,6 +2648,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:4",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 222,
@@ -2778,6 +2797,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 104,
@@ -2827,6 +2847,7 @@
                               "kind": "block",
                               "syntaxKind": "block",
                               "scopeId": "rust:method:0:scope:2",
+                              "tail": false,
                               "statements": [
                                 {
                                   "start": 119,
@@ -2883,6 +2904,7 @@
                           "kind": "block",
                           "syntaxKind": "block",
                           "scopeId": "rust:method:0:scope:3",
+                          "tail": false,
                           "statements": [
                             {
                               "start": 147,
@@ -2924,6 +2946,7 @@
                 "kind": "block",
                 "syntaxKind": "block",
                 "scopeId": "rust:method:0:scope:4",
+                "tail": false,
                 "statements": [
                   {
                     "start": 169,
@@ -3030,6 +3053,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:1",
+                    "tail": true,
                     "statements": [
                       {
                         "start": 53,
@@ -3066,6 +3090,7 @@
                 "kind": "block",
                 "syntaxKind": "block",
                 "scopeId": "rust:method:0:scope:2",
+                "tail": true,
                 "statements": [
                   {
                     "start": 76,
@@ -3183,6 +3208,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 79,
@@ -3219,6 +3245,7 @@
                 "kind": "block",
                 "syntaxKind": "block",
                 "scopeId": "rust:method:0:scope:2",
+                "tail": false,
                 "statements": [
                   {
                     "start": 102,
@@ -3338,6 +3365,7 @@
               "kind": "block",
               "syntaxKind": "block",
               "scopeId": "rust:method:0:scope:1",
+              "tail": false,
               "statements": [
                 {
                   "start": 61,
@@ -3502,6 +3530,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:1",
+                    "tail": true,
                     "statements": [],
                     "completes": false
                   }
@@ -3513,6 +3542,7 @@
                 "kind": "block",
                 "syntaxKind": "block",
                 "scopeId": "rust:method:0:scope:2",
+                "tail": true,
                 "statements": [
                   {
                     "start": 41,
@@ -3577,6 +3607,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:1",
+                    "tail": true,
                     "statements": [
                       {
                         "start": 51,
@@ -3703,6 +3734,7 @@
                     "kind": "block",
                     "syntaxKind": "block",
                     "scopeId": "rust:method:0:scope:2",
+                    "tail": true,
                     "statements": [
                       {
                         "start": 107,
@@ -3734,6 +3766,7 @@
                 "kind": "block",
                 "syntaxKind": "block",
                 "scopeId": "rust:method:0:scope:3",
+                "tail": true,
                 "statements": [
                   {
                     "start": 126,
@@ -4013,6 +4046,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 92,
@@ -4144,6 +4178,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:2",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 169,
@@ -4180,6 +4215,7 @@
                 "kind": "block",
                 "syntaxKind": "body",
                 "scopeId": "gdscript:method:0:scope:3",
+                "tail": false,
                 "statements": [
                   {
                     "start": 197,
@@ -4318,6 +4354,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:4",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 270,
@@ -4466,6 +4503,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 114,
@@ -4515,6 +4553,7 @@
                               "kind": "block",
                               "syntaxKind": "body",
                               "scopeId": "gdscript:method:0:scope:2",
+                              "tail": false,
                               "statements": [
                                 {
                                   "start": 140,
@@ -4571,6 +4610,7 @@
                           "kind": "block",
                           "syntaxKind": "body",
                           "scopeId": "gdscript:method:0:scope:3",
+                          "tail": false,
                           "statements": [
                             {
                               "start": 184,
@@ -4612,6 +4652,7 @@
                 "kind": "block",
                 "syntaxKind": "body",
                 "scopeId": "gdscript:method:0:scope:4",
+                "tail": false,
                 "statements": [
                   {
                     "start": 212,
@@ -4718,6 +4759,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 65,
@@ -4754,6 +4796,7 @@
                 "kind": "block",
                 "syntaxKind": "body",
                 "scopeId": "gdscript:method:0:scope:2",
+                "tail": false,
                 "statements": [
                   {
                     "start": 96,
@@ -4871,6 +4914,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 90,
@@ -4907,6 +4951,7 @@
                 "kind": "block",
                 "syntaxKind": "body",
                 "scopeId": "gdscript:method:0:scope:2",
+                "tail": false,
                 "statements": [
                   {
                     "start": 121,
@@ -5053,6 +5098,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 92,
@@ -5221,6 +5267,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 52,
@@ -5238,6 +5285,7 @@
                 "kind": "block",
                 "syntaxKind": "body",
                 "scopeId": "gdscript:method:0:scope:2",
+                "tail": false,
                 "statements": [
                   {
                     "start": 75,
@@ -5451,6 +5499,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:1",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 88,
@@ -5522,6 +5571,7 @@
                     "kind": "block",
                     "syntaxKind": "body",
                     "scopeId": "gdscript:method:0:scope:2",
+                    "tail": false,
                     "statements": [
                       {
                         "start": 129,
@@ -5558,6 +5608,7 @@
                 "kind": "block",
                 "syntaxKind": "body",
                 "scopeId": "gdscript:method:0:scope:3",
+                "tail": false,
                 "statements": [
                   {
                     "start": 157,

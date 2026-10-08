@@ -34,8 +34,8 @@ export function analyzeNativeLocalFunctionBody(doc: GraphDocument, language: Nat
   return readNativeLocalFunctionBody(doc, language, context, signature, false);
 }
 
-/** Prerequisite reader for nested native controls. Product generation/admission
- * retains the established flat reader until lowering and lifecycle are wired. */
+/** Reconstruct actual nested native control ownership for strict generation;
+ * editing may retain invalid value semantics without granting admission. */
 export function readNativeControlFunctionBody(doc: GraphDocument, language: NativeScalarLanguage, context: NativeRuntimeGraphContext, signature: NativeScalarFunctionSignature, editing = false): Readonly<NativeLocalBodyAnalysis> {
   return readNativeLocalFunctionBody(doc, language, context, signature, editing, true);
 }
@@ -47,6 +47,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   const used = new Set([context.entryId]), statements: string[] = [], allLocals: Readonly<NativeScalarLocalBinding>[] = [];
   let visible = new Map<string, Readonly<NativeScalarLocalBinding>>();
   let scopeNames = new Set(context.parameters.map(parameter => parameter.name));
+  let scopeOwnerId: string | undefined;
   const statementContexts: Record<string, readonly Readonly<NativeScalarLocalBinding>[]> = Object.create(null);
   const declaredIds = new Set<string>(), parameterNames = new Set(context.parameters.map(parameter => parameter.name));
   const dynamic = (id: string, active = new Set<string>()): boolean => {
@@ -123,6 +124,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   let previous = context.entryId, returned = false, valueType: string | undefined;
   const registerDeclaration = (node: GraphDocument['nodes'][number], groupId?: string) => {
     const binding = nativeScalarLocalBinding(node, language, context.symbolId);
+    if (binding.scopeOwnerId !== scopeOwnerId) return fail('DECLARATION_SCOPE_OWNER', node.id);
     const duplicate = controls ? language === 'cpp' ? scopeNames.has(binding.name) : language === 'gdscript' && (visible.has(binding.name) || parameterNames.has(binding.name))
       : language !== 'rust' && (visible.has(binding.name) || parameterNames.has(binding.name));
     if (node.data.properties?.groupOwnerId !== groupId || declaredIds.has(binding.id) || duplicate) return fail('DECLARATION_IDENTITY', node.id);
@@ -193,11 +195,11 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
             || (language === 'gdscript' || style === 'embedded') && scopeRole !== 'arm'
             || tail && (language !== 'rust' || !tailContext || hasContinuation(node.id)) || valueEdges.length) return fail('CONTROL_SCOPE_CONTEXT', node.id);
           ports(node, [['exec_in', 'execution']], [['body_exec', 'execution'], ['exec_out', 'execution']], 'CONTROL_SCOPE_PORTS');
-          const outer = visible, outerNames = scopeNames;
-          if (style !== 'embedded') { visible = new Map(visible); scopeNames = new Set(); }
+          const outer = visible, outerNames = scopeNames, outerScope = scopeOwnerId;
+          if (style !== 'embedded') { visible = new Map(visible); scopeNames = new Set(); scopeOwnerId = node.id; }
           let body: Region;
           try { body = walk(node.id, 'body_exec', tail, depth + 1); }
-          finally { visible = outer; scopeNames = outerNames; }
+          finally { visible = outer; scopeNames = outerNames; scopeOwnerId = outerScope; }
           if (language === 'gdscript' && !body.tree.length || style === 'embedded' && (body.tree.length !== 1 || body.tree[0].kind !== 'statement'
             || !['flow_return', 'variable_set', 'native_empty'].includes(String(nodes.get(body.tree[0].nodeId)?.data.kindId)))) return fail('CONTROL_SCOPE_BODY', node.id);
           terminal = body.terminal;

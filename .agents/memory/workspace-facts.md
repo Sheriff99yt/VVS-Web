@@ -1,3 +1,8 @@
+## Native control emission checkpoint (October 8, 2026)
+
+- Strict authored C++/Rust/GDScript Scope/Empty/Branch generation and IR26 native output are verified; 58 distinct new Code-panel tests and 37 native inputs pass with focused repair/exact reuse. See [packet](../../docs/design/native_control_ir_rfc.md) for exact evidence and retained broader failures.
+- Next atomic control body creation/inspectors, source materialization/worker receipt, invalid saved-state recovery and both reimport choices across all three adapters. Raw Scope/Empty spawn catalog rows remain withheld. Full-eight goal active; local commits only.
+
 ## Native control admission checkpoint (October 8, 2026)
 
 - C# source-owned branch joins, sibling scopes, per-path returns and condition editing/reload/reimport now verified; see [control packet](../../docs/design/native_control_admission_batch.md) for exact fresh/retained evidence. New focused stages and failed-name filtering avoid repeating green suites.

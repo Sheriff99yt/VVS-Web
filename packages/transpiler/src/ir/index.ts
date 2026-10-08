@@ -25,6 +25,7 @@ export type {
   IrPass,
   IrSequence,
   IrScopeBlock,
+  IrEmptyStatement,
   IrDeclarationGroup,
   IrBindingGroup,
   IrStartEvent,

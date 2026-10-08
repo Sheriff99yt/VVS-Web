@@ -15,6 +15,7 @@ export interface NativeScalarLocalBinding {
   readonly authoredType: string;
   readonly mutable: boolean;
   readonly inferenceMode?: NativeScalarInferenceMode;
+  readonly scopeOwnerId?: string;
 }
 export class NativeScalarLocalFailure extends Error {
   constructor(public readonly code: string, public readonly nodeId: string) { super(`NATIVE_SCALAR_LOCAL_${code}: ${nodeId}`); }
@@ -26,6 +27,7 @@ export function nativeScalarLocalBinding(node: GraphNode, language: NativeScalar
   const data = node.data, p = data.properties ?? {};
   const id = p.symbolId, name = p.name, nativeType = p.nativeType, authoredType = p.nativeAuthoredType, mutable = p.nativeMutable;
   const inferenceMode = p.nativeInferenceMode;
+  if (p.scopeOwnerId !== undefined && (typeof p.scopeOwnerId !== 'string' || !p.scopeOwnerId)) return fail('SCOPE_OWNER');
   const typeValid = inferenceMode === undefined ? canonicalNativeScalarSignatureType(String(authoredType), language) === nativeType
     : nativeScalarInferenceSpelling(inferenceMode, language) === authoredType && !!canonicalNativeScalarSignatureType(String(nativeType), language);
   if (data.kindId !== 'var_define' || data.graphBinding || p.nativeLocalLanguage !== language || p.nativeOwnerId !== ownerId
@@ -37,5 +39,5 @@ export function nativeScalarLocalBinding(node: GraphNode, language: NativeScalar
   const pin = nativeScalarSignaturePin(String(nativeType), language);
   if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_in', 'execution'], ['value', pin]])
     || JSON.stringify(data.outputs.map(port => [port.id, port.type])) !== JSON.stringify([['exec_out', 'execution']])) return fail('DECLARATION_PORTS');
-  return Object.freeze({ id, declarationId: node.id, name, nativeType: String(nativeType), authoredType, mutable, ...(inferenceMode ? { inferenceMode: inferenceMode as NativeScalarInferenceMode } : {}) });
+  return Object.freeze({ id, declarationId: node.id, name, nativeType: String(nativeType), authoredType, mutable, ...(inferenceMode ? { inferenceMode: inferenceMode as NativeScalarInferenceMode } : {}), ...(p.scopeOwnerId ? { scopeOwnerId: p.scopeOwnerId as string } : {}) });
 }

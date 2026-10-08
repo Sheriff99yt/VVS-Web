@@ -1,5 +1,7 @@
 # Native nested saved-graph prerequisite
 
+Current integration checkpoint: the [IR26 emission packet](native_control_ir_rfc.md) now connects this guard to strict product generation and native Scope/Empty/Branch printing. Source-worker control admission and UI/lifecycle integration remain pending. The prerequisite history below describes the earlier guarded API checkpoint; it must not be read as the current generation status.
+
 This shared XL-03 packet continues the complete eight-language reverse-import goal. It reconstructs native nested body ownership from actual saved execution/value edges, native lexical scope nodes and independent scalar type policies. The prerequisite API is explicit: `analyzeNativeControlFunctionGraph` and editing-only `inspectNativeControlFunctionFlow`. Product generation, worker/sealed source acceptance and materialization retain their existing gate until registry, lowering, inspectors and lifecycle integrate the complete dependency.
 
 | Language | Ready guard scope | Remaining integration |

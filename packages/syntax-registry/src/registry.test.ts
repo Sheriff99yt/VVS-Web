@@ -3,6 +3,13 @@ import { expandProjectSymbols, inferKindIdFromLabel, list } from './registry';
 import parameterProject from '../../transpiler/test/csharp-parameter-write.fixture.json';
 import type { FunctionSymbol } from '@vvs/graph-types';
 
+test('native control catalog waits for owned body creation', () => {
+  for (const targetLanguage of ['cpp', 'rust', 'gdscript', 'javascript', 'python', 'csharp', 'go', 'verse'] as const) {
+    const rows = list({ currentGraphId: 'main', targetLanguage, functions: [], events: [] }).flatMap(category => category.items);
+    expect(rows.some(item => item.kindId === 'native_scope' || item.kindId === 'native_empty')).toBe(false);
+  }
+});
+
 test('parameter Set catalog rows bind distinct slots in the current function only', () => {
   const functions = parameterProject.functions as FunctionSymbol[];
   const rows = (currentGraphId: string, targetLanguage: 'csharp' | 'python' = 'csharp') => list({ currentGraphId, targetLanguage, functions }).flatMap(category => category.items).filter(item => item.kindId === 'parameter_set');

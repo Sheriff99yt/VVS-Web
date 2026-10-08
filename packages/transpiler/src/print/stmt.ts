@@ -36,6 +36,7 @@ import {
   printFromTemplate,
 } from './template';
 import type { PrintContext, PrintedStmt } from './types';
+import { nativeScopeLayout, assertNativeBranchLayout } from './nativeControl';
 
 
 function awaitWaitTemplateKey(ctx: PrintContext, isAsync: boolean): string {
@@ -103,6 +104,11 @@ export function createStmtPrinters(
       if (stmt.kind !== 'Pass') return null;
       if (!['python', 'gdscript'].includes(ctx.family)) throw new Error('PASS_TARGET_UNSUPPORTED');
       return printFromTemplate(ctx, 'Pass', {});
+    },
+    EmptyStatement: (stmt, ctx) => {
+      if (stmt.kind !== 'EmptyStatement') return null;
+      if (ctx.family !== 'cpp' || stmt.nativeLanguage !== 'cpp') throw new Error('NATIVE_EMPTY_CONTEXT');
+      return printFromTemplate(ctx, 'NativeEmptyStatement', {});
     },
 
     LanguageDirective: (stmt, ctx) => {
@@ -177,6 +183,24 @@ export function createStmtPrinters(
 
     IfBranch: (stmt, ctx) => {
       if (stmt.kind !== 'IfBranch') return null;
+      if (stmt.nativeControl) {
+        assertNativeBranchLayout(stmt, ctx);
+        const parts: PrintedStmt[] = [];
+        const visit = (branch: IrIfBranch, elif = false): void => {
+          assertNativeBranchLayout(branch, ctx);
+          parts.push(printFromTemplate(ctx, elif ? 'NativeElifHeader' : 'NativeIfHeader', { condition: printExpr(branch.condition, ctx) }));
+          parts.push(...printStatements(branch.trueBody, ctx));
+          if (branch.falseBody.length) {
+            const alternate = branch.falseBody[0];
+            if (ctx.family === 'gdscript' && alternate.kind === 'IfBranch') visit(alternate, true);
+            else { parts.push(printFromTemplate(ctx, 'NativeElse', {})); parts.push(...printStatements(branch.falseBody, ctx)); }
+          }
+        };
+        visit(stmt);
+        let offset = 0;
+        const expressionSpans = parts.flatMap(part => { const spans = offsetSpans(part.expressionSpans, offset); offset += part.text.length + 1; return spans; });
+        return { text: parts.map(part => part.text).join('\n'), expressionSpans };
+      }
       const block = buildIfBranch(stmt as IrIfBranch, ctx, (body, c) =>
         printStatements(body, c).map((p) => p.text)
       );
@@ -266,6 +290,13 @@ export function createStmtPrinters(
 
     ScopeBlock: (stmt, ctx) => {
       if (stmt.kind !== 'ScopeBlock') return null;
+      if (stmt.nativeLanguage) {
+        const layout = nativeScopeLayout(stmt, ctx);
+        const parts = [...(layout === 'block' ? [printFromTemplate(ctx, 'NativeScopeOpen', {})] : []), ...printStatements(stmt.body, innerIndentCtx(ctx)), ...(layout === 'block' ? [printFromTemplate(ctx, 'NativeScopeClose', {})] : [])];
+        let offset = 0;
+        const expressionSpans = parts.flatMap(part => { const spans = offsetSpans(part.expressionSpans, offset); offset += part.text.length + 1; return spans; });
+        return { text: parts.map(part => part.text).join('\n'), expressionSpans };
+      }
       if (ctx.family !== 'csharp') throw new Error('NATIVE_CSHARP_SCOPE_LANGUAGE');
       return { text: [printFromTemplate(ctx, 'ScopeOpen', { context: stmt.overflowContext === 'default' ? '' : `${stmt.overflowContext} ` }).text, ...printStatements(stmt.body, innerIndentCtx(ctx)).map(line => line.text), printFromTemplate(ctx, 'ScopeClose', {}).text].join('\n'), expressionSpans: [] };
     },

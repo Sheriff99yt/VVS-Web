@@ -1144,7 +1144,7 @@
     {
       "language": "cpp",
       "nativeCaseId": "composed",
-      "savedGraphSha256": "46c95f10c3395d521cdd535038feddb555b603991180e33a67347187d8b5d4d6",
+      "savedGraphSha256": "2ac9b71318b203a6132b197792fb6d5bec3ecb98f65157e5ef7b84ceb941571d",
       "analysis": {
         "signature": {
           "language": "cpp",
@@ -1200,7 +1200,8 @@
             "name": "step",
             "nativeType": "int",
             "authoredType": "int",
-            "mutable": true
+            "mutable": true,
+            "scopeOwnerId": "left"
           },
           {
             "id": "right-step",
@@ -1208,7 +1209,8 @@
             "name": "step",
             "nativeType": "int",
             "authoredType": "int",
-            "mutable": false
+            "mutable": false,
+            "scopeOwnerId": "right"
           }
         ],
         "statementContexts": {
@@ -1258,7 +1260,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "yes": [
@@ -1276,7 +1279,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "yes-set": [
@@ -1294,7 +1298,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "no": [
@@ -1312,7 +1317,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "no-set": [
@@ -1330,7 +1336,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "right": [
@@ -1368,7 +1375,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": false
+              "mutable": false,
+              "scopeOwnerId": "right"
             }
           ],
           "return": [
@@ -1552,7 +1560,7 @@
     {
       "language": "rust",
       "nativeCaseId": "composed",
-      "savedGraphSha256": "01404224d5133662487213dee3b2c906d847e84e7530417eda9b2277e2ffa96a",
+      "savedGraphSha256": "fadf3242f404d2ebe123877633ff8799732090a721b92ec13cea6139cca32536",
       "analysis": {
         "signature": {
           "language": "rust",
@@ -1608,7 +1616,8 @@
             "name": "step",
             "nativeType": "i32",
             "authoredType": "i32",
-            "mutable": true
+            "mutable": true,
+            "scopeOwnerId": "left"
           },
           {
             "id": "right-step",
@@ -1616,7 +1625,8 @@
             "name": "step",
             "nativeType": "i32",
             "authoredType": "i32",
-            "mutable": false
+            "mutable": false,
+            "scopeOwnerId": "right"
           }
         ],
         "statementContexts": {
@@ -1666,7 +1676,8 @@
               "name": "step",
               "nativeType": "i32",
               "authoredType": "i32",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "yes": [
@@ -1684,7 +1695,8 @@
               "name": "step",
               "nativeType": "i32",
               "authoredType": "i32",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "yes-set": [
@@ -1702,7 +1714,8 @@
               "name": "step",
               "nativeType": "i32",
               "authoredType": "i32",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "no": [
@@ -1720,7 +1733,8 @@
               "name": "step",
               "nativeType": "i32",
               "authoredType": "i32",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "no-set": [
@@ -1738,7 +1752,8 @@
               "name": "step",
               "nativeType": "i32",
               "authoredType": "i32",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "right": [
@@ -1776,7 +1791,8 @@
               "name": "step",
               "nativeType": "i32",
               "authoredType": "i32",
-              "mutable": false
+              "mutable": false,
+              "scopeOwnerId": "right"
             }
           ],
           "return": [
@@ -1960,7 +1976,7 @@
     {
       "language": "gdscript",
       "nativeCaseId": "composed",
-      "savedGraphSha256": "dd12c5df70c3e0a1c41db234c5bfa44a741fe4feba9833c1568c37be7d15fa7a",
+      "savedGraphSha256": "1165d9790eb13f349f4f6e891d7a0cfabdf770c04e937afe9131d33a5b5e70b7",
       "analysis": {
         "signature": {
           "language": "gdscript",
@@ -2016,7 +2032,8 @@
             "name": "step",
             "nativeType": "int",
             "authoredType": "int",
-            "mutable": true
+            "mutable": true,
+            "scopeOwnerId": "left"
           },
           {
             "id": "right-step",
@@ -2024,7 +2041,8 @@
             "name": "step",
             "nativeType": "int",
             "authoredType": "int",
-            "mutable": true
+            "mutable": true,
+            "scopeOwnerId": "right"
           }
         ],
         "statementContexts": {
@@ -2074,7 +2092,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "yes": [
@@ -2092,7 +2111,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "yes-set": [
@@ -2110,7 +2130,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "no": [
@@ -2128,7 +2149,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "no-set": [
@@ -2146,7 +2168,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "left"
             }
           ],
           "right": [
@@ -2184,7 +2207,8 @@
               "name": "step",
               "nativeType": "int",
               "authoredType": "int",
-              "mutable": true
+              "mutable": true,
+              "scopeOwnerId": "right"
             }
           ],
           "return": [
