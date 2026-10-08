@@ -24,6 +24,7 @@ export function buildCoreCategories(
     environmentId?: string;
     environmentManifest?: ProjectEnvironmentManifest;
     targetLanguage?: TargetLanguage;
+    nativeControlLanguage?: TargetLanguage;
     namingConvention?: 'global' | 'python' | 'javascript' | 'cpp' | 'verse' | 'gdscript' | 'rust' | 'csharp' | 'go' | 'auto';
   }
 ): LibraryCategory[] {
@@ -38,6 +39,7 @@ export function buildCoreCategories(
     environmentId: options?.environmentId,
     environmentManifest: options?.environmentManifest,
     targetLanguage: options?.targetLanguage,
+    nativeControlLanguage: options?.nativeControlLanguage,
     namingConvention: options?.namingConvention,
   }).map((cat) => ({
     name: cat.name,

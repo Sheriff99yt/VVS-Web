@@ -1,3 +1,9 @@
+## Native control source admission and authoring verified (October 8, 2026)
+
+Completed [native control source admission](design/native_control_source_admission_batch.md) across C++/Rust/GDScript: recursive native source/graph/IR26 ownership, sealed worker review, source maps, native inspectors, actual owned Branch/Scope creation, invalid persistence/recovery, history and both reimport choices. This supersedes the source-worker and raw-creation gates in the historical checkpoints below. [Canonical evidence](current_state.md): 182 distinct new unit cases green with only 14 run on retry; API types/lint99 pass; 63 fresh native inputs plus 37 exact retained facts; 35 disk imports/47 functions/667 visible owners. Production C++/GDScript passes are retained; production Rust and Pages all three freshly pass final runner 13421. Both artifact builds passed once; no target programs execute and broad historical failures remain unresolved.
+
+Next roadmap dependency: [C# Boolean bindings and native scalar parameter writes](design/native_boolean_bindings_parameter_writes_batch.md), planned across all eight languages. Three whole-module comments, wider conversions/default/deferred/call/effect/loop/type/class/project/dependency contracts and Verse validator/host access remain open; wider callable admission remains gated. The complete eight-language goal stays ACTIVE, inventory categories unchanged, and delivery remains local commit only with no push.
+
 ## Native authored control emission verified (October 8, 2026)
 
 Review repair: native Branch conditions now derive against reconstructed bindings during inference reconciliation. Mixed bool/integer operands and numeric conditions diagnose before dependent mirrors commit; authored edits remain available for recovery. Five new focused regressions pass with 53 filtered (58 distinct new Code-panel checks total); 37 unchanged native compiler facts retained.

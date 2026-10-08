@@ -73,7 +73,7 @@ export async function reviewNativeScalarImportGraph(source: string, language: Na
   const started = performance.now();
   try {
     if (mapStart || entryPolicy !== 'library') throw new ImportFailure('LIBRARY_POLICY_REQUIRED', 'Native ordinary function modules require Library mode without a Start entry.');
-    const preview = await previewNativeScalarSourceGraphs(source, language, { fileName, entryPolicy, runtimeExpressions: true, localStatements: true, groupedDeclarations: true, inferredLocals: true });
+    const preview = await previewNativeScalarSourceGraphs(source, language, { fileName, entryPolicy, runtimeExpressions: true, localStatements: true, groupedDeclarations: true, inferredLocals: true, controlBodies: true });
     if (!preview.snapshot) return { generated: '', diagnostics: preview.diagnostics.map(item => item.message), issues: [...preview.diagnostics], nodeCount };
     nodeCount = Object.values(preview.snapshot.documents).reduce((count, doc) => count + doc.nodes.length, 0);
     const validated = validateImportSnapshot(preview.snapshot, source);

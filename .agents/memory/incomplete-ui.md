@@ -1,3 +1,8 @@
+## Native control source admission UI checkpoint (October 8, 2026)
+
+- Native worker import, two-way Code-panel selection, scoped rename, context-aware Else/Scope/Branch/tail edits and actual owned Branch/Scope creation/wiring/deletion/Undo/Redo now pass for C++/Rust/GDScript. Saved invalid conditions/options/missing bodies remain blocked on reload and recover through authored edits; unchanged-source retention and both conflict choices pass. Older raw-creation/worker gates below are superseded. [Current state](../../docs/current_state.md) records retained production C++/GDScript and fresh final runner 13421 production Rust/Pages all three evidence; [packet](../../docs/design/native_control_source_admission_batch.md).
+- Continue [Boolean bindings and scalar parameter writes](../../docs/design/native_boolean_bindings_parameter_writes_batch.md), keeping their native inspectors/history/invalid persistence/reimport acceptance together. Whole-module comments, wider native domains/calls/effects/loops/types/classes/projects/dependencies and Verse validator access remain open; historical broad browser/docs failures remain unresolved. Full-eight goal ACTIVE; local commit only/no push, no legacy repair.
+
 ## Native control emission checkpoint (October 8, 2026)
 
 - Strict authored C++/Rust/GDScript Scope/Empty/Branch generation and IR26 native output are verified; 58 distinct new Code-panel tests and 37 native inputs pass with focused repair/exact reuse. See [packet](../../docs/design/native_control_ir_rfc.md) for exact evidence and retained broader failures.
@@ -22,7 +27,7 @@ Inferred source worker admission, Rust forward/default constraints, GDScript ind
 Tracked gaps between **what the shell shows** and **what the UI skill / product matrix requires**.  
 Canonical implementation snapshot: [`docs/current_state.md`](../../docs/current_state.md) — this file is the **agent work queue** for UI-only slices.
 
-**Last updated:** 2026-10-05
+**Last updated:** 2026-10-08
 **Depth-first:** Sections **1–14** complete. **§13–§14** — U68–U83 done. **§16** — U84–U90 / U96 done. **§17** — in-page TS agent + U92 / U94 / U95 done; U91 dual-consent / MCP Ready **not** product chrome; U93 long-term. **§18** — U97–U99 / U101–U102 / U104–U119 done; U100 cut; Event Bind partial; U103 locked (Component = Class — not remaining). Function constructor/destructor role + leftover-role locks + settings search audit shipped. Code-panel hover nav + [code_panel.md](../../docs/code_panel.md) shipped (U71 follow-on).  
 **Public roadmap:** [`docs/roadmap.md`](../../docs/roadmap.md) · in-app Open/Done: `developmentRoadmap.ts`  
 **Score:** 58 / 58 UI (§10–11) · §12 **2 / 2** · §13 **10 / 10** · §14 **U77 / U78 / U83 done** · U64–U82 shipped · **U84–U90 / U92 / U94–U97 / U102 / U107 / U108–U119 done** · in-page TS agent shipped · U91 dual-consent / MCP Ready downgraded · U93 long-term · U103 locked (not remaining) · U100 cut · Event Bind partial · ctor/dtor role shipped

@@ -29,6 +29,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
       const fn = input.functions.find(fn => fn.id === entry?.data.graphBinding?.symbolId && fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === tabId));
       const definition = fn && Object.values(input.documents).flatMap(document => document.nodes).find(candidate => candidate.data.kindId === 'function_implement' && candidate.data.graphBinding?.symbolId === fn.id && candidate.data.properties?.nativeSignatureLanguage === language);
       if (!['cpp', 'rust', 'gdscript'].includes(String(language)) || properties.nativeControlLanguage !== language || !fn || !definition
+        || properties.nativeControlCreationVersion !== undefined && properties.nativeControlCreationVersion !== 1
         || entry?.data.properties?.nativeSignatureLanguage !== language || properties.nativeOwnerId !== fn.id
         || !['native_scope', 'native_empty', 'flow_branch'].includes(String(node.data.kindId))) error('NATIVE_CONTROL_OWNER', 'Native control constructs require their actual native function definition, body and target.');
     }

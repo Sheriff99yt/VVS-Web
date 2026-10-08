@@ -213,6 +213,23 @@
       "category": "Flow Control",
       "title": "Branch",
       "semantics": "flow.branch",
+      "propertySchema": [
+        {
+          "key": "nativeControlStyle",
+          "type": "enum",
+          "label": "Branch style",
+          "enumValues": ["statement", "rust-tail"],
+          "default": "statement",
+          "when": { "nativeControlLanguage": "rust" }
+        },
+        {
+          "key": "nativeHasAlternative",
+          "type": "boolean",
+          "label": "Else branch",
+          "default": true,
+          "when": { "nativeControlLanguage": ["cpp", "rust", "gdscript"] }
+        }
+      ],
       "inputs": [
         {
           "id": "exec_in",
@@ -2758,7 +2775,7 @@
         {
           "key": "nativeScopeStyle",
           "type": "enum",
-          "label": "Body form",
+          "label": "Scope style",
           "enumValues": [
             "block",
             "suite",
@@ -2770,7 +2787,8 @@
           "key": "nativeScopeTail",
           "type": "boolean",
           "label": "Tail expression",
-          "default": false
+          "default": false,
+          "when": { "nativeControlLanguage": "rust" }
         }
       ]
     },

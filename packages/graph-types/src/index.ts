@@ -10,6 +10,8 @@ export * from './transpile';
 export * from './snapshot';
 export * from './pythonClassBodyMigration';
 export * from './pythonSuiteCreation';
+export * from './nativeControlCreation';
+export * from './nativeControlEdits';
 export * from './pythonClassCreation';
 export * from './fidelityMigration';
 export * from './analyze';

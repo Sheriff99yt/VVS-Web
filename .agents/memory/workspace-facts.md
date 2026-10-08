@@ -1,3 +1,8 @@
+## Native control source admission checkpoint (October 8, 2026)
+
+- C++/Rust/GDScript recursive native control worker admission and owned creation/inspectors/history/reimport are verified; this supersedes older source-worker/raw-catalog gates below. Canonical facts and exact fresh/retained evidence are in [current state](../../docs/current_state.md) and [the closed packet](../../docs/design/native_control_source_admission_batch.md). Native programs never execute; historical broad browser/docs failures remain unresolved.
+- Next [Boolean bindings and scalar parameter writes](../../docs/design/native_boolean_bindings_parameter_writes_batch.md) across the full eight-language matrix. Three whole-module comments and wider conversions/default/deferred/calls/effects/loops/types/classes/projects/dependencies/Verse validator access remain open; wider callable admission gated. Goal ACTIVE; inventory categories unchanged, local commits only/no push.
+
 ## Native control emission checkpoint (October 8, 2026)
 
 - Strict authored C++/Rust/GDScript Scope/Empty/Branch generation and IR26 native output are verified; 58 distinct new Code-panel tests and 37 native inputs pass with focused repair/exact reuse. See [packet](../../docs/design/native_control_ir_rfc.md) for exact evidence and retained broader failures.

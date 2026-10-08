@@ -44,7 +44,7 @@ export function createSourceImportWorkerService() {
         if (message.kind === 'preview') {
           current = null;
           const fileName = `pasted.${{ cpp: 'cpp', rust: 'rs', gdscript: 'gd' }[message.language]}`;
-          const preview = await previewNativeScalarSourceGraphs(message.source, message.language, { fileName, entryPolicy: 'library', runtimeExpressions: true, localStatements: true, groupedDeclarations: true, inferredLocals: true });
+          const preview = await previewNativeScalarSourceGraphs(message.source, message.language, { fileName, entryPolicy: 'library', runtimeExpressions: true, localStatements: true, groupedDeclarations: true, inferredLocals: true, controlBodies: true });
           if (requestGeneration !== generation) throw new Error('IMPORT_SUPERSEDED');
           const result: WorkerNativeScalarPreview = { language: message.language, source: message.source, sourceSha256: preview.sourceSha256, diagnostics: preview.diagnostics.map(item => `${item.code}: ${item.message}`), regions: [{ kind: preview.snapshot ? 'candidate' : 'unresolved', proposedKind: 'function-file', start: 0, end: message.source.length, text: message.source, reason: preview.snapshot ? 'Ordinary scalar functions — Library mode' : 'This source needs further native mappings.' }] };
           return { id: message.id, ok: true, result };

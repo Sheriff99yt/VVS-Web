@@ -1,0 +1,31 @@
+# Boolean bindings and scalar parameter writes
+
+Next dependency batch after [native control source admission](native_control_source_admission_batch.md): advance XL-02 into XL-03 through exact native binding, signature and mutation ownership. Keep the full eight-language objective; callable evaluation, loops, effects, types, projects and Verse access remain required subsequent dependencies.
+
+| Language | Ready implementation or retained behavior | Independent prerequisite and acceptance |
+|---|---|---|
+| C# | Boolean parameters; typed/var/const Boolean locals and groups; plain local/parameter writes; initialization joins; coordinated signature/local editing | Roslyn declaration/slot/type/constant/mutability and live-path facts; original/generated/edited compile-only contrasts. Validate Boolean compound operators separately before admitting them. |
+| C++ | Ordinary by-value scalar parameter writes; retain initialized Boolean locals, signatures and control guards | Clang parameter declaration identity, exact native type and const contrasts. Unsupported qualified/reference headers stay unresolved. No imported numeric-conversion policy. |
+| Rust | Scalar mutable parameter writes; retain Boolean local/signature/control contracts | rustc immutable versus mut parameters, exact types and preceding-binding rules. Borrow/move/trait contexts need their own contracts. |
+| GDScript | Typed scalar parameter writes; retain initialized Boolean local/signature/control contracts | Godot check-only parameter assignment/type contrasts and declaration/slot ownership. Wider inferred, resource and engine contexts remain separate. |
+| Go | Retain verified Boolean signatures, bindings, parameter writes and conditional/expression call ownership | Keep exact typed/untyped, constant and native conversion facts. Add checks only where shared behavior changes. |
+| JavaScript | Retain proven Boolean bindings/conditions; preflight callable result/truth/evaluation facts | Unknown parameter truth remains unresolved; logical operators return operands. Do not invent Boolean conversion or conditional call evaluation. |
+| Python | Retain proven Boolean bindings/conditions; preflight callable result/truth/evaluation facts | Function-wide local binding and operand-returning logical operators remain native. Compilation alone does not prove dynamic truth or callable results. |
+| Verse/UE6 | Continue authoritative host/validator/grammar/version/license/access prerequisite work | No imported Boolean/failure/effect semantics. Access is part of the goal; other ready languages progress independently. |
+
+Implement the complete ready binding/write group before validation: source contracts and exact spans; slot/declaration identity; strict saved-graph reconstruction without provenance; visible Parameter Set/local reads and writes; native lowering and Code-panel spans; coordinated inspector/history edits; worker receipts; invalid type/readonly/ownership persistence and recovery; both reimport choices. Existing nodes/IR are reused only where their contracts fully express the native construct.
+
+Primary edit groups are C# binder/planner/materializer and C# graph expression/local/signature readers; native local source-body/materialization/runtime/control readers and native signature transactions; actual parameter/signature/local inspector lifecycle and worker review. New fixtures compose Boolean locals and parameters with nested/sibling scopes and joins rather than verifying isolated adapters repeatedly.
+
+Callable identity/evaluation research runs alongside this batch. Graph call admission follows its complete dependency contract: exact callee, argument/result types, actual ordered operand and call occurrences, conditional/eager ownership, persistence and native original/generated/edited evidence. C# expression calls are currently gated in signature/expression-call validation; C++/Rust/GDScript expression trees do not yet admit arbitrary calls. JS/Python call results remain unknown and conditional occurrences are gated. Existing Go or Roslyn effect observations do not authorize another language's admission. Getter/overload/conversion/ternary effects remain explicit requirements.
+
+Validation first-checks only new or materially changed source/saved-graph/worker/Code-panel cases in one focused batch with independent pinned native inputs. Retain matching green facts, run each changed artifact build once before actual production/Pages workflows, and retry failed names/case IDs plus necessary prerequisites. No target program executes. Record fresh/reused evidence and newly exposed gaps at closure; update current examples instead of preserving legacy contracts. Local commits only.
+
+The independent contrast group is planned before implementation:
+
+- C#: Boolean parameter/local reads and plain writes; typed, `var`, `const` and grouped declarations; constant/nonconstant initializers and readonly-write rejections; live/dead short-circuit reads; both-live-arm initialization versus a missing-arm read; Boolean/integer assignment rejection. Verify `&=`, `|=` and `^=` separately before admitting them.
+- C++: writable Boolean/integer parameters versus const-parameter write rejection; exact Clang parameter declaration and assignment-target spans; nested shadowing and local/parameter same-spelling targets; exact-type plain assignment. Existing const header facts are reused; unsupported numeric conversions remain unresolved.
+- Rust: `mut` Boolean/integer parameter assignment versus immutable write rejection; preceding-binding shadow initializers/reads; local/parameter target identities; mismatched scalar types. Existing native `mut` signature facts are reused.
+- GDScript: typed Boolean/integer parameter assignment versus mismatched types; duplicate/ancestor-shadow rejection and sibling-scope target identity.
+
+Each original/generated/edited source pair includes Unicode before identifiers and exact source-span checks. Forged parameter slot, Entry, type and readonly saved-graph mutations must reject independently. Existing JS/Python/Go facts are retained unless a shared behavior changes; Verse remains in the acceptance matrix with its unresolved authoritative access prerequisite.

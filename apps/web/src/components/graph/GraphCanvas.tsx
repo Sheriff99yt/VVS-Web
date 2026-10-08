@@ -1,5 +1,5 @@
 'use client';
-import { createPythonNodeSuites } from '@vvs/graph-types';
+import { createPythonNodeSuites, createNativeControlNodes, resolveNativeControlOwner } from '@vvs/graph-types';
 import { connectionEndPoint } from '@/lib/connectionEndPoint';
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
@@ -1272,8 +1272,14 @@ function GraphCanvasInner() {
       }
 
       const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
-      const created = createPythonNodeSuites({ nodes: [...nodes, newNode], edges: nextEdges }, [newNode.id], language);
-      setGraphWithHistory(`Add ${template.label}`, created.nodes, created.edges);
+      try {
+        const native = createNativeControlNodes({ doc: { nodes: [...nodes, newNode], edges: nextEdges }, createdNodeIds: [newNode.id], currentTabId: activeGraphTab, language, functions, documents: getDocuments() ?? {} });
+        const created = createPythonNodeSuites(native, [newNode.id], language);
+        setGraphWithHistory(`Add ${template.label}`, created.nodes, created.edges);
+      } catch (error) {
+        dispatchEditorWarning(error instanceof Error ? error.message : String(error));
+        return;
+      }
 
       setMenu(null);
     },
@@ -1779,13 +1785,14 @@ function GraphCanvasInner() {
         data: normalizeNodeData(buildEventNodeData(event, 'define')),
       };
       const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
-      const created = createPythonNodeSuites({ nodes: [...nodes, newNode], edges }, [nodeId], language);
+      const native = createNativeControlNodes({ doc: { nodes: [...nodes, newNode], edges }, createdNodeIds: [nodeId], currentTabId: activeGraphTab, language, functions, documents: getDocuments() ?? {} });
+      const created = createPythonNodeSuites(native, [nodeId], language);
       setGraphWithHistory(`Define ${event.name}`, created.nodes, created.edges);
       setSelection({ type: 'node', id: nodeId });
       setSelectedNodeIds([nodeId]);
       setEventMenu(null);
     },
-    [getDocuments, activeGraphTab, targetLanguage, nodes, edges, setGraphWithHistory, setSelection, setSelectedNodeIds]
+    [getDocuments, activeGraphTab, targetLanguage, functions, nodes, edges, setGraphWithHistory, setSelection, setSelectedNodeIds]
   );
 
   const handleDeclareClass = useCallback(
@@ -2419,7 +2426,8 @@ function GraphCanvasInner() {
         data: buildEventNodeData(projectEvent, detail.role),
       };
       const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
-      const created = createPythonNodeSuites({ nodes: [...nodes, newNode], edges }, [nodeId], language);
+      const native = createNativeControlNodes({ doc: { nodes: [...nodes, newNode], edges }, createdNodeIds: [nodeId], currentTabId: activeGraphTab, language, functions, documents: getDocuments() ?? {} });
+      const created = createPythonNodeSuites(native, [nodeId], language);
       setGraphWithHistory(`Add ${newNode.data.label}`, created.nodes, created.edges);
       setSelection({ type: 'node', id: nodeId });
       setSelectedNodeIds([nodeId]);
@@ -2427,7 +2435,7 @@ function GraphCanvasInner() {
 
     window.addEventListener(SPAWN_EVENT_NODE_EVENT, onSpawnEventNode);
     return () => window.removeEventListener(SPAWN_EVENT_NODE_EVENT, onSpawnEventNode);
-  }, [events, screenToFlowPosition, getDocuments, activeGraphTab, targetLanguage, nodes, edges, setGraphWithHistory, setSelection, setSelectedNodeIds]);
+  }, [events, functions, screenToFlowPosition, getDocuments, activeGraphTab, targetLanguage, nodes, edges, setGraphWithHistory, setSelection, setSelectedNodeIds]);
 
   React.useEffect(() => {
     const onSpawnFunctionCall = (event: Event) => {
@@ -2657,7 +2665,13 @@ function GraphCanvasInner() {
             openTabs={openTabs}
             environmentId={environmentId}
             environmentManifest={environmentManifest}
-            targetLanguage={targetLanguage}
+            targetLanguage={getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage}
+            nativeControlLanguage={(() => {
+              try {
+                const language = getDocuments()?.[activeGraphTab]?.metadata?.targetLanguage ?? targetLanguage;
+                return resolveNativeControlOwner({ doc: { nodes, edges }, currentTabId: activeGraphTab, language, functions, documents: getDocuments() ?? {} })?.language;
+              } catch { return undefined; }
+            })()}
             canCreateEvent={onActiveClassGraph}
             onNewEventHere={handleNewEventHere}
           />

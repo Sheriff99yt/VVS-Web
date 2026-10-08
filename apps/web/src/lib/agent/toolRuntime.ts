@@ -1,4 +1,4 @@
-import { createPythonNodeSuites } from '@vvs/graph-types';
+import { createPythonNodeSuites, createNativeControlNodes, resolveNativeControlOwner } from '@vvs/graph-types';
 import {
   classHomeGraphId,
   createClassSymbol,
@@ -92,9 +92,16 @@ function nextId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function listAvailableNodes() {
+function listAvailableNodes(snapshot: ProjectSnapshot, args: Record<string, unknown>) {
+  const tabId = resolveTabId(snapshot, args), doc = documentForTab(snapshot, tabId);
+  const language = doc.metadata?.targetLanguage ?? snapshot.targetLanguage;
+  let nativeLanguage: TargetLanguage | undefined;
+  try { nativeLanguage = resolveNativeControlOwner({ doc, currentTabId: tabId, language, functions: snapshot.functions, documents: snapshot.documents })?.language; }
+  catch { /* Invalid owners expose no native-only creation rows. */ }
   return listCoreKinds()
     .filter((kind) => !isLeftoverUnspawnableKind(kind.kindId))
+    .filter(kind => kind.kindId !== 'native_scope' || nativeLanguage === 'cpp' || nativeLanguage === 'rust')
+    .filter(kind => kind.kindId !== 'native_empty' || nativeLanguage === 'cpp')
     .map((kind) => ({
       kindId: kind.kindId,
       kindVersion: kind.kindVersion,
@@ -246,7 +253,9 @@ function addNode(
     }
   }
 
-  const created = createPythonNodeSuites(documentForTab(next, tabId), [node.id], doc.metadata?.targetLanguage ?? snapshot.targetLanguage);
+  const language = doc.metadata?.targetLanguage ?? snapshot.targetLanguage;
+  const native = createNativeControlNodes({ doc: documentForTab(next, tabId), createdNodeIds: [node.id], currentTabId: tabId, language, functions: next.functions, documents: next.documents });
+  const created = createPythonNodeSuites(native, [node.id], language);
   next = patchDocument(next, tabId, created);
   return { node: created.nodes.find(createdNode => createdNode.id === node.id)!, snapshot: next, tabId, wiredFrom };
 }
@@ -362,7 +371,7 @@ export async function callTool(
   try {
     switch (name) {
       case 'list_available_nodes':
-        return { ok: true, write: false, data: { nodes: listAvailableNodes() } };
+        return { ok: true, write: false, data: { nodes: listAvailableNodes(snapshot, safeArgs) } };
       case 'list_syntax_packs':
         return { ok: true, write: false, data: { packs: listPacks() } };
       case 'list_classes':

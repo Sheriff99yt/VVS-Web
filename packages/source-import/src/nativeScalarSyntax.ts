@@ -15,6 +15,9 @@ export function normalizedNativeScalarSyntax(source: string, language: NativeInv
     if (node.type === 'parenthesized_expression' && named.length === 1) return visit(named[0]);
     if (language === 'cpp' && node.type === 'number_literal' && /^[+-]/.test(node.text)) return ['unary_expression', [node.text[0], node.text[0]], ['number_literal', node.text.slice(1)]];
     const parts = node.children.filter(child => !comments.has(child.type) && (child.isNamed || !punctuation.has(child.type))).map(visit);
+    // Preserve the actual empty container kind while discarding formatting
+    // between its brace tokens. Never erase a block or a nonempty child.
+    if (!parts.length && (language === 'cpp' && node.type === 'compound_statement' || language === 'rust' && node.type === 'block')) return [node.type];
     if (language === 'gdscript' && ['unary_operator', 'unary_expression'].includes(node.type) && node.text.trimStart().startsWith('-')) parts.push(['direct-negative-literal', named[0]?.type === 'integer']);
     return parts.length ? [node.type, ...parts] : [node.type, node.text];
   };

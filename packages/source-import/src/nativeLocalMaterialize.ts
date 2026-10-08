@@ -4,9 +4,11 @@ import type { NativeLocalSourceStatement } from './nativeLocalSourceBodies';
 import type { NativeScalarSourceExpression } from './nativeScalarSourceExpression';
 import { materializeNativeRuntimeExpression } from './nativeRuntimeMaterialize';
 import { ImportFailure, type SourceSpan } from './contracts';
+import { materializeNativeControlBody } from './nativeControlMaterialize';
 
 /** Atomic body construction; no worker receipt or project/lifecycle certification. */
-export function materializeNativeLocalBody(statements: readonly NativeLocalSourceStatement[], language: NativeInventoryLanguage, entryDocument: GraphDocument, definition: VVSNodeData, context: NativeRuntimeGraphContext, sourceSha256: string, classId: string, groupedDeclarations = false, inferredDeclarations = false) {
+export function materializeNativeLocalBody(statements: readonly NativeLocalSourceStatement[], language: NativeInventoryLanguage, entryDocument: GraphDocument, definition: VVSNodeData, context: NativeRuntimeGraphContext, sourceSha256: string, classId: string, groupedDeclarations = false, inferredDeclarations = false, controlBodies = false) {
+  if (controlBodies) return materializeNativeControlBody(statements, language, entryDocument, definition, context, sourceSha256, classId, { groupedDeclarations, inferredDeclarations });
   let doc = structuredClone(entryDocument);
   const fail = (at: SourceSpan, code: string): never => { throw new ImportFailure(`NATIVE_LOCAL_MATERIALIZE_${code}`, 'This body needs its visible native declaration/read/write contract.', at); };
   if (!statements.length || !/^[a-f0-9]{64}$/.test(sourceSha256) || doc.nodes.length !== 1 || doc.nodes[0].id !== context.entryId || doc.edges.length) fail(statements[0] ?? { start: 0, end: 0 }, 'ENTRY_DOCUMENT');

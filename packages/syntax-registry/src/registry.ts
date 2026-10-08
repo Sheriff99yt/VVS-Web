@@ -145,6 +145,8 @@ export interface ListRegistryOptions {
   environmentId?: string;
   environmentManifest?: ProjectEnvironmentManifest;
   targetLanguage?: TargetLanguage;
+  /** Catalog hint resolved from the actual native Entry/Define; creation rechecks ownership. */
+  nativeControlLanguage?: TargetLanguage;
   /** Naming convention for spawn menu labels (e.g., 'global', 'python', 'auto'). */
   namingConvention?: 'global' | 'python' | 'javascript' | 'cpp' | 'verse' | 'gdscript' | 'rust' | 'csharp' | 'go' | 'auto';
 }
@@ -552,9 +554,8 @@ export function list(options: ListRegistryOptions): LibraryCategory[] {
   const { namingConvention, targetLanguage } = options;
 
   for (const kind of listCoreKinds()) {
-    // Saved native controls are printable; spawning still needs an atomic
-    // function-owned scope/body transaction before these rows can be offered.
-    if (kind.kindId === 'native_scope' || kind.kindId === 'native_empty') continue;
+    if (kind.kindId === 'native_scope' && (options.nativeControlLanguage !== targetLanguage || !['cpp', 'rust'].includes(String(targetLanguage)))) continue;
+    if (kind.kindId === 'native_empty' && (targetLanguage !== 'cpp' || options.nativeControlLanguage !== 'cpp')) continue;
     if (kind.kindId === 'parameter_set') continue; // Bound rows are supplied by the owning signature.
     if (kind.kindId === 'function_define' && !functionDeclareIsSpawnable(targetLanguage)) {
       continue;

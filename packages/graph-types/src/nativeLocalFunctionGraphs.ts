@@ -278,7 +278,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   }
   for (let count = 0; count <= doc.nodes.length; count++) {
     const next = execution.filter(edge => edge.source === previous && edge.sourceHandle === 'exec_out');
-    if (!next.length && language === 'gdscript' && unit && statements.length) break;
+    if (!next.length && unit && statements.length) break;
     if (next.length !== 1 || next[0].sourceHandle !== 'exec_out' || next[0].targetHandle !== 'exec_in') return fail('FLOW', previous);
     const node = nodes.get(next[0].target);
     if (!node || used.has(node.id) || execution.filter(edge => edge.target === node.id).length !== 1) return fail('FLOW_TARGET', next[0].target);
@@ -315,7 +315,7 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     previous = node.id;
     if (returned) break;
   }
-  if (!returned && !(language === 'gdscript' && unit && statements.length) || !allLocals.length && !statements.some(id => nodes.get(id)?.data.kindId === 'source_pass') || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
+  if (!returned && !(unit && statements.length) || !allLocals.length && !statements.some(id => nodes.get(id)?.data.kindId === 'source_pass') || execution.length !== statements.length || doc.nodes.some(node => !used.has(node.id))) return fail('BODY_OWNERSHIP', previous);
   for (const edge of doc.edges) {
     if (!used.has(edge.source) || !used.has(edge.target) || edge.target === context.entryId || edge.source === previous) return fail('EDGE_OWNERSHIP', edge.target);
     const source = nodes.get(edge.source)!, target = nodes.get(edge.target)!;

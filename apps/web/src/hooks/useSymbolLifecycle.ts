@@ -37,6 +37,7 @@ import {
 import { openGraphContainerTab } from '@/lib/graphTabs';
 import { editSourcePassPlacement, type SourcePassPlacementEdit, editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpIntegerType } from '@vvs/graph-types';
 import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
+import { transactNativeControl, type NativeControlEdit } from '@vvs/graph-types';
 
 export function useSymbolLifecycle() {
   const {
@@ -554,6 +555,14 @@ export function useSymbolLifecycle() {
     applyDocuments(inferred.documents, { preserveHistory: true, selectedNodeId: definitionId, viewTabId: activeGraphTab });
   }, [functions, variables, getDocuments, recordSymbolHistory, setFunctions, setVariables, applyDocuments, activeGraphTab]);
 
+  const updateNativeControl = useCallback((nodeId: string, edit: NativeControlEdit) => {
+    const documents = getDocuments();
+    if (!documents) throw new Error('NATIVE_CONTROL_EDIT_DOCUMENTS');
+    const next = transactNativeControl({ functions, variables, documents, targetLanguage }, nodeId, edit);
+    recordSymbolHistory('Edit native control');
+    applyDocuments(next.documents, { preserveHistory: true, viewTabId: activeGraphTab, selectedNodeId: nodeId });
+  }, [functions, variables, targetLanguage, getDocuments, recordSymbolHistory, applyDocuments, activeGraphTab]);
+
   const updateNativeScalarExpression = useCallback((nodeId: string, key: string, value: unknown) => {
     const documents = getDocuments();
     if (!documents) throw new Error('NATIVE_EXPRESSION_EDIT_DOCUMENTS');
@@ -606,6 +615,7 @@ export function useSymbolLifecycle() {
     renameFunction,
     updateNativeScalarSignature,
     updateNativeScalarExpression,
+    updateNativeControl,
     updateNativeScalarLocal,
     updateNativeScalarGroup,
     renameEvent,

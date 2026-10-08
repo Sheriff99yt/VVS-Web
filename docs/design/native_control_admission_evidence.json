@@ -1,0 +1,2885 @@
+{
+  "scope": "Handwritten original sources, real sealed worker acceptance, disk-loaded imported graph/IR26/canonical Code-panel/native syntax-type/edit/recovery evidence, and actual production/Pages worker transport, inspectors, history, persistence and conflict-aware reimport workflows; bounded initialized native scalar controls only",
+  "excludedSourceComments": [
+    "cpp/nested-joins",
+    "rust/nested-joins",
+    "gdscript/nested-joins"
+  ],
+  "observations": [
+    {
+      "language": "cpp",
+      "id": "composed",
+      "originalSha256": "9470b7893d964babcac30c840c945ef4c24030e7417f8b71b0714bc54ff3851c",
+      "originalFact": "cpp/composed",
+      "savedGraphSha256": "9f7beefa32c5dbf0a89cd094da5b1feb931b0f6e665405b0e12c59db4c1dd03d",
+      "generatedSha256": "7ae586a02115a810196e5e4ea19fdd42f5f5476b270a264dec1c6a4a7ef89552",
+      "functions": [
+        "select"
+      ],
+      "owners": 29,
+      "sourceOwnedNodes": 30
+    },
+    {
+      "language": "cpp",
+      "id": "all-return",
+      "originalSha256": "ff5c26fe406dade4877a589ba30270b1126e850694f6c855bffa9d218f0513e8",
+      "originalFact": "cpp/all-return",
+      "savedGraphSha256": "72e952a4a8e0052f4a83865b4d29c1a51a98077dce6e68fc017dcd9efc5e63b2",
+      "generatedSha256": "a7d07d426118b71995dbddaec83e18ce69d57b7f0d2c944f40aea33d2efe6b36",
+      "functions": [
+        "choose"
+      ],
+      "owners": 7,
+      "sourceOwnedNodes": 8
+    },
+    {
+      "language": "cpp",
+      "id": "return-path",
+      "originalSha256": "b35dd742b4dcf17c923078cde4c180663ca1c4ffc10ca19b9d2895a64035c435",
+      "originalFact": "cpp/return-path",
+      "savedGraphSha256": "43364dd0aaadbe6b0740700354f40264a9ef07119592b80c0570704aa3100e79",
+      "generatedSha256": "e1a03d57e3eb0dc07543e996feecd9aa7dd7b1cad2fa56bdb565b8b9c052022a",
+      "functions": [
+        "live"
+      ],
+      "owners": 10,
+      "sourceOwnedNodes": 11
+    },
+    {
+      "language": "cpp",
+      "id": "block-local",
+      "originalSha256": "352215c1cfbc002e72df31a1ae279e86e086d375e45fbd04561a85dbcfddcc4e",
+      "originalFact": "cpp/block-local",
+      "savedGraphSha256": "1c10caff35dffecb0707cd61a1ccfed0c3e073d0356eb63fd36a2ae4c2527027",
+      "generatedSha256": "5621142150c8a41cf08ee062750b0e6210de1d77513019f3b4883751f64fb4d8",
+      "functions": [
+        "scoped"
+      ],
+      "owners": 11,
+      "sourceOwnedNodes": 12
+    },
+    {
+      "language": "cpp",
+      "id": "empty-unit",
+      "originalSha256": "f3034962c6ec73d84b28a28bb4ef4461868eab9b402b6865199a688556031e26",
+      "originalFact": "cpp/empty-unit",
+      "savedGraphSha256": "4aad515bdfa54c0ac4cc9c6215bf1419e8cff6e3ffd53aa971bcb78aed8ad933",
+      "generatedSha256": "224423039dec733faf1f745f3ffec8b9149615ef18aae2c3a4c165930c82b39c",
+      "functions": [
+        "unit"
+      ],
+      "owners": 5,
+      "sourceOwnedNodes": 6
+    },
+    {
+      "language": "cpp",
+      "id": "grouped-inferred",
+      "originalSha256": "d48b4fede7437cf13cc209f746ada4f0f66d291806a3d26cf0863a5df686d482",
+      "originalFact": "cpp/grouped-inferred-original",
+      "savedGraphSha256": "34c3c8d429e2f6dc9a4ca7683127cf24de74af673324c23dc9ecb40055df1696",
+      "generatedSha256": "ba3d61300ee986facb062844e558576cb3ba2f069b4d805dc017251610b94f2c",
+      "functions": [
+        "grouped"
+      ],
+      "owners": 20,
+      "sourceOwnedNodes": 21
+    },
+    {
+      "language": "cpp",
+      "id": "nested-alternative",
+      "originalSha256": "275fa00c0a2f4a790149b644b2dd289a500b153b84fc4ef74976761a50820d03",
+      "originalFact": "cpp/nested-alternative-original",
+      "savedGraphSha256": "f12b71d25488bdc92b6b384f85cf219cc720011100efb657408c3f689776508d",
+      "generatedSha256": "4ab2f63d4f75225bd92b7202cbcb221bc5930e1d1703b91a3d68e351647e420d",
+      "functions": [
+        "nested_alt"
+      ],
+      "owners": 14,
+      "sourceOwnedNodes": 15
+    },
+    {
+      "language": "cpp",
+      "id": "empty-explicit-unit",
+      "originalSha256": "48bc9c65e0238fa08f7b605a30b7afa3e1114e7ecfc58dbadd28409dc7d1579c",
+      "originalFact": "cpp/empty-explicit-unit-original",
+      "savedGraphSha256": "2fea1b230c143de8a0fcb84f5f40e98da4d662855a1b0eb2d504adf50d80e7af",
+      "generatedSha256": "8c88619a475d2d0c65a03ba2ff79855f3299f2c826a7681fd9439e02387b0c1c",
+      "functions": [
+        "empty"
+      ],
+      "owners": 6,
+      "sourceOwnedNodes": 7
+    },
+    {
+      "language": "cpp",
+      "id": "initialized-unit",
+      "originalSha256": "c9e25fc4fe9a612af102354a26c3b20fdec67daf8d51986278d19e23fb202b51",
+      "originalFact": "cpp/initialized-unit-original",
+      "savedGraphSha256": "2329912a598640f53c2f4664092cf5c6d351b785a6b6f5c76ad1f120680b3e95",
+      "generatedSha256": "d97db774e881b412f0bd47310c48cfd95654df265635be4beb6ca9982dec161f",
+      "functions": [
+        "initialized"
+      ],
+      "owners": 6,
+      "sourceOwnedNodes": 7
+    },
+    {
+      "language": "cpp",
+      "id": "three-function-module",
+      "originalSha256": "59d7af494a60bf9d551bc99d079e38dbfb7d90928e3e24a856ce585c6ff23e8b",
+      "originalFact": "cpp/three-function-module-original",
+      "savedGraphSha256": "e4ac8a4db66cd20347ca8dbdf2a5ceb02b6a25772603f37048ead7682bafce3f",
+      "generatedSha256": "c963b794ff392988e301cb308808ea46f59e4113b92bafdbc66991b64c93d718",
+      "functions": [
+        "select",
+        "grouped",
+        "empty"
+      ],
+      "owners": 55,
+      "sourceOwnedNodes": 58
+    },
+    {
+      "language": "cpp",
+      "id": "browser-module",
+      "originalSha256": "7fa61e0edf91b0ed280a4f933ce66327be507cc2448cc48e2c3cd942a9fc38d0",
+      "originalFact": "cpp/browser-module-original",
+      "savedGraphSha256": "0e67b8bf2858cba1458ab42a1fd6aa0c356fc345a883e6239024914594404a0b",
+      "generatedSha256": "eaa549551bc86b3503012eda7c0dde7fc5937a9ebafa1cf91e1d56c795cd729e",
+      "functions": [
+        "select",
+        "nested",
+        "unit"
+      ],
+      "owners": 53,
+      "sourceOwnedNodes": 56
+    },
+    {
+      "language": "rust",
+      "id": "composed",
+      "originalSha256": "fab5817be9283d2d491083b7e6be11e87aab6f90b5c66ce9212b129253e3e2a9",
+      "originalFact": "rust/composed",
+      "savedGraphSha256": "e4e0940a613c46f6c73c7ec48e241e736c2b1cfe361f02ea04b136c9f50d1159",
+      "generatedSha256": "4903c6b24bb107bbb1fc77ec0ef4f129d766c44ab24c78b0ec116bfade1aba61",
+      "functions": [
+        "select"
+      ],
+      "owners": 29,
+      "sourceOwnedNodes": 30
+    },
+    {
+      "language": "rust",
+      "id": "all-return",
+      "originalSha256": "cd12b1f4f0b23b45b2b6875cecfcb497b4c7bb4ec6fd23c5bed6577644a9c84b",
+      "originalFact": "rust/all-return",
+      "savedGraphSha256": "dae957b84408a40fb4d24e47119a225a03a74b0ee1d307736d2173460ffd7f97",
+      "generatedSha256": "3a349e4b8eeeb0f7386e0e1c72c1b2eb485689a3802dfbf66878c1c782d62c65",
+      "functions": [
+        "choose"
+      ],
+      "owners": 7,
+      "sourceOwnedNodes": 8
+    },
+    {
+      "language": "rust",
+      "id": "return-path",
+      "originalSha256": "e3770a14d34264e8fecfe13758925d398e796f94ee68b31ab408a5ca26693055",
+      "originalFact": "rust/return-path",
+      "savedGraphSha256": "50f1128a0263a47d9a0aeaf1d617af32ce3488a59449135ae0b90f3843f88d00",
+      "generatedSha256": "9c941c0fb638fae85336b94a57b76532abc26a2decf9c860ec9e4780e328623d",
+      "functions": [
+        "live"
+      ],
+      "owners": 10,
+      "sourceOwnedNodes": 11
+    },
+    {
+      "language": "rust",
+      "id": "block-local",
+      "originalSha256": "8e47b8be916283fb56ffba4cfe05b0fe2d95be8afbf37e8fee07495e032f7138",
+      "originalFact": "rust/block-local",
+      "savedGraphSha256": "0f7792e83250f14f1840e4dfa6a918bf14d3bb6e152bb841af488a252de88ab1",
+      "generatedSha256": "c847f0c90b1355b93b5874bd36365be898b5d3b98fe1902b5aa6434843c4eea6",
+      "functions": [
+        "scoped"
+      ],
+      "owners": 11,
+      "sourceOwnedNodes": 12
+    },
+    {
+      "language": "rust",
+      "id": "empty-unit",
+      "originalSha256": "73c1d625105075e228d787302cbaa495de80ad0a3d5e4c9212dcd935afb11d9f",
+      "originalFact": "rust/empty-unit",
+      "savedGraphSha256": "64b10c24644bfb69c625905fc59ef0dbb5cc12f52eb76fb40d2fc1f94f92cef1",
+      "generatedSha256": "5abacdddf48ed5e1925019a77b1aae04cbd6c5899f690a2fffd45a926773ac43",
+      "functions": [
+        "unit"
+      ],
+      "owners": 5,
+      "sourceOwnedNodes": 6
+    },
+    {
+      "language": "rust",
+      "id": "tail-branch",
+      "originalSha256": "5175c8644393656d02ef105ca46a874289c2f9137aa5afe9619835cf3fcb5fa8",
+      "originalFact": "rust/tail-branch",
+      "savedGraphSha256": "e1188c8b18382121e9bc72172cc97e7c0b397c1ef4d5174f47ccabd90d6e82f9",
+      "generatedSha256": "e3b50e5a9cbae856b54679e3ec375a3022ef475035e61471cc5c905f468469f0",
+      "functions": [
+        "tail"
+      ],
+      "owners": 18,
+      "sourceOwnedNodes": 19
+    },
+    {
+      "language": "rust",
+      "id": "grouped-inferred",
+      "originalSha256": "b1e77ab7f05dcba3d51126ba2ed4834f26ee054de015c1299d2bec064810a98b",
+      "originalFact": "rust/grouped-inferred-original",
+      "savedGraphSha256": "581a76a70324568b8dd38c7a984c7426ce4506fc6ecaed7c95808e55b43d2f36",
+      "generatedSha256": "19ca6407b9e6b04e3bdac1d1d74992d51153f4f4d90213026be0133fb72781fc",
+      "functions": [
+        "grouped"
+      ],
+      "owners": 19,
+      "sourceOwnedNodes": 20
+    },
+    {
+      "language": "rust",
+      "id": "nested-alternative",
+      "originalSha256": "41251ed53d13facc8a6b8607a692317bb593a944cd68724b6c7efcae85a85587",
+      "originalFact": "rust/nested-alternative-original",
+      "savedGraphSha256": "538a8e833b89649f3e95fc2b6b39c25cd59894c63bae6424ab58a778bce307cb",
+      "generatedSha256": "5cd1313959997426acff75bde2925d72aa705237186941191a79b81b0e44970f",
+      "functions": [
+        "nested_alt"
+      ],
+      "owners": 14,
+      "sourceOwnedNodes": 15
+    },
+    {
+      "language": "rust",
+      "id": "empty-explicit-unit",
+      "originalSha256": "1cd9cf3f30aa65ef4ec04304c75b9098528dce7a37215abe4efe580ecf6ea6be",
+      "originalFact": "rust/empty-explicit-unit-original",
+      "savedGraphSha256": "d0838fd79d3ba01e1d70004f19a6a9e5ff6f5eb9893ffa280ddcf2842404b4cf",
+      "generatedSha256": "ca60b0380736e15101d99b9fad5df9af4269c9f875fe614c25d6c78054d47335",
+      "functions": [
+        "empty"
+      ],
+      "owners": 2,
+      "sourceOwnedNodes": 3
+    },
+    {
+      "language": "rust",
+      "id": "initialized-unit",
+      "originalSha256": "261e2f5f6663285f34b9170c84fffa993c962187890727c799e14ef3dafa95f8",
+      "originalFact": "rust/initialized-unit-original",
+      "savedGraphSha256": "0bc5be6016b7dfbfad37d9df797f5b63a780f7096994642acfb1beea5b70207d",
+      "generatedSha256": "5f5f8498b6102f095b0f46f5ba5644ac125e8e731dc4b31947568b60fe00956e",
+      "functions": [
+        "initialized"
+      ],
+      "owners": 6,
+      "sourceOwnedNodes": 7
+    },
+    {
+      "language": "rust",
+      "id": "three-function-module",
+      "originalSha256": "25589af597f0e769a19403e1668c9e1a990ed37c3ef5437c559d8a76f5d09640",
+      "originalFact": "rust/three-function-module-original",
+      "savedGraphSha256": "20af27e1d86be911128ce1eceadee95d58b92a72ee9afdaa49f2889a6e6aa410",
+      "generatedSha256": "181a983852389248f49a8b0dad97ff1fbd3e00c0147debb456b81e88e3c21c7d",
+      "functions": [
+        "select",
+        "grouped",
+        "empty"
+      ],
+      "owners": 50,
+      "sourceOwnedNodes": 53
+    },
+    {
+      "language": "rust",
+      "id": "browser-module",
+      "originalSha256": "0cb3142e487abc092dea484ac8ca3edd0c3e1f69fab9cdf2e64f28a562de1da0",
+      "originalFact": "rust/browser-module-original",
+      "savedGraphSha256": "c607d812d88b18299afbf4186c88ad8c7ea0fc9476fe05b5fc496a9cd0a2729f",
+      "generatedSha256": "97a263e70436bd91ac377d815e34023efc3a000d4e96ff1ed50c3e50e7929bfd",
+      "functions": [
+        "select",
+        "nested",
+        "unit"
+      ],
+      "owners": 53,
+      "sourceOwnedNodes": 56
+    },
+    {
+      "language": "gdscript",
+      "id": "composed",
+      "originalSha256": "a82d9315bc0b66561e8a44176790a3b5197c1d7ba51d190b0fc58c76248bf750",
+      "originalFact": "gdscript/composed",
+      "savedGraphSha256": "553e3e7eb57d4fbf38fca2cda236e51b8cb71be5684f4415b5f4dc4f6f8cd342",
+      "generatedSha256": "d255a32543dd96ec60a788870c47d5c6b67ac875630a193e371bdbb313729922",
+      "functions": [
+        "select"
+      ],
+      "owners": 29,
+      "sourceOwnedNodes": 30
+    },
+    {
+      "language": "gdscript",
+      "id": "all-return",
+      "originalSha256": "0a621d7fc5c972e1e4cf53fd4cb43a667f4c32c4e9d7d90da7865a8ef9ec9cfe",
+      "originalFact": "gdscript/all-return",
+      "savedGraphSha256": "47c3a540e01eee12f34353cab2a807fff694a7fb013813ca33facd4e5d7f2457",
+      "generatedSha256": "7b0fa638532b3b5f723ff21aba72390d42415c6258b7d065e473f3509f298786",
+      "functions": [
+        "choose"
+      ],
+      "owners": 7,
+      "sourceOwnedNodes": 8
+    },
+    {
+      "language": "gdscript",
+      "id": "return-path",
+      "originalSha256": "5b6fcc29d08f57c4652968681e1d56796ee7670347c5ba02948779bd247ba75c",
+      "originalFact": "gdscript/return-path",
+      "savedGraphSha256": "33f34b1af026567c3bd519cc203961db25588ef0293e7e07ca72fa4a976ee8a7",
+      "generatedSha256": "ea3288a1b25ae3b0f7f38f525d8d6a51ab226cb53f80784795c34a4e1d7b6153",
+      "functions": [
+        "live"
+      ],
+      "owners": 10,
+      "sourceOwnedNodes": 11
+    },
+    {
+      "language": "gdscript",
+      "id": "block-local",
+      "originalSha256": "3c0cafc2129060345c7109a8fc43512561d200884139512d1ba1111467684dff",
+      "originalFact": "gdscript/block-local",
+      "savedGraphSha256": "93ef94fc6ac27aefa4ecaacd0f9a55df408172587a09dc20d8ad5e0f404f69b3",
+      "generatedSha256": "bca3a284b1b26ab6db83847a4adcce18b165bb0f69896cca2d8b505424d6a676",
+      "functions": [
+        "scoped"
+      ],
+      "owners": 12,
+      "sourceOwnedNodes": 13
+    },
+    {
+      "language": "gdscript",
+      "id": "empty-unit",
+      "originalSha256": "d8ad1dbdd1833000b4dd4b17952f7b463d0651d22bba68bb2d97032a27a239d6",
+      "originalFact": "gdscript/empty-unit",
+      "savedGraphSha256": "1f2685d41d37a413db249ad86dfa878747e27c43318e890fc9cf2db70825b89c",
+      "generatedSha256": "cc0aa28b9a651e6b854e81e8494513f21fb12e867f50aca02f2f1e1ec6a75c94",
+      "functions": [
+        "unit"
+      ],
+      "owners": 6,
+      "sourceOwnedNodes": 7
+    },
+    {
+      "language": "gdscript",
+      "id": "elif-only-path",
+      "originalSha256": "dd6585c10f89c726e88ac5bca1f7e7fa027d2aa6d10e668993343a5f38196c11",
+      "originalFact": "gdscript/elif-only-path",
+      "savedGraphSha256": "3a1f3abdd6e996f9b388574166f35f42ab1a18b91a006367bfa0a49d69d58e0a",
+      "generatedSha256": "a488292d0c203ccedae022c8ea20ea9b33a1914eca7d76a3a2eb3b1b1ae95261",
+      "functions": [
+        "elif_path"
+      ],
+      "owners": 18,
+      "sourceOwnedNodes": 19
+    },
+    {
+      "language": "gdscript",
+      "id": "grouped-inferred",
+      "originalSha256": "03fc93927c6fcee8152046e44c1a48619ba672eb739e0e2bd2d46a22af0c9f8b",
+      "originalFact": "gdscript/grouped-inferred-original",
+      "savedGraphSha256": "29bc2c4dee531ea520ae532ea1825294ea9be95ba296bab5a328e561d740b43d",
+      "generatedSha256": "079812e324bb12391ae6446f009f3d2bae9de1c06f42e59b219d3a81f76f1542",
+      "functions": [
+        "grouped"
+      ],
+      "owners": 19,
+      "sourceOwnedNodes": 20
+    },
+    {
+      "language": "gdscript",
+      "id": "nested-alternative",
+      "originalSha256": "e67e8792f81502dd3bfa5cb146bb237c81572c92ca3fa53a8fd5bba927f51536",
+      "originalFact": "gdscript/nested-alternative-original",
+      "savedGraphSha256": "9f3e7c11219d192f28f59c9c939e23cc0dd3ba0926ac5002c876c749464542f8",
+      "generatedSha256": "f6e8057fb68ded7ee6bc3a563b34363f0247f2297cf59f02168fbf56cfffbe10",
+      "functions": [
+        "nested_alt"
+      ],
+      "owners": 14,
+      "sourceOwnedNodes": 15
+    },
+    {
+      "language": "gdscript",
+      "id": "empty-explicit-unit",
+      "originalSha256": "c13bb0c200b01b6c98e7c04afabb709bb867de3579d34483d1c32e34a241c9bf",
+      "originalFact": "gdscript/empty-explicit-unit-original",
+      "savedGraphSha256": "4ac32c1a954f9adc39a3af1c30b75c79c421d361930bbbfaf43fac53227ca511",
+      "generatedSha256": "48c08de206a3296c0d051e994e76a0e70970d751346bb256b49c47858995e2a3",
+      "functions": [
+        "empty"
+      ],
+      "owners": 2,
+      "sourceOwnedNodes": 3
+    },
+    {
+      "language": "gdscript",
+      "id": "initialized-unit",
+      "originalSha256": "081128f2afc9848182f79391645be385deaaf86892105e1e14714ba23c46f0c2",
+      "originalFact": "gdscript/initialized-unit-original",
+      "savedGraphSha256": "dbe55c1d4f75cd621aead4ec1e70b1ed34567463d0a284de94fa87304249cf87",
+      "generatedSha256": "5b418e323a53e5032cd1cb6082f41ba3b930427eb485489a7aa905ab3fc534a6",
+      "functions": [
+        "initialized"
+      ],
+      "owners": 6,
+      "sourceOwnedNodes": 7
+    },
+    {
+      "language": "gdscript",
+      "id": "three-function-module",
+      "originalSha256": "5b8a870893a304a5fa51eda934e2920c8d429a32627a6075880e440cea770130",
+      "originalFact": "gdscript/three-function-module-original",
+      "savedGraphSha256": "e61c86eb863bbdb4ea586c4436cc942f36392b30149b7c00ea5908add016e06f",
+      "generatedSha256": "7012cf7df6ac7c52185cf576ff9dc4500e280e7d45fec322c3223db1eb7e6372",
+      "functions": [
+        "select",
+        "grouped",
+        "empty"
+      ],
+      "owners": 50,
+      "sourceOwnedNodes": 53
+    },
+    {
+      "language": "gdscript",
+      "id": "browser-module",
+      "originalSha256": "59889df4794644a52646a66289c8aecdb5b2cb9fd8d5626f2c34c2970b7a3fd9",
+      "originalFact": "gdscript/browser-module-original",
+      "savedGraphSha256": "b902bb3094e876e734647faef7e8de4cb2908bb4dd807f243a5963cb2719710c",
+      "generatedSha256": "d9025e9d09eb2a4b5110f98bdfab5c03384fd6c26fb59a1e4021064b6d831d2e",
+      "functions": [
+        "select",
+        "nested",
+        "unit"
+      ],
+      "owners": 54,
+      "sourceOwnedNodes": 57
+    }
+  ],
+  "edits": [
+    {
+      "language": "cpp",
+      "id": "imported-scope-style-edit",
+      "nodeId": "native-78a2dd88fd992561b7334d53-scope-4",
+      "generatedSha256": "5a40b35357012ac0e043795fab254efb2e8fd5ea126ddddea2154d5b4bae5cca",
+      "owners": 7
+    },
+    {
+      "language": "cpp",
+      "id": "browser-module-local-rename",
+      "nodeId": "native-9d62295baa03ae268978620b-statement-10",
+      "generatedSha256": "7888f2873f403e1ef8a9f923279f96498e53bc9f5e9b48c8da15635184311c33",
+      "owners": 53
+    },
+    {
+      "language": "cpp",
+      "id": "browser-module-condition-edit",
+      "nodeId": "native-9d62295baa03ae268978620b-expression-20-11",
+      "generatedSha256": "97f6bd18fed447cc629d8030c4816236c47227fa93455fd9737be043a895b63c",
+      "owners": 53
+    },
+    {
+      "language": "rust",
+      "id": "browser-module-local-rename",
+      "nodeId": "native-16d99b685c17aa66b5076a9b-statement-10",
+      "generatedSha256": "54073bf759d9b804d1c51ac4c43292eb05f749a28a6ae438ffc64525508f1b2e",
+      "owners": 53
+    },
+    {
+      "language": "rust",
+      "id": "browser-module-condition-edit",
+      "nodeId": "native-16d99b685c17aa66b5076a9b-expression-20-11",
+      "generatedSha256": "57ea2b5e9dc56db171db1e09144038893b8176c013c3730704304d4c5c99c9b6",
+      "owners": 53
+    },
+    {
+      "language": "gdscript",
+      "id": "browser-module-local-rename",
+      "nodeId": "native-3263ab32a6cacbf779601e82-statement-10",
+      "generatedSha256": "42d49e2bb369a9bbcb99570b788432be38e3c2a894110fd67fe1c6ac65b7c402",
+      "owners": 54
+    },
+    {
+      "language": "gdscript",
+      "id": "browser-module-condition-edit",
+      "nodeId": "native-3263ab32a6cacbf779601e82-expression-20-11",
+      "generatedSha256": "a79b16c6809e856bef6a4914cbeb0c657abe82bf3155323673704cdc6a76b05c",
+      "owners": 54
+    }
+  ],
+  "savedMutations": [
+    {
+      "language": "cpp",
+      "id": "browser-module-invalid-condition",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "cpp",
+      "id": "browser-module-foreign-index",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "cpp",
+      "id": "browser-module-invalid-alternative",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "rust",
+      "id": "imported-tail-style-edit",
+      "diagnosticCodes": []
+    },
+    {
+      "language": "rust",
+      "id": "browser-module-invalid-condition",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "rust",
+      "id": "browser-module-foreign-index",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "rust",
+      "id": "browser-module-invalid-alternative",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "gdscript",
+      "id": "browser-module-invalid-condition",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "gdscript",
+      "id": "browser-module-foreign-index",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    },
+    {
+      "language": "gdscript",
+      "id": "browser-module-invalid-alternative",
+      "diagnosticCodes": [
+        "NATIVE_SCALAR_FUNCTION_BODY"
+      ]
+    }
+  ],
+  "native": {
+    "scope": "Handwritten new native sources and actual imported disk-loaded Code-panel/generated/edited syntax-type contrasts; no target execution, runtime/effect or browser certification",
+    "toolchainHashes": {
+      "rustc-1.99.0-x86_64-pc-windows-msvc.tar.xz": "20fed82e629c1ed145f9e9bdee9aad65e790d4237a49bcfc61221eda69e35b14",
+      "bin/rust-gdb": "7054a508ece38b5bb81860e8ddbcd62021fab6432026789970ebbba8b84f6163",
+      "bin/rust-lldb": "a82c91ccb285aa4a1dbcf08cda68ba4e8c36082af0adfefdee514673113815da",
+      "bin/rustc_main-d31c6813d35ee100.pdb": "6687fc476b4e7e096b7fa756312d086f2e59daa1a565924fdcb17d83acb55849",
+      "bin/rustdoc.pdb": "b66ef377f7c2962183bc290161b8ca6b9955be4580213dc0ef701d389b7b1bd9",
+      "bin/rustc.pdb": "6687fc476b4e7e096b7fa756312d086f2e59daa1a565924fdcb17d83acb55849",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/wasm-ld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/wasm-component-ld.pdb": "5d9a8e5727f7afd53b703eb6e896de7383ce54b8da812c817b54f28e247e5fe7",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld64.lld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld.lld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "bin/rustc_driver-9cc664dca72b379e.pdb": "90a6231d23816b0cbecec7af3462be41f2a357ff9412529aff58f67fbc319946",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/lld-link.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+      "bin/rust-windbg.cmd": "42607991c8f3040a5e7bbf222272007e741ea96e97499a16bc6ab2fc77ab10f5",
+      "bin/rustdoc.exe": "b2efc6d05723fb258f743fdd3d8e5c0883635c54595ff75fb8623ac344cbe52e",
+      "bin/rustc.exe": "fc40f1c8b65095a22a48c111aadc279c26a049b7e4161e8b99ffe3eb23873e86",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/wasm-ld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/wasm-component-ld.exe": "1f5e61fe191de2fccef10069fd54b713225049cf33a91a433afb8665eb7229ab",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/rust-lld.exe": "b4b3a7e91505e6ab40f97493bebe398908f63582d686b72111e8ca8b08351bf5",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld64.lld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld.lld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/lld-link.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+      "lib/rustlib/x86_64-pc-windows-msvc/bin/rust-objcopy.exe": "82695f1363a1d050fd79253f70d490448df8a4b53d0d207af6d999f7aad8f8ee",
+      "bin/rust-gdbgui": "bc60613775a098e59b49fa4584cea73631697fe1456c44284c337d6700340315",
+      "bin/rustc_driver-9cc664dca72b379e.dll": "6e0929ce2af23442bd04d9a03e9311e8f6806dafd54af8f6a85c3cee535bfa73",
+      "lib/rustlib/etc/intrinsic.natvis": "b02c8ed02c876061d2ff782fb1517c10c83bf09dd4e7503dcd528515c04e4c62",
+      "lib/rustlib/etc/liballoc.natvis": "aa59eb147bedcc03a7596e4b08ff386290d824dbd6b60a4076b9c593d84749c6",
+      "lib/rustlib/etc/libstd.natvis": "2752f6eb93700921f0a08881c8abd9aa6a7354e1c962825070ebe7410dd7f16a",
+      "lib/rustlib/etc/libcore.natvis": "840c5d32034d0881337a749a371fda83090a6e871c73c79fce30addf74f72c7a",
+      "lib/rustlib/etc/gdb_lookup.py": "e0b68235a6c2874ef24922e2cd903baf91b258b9590a60ab8779b989d84927ae",
+      "lib/rustlib/etc/lldb_lookup.py": "183b7ad0118b2f27e713dfaf4052908ddc6bd50544e724725112d1ae4291fa4b",
+      "lib/rustlib/etc/rust_types.py": "e1bb4a46461b943999c9e2346c71808168a982cbf812587622d9c807f32d5bb5",
+      "lib/rustlib/etc/gdb_providers.py": "cb65879ac99f0b654035e3d8ba7504608c00f428db495dad517876a6f9b05034",
+      "lib/rustlib/etc/lldb_providers.py": "79b6372863088b358db4a386655cedfad77c6d7af4abbc91d280fea7f6ecff20",
+      "lib/rustlib/etc/gdb_load_rust_pretty_printers.py": "a32e7857651bc7ed7c52dfc71131cbbea01a5cd1886399876032c4de60fa4886",
+      "rust-std-1.99.0-x86_64-pc-windows-msvc.tar.xz": "adadeafff137a7610884696912b853d4de259c4299ab035b66661e2e0f923ff0",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libwindows_link-52ff9cba00c16b00.rmeta": "508144936a019ed0711839612759ea4614d129079876ff314c99e10f4667e513",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libgetopts-898878340f7829a0.rmeta": "c3a9ab081c0a5c0ae657b07362846555dec77c3992e43497e728eb13af73f92f",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/liballoc-a363f509dabb8931.rmeta": "105c3e7d149ab3228152a1773e04e14173d9efb7b76d561fd96b553efdb52e8e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_literal_escaper-4ab2b250cd0fbd51.rmeta": "fb5a6067253a6de92721a85339405946a50125dfb1a47f609845d816687e8989",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_demangle-b90cf45bba421ef1.rmeta": "fad77bd8de3cf34363336c2cbdca6f3354a5724fc584f403aecace7e401d8b04",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd_detect-2e160def0ea9d132.rmeta": "7135bfd9cc4bf794ced9c3150443c1702c53c4ffee9eb94f8d7fca4ffba9a6e1",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libprofiler_builtins-081e5f134b6ad2c2.rmeta": "3316f682e426546f867f5bcd79955acb02f8ceac9a12c04f83a5efc1768229fb",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libhashbrown-127e4acb9a2b8e23.rmeta": "5c3dd18aaf83101729ed04c67999a02535edf40f207523b7b14f752107fa86dc",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_core-d884e447843196b3.rmeta": "3bfef291e8188bfad50a47cacf23bbbdeee727144eb253a95f586fabba283cc9",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcompiler_builtins-a775fe6e194ff2d3.rmeta": "ae704dfceaed2c8ea50679d31e14f80741b2522a9927937e2c90265e97193885",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_unwind-9a6982b5613ae144.rmeta": "845ac098131077f8cb72b1f12e9658cdc858b39c58fa54297e44354c862c4986",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd-512d688ad63bc3c4.rmeta": "c4e5b75cc98f4fd6364ec507071f83a2a8d5bfec63b7f66897d777b449e1c9f2",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libsysroot-1cb5b46afa3fa0b5.rmeta": "a9aea9958f6e2a7f7e2f41205b303de1af0605cea5e9c01da6547a12ad209e07",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_alloc-76c33a2f4e55dbc7.rmeta": "e73ae721fa7bfdd8a786b5ccab2f974628e95232f6fd9f1c041981b8f78499b5",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libproc_macro-420b1f4ed5a959c9.rmeta": "3ffbd50c7cc61906c9abecdca0fdc6145b175cc5786fecea3a5f9f1e0f3c52b6",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcfg_if-61530a3e12046ff9.rmeta": "53141b1fc768407dc82a7b829f0346acbc6ea97064754b5352f6394f503eebb2",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcore-4783344a2f21d44d.rmeta": "1f91f520e30e67fdb05798f343556626129c47218ae6bb5cc982202716c7c9d4",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_abort-a5dfefaf5531647d.rmeta": "238145b99fe6c4bcd69b3883555dce1f234f2aaad90914d3d07d42eef250f738",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libunwind-aa4157fe466f159e.rmeta": "4b899d75e25a072278163ea3f02874134661b58de0317b7c47fe8c8d8848f81e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_std-dabb1b9b396304ee.rmeta": "f3c53bc4aff8f1188132f6e9aec3231195a72f409be12084d8a18041804c7dfb",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libtest-d303f45be7ac867f.rmeta": "8bd7310c2e2ff97492583380d5b1c361f186e5f3da40b15d65f3fa73842eb0af",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.pdb": "13939dc5c5e7dcc275a3d85eb63cfda2b501b99c625d0ac32f29b252dc05690b",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.dll.lib": "0e29edbcab9ec7ef685e84352d66deca6240beed3386a957012aa66072341244",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libwindows_link-52ff9cba00c16b00.rlib": "5bf7856ebbcec9123f1001dc42d873e101a686b82636354f212ccfc95ff18be7",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libgetopts-898878340f7829a0.rlib": "86a403a0b57c04d03f09c04ec5202c2b3c91792f2ef1b7cf0702fcb64fc38e48",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/liballoc-a363f509dabb8931.rlib": "f67abc76c7b8e81e64c43a049d99581e9df4130040a434db32d16d2aa41f3942",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_literal_escaper-4ab2b250cd0fbd51.rlib": "a9b9d5ea18b0edf762f4fa8f5d09ed0c4ba2cfb17d81c820cbc5725e0f246ca3",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_demangle-b90cf45bba421ef1.rlib": "aee5251d3cd413811fa6f8a793781376dd5b58da28e4398163f5557ebe929108",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd_detect-2e160def0ea9d132.rlib": "fcd74c76a621127e5f2d9d34bab5130d95f198e141145943c019127c0804f470",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libprofiler_builtins-081e5f134b6ad2c2.rlib": "e3c658fd0b18f0fddcacf7cd4b7962f33dc5917b6fe3f88a97f792fd39770c9e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libhashbrown-127e4acb9a2b8e23.rlib": "ee13f6fc6ef51d350bb2adc2c003b581e3d9fd13ed22ebf18b69e8887dae816e",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_core-d884e447843196b3.rlib": "f4ebbcff98bb9a2c6f810484fc991732d803a012b7a9fbaf344c4a57b43257f0",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcompiler_builtins-a775fe6e194ff2d3.rlib": "b5b5aa1c4c55a144f25707b00feedf7128355938e02310456fc54c1eeabc1979",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_unwind-9a6982b5613ae144.rlib": "76f373e1a4cba8b94642e927aeb1b786b90fc664263e499df302fe2e26fbb031",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd-512d688ad63bc3c4.rlib": "6b1d0581a7d28133c12c58ed61388a968fbcf1c2029bc237df5074fda258b084",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libsysroot-1cb5b46afa3fa0b5.rlib": "839711606f27e003fbe88fa6167b3a664aa59c3f9ff007eeffdded56acb9f85a",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_alloc-76c33a2f4e55dbc7.rlib": "82b1072dea8a697b1f9d3e8639f9fe1682ed9149aa179ea32473edd68ea6b467",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libproc_macro-420b1f4ed5a959c9.rlib": "dbb9e15372b197614addae3a09939a0b76ef5e2fa5fe61f063ff5ac986d27b9c",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcfg_if-61530a3e12046ff9.rlib": "75e8e9d55828dd0983e4a8bc333b3e886ff30ad8b0bf5d4ec926eda98627bc33",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libcore-4783344a2f21d44d.rlib": "a188bd90eaf7a38a1db1398f1276bb005cd7f96788259d695592b16dc5fcd311",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_abort-a5dfefaf5531647d.rlib": "74c9b1232c49dbd4ef6f344d90ff3d6f4a68a10a6459c23fc7cec7fa58a1a577",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libunwind-aa4157fe466f159e.rlib": "19887b58781d56c23bb27f5403384c20f2a41cb09f41fa75c9dd17848da7a0ce",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_std-dabb1b9b396304ee.rlib": "1e6ef6ebe50f69237dd72981176e915e2968517c30323393cff973b19663182b",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/libtest-d303f45be7ac867f.rlib": "c581a46b78fdee7b30d15a04289e5d90f59df9c1146919cdde6e3bc42b3b47a7",
+      "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.dll": "c6150d2d75b07f0dd1bda89f33ca51736a7ef6ae22abcd302a8896e824cc891a",
+      "Godot_v4.5.2-stable_win64.exe.zip": "3766090865330ab2a0ed33594520394b711c620b1378f9223904faeef60f2f14",
+      "Godot_v4.5.2-stable_win64.exe": "a2a2eb7eae9ce159042f6dc3aca89f6d0e4cccb92d3a4892cc8128c958b1d466",
+      "Godot_v4.5.2-stable_win64_console.exe": "446e08f71624052572f96de9031850ba96382ce6752adde38bb955b0a49bed01",
+      "clang++.exe": "20a8e84f2bd6a9b771f05caf764a67054e917177d132d119986e7c7936e148b8"
+    },
+    "profiles": {
+      "cpp": "Clang19.1.5 C++17 Windows MSVC LLP64 isolated syntax/type checks",
+      "rust": "rustc1.99 edition2021 Windows MSVC library metadata-only",
+      "gdscript": "Godot4.5.2 isolated headless script check-only"
+    },
+    "cases": [
+      {
+        "language": "cpp",
+        "id": "composed-generated",
+        "sourceSha256": "7ae586a02115a810196e5e4ea19fdd42f5f5476b270a264dec1c6a4a7ef89552",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-composed-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "all-return-generated",
+        "sourceSha256": "a7d07d426118b71995dbddaec83e18ce69d57b7f0d2c944f40aea33d2efe6b36",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-all-return-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "imported-scope-style-edit",
+        "sourceSha256": "5a40b35357012ac0e043795fab254efb2e8fd5ea126ddddea2154d5b4bae5cca",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-imported-scope-style-edit.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "return-path-generated",
+        "sourceSha256": "e1a03d57e3eb0dc07543e996feecd9aa7dd7b1cad2fa56bdb565b8b9c052022a",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-return-path-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "block-local-generated",
+        "sourceSha256": "5621142150c8a41cf08ee062750b0e6210de1d77513019f3b4883751f64fb4d8",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-block-local-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "empty-unit-generated",
+        "sourceSha256": "224423039dec733faf1f745f3ffec8b9149615ef18aae2c3a4c165930c82b39c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-empty-unit-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "grouped-inferred-generated",
+        "sourceSha256": "ba3d61300ee986facb062844e558576cb3ba2f069b4d805dc017251610b94f2c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-grouped-inferred-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "grouped-inferred-original",
+        "sourceSha256": "d48b4fede7437cf13cc209f746ada4f0f66d291806a3d26cf0863a5df686d482",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-grouped-inferred-original.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "nested-alternative-generated",
+        "sourceSha256": "4ab2f63d4f75225bd92b7202cbcb221bc5930e1d1703b91a3d68e351647e420d",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-nested-alternative-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "nested-alternative-original",
+        "sourceSha256": "275fa00c0a2f4a790149b644b2dd289a500b153b84fc4ef74976761a50820d03",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-nested-alternative-original.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "empty-explicit-unit-generated",
+        "sourceSha256": "8c88619a475d2d0c65a03ba2ff79855f3299f2c826a7681fd9439e02387b0c1c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-empty-explicit-unit-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "empty-explicit-unit-original",
+        "sourceSha256": "48bc9c65e0238fa08f7b605a30b7afa3e1114e7ecfc58dbadd28409dc7d1579c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-empty-explicit-unit-original.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "initialized-unit-generated",
+        "sourceSha256": "d97db774e881b412f0bd47310c48cfd95654df265635be4beb6ca9982dec161f",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-initialized-unit-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "initialized-unit-original",
+        "sourceSha256": "c9e25fc4fe9a612af102354a26c3b20fdec67daf8d51986278d19e23fb202b51",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-initialized-unit-original.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "three-function-module-generated",
+        "sourceSha256": "c963b794ff392988e301cb308808ea46f59e4113b92bafdbc66991b64c93d718",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-three-function-module-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "three-function-module-original",
+        "sourceSha256": "59d7af494a60bf9d551bc99d079e38dbfb7d90928e3e24a856ce585c6ff23e8b",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-three-function-module-original.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "browser-module-generated",
+        "sourceSha256": "eaa549551bc86b3503012eda7c0dde7fc5937a9ebafa1cf91e1d56c795cd729e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-browser-module-generated.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "browser-module-original",
+        "sourceSha256": "7fa61e0edf91b0ed280a4f933ce66327be507cc2448cc48e2c3cd942a9fc38d0",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-browser-module-original.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "browser-module-local-rename",
+        "sourceSha256": "7888f2873f403e1ef8a9f923279f96498e53bc9f5e9b48c8da15635184311c33",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-browser-module-local-rename.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "browser-module-condition-edit",
+        "sourceSha256": "97f6bd18fed447cc629d8030c4816236c47227fa93455fd9737be043a895b63c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-browser-module-condition-edit.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "cpp",
+        "id": "browser-module-rejected-native-binding",
+        "sourceSha256": "0a83383d20129c5385ab82d8dcd227b8a5d5625895affaee17964a846415897a",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c++17",
+          "-nostdinc",
+          "-nostdinc++",
+          "-fsyntax-only",
+          "-fno-color-diagnostics",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\cpp-browser-module-rejected-native-binding.cpp"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "composed-generated",
+        "sourceSha256": "4903c6b24bb107bbb1fc77ec0ef4f129d766c44ab24c78b0ec116bfade1aba61",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-composed-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "all-return-generated",
+        "sourceSha256": "3a349e4b8eeeb0f7386e0e1c72c1b2eb485689a3802dfbf66878c1c782d62c65",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-all-return-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "return-path-generated",
+        "sourceSha256": "9c941c0fb638fae85336b94a57b76532abc26a2decf9c860ec9e4780e328623d",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-return-path-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "block-local-generated",
+        "sourceSha256": "c847f0c90b1355b93b5874bd36365be898b5d3b98fe1902b5aa6434843c4eea6",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-block-local-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "empty-unit-generated",
+        "sourceSha256": "5abacdddf48ed5e1925019a77b1aae04cbd6c5899f690a2fffd45a926773ac43",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-empty-unit-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "tail-branch-generated",
+        "sourceSha256": "e3b50e5a9cbae856b54679e3ec375a3022ef475035e61471cc5c905f468469f0",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-tail-branch-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "grouped-inferred-generated",
+        "sourceSha256": "19ca6407b9e6b04e3bdac1d1d74992d51153f4f4d90213026be0133fb72781fc",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-grouped-inferred-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "grouped-inferred-original",
+        "sourceSha256": "b1e77ab7f05dcba3d51126ba2ed4834f26ee054de015c1299d2bec064810a98b",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-grouped-inferred-original.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "nested-alternative-generated",
+        "sourceSha256": "5cd1313959997426acff75bde2925d72aa705237186941191a79b81b0e44970f",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-nested-alternative-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "nested-alternative-original",
+        "sourceSha256": "41251ed53d13facc8a6b8607a692317bb593a944cd68724b6c7efcae85a85587",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-nested-alternative-original.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "empty-explicit-unit-generated",
+        "sourceSha256": "ca60b0380736e15101d99b9fad5df9af4269c9f875fe614c25d6c78054d47335",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-empty-explicit-unit-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "empty-explicit-unit-original",
+        "sourceSha256": "1cd9cf3f30aa65ef4ec04304c75b9098528dce7a37215abe4efe580ecf6ea6be",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-empty-explicit-unit-original.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "initialized-unit-generated",
+        "sourceSha256": "5f5f8498b6102f095b0f46f5ba5644ac125e8e731dc4b31947568b60fe00956e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-initialized-unit-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "initialized-unit-original",
+        "sourceSha256": "261e2f5f6663285f34b9170c84fffa993c962187890727c799e14ef3dafa95f8",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-initialized-unit-original.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "three-function-module-generated",
+        "sourceSha256": "181a983852389248f49a8b0dad97ff1fbd3e00c0147debb456b81e88e3c21c7d",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-three-function-module-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "three-function-module-original",
+        "sourceSha256": "25589af597f0e769a19403e1668c9e1a990ed37c3ef5437c559d8a76f5d09640",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-three-function-module-original.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "browser-module-generated",
+        "sourceSha256": "97a263e70436bd91ac377d815e34023efc3a000d4e96ff1ed50c3e50e7929bfd",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-browser-module-generated.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "browser-module-original",
+        "sourceSha256": "0cb3142e487abc092dea484ac8ca3edd0c3e1f69fab9cdf2e64f28a562de1da0",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-browser-module-original.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "browser-module-local-rename",
+        "sourceSha256": "54073bf759d9b804d1c51ac4c43292eb05f749a28a6ae438ffc64525508f1b2e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-browser-module-local-rename.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "browser-module-condition-edit",
+        "sourceSha256": "57ea2b5e9dc56db171db1e09144038893b8176c013c3730704304d4c5c99c9b6",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-browser-module-condition-edit.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "rust",
+        "id": "browser-module-rejected-native-binding",
+        "sourceSha256": "36f634568f783ed5548861bc15ed362a916ad2ae5e900b9ddc4a6fb09fac813c",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+          "--sysroot",
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+          "--edition=2021",
+          "--target=x86_64-pc-windows-msvc",
+          "--crate-type=lib",
+          "--crate-name=trusted_scalars",
+          "--emit=metadata",
+          "--error-format=json",
+          "-o",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\trusted.rmeta",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\rust-browser-module-rejected-native-binding.rs"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "composed-generated",
+        "sourceSha256": "d255a32543dd96ec60a788870c47d5c6b67ac875630a193e371bdbb313729922",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-composed-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "all-return-generated",
+        "sourceSha256": "7b0fa638532b3b5f723ff21aba72390d42415c6258b7d065e473f3509f298786",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-all-return-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "return-path-generated",
+        "sourceSha256": "ea3288a1b25ae3b0f7f38f525d8d6a51ab226cb53f80784795c34a4e1d7b6153",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-return-path-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "block-local-generated",
+        "sourceSha256": "bca3a284b1b26ab6db83847a4adcce18b165bb0f69896cca2d8b505424d6a676",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-block-local-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "empty-unit-generated",
+        "sourceSha256": "cc0aa28b9a651e6b854e81e8494513f21fb12e867f50aca02f2f1e1ec6a75c94",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-empty-unit-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "elif-only-path-generated",
+        "sourceSha256": "a488292d0c203ccedae022c8ea20ea9b33a1914eca7d76a3a2eb3b1b1ae95261",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-elif-only-path-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "grouped-inferred-generated",
+        "sourceSha256": "079812e324bb12391ae6446f009f3d2bae9de1c06f42e59b219d3a81f76f1542",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-grouped-inferred-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "grouped-inferred-original",
+        "sourceSha256": "03fc93927c6fcee8152046e44c1a48619ba672eb739e0e2bd2d46a22af0c9f8b",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-grouped-inferred-original.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "nested-alternative-generated",
+        "sourceSha256": "f6e8057fb68ded7ee6bc3a563b34363f0247f2297cf59f02168fbf56cfffbe10",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-nested-alternative-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "nested-alternative-original",
+        "sourceSha256": "e67e8792f81502dd3bfa5cb146bb237c81572c92ca3fa53a8fd5bba927f51536",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-nested-alternative-original.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "empty-explicit-unit-generated",
+        "sourceSha256": "48c08de206a3296c0d051e994e76a0e70970d751346bb256b49c47858995e2a3",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-empty-explicit-unit-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "empty-explicit-unit-original",
+        "sourceSha256": "c13bb0c200b01b6c98e7c04afabb709bb867de3579d34483d1c32e34a241c9bf",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-empty-explicit-unit-original.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "initialized-unit-generated",
+        "sourceSha256": "5b418e323a53e5032cd1cb6082f41ba3b930427eb485489a7aa905ab3fc534a6",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-initialized-unit-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "initialized-unit-original",
+        "sourceSha256": "081128f2afc9848182f79391645be385deaaf86892105e1e14714ba23c46f0c2",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-initialized-unit-original.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "three-function-module-generated",
+        "sourceSha256": "7012cf7df6ac7c52185cf576ff9dc4500e280e7d45fec322c3223db1eb7e6372",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-three-function-module-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "three-function-module-original",
+        "sourceSha256": "5b8a870893a304a5fa51eda934e2920c8d429a32627a6075880e440cea770130",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-three-function-module-original.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "browser-module-generated",
+        "sourceSha256": "d9025e9d09eb2a4b5110f98bdfab5c03384fd6c26fb59a1e4021064b6d831d2e",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-browser-module-generated.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "browser-module-original",
+        "sourceSha256": "59889df4794644a52646a66289c8aecdb5b2cb9fd8d5626f2c34c2970b7a3fd9",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-browser-module-original.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "browser-module-local-rename",
+        "sourceSha256": "42d49e2bb369a9bbcb99570b788432be38e3c2a894110fd67fe1c6ac65b7c402",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-browser-module-local-rename.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "browser-module-condition-edit",
+        "sourceSha256": "a79b16c6809e856bef6a4914cbeb0c657abe82bf3155323673704cdc6a76b05c",
+        "expectedValid": true,
+        "exitCode": 0,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-browser-module-condition-edit.gd"
+        ],
+        "errors": []
+      },
+      {
+        "language": "gdscript",
+        "id": "browser-module-rejected-native-binding",
+        "sourceSha256": "461bdb75ed0c63a0462ff3dda1e91515ad2c16d61614757b4b082f8d97aa225b",
+        "expectedValid": false,
+        "exitCode": 1,
+        "command": [
+          "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+          "--headless",
+          "--path",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\godot",
+          "--check-only",
+          "--script",
+          "S:\\Projects\\VVS Web\\scratch\\native-control-admission\\gdscript-browser-module-rejected-native-binding.gd"
+        ],
+        "errors": []
+      }
+    ],
+    "failures": [],
+    "freshChecked": 63,
+    "retainedAdmissionCases": 0,
+    "retainedOriginalSources": {
+      "report": "scratch/native-control-source/results.json",
+      "verification": "Common oracle empty-retry verifies exact current source bytes, expectations, command paths/profiles and toolchain hashes; no recompilation",
+      "checked": 37,
+      "toolchainHashes": {
+        "rustc-1.99.0-x86_64-pc-windows-msvc.tar.xz": "20fed82e629c1ed145f9e9bdee9aad65e790d4237a49bcfc61221eda69e35b14",
+        "bin/rust-gdb": "7054a508ece38b5bb81860e8ddbcd62021fab6432026789970ebbba8b84f6163",
+        "bin/rust-lldb": "a82c91ccb285aa4a1dbcf08cda68ba4e8c36082af0adfefdee514673113815da",
+        "bin/rustc_main-d31c6813d35ee100.pdb": "6687fc476b4e7e096b7fa756312d086f2e59daa1a565924fdcb17d83acb55849",
+        "bin/rustdoc.pdb": "b66ef377f7c2962183bc290161b8ca6b9955be4580213dc0ef701d389b7b1bd9",
+        "bin/rustc.pdb": "6687fc476b4e7e096b7fa756312d086f2e59daa1a565924fdcb17d83acb55849",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/wasm-ld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/wasm-component-ld.pdb": "5d9a8e5727f7afd53b703eb6e896de7383ce54b8da812c817b54f28e247e5fe7",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld64.lld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld.lld.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+        "bin/rustc_driver-9cc664dca72b379e.pdb": "90a6231d23816b0cbecec7af3462be41f2a357ff9412529aff58f67fbc319946",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/lld-link.pdb": "f2e8c380c502721c3301eddb6719d8add7be761840ba3bafa65403a514d0fce1",
+        "bin/rust-windbg.cmd": "42607991c8f3040a5e7bbf222272007e741ea96e97499a16bc6ab2fc77ab10f5",
+        "bin/rustdoc.exe": "b2efc6d05723fb258f743fdd3d8e5c0883635c54595ff75fb8623ac344cbe52e",
+        "bin/rustc.exe": "fc40f1c8b65095a22a48c111aadc279c26a049b7e4161e8b99ffe3eb23873e86",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/wasm-ld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/wasm-component-ld.exe": "1f5e61fe191de2fccef10069fd54b713225049cf33a91a433afb8665eb7229ab",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/rust-lld.exe": "b4b3a7e91505e6ab40f97493bebe398908f63582d686b72111e8ca8b08351bf5",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld64.lld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/ld.lld.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/gcc-ld/lld-link.exe": "dafc965162fb6135b4589ea455f8558b45e2255dabb162fbd8ee04be80d21ecd",
+        "lib/rustlib/x86_64-pc-windows-msvc/bin/rust-objcopy.exe": "82695f1363a1d050fd79253f70d490448df8a4b53d0d207af6d999f7aad8f8ee",
+        "bin/rust-gdbgui": "bc60613775a098e59b49fa4584cea73631697fe1456c44284c337d6700340315",
+        "bin/rustc_driver-9cc664dca72b379e.dll": "6e0929ce2af23442bd04d9a03e9311e8f6806dafd54af8f6a85c3cee535bfa73",
+        "lib/rustlib/etc/intrinsic.natvis": "b02c8ed02c876061d2ff782fb1517c10c83bf09dd4e7503dcd528515c04e4c62",
+        "lib/rustlib/etc/liballoc.natvis": "aa59eb147bedcc03a7596e4b08ff386290d824dbd6b60a4076b9c593d84749c6",
+        "lib/rustlib/etc/libstd.natvis": "2752f6eb93700921f0a08881c8abd9aa6a7354e1c962825070ebe7410dd7f16a",
+        "lib/rustlib/etc/libcore.natvis": "840c5d32034d0881337a749a371fda83090a6e871c73c79fce30addf74f72c7a",
+        "lib/rustlib/etc/gdb_lookup.py": "e0b68235a6c2874ef24922e2cd903baf91b258b9590a60ab8779b989d84927ae",
+        "lib/rustlib/etc/lldb_lookup.py": "183b7ad0118b2f27e713dfaf4052908ddc6bd50544e724725112d1ae4291fa4b",
+        "lib/rustlib/etc/rust_types.py": "e1bb4a46461b943999c9e2346c71808168a982cbf812587622d9c807f32d5bb5",
+        "lib/rustlib/etc/gdb_providers.py": "cb65879ac99f0b654035e3d8ba7504608c00f428db495dad517876a6f9b05034",
+        "lib/rustlib/etc/lldb_providers.py": "79b6372863088b358db4a386655cedfad77c6d7af4abbc91d280fea7f6ecff20",
+        "lib/rustlib/etc/gdb_load_rust_pretty_printers.py": "a32e7857651bc7ed7c52dfc71131cbbea01a5cd1886399876032c4de60fa4886",
+        "rust-std-1.99.0-x86_64-pc-windows-msvc.tar.xz": "adadeafff137a7610884696912b853d4de259c4299ab035b66661e2e0f923ff0",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libwindows_link-52ff9cba00c16b00.rmeta": "508144936a019ed0711839612759ea4614d129079876ff314c99e10f4667e513",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libgetopts-898878340f7829a0.rmeta": "c3a9ab081c0a5c0ae657b07362846555dec77c3992e43497e728eb13af73f92f",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/liballoc-a363f509dabb8931.rmeta": "105c3e7d149ab3228152a1773e04e14173d9efb7b76d561fd96b553efdb52e8e",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_literal_escaper-4ab2b250cd0fbd51.rmeta": "fb5a6067253a6de92721a85339405946a50125dfb1a47f609845d816687e8989",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_demangle-b90cf45bba421ef1.rmeta": "fad77bd8de3cf34363336c2cbdca6f3354a5724fc584f403aecace7e401d8b04",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd_detect-2e160def0ea9d132.rmeta": "7135bfd9cc4bf794ced9c3150443c1702c53c4ffee9eb94f8d7fca4ffba9a6e1",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libprofiler_builtins-081e5f134b6ad2c2.rmeta": "3316f682e426546f867f5bcd79955acb02f8ceac9a12c04f83a5efc1768229fb",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libhashbrown-127e4acb9a2b8e23.rmeta": "5c3dd18aaf83101729ed04c67999a02535edf40f207523b7b14f752107fa86dc",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_core-d884e447843196b3.rmeta": "3bfef291e8188bfad50a47cacf23bbbdeee727144eb253a95f586fabba283cc9",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libcompiler_builtins-a775fe6e194ff2d3.rmeta": "ae704dfceaed2c8ea50679d31e14f80741b2522a9927937e2c90265e97193885",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_unwind-9a6982b5613ae144.rmeta": "845ac098131077f8cb72b1f12e9658cdc858b39c58fa54297e44354c862c4986",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd-512d688ad63bc3c4.rmeta": "c4e5b75cc98f4fd6364ec507071f83a2a8d5bfec63b7f66897d777b449e1c9f2",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libsysroot-1cb5b46afa3fa0b5.rmeta": "a9aea9958f6e2a7f7e2f41205b303de1af0605cea5e9c01da6547a12ad209e07",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_alloc-76c33a2f4e55dbc7.rmeta": "e73ae721fa7bfdd8a786b5ccab2f974628e95232f6fd9f1c041981b8f78499b5",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libproc_macro-420b1f4ed5a959c9.rmeta": "3ffbd50c7cc61906c9abecdca0fdc6145b175cc5786fecea3a5f9f1e0f3c52b6",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libcfg_if-61530a3e12046ff9.rmeta": "53141b1fc768407dc82a7b829f0346acbc6ea97064754b5352f6394f503eebb2",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libcore-4783344a2f21d44d.rmeta": "1f91f520e30e67fdb05798f343556626129c47218ae6bb5cc982202716c7c9d4",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_abort-a5dfefaf5531647d.rmeta": "238145b99fe6c4bcd69b3883555dce1f234f2aaad90914d3d07d42eef250f738",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libunwind-aa4157fe466f159e.rmeta": "4b899d75e25a072278163ea3f02874134661b58de0317b7c47fe8c8d8848f81e",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_std-dabb1b9b396304ee.rmeta": "f3c53bc4aff8f1188132f6e9aec3231195a72f409be12084d8a18041804c7dfb",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libtest-d303f45be7ac867f.rmeta": "8bd7310c2e2ff97492583380d5b1c361f186e5f3da40b15d65f3fa73842eb0af",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.pdb": "13939dc5c5e7dcc275a3d85eb63cfda2b501b99c625d0ac32f29b252dc05690b",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.dll.lib": "0e29edbcab9ec7ef685e84352d66deca6240beed3386a957012aa66072341244",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libwindows_link-52ff9cba00c16b00.rlib": "5bf7856ebbcec9123f1001dc42d873e101a686b82636354f212ccfc95ff18be7",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libgetopts-898878340f7829a0.rlib": "86a403a0b57c04d03f09c04ec5202c2b3c91792f2ef1b7cf0702fcb64fc38e48",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/liballoc-a363f509dabb8931.rlib": "f67abc76c7b8e81e64c43a049d99581e9df4130040a434db32d16d2aa41f3942",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_literal_escaper-4ab2b250cd0fbd51.rlib": "a9b9d5ea18b0edf762f4fa8f5d09ed0c4ba2cfb17d81c820cbc5725e0f246ca3",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_demangle-b90cf45bba421ef1.rlib": "aee5251d3cd413811fa6f8a793781376dd5b58da28e4398163f5557ebe929108",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd_detect-2e160def0ea9d132.rlib": "fcd74c76a621127e5f2d9d34bab5130d95f198e141145943c019127c0804f470",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libprofiler_builtins-081e5f134b6ad2c2.rlib": "e3c658fd0b18f0fddcacf7cd4b7962f33dc5917b6fe3f88a97f792fd39770c9e",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libhashbrown-127e4acb9a2b8e23.rlib": "ee13f6fc6ef51d350bb2adc2c003b581e3d9fd13ed22ebf18b69e8887dae816e",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_core-d884e447843196b3.rlib": "f4ebbcff98bb9a2c6f810484fc991732d803a012b7a9fbaf344c4a57b43257f0",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libcompiler_builtins-a775fe6e194ff2d3.rlib": "b5b5aa1c4c55a144f25707b00feedf7128355938e02310456fc54c1eeabc1979",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_unwind-9a6982b5613ae144.rlib": "76f373e1a4cba8b94642e927aeb1b786b90fc664263e499df302fe2e26fbb031",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libstd-512d688ad63bc3c4.rlib": "6b1d0581a7d28133c12c58ed61388a968fbcf1c2029bc237df5074fda258b084",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libsysroot-1cb5b46afa3fa0b5.rlib": "839711606f27e003fbe88fa6167b3a664aa59c3f9ff007eeffdded56acb9f85a",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_alloc-76c33a2f4e55dbc7.rlib": "82b1072dea8a697b1f9d3e8639f9fe1682ed9149aa179ea32473edd68ea6b467",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libproc_macro-420b1f4ed5a959c9.rlib": "dbb9e15372b197614addae3a09939a0b76ef5e2fa5fe61f063ff5ac986d27b9c",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libcfg_if-61530a3e12046ff9.rlib": "75e8e9d55828dd0983e4a8bc333b3e886ff30ad8b0bf5d4ec926eda98627bc33",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libcore-4783344a2f21d44d.rlib": "a188bd90eaf7a38a1db1398f1276bb005cd7f96788259d695592b16dc5fcd311",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libpanic_abort-a5dfefaf5531647d.rlib": "74c9b1232c49dbd4ef6f344d90ff3d6f4a68a10a6459c23fc7cec7fa58a1a577",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libunwind-aa4157fe466f159e.rlib": "19887b58781d56c23bb27f5403384c20f2a41cb09f41fa75c9dd17848da7a0ce",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/librustc_std_workspace_std-dabb1b9b396304ee.rlib": "1e6ef6ebe50f69237dd72981176e915e2968517c30323393cff973b19663182b",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/libtest-d303f45be7ac867f.rlib": "c581a46b78fdee7b30d15a04289e5d90f59df9c1146919cdde6e3bc42b3b47a7",
+        "lib/rustlib/x86_64-pc-windows-msvc/lib/std-512d688ad63bc3c4.dll": "c6150d2d75b07f0dd1bda89f33ca51736a7ef6ae22abcd302a8896e824cc891a",
+        "Godot_v4.5.2-stable_win64.exe.zip": "3766090865330ab2a0ed33594520394b711c620b1378f9223904faeef60f2f14",
+        "Godot_v4.5.2-stable_win64.exe": "a2a2eb7eae9ce159042f6dc3aca89f6d0e4cccb92d3a4892cc8128c958b1d466",
+        "Godot_v4.5.2-stable_win64_console.exe": "446e08f71624052572f96de9031850ba96382ce6752adde38bb955b0a49bed01",
+        "clang++.exe": "20a8e84f2bd6a9b771f05caf764a67054e917177d132d119986e7c7936e148b8"
+      },
+      "cases": [
+        {
+          "language": "cpp",
+          "id": "composed",
+          "sourceSha256": "9470b7893d964babcac30c840c945ef4c24030e7417f8b71b0714bc54ff3851c",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-composed.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "nested-joins",
+          "sourceSha256": "6b530a1635c28cc4548e87c5fe9a28efa803fdf8f2ccafbc24aca87281c8b471",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-nested-joins.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "all-return",
+          "sourceSha256": "ff5c26fe406dade4877a589ba30270b1126e850694f6c855bffa9d218f0513e8",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-all-return.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "return-path",
+          "sourceSha256": "b35dd742b4dcf17c923078cde4c180663ca1c4ffc10ca19b9d2895a64035c435",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-return-path.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "block-local",
+          "sourceSha256": "352215c1cfbc002e72df31a1ae279e86e086d375e45fbd04561a85dbcfddcc4e",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-block-local.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "empty-unit",
+          "sourceSha256": "f3034962c6ec73d84b28a28bb4ef4461868eab9b402b6865199a688556031e26",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-empty-unit.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "scope-escape",
+          "sourceSha256": "e63525f4d8af84845b51a7ba39e3c657e2f6b73f6c709707574a90c91ee61097",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-scope-escape.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "readonly",
+          "sourceSha256": "571a3f8d1a14b059d1b37f5d2022dc5e229c42e7439f8866be33a7388f6e5c6c",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-readonly.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "native-truth",
+          "sourceSha256": "f941665d58420789318d458712632231430206af521da123f588da9a9913c964",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-native-truth.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "deferred-join",
+          "sourceSha256": "adf73c77807f7626d533726bcfb9816c05d9e557f2dd82739302dc2c885c470f",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-deferred-join.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "implicit-width",
+          "sourceSha256": "e2351ec9e4f31b5dfe6cf26305688e03b6e1a3679f9358b6fc4e929cd0fe0dd8",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-implicit-width.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "cpp",
+          "id": "unreachable-tail",
+          "sourceSha256": "fe8cd2b879e2b83fe9a5c8b40e836c3a8da34956a3ef02bd89c2ac7bb1f50bd1",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "X:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\Llvm\\x64\\bin\\clang++.exe",
+            "--target=x86_64-pc-windows-msvc",
+            "-std=c++17",
+            "-nostdinc",
+            "-nostdinc++",
+            "-fsyntax-only",
+            "-fno-color-diagnostics",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\cpp-unreachable-tail.cpp"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "composed",
+          "sourceSha256": "fab5817be9283d2d491083b7e6be11e87aab6f90b5c66ce9212b129253e3e2a9",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-composed.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "nested-joins",
+          "sourceSha256": "691e4802a9c7492a744ffa849286a4a103b689289300118e5e27031419eb2fbd",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-nested-joins.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "all-return",
+          "sourceSha256": "cd12b1f4f0b23b45b2b6875cecfcb497b4c7bb4ec6fd23c5bed6577644a9c84b",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-all-return.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "return-path",
+          "sourceSha256": "e3770a14d34264e8fecfe13758925d398e796f94ee68b31ab408a5ca26693055",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-return-path.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "block-local",
+          "sourceSha256": "8e47b8be916283fb56ffba4cfe05b0fe2d95be8afbf37e8fee07495e032f7138",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-block-local.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "empty-unit",
+          "sourceSha256": "73c1d625105075e228d787302cbaa495de80ad0a3d5e4c9212dcd935afb11d9f",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-empty-unit.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "tail-branch",
+          "sourceSha256": "5175c8644393656d02ef105ca46a874289c2f9137aa5afe9619835cf3fcb5fa8",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-tail-branch.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "scope-escape",
+          "sourceSha256": "c72913846e36204a4d070d778f3ef9e68fe38d9641f86bbca126f20c6df60649",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-scope-escape.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "readonly",
+          "sourceSha256": "871766eb0931a16e939d196e81440c5bfcba58201a009af60258438b7915eea0",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-readonly.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "native-truth",
+          "sourceSha256": "5e7ede613f75148d93cb756d8c38f9db8f7614fdc11ded9e8855d100461d399d",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-native-truth.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "deferred-join",
+          "sourceSha256": "83647da22b65e5bf2c76bcf61b1246ccac5d7e729cc6f8a60db95f9fb4e22e96",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-deferred-join.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "value-initializer",
+          "sourceSha256": "4f9e0c9f48b5b14c6178405784381b2a4245360f16912694baf6ed0f832113cc",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-value-initializer.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "rust",
+          "id": "unreachable-tail",
+          "sourceSha256": "0a0e27186cbc6d08801f5e071d23b4079d6e69d00ed07a3bba5082be0ddb9929",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust\\bin\\rustc.exe",
+            "--sysroot",
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\rust",
+            "--edition=2021",
+            "--target=x86_64-pc-windows-msvc",
+            "--crate-type=lib",
+            "--crate-name=trusted_scalars",
+            "--emit=metadata",
+            "--error-format=json",
+            "-o",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\trusted.rmeta",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\rust-unreachable-tail.rs"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "composed",
+          "sourceSha256": "a82d9315bc0b66561e8a44176790a3b5197c1d7ba51d190b0fc58c76248bf750",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-composed.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "nested-joins",
+          "sourceSha256": "b89594691d065092b225de4b1af6746ecb154a176d31e1ae2665978c190ddf8d",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-nested-joins.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "all-return",
+          "sourceSha256": "0a621d7fc5c972e1e4cf53fd4cb43a667f4c32c4e9d7d90da7865a8ef9ec9cfe",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-all-return.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "return-path",
+          "sourceSha256": "5b6fcc29d08f57c4652968681e1d56796ee7670347c5ba02948779bd247ba75c",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-return-path.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "block-local",
+          "sourceSha256": "3c0cafc2129060345c7109a8fc43512561d200884139512d1ba1111467684dff",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-block-local.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "empty-unit",
+          "sourceSha256": "d8ad1dbdd1833000b4dd4b17952f7b463d0651d22bba68bb2d97032a27a239d6",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-empty-unit.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "scope-escape",
+          "sourceSha256": "b80e780d1f0ea3ee98edc087dac3e4c42a5aa2c87dc8cbe98009f3dc9dfe8f79",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-scope-escape.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "readonly",
+          "sourceSha256": "653291ceb3d11e48a271ab42d4e5c036aa2abbdfb74e8fec6acbf2bd4506d4aa",
+          "expectedValid": false,
+          "exitCode": 1,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-readonly.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "native-truth",
+          "sourceSha256": "51289b23444254fd7a19ef97ebeea7996dc4648ca23b05cda2b90d1a986b30ea",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-native-truth.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "deferred-join",
+          "sourceSha256": "e237df0de10c9592bd67b3c52f7491697e17add3ad26a318d45b1a770a1dcd3b",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-deferred-join.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "elif-only-path",
+          "sourceSha256": "dd6585c10f89c726e88ac5bca1f7e7fa027d2aa6d10e668993343a5f38196c11",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-elif-only-path.gd"
+          ],
+          "errors": []
+        },
+        {
+          "language": "gdscript",
+          "id": "unreachable-tail",
+          "sourceSha256": "2d0268ec820e6f3ee3f5a1054393d047e2596d7370dc922e6d0f313089122b75",
+          "expectedValid": true,
+          "exitCode": 0,
+          "command": [
+            "S:\\Projects\\VVS Web\\scratch\\native-toolchains\\godot\\Godot_v4.5.2-stable_win64_console.exe",
+            "--headless",
+            "--path",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\godot",
+            "--check-only",
+            "--script",
+            "S:\\Projects\\VVS Web\\scratch\\native-control-source\\gdscript-unreachable-tail.gd"
+          ],
+          "errors": []
+        }
+      ]
+    },
+    "retainedAuthoredEmission": {
+      "report": "docs/design/native_control_emit_evidence.json",
+      "scope": "Preceding authored graph/IR26 facts remain separate; this source-admission harness does not rerun or broaden their certification"
+    }
+  },
+  "batchClosure": {
+    "recordedAt": "2026-10-08T04:29:02.037019+00:00",
+    "parentLocalCommit": "8c43cd4",
+    "validationPolicy": "First-check new/changed cases once; repair only failed names, native inputs or browser languages. Passing unchanged suites, native inputs and browser languages are retained. No target-language fixture executes.",
+    "staticReview": "Independent read-only audit found no material correctness, ownership or source-fidelity blockers; no tests, builds or native compilers were run for that review.",
+    "units": {
+      "distinctPassedCases": 182,
+      "initialPassedRetained": 168,
+      "initialFailedRepaired": 12,
+      "newEmptyBlockShapeCases": 2,
+      "focusedRepairPassed": 14,
+      "filteredUnchanged": 168,
+      "initial": {
+        "path": "scratch/batch-validation/native-control-admission-units.initial.log",
+        "sha256": "44c5d593f743fee31fc82250efa3551c36dd783ddb54fe0366485859b16b8023"
+      },
+      "repair": {
+        "path": "scratch/batch-validation/native-control-admission-units.log",
+        "sha256": "ee8256e2e5656ebe3312787ad5952dfbaff62fac86b782be3fcb78e234cd8e23"
+      },
+      "repairedOrNewNames": [
+        "native created controls: cpp actual body ownership and visible unit arms",
+        "native created controls: rust actual body ownership and visible unit arms",
+        "native created controls: gdscript actual body ownership and visible unit arms",
+        "native created controls: cpp drafts retain required conditions and nonunit completion errors",
+        "native created controls: rust drafts retain required conditions and nonunit completion errors",
+        "native created controls: gdscript drafts retain required conditions and nonunit completion errors",
+        "recursive native materialization from actual source: cpp/empty-unit",
+        "recursive native materialization from actual source: rust/empty-unit",
+        "native control structural comparison preserves empty block ownership: cpp",
+        "native control structural comparison preserves empty block ownership: rust",
+        "authored native empty and explicit unit returns: cpp",
+        "composed native control modules keep every function and nested binding: cpp",
+        "native controls worker source receipt: cpp/empty-unit",
+        "native controls worker source receipt: rust/empty-unit"
+      ]
+    },
+    "nativeCounts": {
+      "freshInputs": 63,
+      "exactRetainedInputs": 37,
+      "diskImports": 35,
+      "functions": 47,
+      "visibleCodeOwners": 667,
+      "emittedEdits": 7
+    },
+    "artifactGates": [
+      {
+        "name": "source-import-types",
+        "status": "passed",
+        "log": {
+          "path": "scratch/batch-validation/source-import-types.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "lint",
+        "status": "passed",
+        "log": {
+          "path": "scratch/batch-validation/lint.log",
+          "sha256": "b3ac73f3c9411d273754fbd4ce966e75dd9c1404ed2b9ec1269df12a448da6a8"
+        }
+      },
+      {
+        "name": "build",
+        "status": "passed",
+        "log": {
+          "path": "scratch/batch-validation/build.log",
+          "sha256": "fb8522796feb252c799de78df31673b2b3771cb74790de13bb58b22647497815"
+        }
+      },
+      {
+        "name": "pages-build",
+        "status": "passed",
+        "log": {
+          "path": "scratch/batch-validation/pages-build.log",
+          "sha256": "5c43d22640c31f3ffbbfd9d998f430a3843910b440190ed56cdcd1c8965fef65"
+        }
+      }
+    ],
+    "artifactReuse": "Both changed artifact configurations passed builds before browser consumption. A normal production artifact was restored once after the Pages build displaced .next. Test-only browser repairs reused unchanged products, native evidence and export output. Lint has 99 pre-existing warnings.",
+    "browserWorkflows": [
+      {
+        "language": "cpp",
+        "profile": "pages",
+        "baseUrl": "http://127.0.0.1:54690/VVS-Web",
+        "status": "passed",
+        "stage": "complete",
+        "sourceSha256": "7fa61e0edf91b0ed280a4f933ce66327be507cc2448cc48e2c3cd942a9fc38d0",
+        "harnessSha256": "e1c6608ef15fdecff835df9ce5749995370863bd38e8a9b601da4986823cec99",
+        "completedAt": "2026-10-08T04:24:23.721910+00:00",
+        "evidenceMode": "fresh-final-focused-run",
+        "result": {
+          "path": "scratch/native-control-browser-result-pages-cpp.json",
+          "sha256": "5e18e2ad70a13f7dbe2da029d3564f438fb642c5bbbab2fbe0a1ba206a241da0"
+        }
+      },
+      {
+        "language": "gdscript",
+        "profile": "pages",
+        "baseUrl": "http://127.0.0.1:54690/VVS-Web",
+        "status": "passed",
+        "stage": "complete",
+        "sourceSha256": "59889df4794644a52646a66289c8aecdb5b2cb9fd8d5626f2c34c2970b7a3fd9",
+        "harnessSha256": "e1c6608ef15fdecff835df9ce5749995370863bd38e8a9b601da4986823cec99",
+        "completedAt": "2026-10-08T04:25:20.415004+00:00",
+        "evidenceMode": "fresh-final-focused-run",
+        "result": {
+          "path": "scratch/native-control-browser-result-pages-gdscript.json",
+          "sha256": "0415662d3f3c5ffce7b54c15164cadcf9b2f225d169bbf62d5c84da5fd3ba954"
+        }
+      },
+      {
+        "language": "rust",
+        "profile": "pages",
+        "baseUrl": "http://127.0.0.1:54690/VVS-Web",
+        "status": "passed",
+        "stage": "complete",
+        "sourceSha256": "0cb3142e487abc092dea484ac8ca3edd0c3e1f69fab9cdf2e64f28a562de1da0",
+        "harnessSha256": "e1c6608ef15fdecff835df9ce5749995370863bd38e8a9b601da4986823cec99",
+        "completedAt": "2026-10-08T04:24:56.633475+00:00",
+        "evidenceMode": "fresh-final-focused-run",
+        "result": {
+          "path": "scratch/native-control-browser-result-pages-rust.json",
+          "sha256": "107f2885d14b6b3e4b672bcb5a2ea57e8ff0bbd199aa52ac5eb6843d75320e0f"
+        }
+      },
+      {
+        "language": "rust",
+        "profile": "production",
+        "baseUrl": "http://localhost:3137",
+        "status": "passed",
+        "stage": "complete",
+        "sourceSha256": "0cb3142e487abc092dea484ac8ca3edd0c3e1f69fab9cdf2e64f28a562de1da0",
+        "harnessSha256": "e1c6608ef15fdecff835df9ce5749995370863bd38e8a9b601da4986823cec99",
+        "completedAt": "2026-10-08T04:23:53.254880+00:00",
+        "evidenceMode": "fresh-final-focused-run",
+        "result": {
+          "path": "scratch/native-control-browser-result-production-rust.json",
+          "sha256": "e10d6de9105f28ee66ca18bcaa17759333e5a82586569e69166582f3da52fb7e"
+        }
+      },
+      {
+        "profile": "production",
+        "language": "cpp",
+        "status": "passed",
+        "evidenceMode": "retained-preceding-focused-run",
+        "result": {
+          "path": "scratch/batch-validation/native-control-browser.rust-progressive-retry.log",
+          "sha256": "f43a3a83d006f7fc72ed96e766d0ecb90f5fcc232a30ccae5b771ad3578ad596"
+        },
+        "verification": "The aggregate selected-language run reported only Rust as failed; C++ and GDScript completed. The subsequent fixture repair changes Rust selection and result logging only. Native/application inputs are unchanged. This earlier harness had no per-language durable result writer; its hash and completion timestamp were not recorded."
+      },
+      {
+        "profile": "production",
+        "language": "gdscript",
+        "status": "passed",
+        "evidenceMode": "retained-preceding-focused-run",
+        "result": {
+          "path": "scratch/batch-validation/native-control-browser.rust-progressive-retry.log",
+          "sha256": "f43a3a83d006f7fc72ed96e766d0ecb90f5fcc232a30ccae5b771ad3578ad596"
+        },
+        "verification": "The aggregate selected-language run reported only Rust as failed; C++ and GDScript completed. The subsequent fixture repair changes Rust selection and result logging only. Native/application inputs are unchanged. This earlier harness had no per-language durable result writer; its hash and completion timestamp were not recorded."
+      }
+    ],
+    "browserAcceptance": [
+      "reviewed worker source import and source seals",
+      "nested and sibling lexical ownership",
+      "two-way Code-panel selection",
+      "owned Branch/Scope creation and required conditions",
+      "inspector alternatives and native styles",
+      "standalone Rust Scope tail editing",
+      "condition and local edits",
+      "invalid saved-state reload and recovery",
+      "node and wire deletion Undo/Redo",
+      "missing required Scope remains blocking after reload",
+      "unchanged incoming-source retention",
+      "both conflict-aware reimport choices"
+    ],
+    "retainedLimitations": [
+      "Three original comment-prefixed nested-joins modules remain blocked by COMMENT_MAPPING_REQUIRED; their uncommented composed browser modules are independently checked.",
+      "Broader browser-import and docs-artifacts historical failures remain unresolved; this packet does not certify either broad stage.",
+      "Prior broad package/golden/web results remain historical and do not certify this bounded admission packet.",
+      "Wider default/deferred/conversion/call/effect/loop/type/class/project contracts and Verse authoritative validator access remain on the full active roadmap."
+    ],
+    "nextBatch": "docs/design/native_boolean_bindings_parameter_writes_batch.md",
+    "goalStatus": "active",
+    "delivery": "Local commit only; no push."
+  }
+}

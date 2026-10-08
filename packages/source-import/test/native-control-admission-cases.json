@@ -1,0 +1,164 @@
+{
+  "cpp": [
+    {
+      "id": "grouped-inferred",
+      "source": "int grouped(int input, bool flag) { int value = input; if (flag) { auto first = input, second = first + 1; value = second; } else { const int first = input + 2; value = first; } return value; }\n",
+      "valid": true,
+      "functions": [
+        "grouped"
+      ]
+    },
+    {
+      "id": "nested-alternative",
+      "source": "int nested_alt(int input, bool flag) { if (flag) return input; else { if (input > 0) return 1; else return 0; } }\n",
+      "valid": true,
+      "functions": [
+        "nested_alt"
+      ]
+    },
+    {
+      "id": "empty-explicit-unit",
+      "source": "void empty(bool flag) { if (flag) ; else return; }\n",
+      "valid": true,
+      "functions": [
+        "empty"
+      ]
+    },
+    {
+      "id": "initialized-unit",
+      "source": "void initialized(int input) { int typed = input; auto inferred = typed + 1; }\n",
+      "valid": true,
+      "functions": [
+        "initialized"
+      ]
+    },
+    {
+      "id": "three-function-module",
+      "source": "int select(int input, bool flag) { int value = input; if (flag) { const int step = input + 1; value = step; } else if (input < 0) { value = 0; } else { int step = input + 2; value = step; } if (value > 4) { return value; } return input; }\nint grouped(int input, bool flag) { int value = input; if (flag) { auto first = input, second = first + 1; value = second; } else { const int first = input + 2; value = first; } return value; }\nvoid empty(bool flag) { if (flag) ; else return; }\n",
+      "valid": true,
+      "functions": [
+        "select",
+        "grouped",
+        "empty"
+      ]
+    },
+    {
+      "id": "browser-module",
+      "source": "int select(int input, bool flag) { int value = input; if (flag) { const int step = input + 1; value = step; } else if (input < 0) { value = 0; } else { int step = input + 2; value = step; } if (value > 4) { return value; } return input; }\nint nested(int input, bool flag) { int value = input; if (flag) { if (input > 1) { value = input + 1; } else { value = 1; } } else { value = 0; } return value; }\nvoid unit(bool flag) { if (flag) { } else { return; } }\n",
+      "valid": true,
+      "functions": [
+        "select",
+        "nested",
+        "unit"
+      ]
+    }
+  ],
+  "rust": [
+    {
+      "id": "grouped-inferred",
+      "source": "fn grouped(input: i32, flag: bool) -> i32 { let mut value = input; if flag { let first = input; let first = first + 1; value = first; } else { let first = input + 2; value = first; } value }\n",
+      "valid": true,
+      "functions": [
+        "grouped"
+      ]
+    },
+    {
+      "id": "nested-alternative",
+      "source": "fn nested_alt(input: i32, flag: bool) -> i32 { if flag { input } else { if input > 0 { 1 } else { 0 } } }\n",
+      "valid": true,
+      "functions": [
+        "nested_alt"
+      ]
+    },
+    {
+      "id": "empty-explicit-unit",
+      "source": "fn empty() { return; }\n",
+      "valid": true,
+      "functions": [
+        "empty"
+      ]
+    },
+    {
+      "id": "initialized-unit",
+      "source": "fn initialized(input: i32) { let typed: i32 = input; let inferred = typed + 1; }\n",
+      "valid": true,
+      "functions": [
+        "initialized"
+      ]
+    },
+    {
+      "id": "three-function-module",
+      "source": "fn select(input: i32, flag: bool) -> i32 { let mut value: i32 = input; if flag { let step: i32 = input + 1; value = step; } else if input < 0 { value = 0; } else { let step: i32 = input + 2; value = step; } if value > 4 { return value; } input }\nfn grouped(input: i32, flag: bool) -> i32 { let mut value = input; if flag { let first = input; let first = first + 1; value = first; } else { let first = input + 2; value = first; } value }\nfn empty() { return; }\n",
+      "valid": true,
+      "functions": [
+        "select",
+        "grouped",
+        "empty"
+      ]
+    },
+    {
+      "id": "browser-module",
+      "source": "fn select(input: i32, flag: bool) -> i32 { let mut value: i32 = input; if flag { let step: i32 = input + 1; value = step; } else if input < 0 { value = 0; } else { let step: i32 = input + 2; value = step; } if value > 4 { return value; } input }\nfn nested(input: i32, flag: bool) -> i32 { let mut value: i32 = input; if flag { if input > 1 { value = input + 1; } else { value = 1; } } else { value = 0; } value }\nfn unit(flag: bool) { if flag { } else { return; } }\n",
+      "valid": true,
+      "functions": [
+        "select",
+        "nested",
+        "unit"
+      ]
+    }
+  ],
+  "gdscript": [
+    {
+      "id": "grouped-inferred",
+      "source": "func grouped(input: int, flag: bool) -> int:\n    var value := input\n    if flag:\n        var first := input\n        var second := first + 1\n        value = second\n    else:\n        var first := input + 2\n        value = first\n    return value\n",
+      "valid": true,
+      "functions": [
+        "grouped"
+      ]
+    },
+    {
+      "id": "nested-alternative",
+      "source": "func nested_alt(input: int, flag: bool) -> int:\n    if flag:\n        return input\n    else:\n        if input > 0:\n            return 1\n        else:\n            return 0\n",
+      "valid": true,
+      "functions": [
+        "nested_alt"
+      ]
+    },
+    {
+      "id": "empty-explicit-unit",
+      "source": "func empty() -> void:\n    return\n",
+      "valid": true,
+      "functions": [
+        "empty"
+      ]
+    },
+    {
+      "id": "initialized-unit",
+      "source": "func initialized(input: int) -> void:\n    var typed: int = input\n    var inferred := typed + 1\n",
+      "valid": true,
+      "functions": [
+        "initialized"
+      ]
+    },
+    {
+      "id": "three-function-module",
+      "source": "func select(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        const step: int = 1\n        value = input + step\n    elif input < 0:\n        value = 0\n    else:\n        var step: int = input + 2\n        value = step\n    if value > 4:\n        return value\n    return input\nfunc grouped(input: int, flag: bool) -> int:\n    var value := input\n    if flag:\n        var first := input\n        var second := first + 1\n        value = second\n    else:\n        var first := input + 2\n        value = first\n    return value\nfunc empty() -> void:\n    return\n",
+      "valid": true,
+      "functions": [
+        "select",
+        "grouped",
+        "empty"
+      ]
+    },
+    {
+      "id": "browser-module",
+      "source": "func select(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        const step: int = 1\n        value = input + step\n    elif input < 0:\n        value = 0\n    else:\n        var step: int = input + 2\n        value = step\n    if value > 4:\n        return value\n    return input\nfunc nested(input: int, flag: bool) -> int:\n    var value: int = input\n    if flag:\n        if input > 1:\n            value = input + 1\n        else:\n            value = 1\n    else:\n        value = 0\n    return value\nfunc unit(flag: bool) -> void:\n    if flag:\n        pass\n    else:\n        return\n",
+      "valid": true,
+      "functions": [
+        "select",
+        "nested",
+        "unit"
+      ]
+    }
+  ]
+}

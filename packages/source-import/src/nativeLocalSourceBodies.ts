@@ -71,7 +71,8 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
           if (sourceStatements.length > IMPORT_LIMITS.nodes) fail(signature.bodySpan, 'STATEMENT_BUDGET');
           for (const [index, original] of sourceStatements.entries()) {
             let node = original;
-            if (node.type === 'expression_statement') {
+            const cppEmpty = language === 'cpp' && node.type === 'expression_statement' && !children(node).length && node.text.trim() === ';';
+            if (node.type === 'expression_statement' && !cppEmpty) {
               if (children(node).length !== 1) fail(span(node), 'STATEMENT_OWNER');
               node = children(node)[0];
             }
@@ -99,7 +100,7 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
             if (options.controlBodies && ['compound_statement', 'block', 'body'].includes(node.type)) {
               statements.push(blockStatement(node, tail)); continue;
             }
-            if (options.controlBodies && language === 'cpp' && node.type === 'empty_statement') {
+            if (options.controlBodies && language === 'cpp' && (node.type === 'empty_statement' || cppEmpty)) {
               statements.push(Object.freeze({ ...span(original), kind: 'empty' })); continue;
             }
             if (language === 'gdscript' && node.type === 'pass_statement') {

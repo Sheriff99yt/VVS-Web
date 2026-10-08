@@ -1,4 +1,5 @@
 'use client';
+import { nativeControlEditorProfile } from '@vvs/graph-types';
 import { SourceBindingGroupPanel, SourceBindingChildPanel } from './RightSidebar/SourceBindingGroupPanel';
 import { SourcePassPanel } from './RightSidebar/SourcePassPanel';
 import { SourceReturnPanel } from './RightSidebar/SourceReturnPanel';
@@ -128,6 +129,7 @@ function GraphFloatingDetailsPanel() {
     updateCSharpLocalInitializer,
     renameFunction,
     updateNativeScalarSignature, updateNativeScalarExpression,
+    updateNativeControl,
     updateNativeScalarLocal,
     updateNativeScalarGroup,
     renameEvent,
@@ -369,6 +371,14 @@ function GraphFloatingDetailsPanel() {
     if (!selectedNodeId || !nodeData) return;
     markNavNodeOptions();
     setLocalStyleError(null);
+    if (nodeData.data.properties?.nativeControlLanguage && ['nativeScopeStyle', 'nativeScopeTail', 'nativeControlStyle', 'nativeHasAlternative'].includes(key)) {
+      try {
+        updateNativeControl(selectedNodeId, key === 'nativeScopeStyle' ? { scopeStyle: value as 'block' | 'suite' | 'embedded' }
+          : key === 'nativeScopeTail' ? { scopeTail: value === true }
+          : key === 'nativeControlStyle' ? { branchStyle: value as 'statement' | 'rust-tail' } : { hasAlternative: value === true });
+      } catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+      return;
+    }
     if (nodeKindId === 'source_binding_group' && key === 'declarationKind') {
       try { updateSourceDeclarationGroup(selectedNodeId, value as 'let' | 'const'); } catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
       return;
@@ -536,6 +546,7 @@ function GraphFloatingDetailsPanel() {
   })();
 
   const nodeKindId = nodeData ? resolveNodeKindId(nodeData.data) : null;
+  const nativeControlProfile = selectedNodeId && graphDocuments ? nativeControlEditorProfile({ functions, variables, documents: graphDocuments, targetLanguage }, selectedNodeId) : undefined;
   const nodeKindDef = nodeKindId ? getNodeKindDefinition(nodeKindId) : undefined;
   const eventNodeRole = eventNodeRoleForKind(nodeKindId);
   const boundEvent = nodeData ? resolveEventForNode(nodeData.data, events) : undefined;
@@ -551,6 +562,10 @@ function GraphFloatingDetailsPanel() {
     nodeData?.data.linkKind === 'import_module';
 
   const filteredPropertySchema = filterDetailsPropertySchema(nodeKindDef?.propertySchema, nodeKindId)
+    .filter(field => field.key !== 'nativeScopeTail' || nativeControlProfile?.fields.includes('scopeTail'))
+    .filter(field => field.key !== 'nativeScopeStyle' || nativeControlProfile?.fields.includes('scopeStyle'))
+    .filter(field => field.key !== 'nativeControlStyle' || nativeControlProfile?.fields.includes('branchStyle'))
+    .filter(field => field.key !== 'nativeHasAlternative' || nativeControlProfile?.fields.includes('hasAlternative'))
     .filter(() => !['native_declaration_group', 'source_binding_group'].includes(nodeKindId ?? ''))
     .filter(field => nodeData?.data.properties?.sourceBindingOwner !== true || !['type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind'].includes(field.key))
     .filter(field => !nodeData || !nativeScalarLocalEditorProfile(nodeData.data) || !['name', 'type', 'isConst', 'defaultValue', 'hasInitializer', 'binding', 'visibility', 'declarationKind', 'nativeLocalStyle', 'nativeType', 'nativeAuthoredType', 'nativeMutable'].includes(field.key))
@@ -887,6 +902,10 @@ function GraphFloatingDetailsPanel() {
               values={(nodeData.data.properties ?? {}) as Record<string, unknown>}
               onChange={handleNodePropertyChange}
               fieldOptions={{
+                ...(nativeControlProfile ? {
+                  nativeScopeStyle: nativeControlProfile.scopeStyles.map(value => ({ value, label: value })),
+                  nativeControlStyle: nativeControlProfile.branchStyles.map(value => ({ value, label: value })),
+                } : {}),
                 ...(nodeKindId === 'parameter_set'
                   ? { parameterId: (boundFunction?.overloads.find(overload => overload.id === nodeData.data.graphBinding?.overloadId)?.parameters ?? []).map(parameter => ({ value: parameter.id, label: parameter.label })) }
                   : {}),

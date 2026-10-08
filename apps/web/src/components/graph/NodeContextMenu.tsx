@@ -31,6 +31,7 @@ interface NodeContextMenuProps {
   environmentId?: string;
   environmentManifest?: ProjectEnvironmentManifest;
   targetLanguage?: TargetLanguage;
+  nativeControlLanguage?: TargetLanguage;
   canCreateEvent?: boolean;
   /** Same create path as Symbols panel — receives trimmed event name (no leading `on`). */
   onNewEventHere?: (name: string) => void;
@@ -52,6 +53,7 @@ export function NodeContextMenu({
   environmentId,
   environmentManifest,
   targetLanguage,
+  nativeControlLanguage,
   canCreateEvent,
   onNewEventHere,
 }: NodeContextMenuProps) {
@@ -83,6 +85,7 @@ export function NodeContextMenu({
           environmentId,
           environmentManifest,
           targetLanguage,
+          nativeControlLanguage,
           namingConvention,
         }
       ),
@@ -97,6 +100,7 @@ export function NodeContextMenu({
       environmentId,
       environmentManifest,
       targetLanguage,
+      nativeControlLanguage,
       namingConvention,
     ]
   );

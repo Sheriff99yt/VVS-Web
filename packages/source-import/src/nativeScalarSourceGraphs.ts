@@ -29,7 +29,7 @@ const nodeData = (kindId: string): VVSNodeData => ({ kindId, label: kindId, cate
 const digest = async (text: string) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))), byte => byte.toString(16).padStart(2, '0')).join('');
 
 /** Atomic source-owned ordinary scalar modules. Never manufacture graphs from trusted fixture bodies. */
-export async function previewNativeScalarSourceGraphs(source: string, language: NativeInventoryLanguage, options: { fileName: string; entryPolicy: 'library'; runtimeExpressions?: boolean; localStatements?: boolean; groupedDeclarations?: boolean; inferredLocals?: boolean }): Promise<NativeScalarSourceGraphPreview> {
+export async function previewNativeScalarSourceGraphs(source: string, language: NativeInventoryLanguage, options: { fileName: string; entryPolicy: 'library'; runtimeExpressions?: boolean; localStatements?: boolean; groupedDeclarations?: boolean; inferredLocals?: boolean; controlBodies?: boolean }): Promise<NativeScalarSourceGraphPreview> {
   const headers = await analyzeNativeSourceSignatures(source, language);
   const base = { source, sourceSha256: headers.sourceSha256, inventory: headers.inventory, graphAdmission: 'blocked' as const };
   const diagnostics: ImportDiagnostic[] = [...headers.diagnostics];
@@ -55,7 +55,7 @@ export async function previewNativeScalarSourceGraphs(source: string, language: 
     const constants = await analyzeNativeConstantSource(source, language);
     const bindings = await analyzeNativeLocalBindings(source, language);
     const runtime = options.runtimeExpressions ? await analyzeNativeRuntimeSource(source, language) : undefined;
-    const localBodies = options.localStatements ? await analyzeNativeLocalSourceBodies(source, language, { inferredLocals: options.inferredLocals }) : undefined;
+    const localBodies = options.localStatements || options.controlBodies ? await analyzeNativeLocalSourceBodies(source, language, { inferredLocals: options.inferredLocals, controlBodies: options.controlBodies }) : undefined;
     const homeId = 'main-graph', classId = 'global-main-graph', moduleName = options.fileName.replace(/\.[^.]+$/, '');
     const snapshot: ProjectSnapshot = { version: 3, savedAt: '', targetLanguage: language, autoCompile: true, autoSave: false, installedLibrary: [], projectDetails: { moduleName, extendsType: '', description: '' }, variables: [], events: [], functions: [], classes: [{ kind: 'class', id: classId, name: 'Global', containerId: homeId, visibility: 'public', isGlobalScope: true }], activeClassId: classId, graphContainers: [{ id: homeId, name: moduleName }], openTabs: [{ id: homeId, type: 'container', name: moduleName }], activeGraphTab: homeId, documents: { [homeId]: { nodes: [], edges: [], metadata: { moduleName, extendsType: '', description: '', targetLanguage: language, compilationUnit: { version: 1, entryPolicy: 'library' } } } } };
     const origin = (at: SourceSpan) => ({ ...at, mappingId: `${language}.ordinary-scalar`, mappingVersion: 1, sourceSha256: headers.sourceSha256 });
@@ -89,10 +89,10 @@ export async function previewNativeScalarSourceGraphs(source: string, language: 
       snapshot.documents[id] = body; snapshot.openTabs.push({ id, type: 'function', name: fn.name });
       const syntaxBody = syntax.childForFieldName('body')!;
       const statements = children(syntaxBody);
-      if (statements.some(statement => (language === 'gdscript' && statement.type === 'pass_statement') || ['declaration', 'let_declaration', 'variable_statement', 'const_statement'].includes(statement.type)) && localBodies) {
+      if ((options.controlBodies || statements.some(statement => (language === 'gdscript' && statement.type === 'pass_statement') || ['declaration', 'let_declaration', 'variable_statement', 'const_statement'].includes(statement.type))) && localBodies) {
         const record = localBodies.records.find(record => record.owner.start === signature.start && record.owner.end === signature.end);
         if (!record?.statements || record.diagnostic) reject('LOCAL_BODY_CONTEXT', record?.diagnostic ?? signature.bodySpan);
-        const graph = materializeNativeLocalBody(record!.statements!, language, body, home.nodes.at(-1)!.data, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType }, headers.sourceSha256, classId, options.groupedDeclarations, options.inferredLocals);
+        const graph = materializeNativeLocalBody(record!.statements!, language, body, home.nodes.at(-1)!.data, { entryId: entry.id, symbolId: fn.id, parameters, returnType: signature.nativeReturnType }, headers.sourceSha256, classId, options.groupedDeclarations, options.inferredLocals, options.controlBodies);
         body.nodes = graph.document.nodes; body.edges = graph.document.edges; snapshot.variables.push(...graph.variables);
         continue;
       }
