@@ -1,3 +1,9 @@
+## Verified optional-suite presence and effective bodies (October 8, 2026)
+
+The [optional-suite packet](design/optional_suite_presence.md) retains authored else/default/catch/finally presence in IR25 and both emit paths. Required native indentation bodies reject routing-only/gated/comment-only output; unsupported exception clauses block explicitly. Current Rosetta fixtures verify negative cases without fake goldens. [Exact evidence](current_state.md): package4665/web1498, both builds/three expanded workflows per artifact and native229 (6 fresh syntax contrasts,223 exact retained) pass; initial API/lint99/goldens/extraction retained.
+
+Next: native GDScript creation/class/handler contexts, explicit native retargeting and independent native control admission. Fresh printed-IR/native syntax contrasts do not certify reverse-import mappings. All wider native contracts and Verse prerequisites remain open; inventory counts are unchanged and the eight-language goal remains incomplete. Update current examples without legacy compatibility.
+
 ## Verified native empty-body fidelity (October 8, 2026)
 
 The [empty-body packet](design/native_empty_body_fidelity.md) removes invented Pass/empty comments from required function/handler/control bodies, including unmarked and direct-print paths. Current examples now supply actual statements/documents; scalar fixtures use version-3 persistence and normalized reload. [Exact evidence](current_state.md): package4654/web1494/lint99, both builds/three focused workflows per artifact, native223 (2 fresh C++/Rust Code-panel inputs,221 exact retained) pass; canonical goldens/extraction retained.

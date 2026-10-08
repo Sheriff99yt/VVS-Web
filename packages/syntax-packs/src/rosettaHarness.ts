@@ -29,6 +29,8 @@ export interface RosettaFixture {
   name: string;
   /** Target-scoped fixtures certify only these families; absence retains the full matrix. */
   families?: LanguageFamily[];
+  /** Native negative cases stay in the matrix; never turn a blocking suite into a comment golden. */
+  expectedErrors?: Partial<Record<LanguageFamily, string>>;
   description?: string;
   moduleName: string;
   extendsType?: string;

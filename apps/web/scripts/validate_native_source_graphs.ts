@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { reviewNativeScalarImportGraph, acceptSourceImportReview } from '@vvs/source-import/validation';
 import { configureNativeInventoryRuntime } from '../../../packages/source-import/test/nativeInventoryRuntime';
+import { nativeOptionalSuiteFixtures } from '../../../packages/transpiler/test/nativeOptionalSuiteFixtures';
 import { nativeScalarProjectFixture } from '../../../packages/transpiler/test/nativeScalarFixtures';
 import { nativeScalarSourceFixtures } from '../../../packages/source-import/test/nativeScalarSourceFixtures';
 import { nativeRuntimeSourceFixtures } from '../../../packages/source-import/test/nativeRuntimeSourceFixtures';
@@ -308,6 +309,7 @@ for (const language of ['cpp', 'rust'] as const) {
   writeFileSync(join(directory, `${language}-empty-unit.code-panel.json`), JSON.stringify(output, null, 2) + '\n');
   fixtures[language].push({ id: 'saved-empty-unit-definitions', source: output.files[0].content, valid: true });
 }
+for (const [language, cases] of Object.entries(nativeOptionalSuiteFixtures())) fixtures[language].push(...cases);
 writeFileSync(join(directory, 'fixtures.json'), JSON.stringify(fixtures, null, 2) + '\n');
 const retry = process.argv.find(arg => arg.startsWith('--retry-native='));
 const compiler = Bun.spawn(['python', '-X', 'utf8', 'tools/validate_native_source_graphs.py', ...(retry ? [retry] : [])], { stdout: 'inherit', stderr: 'inherit' });
@@ -317,4 +319,4 @@ for (const [language, inputs] of Object.entries(fixtures)) for (const fixture of
   const observed = report.cases.find((item: { language: string; id: string; sourceSha256: string; expectedValid: boolean; exitCode: number }) => item.language === language && item.id === fixture.id);
   if (!observed || observed.sourceSha256 !== new Bun.CryptoHasher('sha256').update(fixture.source).digest('hex') || observed.expectedValid !== fixture.valid || (observed.exitCode === 0) !== fixture.valid) throw new Error('Native source/Code-panel evidence mismatch');
 }
-console.log(`${report.cases.length} native checks: sealed scalar/runtime modules and persisted local/group and opt-in inferred graphs with coordinated edits, Rust shadowing and Godot constants. Browser lifecycle evidence is recorded by separate explicit stages.`);
+console.log(`${report.cases.length} native checks: sealed scalar/runtime modules and persisted local/group and opt-in inferred graphs with coordinated edits, Rust shadowing and Godot constants, plus independent printed-IR/curated optional-suite syntax contrasts. Native graph admission and browser lifecycle evidence remain separate.`);

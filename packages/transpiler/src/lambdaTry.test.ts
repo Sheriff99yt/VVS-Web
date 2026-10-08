@@ -4,7 +4,7 @@ import { transpileGraphCode } from './generate';
 import { withTestEntryGraph } from './testEntryGraph';
 
 const LAMBDA_LANGS: TargetLanguage[] = ['python', 'javascript', 'csharp', 'rust', 'gdscript'];
-const TRY_LANGS: TargetLanguage[] = ['python', 'javascript', 'cpp', 'csharp', 'gdscript'];
+const TRY_LANGS: TargetLanguage[] = ['python', 'javascript', 'cpp', 'csharp'];
 
 function literalNumber(id: string, value: number) {
   return {

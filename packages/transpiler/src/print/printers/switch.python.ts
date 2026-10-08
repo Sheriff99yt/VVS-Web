@@ -1,3 +1,4 @@
+import { optionalSuitePresent } from '../../ir/suites';
 import type { IrSwitch, IrStatement } from '../../ir/types';
 import { nestedIndent } from '../template';
 import { formatSwitchCaseLabel } from '../blocks';
@@ -24,7 +25,7 @@ export function createPythonSwitchPrinter(
       const body = printStatements(c.body, bodyCtx);
       lines.push(...body.map((p) => p.text));
     }
-    if (s.defaultBody.length > 0) {
+    if (optionalSuitePresent(s.defaultBody, s.defaultBodyPresent)) {
       lines.push(`${caseIndent}case _:`);
       const body = printStatements(s.defaultBody, bodyCtx);
       lines.push(body.map((p) => p.text).join('\n'));

@@ -333,7 +333,7 @@ export function appendEventHandlerDefinition(
 
   const family = targetLanguageToFamily(lang) ?? 'python';
   const ctx = printContextForIr(ir, handlerBodyIndent(family), ir.environmentManifest);
-  if (lang === 'python' || lang === 'gdscript') assertVisibleSuite(handler.body, handlerSourceGraphNodeId);
+  if (lang === 'python' || lang === 'gdscript') assertVisibleSuite(handler.body, handlerSourceGraphNodeId, family);
   if (handler.body.length > 0)
     appendIrStatements(sink, handler.body, ctx, {
       emitUnsupportedComments: ir.emitUnsupportedComments,

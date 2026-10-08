@@ -86,13 +86,8 @@ describe('event_bind honest registration', () => {
     expect(code).not.toContain('_subscribe');
   });
 
-  test('python does not invent multicast syntax when a Bind node is placed', () => {
-    const code = transpileGraphCode(bindGraph('python'));
-    expect(code).toContain('(x) Bind');
-    expect(code).not.toContain(' += ');
-    expect(code).not.toMatch(/\.on\(/);
-    expect(code).not.toMatch(/\.connect\(/);
-    expect(code).not.toContain('_subscribe');
+  test('Python rejects an unsupported comment-only handler instead of inventing its body', () => {
+    expect(() => transpileGraphCode(bindGraph('python'))).toThrow('SOURCE_SUITE_REQUIRED');
   });
 
   test('spawn lists Bind on csharp/js/gdscript only', () => {

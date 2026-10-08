@@ -159,7 +159,7 @@ export function appendFunctionBody(
 ): void {
   const body = ir.functionBodies[funcId];
   const bodyStartLine = sink.lineCount + 1;
-  if (ir.targetLanguage === 'python' || ir.targetLanguage === 'gdscript') assertVisibleSuite(body, sourceGraphNodeId ?? funcId);
+  if (ir.targetLanguage === 'python' || ir.targetLanguage === 'gdscript') assertVisibleSuite(body, sourceGraphNodeId ?? funcId, ir.codegenTarget?.family ?? ir.targetLanguage);
   if (!body || body.length === 0) return;
   const family = ir.codegenTarget?.family ?? 'python';
   const indent = indentOverride ?? bodyIndent(family);

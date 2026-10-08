@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync, readdirSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
 import { resolvePrintProfile } from './resolve';
@@ -177,7 +177,10 @@ describe('pack coverage for Rosetta families', () => {
       const definition = JSON.parse(readFileSync(join(rosettaDir(), `${fixture}.fixture.json`), 'utf8'));
       for (const family of definition.families ?? PACK_FAMILIES) {
         const goldenPath = join(rosettaDir(), `${fixture}.${family}.golden.txt`);
-        expect(readFileSync(goldenPath, 'utf8').length).toBeGreaterThan(0);
+        if (definition.expectedErrors?.[family]) {
+          expect(definition.expectedErrors[family].length).toBeGreaterThan(0);
+          expect(existsSync(goldenPath)).toBe(false);
+        } else expect(readFileSync(goldenPath, 'utf8').length).toBeGreaterThan(0);
       }
     }
   });

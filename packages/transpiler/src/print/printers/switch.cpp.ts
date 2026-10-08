@@ -1,3 +1,4 @@
+import { optionalSuitePresent } from '../../ir/suites';
 import type { IrStatement, IrSwitch } from '../../ir/types';
 import { offsetSpans } from '../../codeExpr';
 import { createDefaultExprPrinter } from '../expr';
@@ -24,7 +25,7 @@ export function createCppSwitchPrinter(
       }
       lines.push(`${inner.indent}    break;`);
     }
-    if (s.defaultBody.length > 0) {
+    if (optionalSuitePresent(s.defaultBody, s.defaultBodyPresent)) {
       lines.push(`${ctx.indent}  default:`);
       const body = printStatements(s.defaultBody, inner);
       lines.push(body.map((p) => p.text).join('\n'));

@@ -703,6 +703,7 @@ function lowerStatement(
   skipIds: Set<string>
 ): IrStructuredStatement | null {
   const { nodes, edges, functions, projectEvents, environmentManifest } = ctx;
+  const wired = (handle: string) => edges.some(edge => edge.source === node.id && edge.sourceHandle === handle && edge.data?.pinType === 'execution');
   const kindId = resolveNodeKindId(node.data);
   const irKind = stmtKindForNode(node);
 
@@ -928,6 +929,7 @@ function lowerStatement(
       condition,
       trueBody,
       falseBody,
+      ...(wired('false_exec') ? { falseBodyPresent: true } : {}),
     };
   }
 
@@ -944,9 +946,10 @@ function lowerStatement(
       sourceGraphNodeId: node.id,
       tryBody: buildIrStatements(tryOrder, ctx, new Set()),
       catchBody: buildIrStatements(catchOrder, ctx, new Set()),
+      ...(wired('catch_exec') ? { catchBodyPresent: true } : {}),
       catchType,
       catchName,
-      ...(finallyOrder.length > 0
+      ...(wired('finally_exec')
         ? { finallyBody: buildIrStatements(finallyOrder, ctx, new Set()) }
         : {}),
     };
@@ -1049,6 +1052,7 @@ function lowerStatement(
       selector,
       cases,
       defaultBody,
+      ...(wired('default_exec') ? { defaultBodyPresent: true } : {}),
     };
   }
 

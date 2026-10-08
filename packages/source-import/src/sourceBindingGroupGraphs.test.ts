@@ -33,7 +33,7 @@ for (const language of ['javascript', 'python'] as const) test(`entry/class-body
 const load = (key: string) => normalizeProjectSnapshot(structuredClone(saved[key as keyof typeof saved]))!;
 for (const language of ['javascript', 'python'] as const) for (const fixture of cases[language]) test(`visible saved binding group ${language}/${fixture.id}`, () => {
   const snapshot = load(`${language}/${fixture.id}`);
-  expect(IR_VERSION).toBe(24);
+  expect(IR_VERSION).toBe(25);
   const validated = validateImportSnapshot(snapshot, fixture.source);
   const emit = transpileProject({ ...validated.snapshot, projectEvents: snapshot.events });
   expect(emit.files[0].content).toBe(validated.generated);

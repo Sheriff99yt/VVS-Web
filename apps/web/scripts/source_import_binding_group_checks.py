@@ -213,6 +213,41 @@ def verify_explicit_pass(browser, base_url, classes_only=False):
                 page.reload(wait_until='networkidle')
                 expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
                 expect(code).to_contain_text('pass', timeout=30000)
+                for optional_mode in ['route', 'gated']:
+                    page.evaluate("""args => {
+                        const invalid = structuredClone(args.snapshot), key = 'vvs_project_' + invalid.projectId;
+                        const body = invalid.documents[invalid.functions[0].overloads[0].graphTabId];
+                        const entry = body.nodes.find(node => node.data.kindId === 'function_entry');
+                        const execIn = {id:'exec_in',label:'',type:'execution'}, execOut = {id:'exec_out',label:'',type:'execution'};
+                        const branch = {id:'optional-owner',type:'vvs_standard_node',position:{x:320,y:80},data:{kindId:'flow_branch',label:'Branch',category:'Flow Control',inputs:[execIn,{id:'condition',label:'Condition',type:'data_boolean'}],outputs:[{...execOut,id:'true_exec'},{...execOut,id:'false_exec'},execOut],inlineValues:{condition:true},properties:{}}};
+                        const pass = {id:'optional-true-pass',type:'vvs_standard_node',position:{x:580,y:0},data:{kindId:'source_pass',label:'Pass',category:'Flow Control',inputs:[execIn],outputs:[execOut],inlineValues:{},properties:{sourcePassLanguage:'python'}}};
+                        const optional = args.mode === 'route'
+                            ? {id:'optional-body',type:'vvs_reroute_node',position:{x:580,y:160},data:{label:'',category:'Routing',inputs:[{...execIn,id:'in'}],outputs:[{...execOut,id:'out'}],inlineValues:{}}}
+                            : {id:'optional-body',type:'vvs_standard_node',position:{x:580,y:160},data:{kindId:'vvs.project.import_module',label:'Import unused',category:'Project',inputs:[execIn],outputs:[execOut],inlineValues:{},properties:{modulePath:'unused',targetLanguages:'javascript'}}};
+                        body.nodes = [entry,branch,pass,optional];
+                        body.edges = [{id:'optional-root',source:entry.id,sourceHandle:'exec_out',target:branch.id,targetHandle:'exec_in',data:{pinType:'execution'}},{id:'optional-true',source:branch.id,sourceHandle:'true_exec',target:pass.id,targetHandle:'exec_in',data:{pinType:'execution'}},{id:'optional-false',source:branch.id,sourceHandle:'false_exec',target:optional.id,targetHandle:args.mode === 'route' ? 'in' : 'exec_in',data:{pinType:'execution'}}];
+                        localStorage.setItem(key,JSON.stringify(invalid));
+                    }""", {'snapshot': valid_saved, 'mode': optional_mode})
+                    page.reload(wait_until='networkidle')
+                    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+                    page.keyboard.press('Control+s')
+                    page.wait_for_function("id => Object.values(JSON.parse(localStorage.getItem('vvs_project_' + id)).documents).some(doc => doc.nodes.some(n => n.id === 'optional-body') && doc.edges.some(e => e.id === 'optional-false'))", arg=project_id)
+                    page.reload(wait_until='networkidle')
+                    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_disabled(timeout=30000)
+                    page.evaluate("""id => {
+                        const key='vvs_project_'+id, saved=JSON.parse(localStorage.getItem(key));
+                        const body=Object.values(saved.documents).find(doc=>doc.nodes.some(n=>n.id==='optional-body'));
+                        const optional=body.nodes.find(n=>n.id==='optional-body');
+                        optional.type='vvs_standard_node';optional.data={kindId:'source_pass',label:'Pass',category:'Flow Control',inputs:[{id:'exec_in',label:'',type:'execution'}],outputs:[{id:'exec_out',label:'',type:'execution'}],inlineValues:{},properties:{sourcePassLanguage:'python'}};
+                        body.edges.find(e=>e.id==='optional-false').targetHandle='exec_in';
+                        localStorage.setItem(key,JSON.stringify(saved));
+                    }""", project_id)
+                    page.reload(wait_until='networkidle')
+                    expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
+                    expect(code).to_contain_text('else:', timeout=30000)
+                page.evaluate("snapshot => localStorage.setItem('vvs_project_' + snapshot.projectId, JSON.stringify(snapshot))", valid_saved)
+                page.reload(wait_until='networkidle')
+                expect(page.get_by_role('button', name='Copy code', exact=True)).to_be_enabled(timeout=30000)
         if file_name == 'emptyclass.py':
             page.get_by_role('button', name='View', exact=True).click()
             page.get_by_role('button', name='Zoom to fit all', exact=True).click()

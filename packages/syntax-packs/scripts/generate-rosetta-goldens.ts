@@ -23,7 +23,15 @@ const fixtureNames =
 
 for (const name of fixtureNames) {
   const fixture = loadRosettaFixture(name);
-  for (const family of ROSETTA_FAMILIES) {
+  for (const family of fixture.families ?? ROSETTA_FAMILIES) {
+    const expectedError = fixture.expectedErrors?.[family];
+    if (expectedError) {
+      try { transpileRosettaFixture(fixture, family); } catch (error) {
+        if (error instanceof Error && error.message.includes(expectedError)) { console.log(`verified blocking ${name} × ${family}: ${expectedError}`); continue; }
+        throw error;
+      }
+      throw new Error(`Expected blocking ${name} × ${family}: ${expectedError}`);
+    }
     const result = transpileRosettaFixture(fixture, family);
     const body = extractGoldenBody(
       result.files[0]!.content,

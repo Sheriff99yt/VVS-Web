@@ -1,3 +1,4 @@
+import { optionalSuitePresent } from '../../ir/suites';
 import type { IrStatement, IrSwitch } from '../../ir/types';
 import { nestedIndent } from '../template';
 import { formatSwitchCaseLabel } from '../blocks';
@@ -21,7 +22,7 @@ export function createRustSwitchPrinter(
       lines.push(...body.map((p) => p.text));
       lines.push(`${caseIndent}}`);
     }
-    if (s.defaultBody.length > 0) {
+    if (optionalSuitePresent(s.defaultBody, s.defaultBodyPresent)) {
       lines.push(`${caseIndent}_ => {`);
       const body = printStatements(s.defaultBody, bodyCtx);
       lines.push(body.map((p) => p.text).join('\n'));

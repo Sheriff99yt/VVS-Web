@@ -1,0 +1,17 @@
+# Optional suite presence and effective statements
+
+Batch contract: authored execution wires determine optional else/default/catch/finally presence independently of the lowered body length. Preserve presence in shared IR and both sink/direct-print paths. Required indentation suites validate native effective statements and actual emitted code, rather than counting language-gated imports or unsupported comments as bodies. No implicit statements, saved deletion repair or legacy compatibility.
+
+| Language | Acceptance / independent prerequisites |
+|---|---|
+| Python | Unmarked routing-only optional suites block on normalized Code-panel reload. Actual Pass recovery emits owned spans; gated-only bodies block and gated imports do not appear in direct-print output. CPython3.11 compile-only contrasts distinguish absent versus empty/visible else/default/catch/finally. |
+| GDScript | Shared native indentation requirements and effective gating apply independently; existing Godot4.5.2 Pass evidence retained. Generic class/handler contexts remain separate; borrowed Python exceptions now block, with a fresh native rejection contrast. |
+| JavaScript, C#, Go | Shared optional else/default presence retains empty native bodies, without inserted comments. Native exception support remains family-specific; Go has no shared Try mapping and blocks; no borrowed Python defaults. |
+| C++, Rust | Empty native optional else/default bodies survive shared IR and both print paths. Fresh pinned Clang19.1.5/rustc1.99 compile-only printed-IR syntax contrasts supplement existing actual saved Code-panel inputs; they do not certify broader native control mapping admission. |
+| Verse/UE6 | Shared presence retained; authoritative syntax/effect/host validation prerequisites remain unresolved. |
+
+Scope: IR presence/schema, graph lowering, recursive visible-suite and actual-output checks, direct/sink printers, normalized saved-graph Code-panel mutation tests, expanded browser persistence/recovery, native syntax contrasts, current example updates where required, and one affected validation batch. Check related failures together; retain unchanged green gates for focused repairs. Wider native class/receiver/default/signature/type/result/control/lexical/domain/effect/project/dependency contracts remain open. Full eight-language objective and inventory counts remain unchanged.
+
+Final implementation: IR25 optional presence survives actual wires; both emit paths apply native effective-statement gates and actual-output validation. Unsupported C++ finally/GDScript/Go/Rust/Verse Try clauses are blocking, not erased. Mixed visible statements/comments retain owned spans. Rosetta expected-error cases remain in their language matrix and have no fake success golden; standalone runner/generator/coverage enforce the same contract.
+
+Final evidence: package4,665/158 files/29,855 assertions; web1,498/100 files/10,375 assertions; both builds/three expanded workflows per artifact; native229 (six fresh independent syntax contrasts,223 exact retained) pass. Fresh CPython3.11 compiled actual normalized Code-panel optional suites and direct IR contrasts without execution. Initial API/lint99/canonical goldens/extraction retained. Repairs corrected current fixture CSV gating, old comment-only success expectations and pack-coverage recognition of explicit negative cases; unchanged green gates were not repeated. See [canonical evidence](../current_state.md). This does not certify native reverse-import control admission or complete the full objective.

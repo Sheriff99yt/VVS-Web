@@ -1,3 +1,4 @@
+import { optionalSuitePresent } from '../../ir/suites';
 import type { IrStatement, IrSwitch } from '../../ir/types';
 import { offsetSpans } from '../../codeExpr';
 import { createDefaultExprPrinter } from '../expr';
@@ -25,7 +26,7 @@ export function createJavascriptSwitchPrinter(
     });
     const defaultBody = printStatements(s.defaultBody, inner);
     const defaultClause =
-      defaultBody.length > 0
+      optionalSuitePresent(s.defaultBody, s.defaultBodyPresent)
         ? `\n${ctx.indent}  default:\n${defaultBody.map((p) => p.text).join('\n')}\n${inner.indent}    break;`
         : '';
     return {

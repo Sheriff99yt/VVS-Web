@@ -1,5 +1,6 @@
 {
   "name": "call_native",
+  "expectedErrors": { "gdscript": "SOURCE_SUITE_REQUIRED" },
   "description": "Environment native print call",
   "environmentId": "env.python.console-app",
   "moduleName": "Demo",

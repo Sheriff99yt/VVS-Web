@@ -1,4 +1,5 @@
 import { CodeSink } from '../codeSink';
+import { optionalSuitePresent, assertEmittedSuite, assertNativeTry } from '../ir/suites';
 import { assertVisibleSuite } from '../lower/visibleSuites';
 import { offsetSpans } from '../codeExpr';
 import type {
@@ -87,7 +88,7 @@ function appendBodyOrPlaceholder(
   _placeholder: string,
   options?: AppendIrStatementsOptions
 ): void {
-  if (ctx.family === 'python' || ctx.family === 'gdscript') assertVisibleSuite(statements, 'structured body');
+  if (ctx.family === 'python' || ctx.family === 'gdscript') assertVisibleSuite(statements, 'structured body', ctx.family);
   if (statements.length > 0) appendIrStatements(sink, statements, ctx, options);
 }
 
@@ -123,7 +124,7 @@ function appendIfBranch(
       condSpanOffset(ctx.family, ctx.indent, 'if')
     );
     appendBodyOrPlaceholder(sink, stmt.trueBody, inner, placeholder, options);
-    if (stmt.falseBody.length > 0) {
+    if (optionalSuitePresent(stmt.falseBody, stmt.falseBodyPresent)) {
       sink.appendRaw(ifElseLine(ctx));
       appendBodyOrPlaceholder(sink, stmt.falseBody, inner, placeholder, options);
     }
@@ -388,7 +389,7 @@ function appendSwitch(
       sink.appendRaw(`${caseCtx.indent}case ${formatSwitchCaseLabel(c, family)}:`);
       appendSwitchBody(sink, c.body, bodyCtx, placeholder, options);
     }
-    if (stmt.defaultBody.length > 0) {
+    if (optionalSuitePresent(stmt.defaultBody, stmt.defaultBodyPresent)) {
       sink.appendRaw(`${caseCtx.indent}case _:`);
       appendSwitchBody(sink, stmt.defaultBody, bodyCtx, placeholder, options);
     }
@@ -407,7 +408,7 @@ function appendSwitch(
       );
       appendSwitchBody(sink, c.body, inner, placeholder, options);
     });
-    if (stmt.defaultBody.length > 0) {
+    if (optionalSuitePresent(stmt.defaultBody, stmt.defaultBodyPresent)) {
       sink.appendRaw(`${ctx.indent}else:`);
       appendSwitchBody(sink, stmt.defaultBody, inner, placeholder, options);
     }
@@ -428,7 +429,7 @@ function appendSwitch(
       appendSwitchBody(sink, c.body, bodyCtx, placeholder, options);
       sink.appendRaw(`${caseCtx.indent}}`);
     }
-    if (stmt.defaultBody.length > 0) {
+    if (optionalSuitePresent(stmt.defaultBody, stmt.defaultBodyPresent)) {
       sink.appendRaw(`${caseCtx.indent}_ => {`);
       appendSwitchBody(sink, stmt.defaultBody, bodyCtx, placeholder, options);
       sink.appendRaw(`${caseCtx.indent}}`);
@@ -450,7 +451,7 @@ function appendSwitch(
       );
       appendSwitchBody(sink, c.body, inner, placeholder, options);
     }
-    if (stmt.defaultBody.length > 0) {
+    if (optionalSuitePresent(stmt.defaultBody, stmt.defaultBodyPresent)) {
       sink.appendRaw(`${ctx.indent}else:`);
       appendSwitchBody(sink, stmt.defaultBody, inner, placeholder, options);
     }
@@ -477,7 +478,7 @@ function appendSwitch(
         sink.appendRaw(`${inner.indent}    break;`);
       }
     }
-    if (stmt.defaultBody.length > 0) {
+    if (optionalSuitePresent(stmt.defaultBody, stmt.defaultBodyPresent)) {
       if (family === 'csharp') {
         sink.appendRaw(`${ctx.indent}    default:`);
       } else {
@@ -515,7 +516,7 @@ function appendSwitch(
       sink.appendRaw(`${ctx.indent}case ${formatSwitchCaseLabel(c, family)}:`);
       appendSwitchBody(sink, c.body, inner, placeholder, options);
     }
-    if (stmt.defaultBody.length > 0) {
+    if (optionalSuitePresent(stmt.defaultBody, stmt.defaultBodyPresent)) {
       sink.appendRaw(`${ctx.indent}default:`);
       appendSwitchBody(sink, stmt.defaultBody, inner, placeholder, options);
     }
@@ -567,11 +568,12 @@ function appendTry(
   const startLine = sink.lineCount + 1;
   const placeholder = `${inner.indent}${blockPlaceholder(ctx)}`;
   const finallyBody = stmt.finallyBody ?? [];
+  assertNativeTry(ctx.family, stmt.finallyBody !== undefined);
 
   if (isPackDrivenFamily(ctx.family) && ctx.profile?.templates.TryHeader) {
     sink.appendRaw(printFromTemplate(ctx, 'TryHeader', {}).text);
     appendBodyOrPlaceholder(sink, stmt.tryBody, inner, placeholder, options);
-    const printCatch = stmt.catchBody.length > 0 || finallyBody.length === 0;
+    const printCatch = optionalSuitePresent(stmt.catchBody, stmt.catchBodyPresent) || stmt.finallyBody === undefined;
     if (printCatch) {
       sink.appendRaw(
         printFromTemplate(ctx, 'TryCatchHeader', {
@@ -580,7 +582,7 @@ function appendTry(
       );
       appendBodyOrPlaceholder(sink, stmt.catchBody, inner, placeholder, options);
     }
-    if (finallyBody.length > 0 && ctx.profile?.templates.TryFinallyHeader) {
+    if (stmt.finallyBody !== undefined && ctx.profile?.templates.TryFinallyHeader) {
       sink.appendRaw(printFromTemplate(ctx, 'TryFinallyHeader', {}).text);
       appendBodyOrPlaceholder(sink, finallyBody, inner, placeholder, options);
     }
@@ -654,7 +656,8 @@ export function appendIrStatements(
   printCtx: PrintContext,
   options?: AppendIrStatementsOptions
 ): void {
-  if ((printCtx.family === 'python' || printCtx.family === 'gdscript') && statements.length) assertVisibleSuite(statements, 'statement body');
+  if ((printCtx.family === 'python' || printCtx.family === 'gdscript') && statements.length) assertVisibleSuite(statements, 'statement body', printCtx.family);
+  const firstLine = sink.lineCount;
   const emitComments = options?.emitUnsupportedComments !== false;
   for (const stmt of statements) {
     options?.onBeforeNode?.(stmt.sourceGraphNodeId, printCtx.indent);
@@ -676,6 +679,7 @@ export function appendIrStatements(
       appendLeafStatement(sink, stmt, printCtx);
     }
   }
+  if (statements.length) assertEmittedSuite(sink.content.split('\n').slice(firstLine).join('\n'), printCtx.family, statements[0].sourceGraphNodeId);
 }
 
 export { innerIndentCtx, blockPlaceholder, innerIndentUnit };

@@ -92,6 +92,7 @@ function tryGraph(lang: TargetLanguage, withFinally: boolean) {
 
 describe('flow_try print', () => {
   test.each(TRY_LANGS)('prints try/catch for %s', (lang) => {
+    if (lang === 'gdscript' || lang === 'cpp') { expect(() => transpileGraphCode(tryGraph(lang, true))).toThrow(lang === 'cpp' ? 'NATIVE_FINALLY_UNSUPPORTED' : 'NATIVE_TRY_UNSUPPORTED'); return; }
     const code = transpileGraphCode(tryGraph(lang, true));
     expect(code.toLowerCase()).toContain('try');
     if (lang === 'python' || lang === 'gdscript') expect(code).toContain('except');
@@ -102,6 +103,7 @@ describe('flow_try print', () => {
   });
 
   test.each(TRY_LANGS)('omits finally when the pin is empty for %s', (lang) => {
+    if (lang === 'gdscript') { expect(() => transpileGraphCode(tryGraph(lang, false))).toThrow('NATIVE_TRY_UNSUPPORTED'); return; }
     const code = transpileGraphCode(tryGraph(lang, false));
     expect(code.toLowerCase()).not.toContain('finally');
     if (lang === 'python' || lang === 'gdscript') expect(code).toContain('except');

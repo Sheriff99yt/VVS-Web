@@ -1,4 +1,5 @@
 import type { TargetLanguage } from '@vvs/graph-types';
+import { optionalSuitePresent, assertEmittedSuite, assertNativeTry } from '../ir/suites';
 import type {
   IrForLoop,
   IrIfBranch,
@@ -62,6 +63,7 @@ function bodyLines(
   options?: { placeholder?: boolean }
 ): string[] {
   const printed = printBody(stmts, ctx);
+  if (options?.placeholder !== false || stmts.length) assertEmittedSuite(printed.join('\n'), ctx.family, stmts[0]?.sourceGraphNodeId ?? 'structured body');
   if (printed.length > 0) return printed;
   if (options?.placeholder === false) return [];
   return [];
@@ -81,7 +83,7 @@ export function buildIfBranch(
   const inner = { ...ctx, indent: nestedIndent(ctx) };
   const trueStmts = bodyLines(stmt.trueBody, inner, printBody);
   const falseStmts =
-    stmt.falseBody.length > 0 ? bodyLines(stmt.falseBody, inner, printBody) : [];
+    optionalSuitePresent(stmt.falseBody, stmt.falseBodyPresent) ? bodyLines(stmt.falseBody, inner, printBody) : [];
 
   if (!isPackDrivenFamily(ctx.family)) {
     return {
@@ -99,7 +101,7 @@ export function buildIfBranch(
     exprSpanOffset: condSpanOffset(ctx.family, ctx.indent, 'if'),
   });
   lines.push(...trueStmts.map((t) => ({ text: t })));
-  if (falseStmts.length > 0) {
+  if (optionalSuitePresent(stmt.falseBody, stmt.falseBodyPresent)) {
     lines.push({ text: ifElseLine(ctx) });
     lines.push(...falseStmts.map((t) => ({ text: t })));
   }
@@ -240,9 +242,11 @@ export function buildTry(
 ): BuiltBlock {
   const inner = { ...ctx, indent: nestedIndent(ctx) };
   const tryStmts = bodyLines(stmt.tryBody, inner, printBody);
-  const catchStmts = bodyLines(stmt.catchBody, inner, printBody);
+  assertNativeTry(ctx.family, stmt.finallyBody !== undefined);
+  const printCatch = optionalSuitePresent(stmt.catchBody, stmt.catchBodyPresent) || stmt.finallyBody === undefined;
+  const catchStmts = printCatch ? bodyLines(stmt.catchBody, inner, printBody) : [];
   const finallyStmts =
-    stmt.finallyBody && stmt.finallyBody.length > 0
+    stmt.finallyBody !== undefined
       ? bodyLines(stmt.finallyBody, inner, printBody)
       : [];
 
@@ -253,7 +257,6 @@ export function buildTry(
   const lines: BlockLineMeta[] = [];
   lines.push({ text: printFromTemplate(ctx, 'TryHeader', {}).text });
   lines.push(...tryStmts.map((text) => ({ text })));
-  const printCatch = stmt.catchBody.length > 0 || finallyStmts.length === 0;
   if (printCatch) {
     lines.push({
       text: printFromTemplate(ctx, 'TryCatchHeader', {
@@ -262,7 +265,7 @@ export function buildTry(
     });
     lines.push(...catchStmts.map((text) => ({ text })));
   }
-  if (finallyStmts.length > 0 && ctx.profile?.templates.TryFinallyHeader) {
+  if (stmt.finallyBody !== undefined && ctx.profile?.templates.TryFinallyHeader) {
     lines.push({ text: printFromTemplate(ctx, 'TryFinallyHeader', {}).text });
     lines.push(...finallyStmts.map((text) => ({ text })));
   }

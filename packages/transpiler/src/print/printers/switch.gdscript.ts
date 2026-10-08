@@ -1,3 +1,4 @@
+import { optionalSuitePresent } from '../../ir/suites';
 import type { IrSwitch, IrStatement } from '../../ir/types';
 import { nestedIndent } from '../template';
 import { formatSwitchCaseLabel } from '../blocks';
@@ -21,7 +22,7 @@ export function createGdscriptSwitchPrinter(
       const body = printStatements(c.body, inner);
       lines.push(...body.map((p) => p.text));
     });
-    if (s.defaultBody.length > 0) {
+    if (optionalSuitePresent(s.defaultBody, s.defaultBodyPresent)) {
       lines.push(`${ctx.indent}else:`);
       const body = printStatements(s.defaultBody, inner);
       lines.push(body.map((p) => p.text).join('\n'));

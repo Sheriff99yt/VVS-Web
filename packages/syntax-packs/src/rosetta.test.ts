@@ -1,3 +1,4 @@
+import { runRosettaSuite } from './rosettaSuite';
 import { describe, expect, test } from 'bun:test';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
@@ -22,6 +23,8 @@ describe('Rosetta golden suite', () => {
     for (const family of loadRosettaFixture(fixtureName).families ?? ROSETTA_FAMILIES) {
       test(`${fixtureName} × ${family} matches golden`, () => {
         const fixture = loadRosettaFixture(fixtureName);
+        const expectedError = fixture.expectedErrors?.[family];
+        if (expectedError) { expect(() => transpileRosettaFixture(fixture, family)).toThrow(expectedError); return; }
         const golden = readFileSync(
           join(ROSETTA_DIR, `${fixtureName}.${family}.golden.txt`),
           'utf8'
@@ -94,4 +97,10 @@ describe('fidelity linter on Rosetta output', () => {
       expect(violations).toEqual([]);
     });
   }
+});
+
+test('standalone Rosetta runner verifies explicit native rejection without a fake golden', () => {
+  const result = runRosettaSuite({ fixtures: ['call_native'], families: ['gdscript'] });
+  expect(result.ok).toBe(true); expect(result.total).toBe(1);
+  expect(result.results[0].expectedError).toBe('SOURCE_SUITE_REQUIRED'); expect(result.results[0].goldenPath).toBeUndefined();
 });

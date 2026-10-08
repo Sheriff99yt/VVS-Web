@@ -1,3 +1,8 @@
+## Optional-suite presence checkpoint (October 8, 2026)
+
+- IR25 retains authored else/default/catch/finally presence from actual wires. Required native indentation bodies check effective statements and actual output; direct imports share language gating. Unsupported exception clauses block; Rosetta negative cases have no fake successful golden. See [current state](../../docs/current_state.md) and [packet](../../docs/design/optional_suite_presence.md).
+- Final package4665/web1498/both builds/three expanded workflows per artifact/native229 (6 fresh syntax contrasts,223 exact retained) pass; initial API/lint99/goldens/extraction retained. Next GDScript creation/class/handler contexts, native retargeting and independent native control admission. Full eight-language scope remains incomplete; legacy compatibility excluded.
+
 ## Native empty-body fidelity checkpoint (October 8, 2026)
 
 - Required Python/GDScript function/handler/control bodies block without actual statements, including unmarked/direct-print IR; native braces no longer acquire empty comments. Current fixtures supply visible bodies and version-3 scalar persistence. See [current state](../../docs/current_state.md) and [packet](../../docs/design/native_empty_body_fidelity.md).

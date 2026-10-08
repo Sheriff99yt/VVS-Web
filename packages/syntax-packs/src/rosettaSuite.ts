@@ -18,7 +18,8 @@ export interface RosettaCaseResult {
   fixture: string;
   family: LanguageFamily;
   passed: boolean;
-  goldenPath: string;
+  goldenPath?: string;
+  expectedError?: string;
   message?: string;
 }
 
@@ -45,7 +46,14 @@ export function runRosettaSuite(filter: RosettaSuiteFilter = {}): RosettaSuiteRe
 
   for (const fixtureName of fixtures) {
     const fixture = loadRosettaFixture(fixtureName);
-    for (const family of families) {
+    for (const family of families.filter(family => !fixture.families || fixture.families.includes(family))) {
+      const expectedError = fixture.expectedErrors?.[family];
+      if (expectedError) {
+        let observed = '';
+        try { transpileRosettaFixture(fixture, family); } catch (error) { observed = error instanceof Error ? error.message : String(error); }
+        results.push({ fixture: fixtureName, family, expectedError, passed: observed.includes(expectedError), message: observed.includes(expectedError) ? undefined : `Expected ${expectedError}, received ${observed || 'successful output'}` });
+        continue;
+      }
       const goldenPath = join(dir, `${fixtureName}.${family}.golden.txt`);
       const golden = readFileSync(goldenPath, 'utf8');
       const result = transpileRosettaFixture(fixture, family);

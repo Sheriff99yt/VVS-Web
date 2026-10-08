@@ -9,7 +9,7 @@ import type {
 } from '@vvs/graph-types';
 
 /** Structured IR schema version (semver major). */
-export const IR_VERSION = 24;
+export const IR_VERSION = 25;
 
 export type IrStmtKind =
   | 'DeclareLocal'
@@ -230,6 +230,8 @@ export interface IrIfBranch extends IrBase {
   condition: IrExpr;
   trueBody: IrStatement[];
   falseBody: IrStatement[];
+  /** Actual authored false execution wire, even when lowering yields no statements. */
+  falseBodyPresent?: boolean;
 }
 
 export interface IrForLoop extends IrBase {
@@ -277,6 +279,7 @@ export interface IrSwitch extends IrBase {
   selector: IrExpr;
   cases: IrSwitchCase[];
   defaultBody: IrStatement[];
+  defaultBodyPresent?: boolean;
 }
 
 export interface IrSequence extends IrBase {
@@ -407,6 +410,7 @@ export interface IrTry extends IrBase {
   kind: 'Try';
   tryBody: IrStatement[];
   catchBody: IrStatement[];
+  catchBodyPresent?: boolean;
   catchType?: string;
   catchName?: string;
   /** Omitted when the finally pin is unwired. */
