@@ -1,3 +1,9 @@
+## Verified current function Define/body creation (October 8, 2026)
+
+The [function creation packet](design/function_definition_body_creation.md) creates actual owned overload bodies and Define together, preserves edited bodies, scopes node IDs by body tab and blocks missing/foreign/native-context ownership across eight languages. Undo/Redo and saved missing-body deletion remain strict without reconstruction. [Exact evidence](current_state.md): package4655/web1494, both builds and three expanded workflows per artifact pass; earlier API/lint99/goldens/extraction/native221 exact checks retained.
+
+Next: remaining unversioned placeholders and explicit native retargeting; update current projects/examples without legacy compatibility. All wider native contracts and authoritative Verse prerequisites remain open. Inventory counts are unchanged and the full eight-language objective remains incomplete.
+
 ## Verified current class/handler creation (October 8, 2026)
 
 The [creation packet](design/python_class_handler_creation.md) adds visible Python blank/Start/class/On/agent defaults with strict actual ownership and persistent deletion blocking. Native environment starters are created in their actual target; the combined package gate now covers environment templates. [Exact evidence](current_state.md): package4654/web1492/lint99/native221 retained/both builds/three focused workflows per artifact pass; initial API/goldens/extraction retained.

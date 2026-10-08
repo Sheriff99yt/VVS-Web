@@ -1,12 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { bootstrapClassHomeDocuments, insertClassDefineNode } from './defineNodeSync';
+import { bootstrapClassHomeDocuments, insertClassDefineNode, insertImplementNodeForFunction } from './defineNodeSync';
 import { expect, test } from 'bun:test';
 import { createEmptyProjectSnapshot, createClassSymbol, createProgramEntryEvent, MAIN_GRAPH_CONTAINER_ID, createPythonNodeSuites, editSourcePassPlacement, normalizeProjectSnapshot } from '@vvs/graph-types';
 import cases from '../../../../packages/source-import/test/source-pass-cases.json';
 import saved from '../../../../packages/source-import/test/source-pass-graphs.fixture.json';
 import { emitProjectLikeCodePanel } from './emitProjectCode';
 import { createRerouteNode } from './graphWiring';
-import { createFunctionGraph } from './graphDefaults';
+import { createFunctionGraph, functionBodyHasDefinition } from './graphDefaults';
 
 for (const fixture of cases) test(`disk Pass owns its actual Code-panel line ${fixture.id}`, () => {
   const project = normalizeProjectSnapshot(structuredClone(saved[fixture.id as keyof typeof saved]))!;
@@ -191,4 +191,26 @@ test('current Python empty class Declare has a visible class Pass and deletion b
   expect(result.sourceMap[pass.id]).toHaveLength(1);
   doc.nodes = doc.nodes.filter(node => node.id !== pass.id); doc.edges = doc.edges.filter(edge => edge.target !== pass.id);
   expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(project)))!)).toThrow('PYTHON_CLASS_BODY_REQUIRED');
+});
+
+test('current Define/body transaction owns canonical output and missing/retargeted body reload stays blocked', () => {
+  const project = createEmptyProjectSnapshot(), cls = project.classes[0];
+  const fn = { kind: 'function' as const, id: 'created-method', name: 'created_method', classId: cls.id, binding: 'instance' as const, visibility: 'public' as const, overloads: [{ id: 'created-overload', graphTabId: 'created-body', parameters: [], returnType: 'void' }] };
+  project.functions.push(fn);
+  project.documents = insertImplementNodeForFunction(project.documents, cls, fn, 'unrelated', { targetLanguage: 'python' });
+  const pass = project.documents['created-body'].nodes.find(node => node.data.kindId === 'source_pass')!;
+  const result = emitProjectLikeCodePanel(project);
+  expect(result.files[0].content).toContain('def created_method(');
+  expect(result.sourceMap[pass.id]).toHaveLength(1);
+  const native = spawnSync('python', ['-X', 'utf8', '-c', 'import sys; assert sys.version_info[:2]==(3,11); compile(sys.stdin.read(), "defined.py", "exec")'], { input: result.files[0].content, encoding: 'utf8' });
+  expect(native.status, native.stderr).toBe(0);
+  const removed = structuredClone(project); delete removed.documents['created-body'];
+  const reloaded = normalizeProjectSnapshot(JSON.parse(JSON.stringify(removed)))!;
+  expect(functionBodyHasDefinition(reloaded.documents, reloaded.functions, 'created-body')).toBe(true);
+  expect(() => emitProjectLikeCodePanel(reloaded)).toThrow('FUNCTION_BODY_REQUIRED');
+  const foreign = structuredClone(project); foreign.documents['created-body'].metadata!.targetLanguage = 'javascript';
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(foreign)))!)).toThrow('FUNCTION_BODY_LANGUAGE');
+  const unbound = structuredClone(project), entry = unbound.documents['created-body'].nodes.find(node => node.data.kindId === 'function_entry')!;
+  entry.data.graphBinding!.symbolId = 'foreign';
+  expect(() => emitProjectLikeCodePanel(normalizeProjectSnapshot(JSON.parse(JSON.stringify(unbound)))!)).toThrow('FUNCTION_BODY_OWNER');
 });

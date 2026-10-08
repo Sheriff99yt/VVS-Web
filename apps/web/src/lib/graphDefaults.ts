@@ -104,7 +104,8 @@ export function createFunctionGraph(
     }
   }
 
-  const entryId = `fn-entry-${Date.now()}`;
+  const bodyScope = options?.tabId ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const entryId = `fn-entry-${bodyScope}`;
   const nodes: VVSNode[] = [
     {
       id: entryId,
@@ -116,7 +117,7 @@ export function createFunctionGraph(
 
   if (returnData) {
     nodes.push({
-      id: `fn-return-${Date.now()}`,
+      id: `fn-return-${bodyScope}`,
       type: 'vvs_standard_node',
       position: { x: 400, y: 80 },
       data: returnData,
@@ -150,4 +151,10 @@ export function createDefaultGraphForTab(
   return codegenDefaults
     ? withDefaultMetadata({ nodes: [], edges: [] }, tabType, tabName, codegenDefaults)
     : { nodes: [], edges: [] };
+}
+
+/** Opening a saved Define with a missing body must not reconstruct deleted statements. */
+export function functionBodyHasDefinition(documents: Record<string, GraphDocument>, functions: FunctionSymbol[], tabId: string): boolean {
+  const owners = new Set(functions.filter(fn => fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === tabId)).map(fn => fn.id));
+  return Object.values(documents).some(doc => doc.nodes.some(node => node.data.kindId === 'function_implement' && owners.has(String(node.data.graphBinding?.symbolId ?? node.data.properties?.symbolId ?? node.data.properties?.functionId))));
 }

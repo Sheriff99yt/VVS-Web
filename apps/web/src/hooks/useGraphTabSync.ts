@@ -4,6 +4,7 @@ import {
   GraphDocument,
   GraphTabMetadata,
   createDefaultGraphForTab,
+  functionBodyHasDefinition,
   defaultTabMetadata,
   withDefaultMetadata,
   isCodegenMetadataPatch,
@@ -319,7 +320,7 @@ export function useGraphTabSync({
     if (!nextDoc) {
       const codegenDefaults = getProjectCodegenDefaults();
       nextDoc = withDefaultMetadata(
-        createDefaultGraphForTab(tabType, tabName, undefined, codegenDefaults, {
+        createDefaultGraphForTab(tabType, tabName, functionBodyHasDefinition(Object.fromEntries(documentsRef.current), functions, activeGraphTab) ? { nodes: [], edges: [] } : undefined, codegenDefaults, {
           tabId: activeGraphTab,
           functions,
         }),

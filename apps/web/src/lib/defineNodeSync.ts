@@ -1,4 +1,4 @@
-import type { GraphDocument } from '@/lib/graphDefaults';
+import { createFunctionGraph, type GraphDocument, type ProjectCodegenDefaults } from '@/lib/graphDefaults';
 import type {
   ClassSymbol,
   FunctionSymbol,
@@ -452,8 +452,11 @@ export function insertImplementNodeForFunction(
   documents: Record<string, GraphDocument>,
   cls: ClassSymbol,
   func: FunctionSymbol,
-  activeGraphTab?: string
+  activeGraphTab?: string,
+  defaults?: ProjectCodegenDefaults,
+  position?: { x: number; y: number }
 ): Record<string, GraphDocument> {
+  if (func.classId && func.classId !== cls.id) throw new Error("FUNCTION_DEFINE_OWNER: Define requires the function's actual class.");
   if (hasImplementNodeForFunction(documents, func.id)) return documents;
 
   const classNodeLoc = findClassDefineNode(documents, cls);
@@ -465,11 +468,20 @@ export function insertImplementNodeForFunction(
     isMemberDefineKind(n.data.kindId ?? '')
   ).length;
 
+  const language = doc.metadata?.targetLanguage ?? defaults?.targetLanguage ?? (doc.nodes.some(node => node.data.properties?.sourceClassLanguage === 'python') ? 'python' : 'javascript');
+  const bodyIds = func.overloads.map(overload => overload.graphTabId ?? func.id);
+  if (new Set(bodyIds).size !== bodyIds.length || bodyIds.includes(tabId)) throw new Error('FUNCTION_BODY_TAB_COLLISION: Overloads require distinct body tabs separate from their host.');
+  const bodies: Record<string, GraphDocument> = {};
+  for (const bodyId of bodyIds) if (!documents[bodyId]) {
+    const body = createFunctionGraph(func.name, { ...defaults, targetLanguage: language }, { tabId: bodyId, functions: [func] });
+    bodies[bodyId] = { ...body, metadata: { ...body.metadata!, targetLanguage: language } };
+  }
   const data = buildFunctionImplementData(func);
-  if (doc.nodes.some(node => graphClassDefineMatchesClass(node, cls) && node.data.properties?.sourceClassOwnershipVersion === 1 && node.data.properties?.sourceClassLanguage === 'python')) {
+  data.properties = { ...data.properties, sourceFunctionDefinitionVersion: 1 };
+  if (language === 'python') {
     data.properties = { ...data.properties, sourceBodyLanguage: 'python' };
   }
-  const at = getLastGraphFlowPosition();
+  const at = position ?? getLastGraphFlowPosition();
   const node: VVSNode = {
     id: `impl-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     type: 'vvs_standard_node',
@@ -481,6 +493,7 @@ export function insertImplementNodeForFunction(
   };
   return {
     ...documents,
+    ...bodies,
     [tabId]: insertNodeOnMemberChain(doc, node),
   };
 }

@@ -303,6 +303,7 @@ function GraphCanvasInner() {
     markTabDirty,
     environmentId,
     targetLanguage,
+    targetFileExtensions,
     triggerUndo,
     triggerRedo,
     canUndo,
@@ -1710,7 +1711,7 @@ function GraphCanvasInner() {
       const overload = resolveOverloadForCall(func, overloadId);
       const tabId = overload.graphTabId ?? func.id;
       const documents = getDocuments() ?? {};
-      const cls = activeClass(classes, activeClassId);
+      const cls = func.classId ? classes.find(cls => cls.id === func.classId) : activeClass(classes, activeClassId);
       const existing = findImplementNodeForFunction(documents, func.id);
 
       if (existing) {
@@ -1722,8 +1723,11 @@ function GraphCanvasInner() {
 
       if (cls) {
         // Always place Define on the member chain (1:1 placement order) — drop position is visual only.
-        const next = insertImplementNodeForFunction(documents, cls, func, activeGraphTab);
-        patchAllDocuments(() => next);
+        let next: Record<string, import('@/lib/graphDefaults').GraphDocument>;
+        try { next = insertImplementNodeForFunction(documents, cls, func, activeGraphTab, { targetLanguage, targetFileExtensions }, flowPosition); }
+        catch (error) { dispatchEditorWarning(error instanceof Error ? error.message : 'Function Define could not be created.'); return; }
+        pushHistory(`Define ${func.name}`);
+        patchAllDocuments(() => next, { preserveHistory: true });
         const placed = findImplementNodeForFunction(next, func.id);
         if (placed) {
           markTabDirty(placed.tabId);
@@ -1731,17 +1735,9 @@ function GraphCanvasInner() {
           setSelection({ type: 'node', id: placed.nodeId });
           setSelectedNodeIds([placed.nodeId]);
         }
-      } else if (flowPosition) {
-        const nodeId = `node-${Date.now()}`;
-        const newNode: VVSNodeType = {
-          id: nodeId,
-          type: 'vvs_standard_node',
-          position: flowPosition,
-          data: normalizeNodeData(buildFunctionImplementData(func, overloadId)),
-        };
-        setNodesWithHistory((nds) => [...nds, newNode]);
-        setSelection({ type: 'node', id: nodeId });
-        setSelectedNodeIds([nodeId]);
+      } else {
+        dispatchEditorWarning('Function Define requires its actual indexed owner.');
+        return;
       }
 
       focusFunction(func, tabId);
@@ -1753,7 +1749,9 @@ function GraphCanvasInner() {
       focusFunction,
       getDocuments,
       patchAllDocuments,
-      setNodesWithHistory,
+      pushHistory,
+      targetLanguage,
+      targetFileExtensions,
       setSelection,
       setSelectedNodeIds,
       markTabDirty,

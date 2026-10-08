@@ -1,3 +1,4 @@
+import { validateFunctionBodyOwnership } from './functionBodyOwnershipValidation';
 import { validateSourceClassPassOwnership } from './sourceClassPassValidation';
 import { validateSourceVisibleSuites } from './sourceVisibleSuiteValidation';
 import { CSHARP_ASSIGNMENT_OPERATORS } from './csharpLocalSemantics';
@@ -17,7 +18,7 @@ import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 
 /** Native comparison/update variants and structured counted-header ownership. */
 export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagnostic[] {
-  const diagnostics: Diagnostic[] = [...validateSourceVisibleSuites(input), ...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
+  const diagnostics: Diagnostic[] = [...validateFunctionBodyOwnership(input), ...validateSourceVisibleSuites(input), ...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
   const loopScopes = new Map<string, Set<string>>();
   for (const [tabId, doc] of Object.entries(input.documents)) for (const node of doc.nodes) {
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';

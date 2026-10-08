@@ -1,3 +1,8 @@
+## Current function Define/body creation checkpoint (October 8, 2026)
+
+- Define and missing overload bodies are created atomically in the actual native owner/home; body-scoped IDs avoid collisions. Versioned all-eight ownership guards block missing/foreign/colliding bodies; saved absence never reconstructs statements. See [current state](../../docs/current_state.md) and [packet](../../docs/design/function_definition_body_creation.md).
+- Final package4655/web1494, both builds/three expanded workflows per artifact pass; API/lint99/goldens/extraction/native221 retained. Remaining placeholders/native retargeting and full eight-language semantics/projects remain open; current examples replace legacy compatibility work.
+
 ## Current class/handler creation checkpoint (October 8, 2026)
 
 - Blank/Start, class lifecycles/bootstrap/Declare, event spawning and agent creation use explicit Python bodies/ownership guards. Distinct class/body positions, actual class home and guarded On ownership survive history/reload/deletion. Native environment starters seed their real target through `createEmptyProjectSnapshot(language)`; the combined package gate includes environment-template tests. See [current state](../../docs/current_state.md) and [packet](../../docs/design/python_class_handler_creation.md).

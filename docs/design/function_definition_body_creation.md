@@ -1,0 +1,18 @@
+# Function Define and body-document creation
+
+Current authoring transaction: Define placement and every missing overload body are created together, in the actual owning class's home and native language. New entries/Return scaffolds and their Pass IDs are scoped to the body tab, so simultaneous overload creation cannot collide in project-wide source maps. New body metadata explicitly records the host language, including host overrides. Existing body documents remain byte/structure-preserved, including unfinished or deliberately emptied graphs. Bodies have explicit bound entries and current Python visible defaults; other native empty-body/default/signature requirements remain independent. Repeated Define creation never reconstructs a body. Ambiguous overload tabs and host/body collisions reject before mutation.
+
+`sourceFunctionDefinitionVersion: 1` makes actual document/entry/function/overload/native-context ownership blocking across all eight languages, independently of import provenance. Unknown versions and mismatched entry bindings block. Opening a saved Define whose body document is missing produces a blocking empty document rather than recreating deleted statements. Closing overload tabs retains their existing bodies through the established indexed retention contract.
+
+Canvas Define resolves the function's actual class, captures project history and preserves that history while patching host/body documents. Definition creation is one Undo/Redo operation. The fallback that could place a definition on an unrelated active class or unindexed graph is removed; source ownership cannot be inferred from whichever class happens to be selected.
+
+| Language | Batch acceptance / remaining scope |
+|---|---|
+| Python | Explicit entry/Pass/Define ownership, effective target, multi-overload document creation, preserving invalid/edited bodies, Code-panel spans and CPython3.11 compile-only generated method output, history/reload/deletion. Native signature overload/default/receiver semantics remain separate. |
+| JavaScript, C#, Go, C++, Rust | Shared distinct native body-document/entry binding transaction, preserving current native empty braces and required result contracts; no Python Pass insertion. Full native signature/body/mapping contracts remain required. |
+| GDScript | Native body-document ownership/bindings shared; generic authoring defaults/empty-suite placeholder removal need independent native root/class contexts. Verified native scalar imports remain separate. |
+| Verse/UE6 | Shared document ownership does not certify native functions; authoritative host/compiler prerequisites unresolved. |
+
+Validation: source API, packages, web/lint, exact native-input reuse, canonical goldens/Code panel, production/Pages builds and expanded current-creation browser/history/persistence workflow with retained import/reimport checks. Increasing current examples expose ownership gaps; no legacy repair or target fixture execution. Remaining generic placeholders, retargeting and all wider native/result/control/lexical/domain/effect/project/dependency requirements preserve the full objective.
+
+Final evidence: package4,655/156 files/29,739 assertions; web1,494/99 files/10,343 assertions; both builds and three expanded workflows per artifact passed. Earlier source API/lint99/goldens/canonical extraction/native221 exact stages retained. Final focused repairs covered explicit host overrides, unique overload IDs and the actual blocked Undo state; unchanged green gates were not repeated. See [canonical evidence](../current_state.md). No target fixture execution or full native signature certification.

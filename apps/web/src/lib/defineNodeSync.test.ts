@@ -20,7 +20,7 @@ import {
 } from './defineNodeSync';
 
 describe('defineNodeSync', () => {
-  it('new method Define retains versioned Python class ownership without fabricating its body', () => {
+  it('new method Define creates its visible body alongside versioned Python ownership', () => {
     const cls = createClassSymbol('Imported', { id: 'imported-class', containerId: MAIN_GRAPH_CONTAINER_ID });
     const documents = insertClassDefineNode({ [MAIN_GRAPH_CONTAINER_ID]: { nodes: [], edges: [] } }, cls);
     const owner = documents[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'class_define')!;
@@ -28,11 +28,12 @@ describe('defineNodeSync', () => {
     const fn = { id: 'new-method', name: 'Added', classId: cls.id, visibility: 'public' as const, binding: 'instance' as const, overloads: [{ id: 'o1', parameters: [], returnType: 'void' }] };
     const next = insertImplementNodeForFunction(documents, cls, fn);
     expect(next[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'function_implement')?.data.properties?.sourceBodyLanguage).toBe('python');
-    expect(Object.keys(next)).toEqual([MAIN_GRAPH_CONTAINER_ID]);
+    expect(Object.keys(next)).toEqual([MAIN_GRAPH_CONTAINER_ID, fn.id]);
+    expect(next[fn.id].nodes.some(node => node.data.kindId === 'source_pass')).toBe(true);
     expect(next[MAIN_GRAPH_CONTAINER_ID]!.nodes.some(node => node.data.kindId === 'source_pass')).toBe(false);
     expect(documents[MAIN_GRAPH_CONTAINER_ID]!.nodes.some(node => node.data.kindId === 'function_implement')).toBe(false);
     delete owner.data.properties.sourceClassOwnershipVersion;
-    expect(insertImplementNodeForFunction(documents, cls, fn)[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'function_implement')?.data.properties?.sourceBodyLanguage).toBeUndefined();
+    expect(insertImplementNodeForFunction(documents, cls, fn)[MAIN_GRAPH_CONTAINER_ID]!.nodes.find(node => node.data.kindId === 'function_implement')?.data.properties?.sourceBodyLanguage).toBe('python');
   });
   it('inserts var_define on class graph exec chain', () => {
     const cls = createClassSymbol('Calc', {
@@ -474,4 +475,29 @@ it('fresh Python class Declare and On each create a visible guarded default', ()
   expect(next[MAIN_GRAPH_CONTAINER_ID].nodes.filter(node => node.data.kindId === 'source_pass')).toHaveLength(2);
   expect(next[MAIN_GRAPH_CONTAINER_ID].edges).toHaveLength(2);
   expect(insertProgramEntryHandlerNode(next, cls, entry, MAIN_GRAPH_CONTAINER_ID, 'python')).toBe(next);
+});
+
+it('Define creates every missing overload in its actual native context and preserves existing invalid bodies', () => {
+  const cls = createClassSymbol('Owner', { id: 'owner', containerId: MAIN_GRAPH_CONTAINER_ID });
+  const fn = { id: 'method', name: 'Method', classId: cls.id, visibility: 'public' as const, binding: 'instance' as const, overloads: [{ id: 'a', parameters: [], returnType: 'void', graphTabId: 'body-a' }, { id: 'b', parameters: [], returnType: 'void', graphTabId: 'body-b' }] };
+  for (const language of ['python', 'javascript', 'csharp', 'go', 'cpp', 'rust', 'gdscript', 'verse'] as const) {
+    const docs = insertClassDefineNode({ [MAIN_GRAPH_CONTAINER_ID]: { nodes: [], edges: [], metadata: { moduleName: 'Owner', extendsType: '', description: '', targetLanguage: language } } }, cls);
+    const before = structuredClone(docs);
+    const next = insertImplementNodeForFunction(docs, cls, fn, 'unrelated-function', { targetLanguage: 'javascript' });
+    expect(docs).toEqual(before);
+    for (const [index, id] of ['body-a', 'body-b'].entries()) {
+      expect(next[id].metadata?.targetLanguage).toBe(language);
+      expect(next[id].nodes.find(node => node.data.kindId === 'function_entry')?.data.graphBinding?.overloadId).toBe(fn.overloads[index].id);
+      expect(next[id].nodes.some(node => node.data.kindId === 'source_pass')).toBe(language === 'python');
+    }
+    const ids = ['body-a', 'body-b'].flatMap(id => next[id].nodes.map(node => node.id));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(insertImplementNodeForFunction(next, cls, fn)).toBe(next);
+    const edited = { ...docs, 'body-a': { nodes: [], edges: [] } };
+    const created = insertImplementNodeForFunction(edited, cls, fn, undefined, { targetLanguage: language });
+    expect(created['body-a']).toBe(edited['body-a']);
+    expect(created['body-b']).toBeDefined();
+  }
+  expect(() => insertImplementNodeForFunction({}, createClassSymbol('Other', { id: 'other' }), fn)).toThrow('FUNCTION_DEFINE_OWNER');
+  expect(() => insertImplementNodeForFunction({}, cls, { ...fn, overloads: fn.overloads.map(overload => ({ ...overload, graphTabId: 'same' })) })).toThrow('FUNCTION_BODY_TAB_COLLISION');
 });
