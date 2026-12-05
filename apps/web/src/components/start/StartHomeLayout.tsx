@@ -220,6 +220,18 @@ export function StartHomeLayout({
                   onOpenProjectDirectory={onOpenProjectDirectory}
                   formatRelative={formatRelative}
                 />
+                <footer className="border-t border-zinc-800 pt-4 text-sm text-zinc-400">
+                  <p>
+                    VVS Web grew out of Vision Visual Scripting (VVS), a graduation project.{' '}
+                    <a
+                      href="https://github.com/Sheriff99yt/Vision_Visual_Scripting"
+                      className="text-zinc-200 underline underline-offset-4 hover:text-white"
+                    >
+                      Explore the original VVS repository
+                    </a>
+                    .
+                  </p>
+                </footer>
               </>
             ) : null}
 
