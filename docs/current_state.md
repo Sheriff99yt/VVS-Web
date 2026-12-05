@@ -598,7 +598,7 @@ Web types re-export from `@vvs/graph-types` (`apps/web/src/types/graph.ts`, `pro
 
 ### App views (TopNav)
 
-On `/`, `/library`, `/roadmap`, and `/docs` the left activity rail is the view switch (Start / Examples / Library / Roadmap / Docs). `StandaloneTopBar` is brand + Contribute (no page-switch cluster). In a loaded project the same cluster (Project / References / Library / Roadmap / Packs / **Docs**) lives on the left activity rail (GraphExplorer sidebar still collapses beside it). File / Edit / View menus, Save, and Generate stay in the in-project TopNav.
+On `/`, `/library`, `/roadmap`, and `/docs` the left activity rail switches views (Start / Examples / Library / Roadmap / Docs). `StandaloneTopBar` is brand + Contribute. In a loaded project the left rail switches Project / References / Library / Roadmap / Packs / **Docs**. Views with a navigation sidebar share the rail toggle and Ctrl+B or Command+B. On narrow screens the browse sidebar opens over the content and starts closed. Desktop browse visibility is remembered separately from the Canvas project sidebar. File / Edit / View menus, Save, and Generate stay in the in-project TopNav. Canvas help opens as a keyboard-accessible dialog and offers Back to canvas on every page.
 
 | View | Purpose |
 |------|---------|

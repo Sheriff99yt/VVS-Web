@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { useBrowseSidebarOpen } from '@/components/start/BrowseShell';
 import {
   Ban,
   BookOpen,
@@ -215,6 +216,7 @@ function DirectionCallout() {
 }
 
 export function RoadmapView() {
+  const sidebarOpen = useBrowseSidebarOpen();
   const [tab, setTab] = useState<RoadmapTab>('open');
 
   const openByLayer = useMemo(
@@ -248,8 +250,8 @@ export function RoadmapView() {
         : 'Evidence reviewed 30 September 2026 after PR #8. Priorities, dependencies and proposed acceptance gates; product law stays in force.';
 
   return (
-    <div className="flex h-full w-full bg-zinc-950 overflow-hidden text-zinc-300 font-sans">
-      <aside className="w-60 shrink-0 border-r border-zinc-800 bg-zinc-950 flex flex-col min-h-0">
+    <div className="relative flex h-full w-full bg-zinc-950 overflow-hidden text-zinc-300 font-sans">
+      <aside className={`${sidebarOpen ? 'flex' : 'hidden'} w-60 max-w-full shrink-0 border-r border-zinc-800 bg-zinc-950 flex-col min-h-0 max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-20`}>
         <div className="h-9 px-3 flex items-center text-[11px] font-semibold uppercase tracking-widest text-zinc-500 border-b border-zinc-800 shrink-0">
           Roadmap
         </div>

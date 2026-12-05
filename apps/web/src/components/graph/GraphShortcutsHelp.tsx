@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import {
   ChevronLeft,
   ChevronRight,
@@ -31,6 +32,7 @@ import {
 } from '@/lib/graphShortcuts';
 import { useUiPreference } from '@/hooks/useUiPreference';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { DOCS_HOME_PATH } from '@/lib/docsUrl';
 
 interface GraphShortcutsHelpProps {
   open: boolean;
@@ -44,7 +46,6 @@ type VisualAction = {
 };
 
 const PAGE_COUNT = 3;
-const EXIT_MS = 200;
 
 const ESSENTIALS: VisualAction[] = [
   { id: 'spawn-menu', icon: MousePointerClick, label: 'Spawn' },
@@ -63,7 +64,7 @@ const ESSENTIALS: VisualAction[] = [
 ];
 
 const PAGE_META = [
-  { title: 'Welcome', subtitle: 'Graph → code' },
+  { title: 'Welcome to the canvas', subtitle: 'Build a graph and generate source code' },
   { title: 'Tidy chains', subtitle: 'Double-tap S' },
   { title: 'Shortcuts', subtitle: 'Essentials' },
 ] as const;
@@ -232,12 +233,12 @@ function PageWelcome() {
   return (
     <div className="space-y-5">
       <p className="text-sm text-zinc-300 leading-relaxed">
-        Build on the graph. Generate writes real source — what you wire is what you get.
+        Add and connect nodes to describe your program. Select Generate to see the source in the Code panel.
       </p>
       <ul className="space-y-2.5 text-sm text-zinc-400">
         <li className="flex items-start gap-3 rounded-md border border-zinc-800 bg-zinc-900/50 px-3.5 py-3">
           <MousePointerClick size={16} className="mt-0.5 text-zinc-500 shrink-0" />
-          <span>Right-click to spawn nodes · right-drag to pan · Ctrl/⌘+click multi-select · Shift+click selects the chain between</span>
+          <span>Right-click the canvas to add a node. Right-drag to move around the graph.</span>
         </li>
         <li className="flex items-start gap-3 rounded-md border border-zinc-800 bg-zinc-900/50 px-3.5 py-3">
           <GitBranch size={16} className="mt-0.5 text-zinc-500 shrink-0" />
@@ -245,9 +246,12 @@ function PageWelcome() {
         </li>
         <li className="flex items-start gap-3 rounded-md border border-zinc-800 bg-zinc-900/50 px-3.5 py-3">
           <Code2 size={16} className="mt-0.5 text-zinc-500 shrink-0" />
-          <span>Use the Code panel to verify Generate output</span>
+          <span>Open Canvas help at any time with the question-mark button.</span>
         </li>
       </ul>
+      <Link href={DOCS_HOME_PATH} className="text-sm text-indigo-300 underline underline-offset-4 hover:text-indigo-200">
+        Documentation
+      </Link>
     </div>
   );
 }
@@ -295,9 +299,8 @@ export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpPro
   const wasOpenRef = useRef(open);
   const [mounted, setMounted] = useState(false);
   const [page, setPage] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const [entered, setEntered] = useState(false);
   const [pageKey, setPageKey] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -317,19 +320,13 @@ export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpPro
   }, [open, setWelcomeDismissed]);
 
   useEffect(() => {
-    if (open) {
-      setVisible(true);
-      setPage(0);
-      setPageKey(0);
-      const id = requestAnimationFrame(() => {
-        requestAnimationFrame(() => setEntered(true));
-      });
-      return () => cancelAnimationFrame(id);
-    }
-    setEntered(false);
-    const t = window.setTimeout(() => setVisible(false), EXIT_MS);
-    return () => window.clearTimeout(t);
-  }, [open]);
+    const dialog = dialogRef.current;
+    if (!mounted || !open || !dialog) return;
+    setPage(0);
+    setPageKey(0);
+    dialog.showModal();
+    return () => dialog.close();
+  }, [mounted, open]);
 
   const close = () => onOpenChange(false);
   const toggle = () => (open ? close() : onOpenChange(true));
@@ -343,42 +340,31 @@ export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpPro
   const meta = PAGE_META[page] ?? PAGE_META[0];
 
   const overlay =
-    visible && mounted
+    open && mounted
       ? createPortal(
-          <div
-            className={`fixed inset-0 z-[100] flex items-center justify-center p-5 sm:p-8 transition-opacity duration-200 ease-out ${
-              entered ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ backgroundColor: entered ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0)' }}
-            role="presentation"
-            onClick={close}
+          <dialog
+            ref={dialogRef}
+            aria-labelledby="graph-help-title"
+            className="m-auto w-[calc(100%-2rem)] max-w-2xl border-0 bg-transparent p-0 text-zinc-300 backdrop:bg-black/50"
+            onCancel={(event) => {
+              event.preventDefault();
+              close();
+            }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) close();
+            }}
           >
             <style>{`
-              @keyframes vvs-help-panel-in {
-                from { opacity: 0; transform: translateY(10px) scale(0.97); }
-                to { opacity: 1; transform: translateY(0) scale(1); }
-              }
               @keyframes vvs-help-page-in {
                 from { opacity: 0; transform: translateX(12px); }
                 to { opacity: 1; transform: translateX(0); }
               }
-              .vvs-help-panel-enter {
-                animation: vvs-help-panel-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
-              }
-              .vvs-help-page-enter {
-                animation: vvs-help-page-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+              @media (prefers-reduced-motion: no-preference) {
+                .vvs-help-page-enter { animation: vvs-help-page-in 160ms ease-out both; }
               }
             `}</style>
             <div
-              className={`w-full max-w-2xl max-h-[min(42rem,calc(100vh-3rem))] flex flex-col bg-zinc-950/96 border border-zinc-800 rounded-md overflow-hidden shadow-lg shadow-black/30 transition-[opacity,transform] duration-200 ease-out ${
-                entered
-                  ? 'opacity-100 translate-y-0 scale-100 vvs-help-panel-enter'
-                  : 'opacity-0 translate-y-2 scale-[0.97]'
-              }`}
-              role="dialog"
-              aria-labelledby="graph-help-title"
-              aria-modal="true"
-              onClick={(e) => e.stopPropagation()}
+              className="w-full max-h-[min(42rem,calc(100dvh-2rem))] flex flex-col bg-zinc-950 border border-zinc-800 rounded-md overflow-hidden"
             >
               <div className="flex items-center gap-2.5 px-3 py-2.5 border-b border-zinc-800/80 shrink-0">
                 <span className="text-zinc-500 shrink-0">
@@ -433,6 +419,13 @@ export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpPro
                 </div>
                 <button
                   type="button"
+                  onClick={close}
+                  className="px-2 py-1.5 text-xs font-medium text-zinc-300 hover:text-white"
+                >
+                  Back to canvas
+                </button>
+                <button
+                  type="button"
                   onClick={() => goPage(Math.max(0, page - 1))}
                   disabled={page === 0}
                   className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium text-zinc-400 border border-zinc-800 hover:bg-zinc-900 hover:text-zinc-200 disabled:opacity-40 disabled:pointer-events-none transition-colors"
@@ -460,7 +453,7 @@ export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpPro
                 )}
               </div>
             </div>
-          </div>,
+          </dialog>,
           document.body
         )
       : null;

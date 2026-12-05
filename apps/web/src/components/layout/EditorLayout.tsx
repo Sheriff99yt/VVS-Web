@@ -23,6 +23,8 @@ import { GraphWorkspaceHost } from '@/components/graph/GraphWorkspaceHost';
 import GraphCanvas from '@/components/graph/GraphCanvas';
 import { GraphSettingsModal } from '@/components/layout/GraphSettingsModal';
 import { AgentHost } from '@/components/layout/AgentHost';
+import { BrowseSidebarProvider } from '@/components/start/BrowseShell';
+import { useNavigationSidebar } from '@/hooks/useNavigationSidebar';
 import {
   EnvironmentImportModal,
   useEnvironmentImportModal,
@@ -108,6 +110,7 @@ export function EditorLayout({
       : 'canvas'
   );
   const isCanvas = activeTab === 'canvas';
+  const browseSidebar = useNavigationSidebar(activeTab === 'library' || activeTab === 'roadmap');
   const isReferences = activeTab === 'references';
   const isRoadmap = activeTab === 'roadmap';
   const isPacks = activeTab === 'packs';
@@ -139,7 +142,7 @@ export function EditorLayout({
                 <TopNav activeTab={activeTab} />
 
                 <div className="flex-1 overflow-hidden min-h-0 relative flex">
-                  <EditorActivityRail activeTab={activeTab} />
+                  <EditorActivityRail activeTab={activeTab} browseSidebar={browseSidebar} />
                   <div className="flex-1 min-h-0 min-w-0 overflow-hidden">
                   {isCanvas ? (
                     <ReactFlowProvider>
@@ -153,12 +156,12 @@ export function EditorLayout({
                   ) : null}
                   {activeTab === 'library' ? (
                     <div className="h-full">
-                      <LibraryView />
+                      <BrowseSidebarProvider value={browseSidebar.open}><LibraryView /></BrowseSidebarProvider>
                     </div>
                   ) : null}
                   {isRoadmap ? (
                     <div className="h-full">
-                      <RoadmapView />
+                      <BrowseSidebarProvider value={browseSidebar.open}><RoadmapView /></BrowseSidebarProvider>
                     </div>
                   ) : null}
                   {isPacks ? (
