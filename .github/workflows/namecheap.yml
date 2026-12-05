@@ -1,0 +1,64 @@
+name: Deploy VVS Web to Namecheap
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: namecheap-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: namecheap-production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.1'
+      - run: bun install --frozen-lockfile
+      - name: Build the website and documentation
+        working-directory: apps/web
+        env:
+          GITHUB_PAGES: 'true'
+          VVS_CUSTOM_DOMAIN: 'true'
+        run: |
+          bun run build
+          test -f out/index.html
+          test -f out/docs/index.html
+      - name: Upload the static build over SFTP
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_TARGET_PATH: ${{ secrets.SSH_TARGET_PATH }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          : "${SSH_HOST:?}" "${SSH_PORT:?}" "${SSH_USER:?}" "${SSH_PRIVATE_KEY:?}" "${SSH_TARGET_PATH:?}" "${SSH_KNOWN_HOSTS:?}"
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9.-]+$ && "$SSH_PORT" =~ ^[0-9]+$ && "$SSH_USER" =~ ^[a-zA-Z0-9_-]+$ ]]
+          [[ "$SSH_TARGET_PATH" =~ ^(/[a-zA-Z0-9_.-]+)+/?$ && ! "$SSH_TARGET_PATH" =~ /\.\.?(/|$) ]]
+
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends lftp
+          install -d -m 700 ~/.ssh
+          umask 077
+          printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/namecheap_deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" | tr -d '\r' > ~/.ssh/namecheap_known_hosts
+
+          lftp "sftp://$SSH_USER@$SSH_HOST:$SSH_PORT" <<LFTP
+          set cmd:fail-exit yes
+          set net:max-retries 2
+          set net:timeout 30
+          set sftp:connect-program "ssh -a -x -i ~/.ssh/namecheap_deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/namecheap_known_hosts"
+          cd "$SSH_TARGET_PATH"
+          mirror --reverse --parallel=4 apps/web/out .
+          bye
+          LFTP
