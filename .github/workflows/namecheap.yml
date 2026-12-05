@@ -57,7 +57,7 @@ jobs:
           set cmd:fail-exit yes
           set net:max-retries 2
           set net:timeout 30
-          set sftp:connect-program "ssh -a -x -i ~/.ssh/namecheap_deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/namecheap_known_hosts"
+          set sftp:connect-program "ssh -a -x -l $SSH_USER -p $SSH_PORT -i ~/.ssh/namecheap_deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/namecheap_known_hosts"
           cd "$SSH_TARGET_PATH"
           mirror --reverse --parallel=4 apps/web/out .
           bye
