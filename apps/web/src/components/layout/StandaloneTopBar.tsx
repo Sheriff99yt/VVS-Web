@@ -1,12 +1,13 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import type { ReactNode } from 'react';
 import { AuthButton } from '@/components/auth/AuthButton';
 import { ContributeButton } from '@/components/layout/ContributeButton';
 import { BrandLockup } from '@/components/layout/BrandMark';
 import { useCoarsePointer, useIsMobile } from '@/hooks/useIsMobile';
 
-export function StandaloneTopBar() {
+export function StandaloneTopBar({ help }: { help?: ReactNode }) {
   const router = useRouter();
   const isMobile = useIsMobile();
   const coarsePointer = useCoarsePointer();
@@ -22,6 +23,7 @@ export function StandaloneTopBar() {
         <BrandLockup />
       </button>
       <div className="flex items-center gap-2">
+        {help}
         <ContributeButton enlargeIconHit={enlargeIconHit} />
         <AuthButton />
       </div>

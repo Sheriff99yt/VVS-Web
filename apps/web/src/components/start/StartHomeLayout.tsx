@@ -14,11 +14,12 @@ import {
   Layers,
 } from 'lucide-react';
 import { StandaloneTopBar } from '@/components/layout/StandaloneTopBar';
+import { StartWelcome } from '@/components/start/StartWelcome';
 import { StartActivityRail } from '@/components/start/StartActivityRail';
 import { ProjectFolderBrowserModal } from '@/components/start/ProjectFolderBrowserModal';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { DOCS_HOME_PATH } from '@/lib/docsUrl';
-import { START_POSITIONING_LINE } from '@/lib/startCopy';
+import { ORIGINAL_VVS_REPOSITORY, START_POSITIONING_LINE } from '@/lib/startCopy';
 import {
   USABILITY_EXAMPLE_TESTS,
   type UsabilityTestLevel,
@@ -100,7 +101,7 @@ export function StartHomeLayout({
         onChange={onImportFile}
       />
 
-      <StandaloneTopBar />
+      <StandaloneTopBar help={<StartWelcome onTrySimple={() => onOpenUsabilityTest('simple')} />} />
 
       <div className="relative flex-1 min-h-0 flex overflow-hidden">
         <StartActivityRail
@@ -226,7 +227,7 @@ export function StartHomeLayout({
                   <p>
                     VVS Web grew out of Vision Visual Scripting (VVS), a graduation project.{' '}
                     <a
-                      href="https://github.com/Sheriff99yt/Vision_Visual_Scripting"
+                      href={ORIGINAL_VVS_REPOSITORY}
                       className="text-zinc-200 underline underline-offset-4 hover:text-white"
                     >
                       Explore the original VVS repository

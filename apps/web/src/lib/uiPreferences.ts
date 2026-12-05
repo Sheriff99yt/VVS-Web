@@ -64,8 +64,7 @@ export interface UiPreferences {
    */
   canvasWelcomeDismissed: boolean;
   /**
-   * Start first-open welcome. Close hides it for this visit.
-   * Don't show again persists this flag.
+   * After the Start welcome is dismissed, only open it from Help.
    */
   startWelcomeDontShowAgain: boolean;
   /** U66: emit `(x)` comment lines for language-ineffective nodes (default on). */
