@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
   FolderOpen,
   FilePlus,
@@ -16,6 +17,7 @@ import { StandaloneTopBar } from '@/components/layout/StandaloneTopBar';
 import { StartActivityRail } from '@/components/start/StartActivityRail';
 import { ProjectFolderBrowserModal } from '@/components/start/ProjectFolderBrowserModal';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { DOCS_HOME_PATH } from '@/lib/docsUrl';
 import { START_POSITIONING_LINE } from '@/lib/startCopy';
 import {
   USABILITY_EXAMPLE_TESTS,
@@ -260,18 +262,31 @@ function StartHero({
   compact: boolean;
   onTrySimple: () => void;
 }) {
+  const previewNote = 'Development preview. Feature support varies by language.';
+  const documentationLink = (
+    <Link href={DOCS_HOME_PATH} className="text-sm text-zinc-300 underline underline-offset-4 hover:text-white">
+      Documentation
+    </Link>
+  );
+
   if (compact) {
     return (
       <section className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">{START_POSITIONING_LINE}</p>
-        <button
-          type="button"
-          onClick={onTrySimple}
-          className="inline-flex items-center gap-1 text-sm text-indigo-300 hover:text-indigo-200 transition-colors shrink-0"
-        >
-          Open Simple example
-          <ChevronRight size={14} />
-        </button>
+        <div className="space-y-1">
+          <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">{START_POSITIONING_LINE}</p>
+          <p className="text-sm text-zinc-400">{previewNote}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={onTrySimple}
+            className="inline-flex items-center gap-1 text-sm text-indigo-300 hover:text-indigo-200 transition-colors shrink-0"
+          >
+            Open Simple example
+            <ChevronRight size={14} />
+          </button>
+          {documentationLink}
+        </div>
       </section>
     );
   }
@@ -281,28 +296,20 @@ function StartHero({
       <h1 className="text-2xl font-semibold text-zinc-100 tracking-tight leading-snug">
         {START_POSITIONING_LINE}
       </h1>
+      <p className="text-sm text-zinc-400">{previewNote}</p>
       <p className="text-sm text-zinc-400 leading-relaxed">
         Open a sample graph, inspect its nodes, and see the generated source in the Code panel.
       </p>
-      <button
-        type="button"
-        onClick={onTrySimple}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400/60 text-sm text-indigo-200 transition-colors"
-      >
-        Open Simple example
-        <ChevronRight size={16} />
-      </button>
-      <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4" aria-label="Example graph and generated code">
-        <p className="text-[11px] uppercase tracking-widest text-zinc-500 mb-3">From graph to code</p>
-        <div className="grid gap-3 sm:grid-cols-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2 text-zinc-300">
-            <span className="rounded border border-indigo-500/30 px-2 py-1.5">Branch · ready</span>
-            <ChevronRight size={14} className="text-zinc-600" aria-hidden="true" />
-            <span className="rounded border border-emerald-500/30 px-2 py-1.5">Print String · Ready</span>
-          </div>
-          <code className="block whitespace-pre-wrap rounded border border-zinc-800 bg-zinc-950 p-2 text-zinc-400">{'if (ready) {\n  console.log("Ready");\n}'}</code>
-        </div>
-        <p className="mt-2 text-[11px] text-zinc-500">Illustrative JavaScript mapping. Open the example to inspect the real graph and output.</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button
+          type="button"
+          onClick={onTrySimple}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400/60 text-sm text-indigo-200 transition-colors"
+        >
+          Open Simple example
+          <ChevronRight size={16} />
+        </button>
+        {documentationLink}
       </div>
     </section>
   );
