@@ -46,6 +46,7 @@ const nextConfig: NextConfig = {
   ...(isGithubPages
     ? {
         output: 'export',
+        ...(customDomain ? { trailingSlash: true } : {}),
         ...(githubPagesBasePath
           ? { basePath: githubPagesBasePath, assetPrefix: `${githubPagesBasePath}/` }
           : {}),
