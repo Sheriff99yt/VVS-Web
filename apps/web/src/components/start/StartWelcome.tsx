@@ -47,7 +47,7 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
         ref={dialogRef}
         aria-labelledby="start-welcome-title"
         aria-describedby="start-welcome-description"
-        className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-xl border border-zinc-700 bg-zinc-950 p-0 text-zinc-200 backdrop:bg-black/65"
+        className="m-auto max-h-[calc(100dvh-0.75rem)] w-[calc(100%-0.75rem)] max-w-[90rem] overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-950 p-0 text-zinc-200 backdrop:bg-black/65 sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100%-2rem)]"
         onCancel={(event) => {
           event.preventDefault();
           dismiss();
@@ -56,28 +56,30 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
           if (event.target === event.currentTarget) dismiss();
         }}
       >
-        <div>
-          <header className="flex items-center justify-between gap-4 border-b border-zinc-800 px-5 py-2 sm:px-7">
-            <h2 id="start-welcome-title" className="text-sm font-medium text-zinc-200">Welcome to VVS Web</h2>
+        <div className="flex min-h-[calc(100dvh-1rem)] flex-col sm:min-h-[calc(100dvh-2.25rem)]">
+          <header className="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-2 sm:px-8">
+            <h2 id="start-welcome-title" className="text-sm font-semibold text-zinc-100 sm:text-base">Welcome to VVS Web</h2>
             <button
               type="button"
-              aria-label="Dismiss welcome"
               onClick={dismiss}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-zinc-400 hover:bg-zinc-800 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-400"
+              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md px-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-400"
             >
-              <X size={18} aria-hidden="true" />
+              Skip intro
+              <X size={16} aria-hidden="true" />
             </button>
           </header>
 
-          <div className="grid items-center gap-6 px-5 py-6 sm:px-7 sm:py-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
-            <div>
-              <h3 className="max-w-[16ch] text-3xl font-semibold leading-tight tracking-tight text-zinc-100 sm:text-4xl">
-                Build visually. Generate real code.
-              </h3>
-              <p id="start-welcome-description" className="mt-4 max-w-prose text-sm leading-relaxed text-zinc-300 sm:text-base">
-                Connect nodes to describe what your program should do. Try the Simple example to see how a graph turns into editable source code in the Code panel.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mx-auto flex w-full max-w-[78rem] flex-1 flex-col justify-center gap-5 px-4 py-5 sm:gap-6 sm:px-8 sm:py-7">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+              <div>
+                <h3 className="text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">
+                  See how a graph becomes code
+                </h3>
+                <p id="start-welcome-description" className="mt-1 text-sm leading-relaxed text-zinc-300">
+                  Connect nodes to build a program. VVS generates editable source code.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <button
                   type="button"
                   onClick={() => {
@@ -108,9 +110,9 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
             </figure>
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-zinc-800 px-5 py-3 sm:px-7">
+          <footer className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-zinc-800 px-4 py-2 sm:px-8">
             <p className="max-w-prose text-xs leading-relaxed text-zinc-400">
-              VVS Web grew out of Vision Visual Scripting, a graduation project.{' '}
+              VVS began as a graduation project.{' '}
               <a href={ORIGINAL_VVS_REPOSITORY} className="rounded-sm text-zinc-200 underline decoration-zinc-500 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-400" onClick={dismiss}>
                 Explore the original VVS repository
               </a>
