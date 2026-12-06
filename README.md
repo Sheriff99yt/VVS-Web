@@ -1,14 +1,16 @@
-# Vision Visual Scripting (VVS)
+# VVS Web
 
 ![VVS](apps/web/public/brand/VVS_White2.png)
 
-> **Early public development** - try the live editor below, or run locally. See [Where we are now](#where-we-are-now). **Origin / older demo repo:** [Vision Visual Scripting (2021 graduation prototype)](https://github.com/Sheriff99yt/Vision_Visual_Scripting)
+**[Open VVS Web](https://vvscodes.com/) · [Read the documentation](https://vvscodes.com/docs/)**
+
+> **Development preview.** VVS Web is the browser-based successor to [Vision Visual Scripting, the original graduation project](https://github.com/Sheriff99yt/Vision_Visual_Scripting). See [Where we are now](#where-we-are-now) for current capabilities.
 
 **Visual programming that generates real code.** Compose logic on a graph, **Generate** ordinary source, and keep using your IDE, git, and CI. **Canvas is the source of truth** - every export line maps to a graph node. Symbol tables index only.
 
 VVS builds **on top of traditional development**, not instead of it. The graph is the authoring view. Text code stays the integration layer, with **text-shaped fidelity** (what you draw is what you could type). See [docs/visual_to_text_fidelity.md](docs/visual_to_text_fidelity.md).
 
-There is **no VVS account** and **no dedicated app server**. Hosted GitHub Pages plus a local folder / `.vvs/` / git. The hosted agent is the **in-page TypeScript** panel, not a remote MCP host.
+There is **no VVS account** and **no dedicated app server**. The editor runs in the browser, with local folders, `.vvs` files, and git for project storage. The hosted agent runs in the **in-page TypeScript** panel.
 
 ```mermaid
 flowchart LR
@@ -17,8 +19,8 @@ flowchart LR
     Transpile[Client transpiler]
   end
   Folder["Folder / .vvs / git"]
-  Pages[GitHub Pages]
-  Pages --- Editor
+  Site[vvscodes.com]
+  Site --- Editor
   Editor --- Folder
   Editor --- Transpile
 ```
@@ -27,14 +29,13 @@ flowchart LR
 
 ## Try it (live)
 
-**Open the editor now:** [https://sheriff99yt.github.io/VVS-Web/](https://sheriff99yt.github.io/VVS-Web/)
-
-That is the latest successful **GitHub Pages** deployment. Browser storage only. No cloud account.
+Open the [live editor](https://vvscodes.com/) to start a project or try the Simple example.
 
 | Channel | Where | What |
 |---------|--------|------|
-| **Live preview** | [sheriff99yt.github.io/VVS-Web](https://sheriff99yt.github.io/VVS-Web/) | Tracks `main` after a green Pages deploy |
-| **Current pre-release** | [Releases](https://github.com/Sheriff99yt/VVS-Web/releases) - tag `pre-release` | Same site link plus `vvs-web-pre-release.zip` |
+| **Official site** | [vvscodes.com](https://vvscodes.com/) | Editor and documentation from the latest successful production deployment |
+| **GitHub Pages preview** | [sheriff99yt.github.io/VVS-Web](https://sheriff99yt.github.io/VVS-Web/) | Preview of `main` after a successful Pages deployment |
+| **Current pre-release** | [Releases](https://github.com/Sheriff99yt/VVS-Web/releases) - tag `pre-release` | Preview link and `vvs-web-pre-release.zip` |
 | **Versioned downloads** | [Releases](https://github.com/Sheriff99yt/VVS-Web/releases) - SemVer tags (`v0.1.0`, ...) | Frozen static zips for a specific version |
 
 Details: [docs/setup.md](docs/setup.md).
@@ -174,7 +175,7 @@ bun run dev
 
 Open [http://localhost:3000](http://localhost:3000). Create or open a project from the start screen.
 
-Prefer not to install? Use the **[live preview](https://sheriff99yt.github.io/VVS-Web/)** or a zip from **[Releases](https://github.com/Sheriff99yt/VVS-Web/releases)**.
+Use the **[live editor](https://vvscodes.com/)** in your browser or download a zip from **[Releases](https://github.com/Sheriff99yt/VVS-Web/releases)**.
 
 Before pushing: confirm `apps/web/.env.local` does **not** appear in `git status`.
 
