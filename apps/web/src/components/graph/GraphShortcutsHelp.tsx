@@ -33,6 +33,7 @@ import {
 import { useUiPreference } from '@/hooks/useUiPreference';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { DOCS_HOME_PATH } from '@/lib/docsUrl';
+import { readUiPreference } from '@/lib/uiPreferences';
 
 interface GraphShortcutsHelpProps {
   open: boolean;
@@ -293,9 +294,9 @@ function PageShortcuts() {
  * Enter/exit + page transitions; details-panel chrome.
  */
 export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpProps) {
-  const [welcomeDismissed, setWelcomeDismissed] = useUiPreference('canvasWelcomeDismissed');
+  const [, setWelcomeDismissed] = useUiPreference('canvasWelcomeDismissed');
   const [dimUnsupportedNodes, setDimUnsupportedNodes] = useUiPreference('dimUnsupportedNodes');
-  const autoOpenedRef = useRef(false);
+  const checkedWelcomeRef = useRef(false);
   const wasOpenRef = useRef(open);
   const [mounted, setMounted] = useState(false);
   const [page, setPage] = useState(0);
@@ -307,10 +308,10 @@ export function GraphShortcutsHelp({ open, onOpenChange }: GraphShortcutsHelpPro
   }, []);
 
   useEffect(() => {
-    if (autoOpenedRef.current || welcomeDismissed) return;
-    autoOpenedRef.current = true;
-    onOpenChange(true);
-  }, [welcomeDismissed, onOpenChange]);
+    if (checkedWelcomeRef.current) return;
+    checkedWelcomeRef.current = true;
+    if (!readUiPreference('canvasWelcomeDismissed')) onOpenChange(true);
+  }, [onOpenChange]);
 
   useEffect(() => {
     if (wasOpenRef.current && !open) {

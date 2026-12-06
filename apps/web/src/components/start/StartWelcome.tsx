@@ -3,12 +3,14 @@
 import { CircleHelp, X } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import { ResetWelcomePanels } from '@/components/settings/ResetWelcomePanels';
 import { DOCS_HOME_PATH } from '@/lib/docsUrl';
 import { ORIGINAL_VVS_REPOSITORY } from '@/lib/startCopy';
 import { readUiPreference, writeUiPreferences } from '@/lib/uiPreferences';
 
 export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const resetForNextVisit = useRef(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -19,7 +21,7 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
 
   const dismiss = () => {
     try {
-      writeUiPreferences({ startWelcomeDontShowAgain: true });
+      if (!resetForNextVisit.current) writeUiPreferences({ startWelcomeDontShowAgain: true });
     } catch {
       // Dismissal and navigation still work when browser storage is unavailable.
     }
@@ -94,6 +96,9 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
             </a>
             .
           </p>
+          <div className="mt-3">
+            <ResetWelcomePanels onReset={() => { resetForNextVisit.current = true; }} />
+          </div>
         </div>
       </dialog>
     </>

@@ -560,3 +560,7 @@ export function writeUiPreferences(patch: Partial<UiPreferences>): void {
 export function readUiPreference<K extends keyof UiPreferences>(key: K): UiPreferences[K] {
   return readUiPreferences()[key];
 }
+
+export function resetWelcomePanels(): void {
+  writeUiPreferences({ startWelcomeDontShowAgain: false, canvasWelcomeDismissed: false });
+}
