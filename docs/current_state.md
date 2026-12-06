@@ -749,6 +749,7 @@ Single pipeline for project-tree symbol focus, canvas tab changes, and CodeMirro
 | Tooltips (U94) | Editor chrome | App-default `Tooltip` (`components/ui/Tooltip.tsx`) — portal tips with Esc dismiss + viewport clamp; native `title=` replaced on left panel, TopNav, status, toolbars, panels, nodes, start screen (section/popover heading `title` props remain) |
 | Selection / modifiers chrome | Hover + select | **Quick Actions** strip above selection (disconnect / duplicate / comment / delete + ⋯ More). Full **Node Actions** on node right-click (S / S S / A, wires, clipboard, extract, Add node…). Spawn catalog on empty-pane right-click. Modifier chips on hover overlay. U102: Open Graph removed from symbol tree/Details |
 | Mouse Back / Forward | Editor navigation | Restores tab / view / selection / **camera viewport** (dwell ~2s after pan/zoom; coalesced unless a graph edit or node-options change intervened). **Not** graph undo — that is Ctrl+Z and Log → History |
+| First graph-tab open | Canvas camera | Waits for visible nodes to be measured, then fits them without animation. Later tab visits restore each tab's pan and zoom for the open project. Explicit node-focus or navigation-history requests take precedence. |
 
 ### In-page agent (hosted path)
 

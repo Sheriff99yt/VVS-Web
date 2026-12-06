@@ -3,6 +3,7 @@ import { connectionEndPoint } from '@/lib/connectionEndPoint';
 
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
 import { ReactFlow, Background, Controls, MiniMap, BackgroundVariant, useReactFlow, Connection, Edge } from '@xyflow/react';
+import type { Viewport } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
 import { useGraphEdit } from '@/contexts/GraphEditContext';
@@ -52,7 +53,8 @@ import { GraphNodeSearch } from './GraphNodeSearch';
 import { GraphSelectionToolbar } from './GraphSelectionToolbar';
 import { NodeHoverChrome } from './NodeHoverChrome';
 import { GRAPH_ONLY_RENDER_VISIBLE } from '@/lib/graphVirtualization';
-import { fitAllGraphNodes, focusGraphNodes, openGraphCamera, GRAPH_ZOOM } from '@/lib/graphCamera';
+import { fitAllGraphNodes, focusGraphNodes, GRAPH_ZOOM } from '@/lib/graphCamera';
+import { useGraphTabViewport } from '@/hooks/useGraphTabViewport';
 import { GraphFloatingDetails, SPAWN_EVENT_NODE_EVENT, SPAWN_EVENT_DECLARE_MEMBER_EVENT, SPAWN_FUNCTION_IMPLEMENT_EVENT, SPAWN_FUNCTION_CALL_EVENT } from '@/components/layout/GraphFloatingDetails';
 import { GraphFloatingCompilerLog } from '@/components/layout/GraphFloatingCompilerLog';
 import { HistoryDiscardDialog } from '@/components/layout/HistoryDiscardDialog';
@@ -279,7 +281,7 @@ function snapSelectedCommentsToMembers(
   });
 }
 
-function GraphCanvasInner() {
+function GraphCanvasInner({ tabViewports }: { tabViewports: Map<string, Viewport> }) {
   const { isCanvasActive } = useEditorView();
   const {
     setSelection,
@@ -327,6 +329,14 @@ function GraphCanvasInner() {
     setEdgesWithHistory,
   } = useGraphEdit();
 
+  const framingTab = useGraphTabViewport({
+    graphTab: activeGraphTab,
+    nodes,
+    tabViewports,
+    hasExplicitCamera: pendingCanvasFocus?.graphTab === activeGraphTab ||
+      pendingCanvasViewport?.graphTab === activeGraphTab,
+  });
+
   const { getDocuments, patchAllDocuments, pushHistory } = useGraphWorkspace();
   const { addEventWithDefine } = useSymbolLifecycle();
 
@@ -340,7 +350,7 @@ function GraphCanvasInner() {
     [activeClassId, classes, variables, functions, events]
   );
 
-  const { screenToFlowPosition, getNode, fitView, getViewport, setViewport } = useReactFlow();
+  const { screenToFlowPosition, getNode, fitView, getViewport, setViewport, viewportInitialized } = useReactFlow();
 
   const getViewportCenterFlow = useCallback(() => {
     const pane =
@@ -697,7 +707,7 @@ function GraphCanvasInner() {
   const CAMERA_DWELL_MS = 2000;
 
   React.useEffect(() => {
-    if (!pendingCanvasViewport || pendingCanvasViewport.graphTab !== activeGraphTab) {
+    if (!viewportInitialized || !pendingCanvasViewport || pendingCanvasViewport.graphTab !== activeGraphTab) {
       return;
     }
     if (processedViewportRequestRef.current === pendingCanvasViewport.requestId) return;
@@ -709,6 +719,7 @@ function GraphCanvasInner() {
     pendingCanvasViewport,
     activeGraphTab,
     setViewport,
+    viewportInitialized,
     clearPendingCanvasViewport,
   ]);
 
@@ -723,13 +734,15 @@ function GraphCanvasInner() {
     }, CAMERA_DWELL_MS);
   }, [getViewport, recordCameraDwell]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     return () => {
       if (cameraDwellTimerRef.current != null) {
         window.clearTimeout(cameraDwellTimerRef.current);
+        cameraDwellTimerRef.current = null;
       }
+      userCameraGestureRef.current = false;
     };
-  }, []);
+  }, [activeGraphTab]);
 
   const nodeTypes = useMemo(
     () => ({
@@ -2067,22 +2080,6 @@ function GraphCanvasInner() {
     );
   }, [nodes, fitView]);
 
-  const openSettledTabRef = React.useRef<string | null>(null);
-  React.useEffect(() => {
-    // One settle per tab visit. Pending node focus owns the camera — do not open-fit after it.
-    if (pendingCanvasFocus?.graphTab === activeGraphTab) {
-      openSettledTabRef.current = activeGraphTab;
-      return;
-    }
-    if (openSettledTabRef.current === activeGraphTab) return;
-    if (nodes.length === 0) return;
-    openSettledTabRef.current = activeGraphTab;
-    const id = window.requestAnimationFrame(() => {
-      openGraphCamera(fitView);
-    });
-    return () => window.cancelAnimationFrame(id);
-  }, [activeGraphTab, nodes.length, pendingCanvasFocus, fitView]);
-
   const handleSelectAll = useCallback(() => {
     setNodes((nds) => nds.map((n) => ({ ...n, selected: true })));
     setEdges((eds) => eds.map((e) => ({ ...e, selected: false })));
@@ -2602,7 +2599,7 @@ function GraphCanvasInner() {
         elevateNodesOnSelect
         minZoom={GRAPH_ZOOM.min}
         maxZoom={GRAPH_ZOOM.max}
-        onlyRenderVisibleElements={GRAPH_ONLY_RENDER_VISIBLE}
+        onlyRenderVisibleElements={GRAPH_ONLY_RENDER_VISIBLE && !framingTab}
         /** U107: right/middle-drag pans; left-click selects one; Ctrl/Cmd+click multi-selects; left-drag box-selects. */
         panOnDrag={[1, 2]}
         selectNodesOnDrag
