@@ -201,10 +201,7 @@ export function StartHomeLayout({
           <div className="max-w-3xl mx-auto px-4 py-6 sm:px-8 sm:py-8 space-y-8">
             {startActivity === 'start' ? (
               <>
-                <StartHero
-                  compact={recent.length > 0}
-                  onTrySimple={() => onOpenUsabilityTest('simple')}
-                />
+                <StartHero onTrySimple={() => onOpenUsabilityTest('simple')} />
                 <div className={sidebarOpen ? 'sm:hidden' : undefined}>
                   <StartActionButtons
                     folderPickerReady={folderPickerReady}
@@ -256,50 +253,14 @@ export function StartHomeLayout({
   );
 }
 
-function StartHero({
-  compact,
-  onTrySimple,
-}: {
-  compact: boolean;
-  onTrySimple: () => void;
-}) {
-  const previewNote = 'Development preview. Feature support varies by language.';
-  const documentationLink = (
-    <Link href={DOCS_HOME_PATH} className="text-sm text-zinc-300 underline underline-offset-4 hover:text-white">
-      Documentation
-    </Link>
-  );
-
-  if (compact) {
-    return (
-      <section className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div className="space-y-1">
-          <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">{START_POSITIONING_LINE}</p>
-          <p className="text-sm text-zinc-400">{previewNote}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <button
-            type="button"
-            onClick={onTrySimple}
-            className="inline-flex items-center gap-1 text-sm text-indigo-300 hover:text-indigo-200 transition-colors shrink-0"
-          >
-            Open Simple example
-            <ChevronRight size={14} />
-          </button>
-          {documentationLink}
-        </div>
-      </section>
-    );
-  }
-
+function StartHero({ onTrySimple }: { onTrySimple: () => void }) {
   return (
-    <section className="space-y-4 max-w-2xl">
-      <h1 className="text-2xl font-semibold text-zinc-100 tracking-tight leading-snug">
+    <section className="max-w-2xl space-y-3">
+      <h1 className="text-xl font-semibold leading-snug tracking-tight text-zinc-100 sm:text-2xl">
         {START_POSITIONING_LINE}
       </h1>
-      <p className="text-sm text-zinc-400">{previewNote}</p>
       <p className="text-sm text-zinc-400 leading-relaxed">
-        Open a sample graph, inspect its nodes, and see the generated source in the Code panel.
+        Development preview. Feature support varies by language.
       </p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <button
@@ -308,9 +269,11 @@ function StartHero({
           className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400/60 text-sm text-indigo-200 transition-colors"
         >
           Open Simple example
-          <ChevronRight size={16} />
+          <ChevronRight size={16} aria-hidden="true" />
         </button>
-        {documentationLink}
+        <Link href={DOCS_HOME_PATH} className="text-sm text-zinc-300 underline underline-offset-4 hover:text-white">
+          Documentation
+        </Link>
       </div>
     </section>
   );
