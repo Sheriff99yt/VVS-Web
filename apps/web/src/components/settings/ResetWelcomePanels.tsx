@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { resetWelcomePanels } from '@/lib/uiPreferences';
 
-export function ResetWelcomePanels({ onReset }: { onReset?: () => void }) {
+export function ResetWelcomePanels() {
   const [status, setStatus] = useState('');
 
   return (
@@ -19,7 +19,6 @@ export function ResetWelcomePanels({ onReset }: { onReset?: () => void }) {
             setStatus('This browser could not save the reset.');
             return;
           }
-          onReset?.();
           setStatus('The Welcome panels will show the next time you open or refresh Start and the canvas.');
         }}
       >

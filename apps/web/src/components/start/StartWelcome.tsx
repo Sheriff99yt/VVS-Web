@@ -4,7 +4,6 @@ import { ArrowRight, CircleHelp, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { ResetWelcomePanels } from '@/components/settings/ResetWelcomePanels';
 import { DOCS_HOME_PATH } from '@/lib/docsUrl';
 import { ORIGINAL_VVS_REPOSITORY } from '@/lib/startCopy';
 import { readUiPreference, writeUiPreferences } from '@/lib/uiPreferences';
@@ -12,7 +11,8 @@ import simpleExamplePreview from './assets/simple-example-preview.png';
 
 export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const resetForNextVisit = useRef(false);
+  const helpRef = useRef<HTMLButtonElement>(null);
+  const dismissAnimation = useRef<Animation | null>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -21,18 +21,57 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
     }
   }, []);
 
-  const dismiss = () => {
+  const rememberDismissal = () => {
     try {
-      if (!resetForNextVisit.current) writeUiPreferences({ startWelcomeDontShowAgain: true });
+      writeUiPreferences({ startWelcomeDontShowAgain: true });
     } catch {
       // Dismissal and navigation still work when browser storage is unavailable.
     }
+  };
+
+  const close = () => {
     dialogRef.current?.close();
+    dismissAnimation.current?.cancel();
+    dismissAnimation.current = null;
+  };
+
+  const dismiss = () => {
+    rememberDismissal();
+    close();
+  };
+
+  const dismissTowardHelp = () => {
+    const dialog = dialogRef.current;
+    const help = helpRef.current;
+    if (!dialog || !help || dismissAnimation.current) return;
+    rememberDismissal();
+
+    const finish = () => {
+      close();
+      help.focus({ preventScroll: true });
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !dialog.animate) {
+      finish();
+      return;
+    }
+
+    const from = dialog.getBoundingClientRect();
+    const to = help.getBoundingClientRect();
+    const x = to.left + to.width / 2 - (from.left + from.width / 2);
+    const y = to.top + to.height / 2 - (from.top + from.height / 2);
+    const scale = Math.min(to.width / from.width, to.height / from.height);
+    const animation = dialog.animate([
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0.2 },
+    ], { duration: 240, easing: 'cubic-bezier(0.4, 0, 0.6, 1)', fill: 'forwards' });
+    dismissAnimation.current = animation;
+    animation.onfinish = finish;
   };
 
   return (
     <>
       <button
+        ref={helpRef}
         type="button"
         aria-haspopup="dialog"
         aria-label="Help: Welcome to VVS Web"
@@ -61,10 +100,10 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
             <h2 id="start-welcome-title" className="text-sm font-semibold text-zinc-100 sm:text-base">Welcome to VVS Web</h2>
             <button
               type="button"
-              onClick={dismiss}
+              onClick={dismissTowardHelp}
               className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md px-2 text-sm text-zinc-300 hover:bg-zinc-800 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-400"
             >
-              Skip intro
+              Don’t show again
               <X size={16} aria-hidden="true" />
             </button>
           </header>
@@ -110,7 +149,7 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
             </figure>
           </div>
 
-          <footer className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-zinc-800 px-4 py-2 sm:px-8">
+          <footer className="border-t border-zinc-800 px-4 py-3 sm:px-8">
             <p className="max-w-prose text-xs leading-relaxed text-zinc-400">
               VVS began as a graduation project.{' '}
               <a href={ORIGINAL_VVS_REPOSITORY} className="rounded-sm text-zinc-200 underline decoration-zinc-500 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-indigo-400" onClick={dismiss}>
@@ -118,7 +157,6 @@ export function StartWelcome({ onTrySimple }: { onTrySimple: () => void }) {
               </a>
               .
             </p>
-            <ResetWelcomePanels onReset={() => { resetForNextVisit.current = true; }} />
           </footer>
         </div>
       </dialog>

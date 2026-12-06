@@ -750,7 +750,7 @@ Single pipeline for project-tree symbol focus, canvas tab changes, and CodeMirro
 | Selection / modifiers chrome | Hover + select | **Quick Actions** strip above selection (disconnect / duplicate / comment / delete + ⋯ More). Full **Node Actions** on node right-click (S / S S / A, wires, clipboard, extract, Add node…). Spawn catalog on empty-pane right-click. Modifier chips on hover overlay. U102: Open Graph removed from symbol tree/Details |
 | Mouse Back / Forward | Editor navigation | Restores tab / view / selection / **camera viewport** (dwell ~2s after pan/zoom; coalesced unless a graph edit or node-options change intervened). **Not** graph undo — that is Ctrl+Z and Log → History |
 | First graph-tab open | Canvas camera | Waits for visible nodes to be measured, then fits them without animation. Later tab visits restore each tab's pan and zoom for the open project. Explicit node-focus or navigation-history requests take precedence. |
-| Reset welcome panels | Start Help and editor App settings | Resets only the two browser-stored dismissal preferences. Each Welcome panel can open again on its next visit or refresh. |
+| Reset welcome panels | Editor App settings | Resets only the two browser-stored dismissal preferences. Each Welcome panel can open again on its next visit or refresh. Start's **Don’t show again** action closes toward the Help button, which can reopen the introduction. |
 
 ### In-page agent (hosted path)
 
