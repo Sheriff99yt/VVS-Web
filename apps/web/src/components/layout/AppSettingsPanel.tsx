@@ -16,6 +16,7 @@ import { SearchableSelect } from '@/components/ui/SearchableSelect';
 import { fuzzyMatchAny } from '@/lib/fuzzySearch';
 
 import { SettingCard, Switch, SegmentedControl } from '@/components/settings/SettingsControls';
+import { ResetWelcomePanels } from '@/components/settings/ResetWelcomePanels';
 
 interface AppSettingsPanelProps {
   onCloseSettings?: () => void;
@@ -99,8 +100,9 @@ export function AppSettingsPanel({ onCloseSettings, searchQuery }: AppSettingsPa
     match('Reset log panel layout', 'log size position');
 
   const helpMatch = match('Canvas help', 'shortcuts help');
+  const welcomeMatch = match('Reset welcome panels', 'onboarding Start canvas');
 
-  const hasAnyMatch = canvasMatch || safetyMatch || panelMatch || outputMatch || floatMatch || helpMatch;
+  const hasAnyMatch = canvasMatch || safetyMatch || panelMatch || outputMatch || floatMatch || helpMatch || welcomeMatch;
 
   if (!hasAnyMatch) {
     return (
@@ -357,6 +359,7 @@ export function AppSettingsPanel({ onCloseSettings, searchQuery }: AppSettingsPa
           </Tooltip>
         </section>
       ) : null}
+      {welcomeMatch ? <ResetWelcomePanels /> : null}
     </div>
   );
 }

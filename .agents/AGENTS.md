@@ -23,6 +23,8 @@ If a relevant skill exists in `.agents/skills/`, read its `SKILL.md` before star
 
 ## Batch delivery (required)
 
+For public-site updates, follow the [GitHub-to-production delivery steps](../docs/agentic_batch_workflow.md#public-site-releases). Carry the approved update through publication and live verification within the same task.
+
 Follow [the shared agentic batch workflow](../docs/agentic_batch_workflow.md) for all project work. This replaces older one-slice-per-session or per-edit validation instructions; their architecture, fidelity and required evidence still apply.
 
 1. Plan related items, dependencies, complete edit scope and acceptance criteria together.

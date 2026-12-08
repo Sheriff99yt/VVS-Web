@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useBrowseSidebarOpen } from '@/components/start/BrowseShell';
 import { docsPath } from '@/lib/docsUrl';
 import type { FeatureDoc } from '@/lib/docsFeatures';
 import type { NodeDocRecord } from '@/lib/nodeDocCatalog';
@@ -41,9 +42,10 @@ export function DocsSidebar({
 
   const activeKind = active?.type === 'node' ? active.id : null;
   const activeFeature = active?.type === 'feature' ? active.id : null;
+  const sidebarOpen = useBrowseSidebarOpen();
 
   return (
-    <aside className="hidden h-full w-64 shrink-0 overflow-y-auto border-r border-zinc-800/70 px-3 py-5 text-[13px] md:block">
+    <aside hidden={!sidebarOpen} className="h-full w-64 max-w-full shrink-0 overflow-y-auto border-r border-zinc-800/70 bg-zinc-950 px-3 py-5 text-[13px] max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-20">
       <label className="mb-4 block">
         <span className="sr-only">Filter nodes</span>
         <input

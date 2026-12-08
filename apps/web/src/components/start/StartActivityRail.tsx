@@ -1,7 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { BookOpen, House, Layers, Library, Map, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { BookOpen, House, Layers, Library, Map } from 'lucide-react';
+import { SidebarToggle } from '@/components/layout/SidebarToggle';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { openExploreView } from '@/lib/startExplore';
 import type { StartActivityId } from '@/lib/startActivity';
@@ -41,12 +42,12 @@ export function StartActivityRail({
               aria-label={label}
               aria-current={selected ? 'page' : undefined}
               onClick={() => {
-                if (id === 'library' || id === 'roadmap' || id === 'docs') {
-                  openExploreView(router, id, id === 'library' ? 'templates' : undefined);
+                if (selected && onToggleSidebar) {
+                  onToggleSidebar();
                   return;
                 }
-                if (selected) {
-                  onToggleSidebar?.();
+                if (id === 'library' || id === 'roadmap' || id === 'docs') {
+                  openExploreView(router, id, id === 'library' ? 'templates' : undefined);
                   return;
                 }
                 onLocalActivity?.(id);
@@ -64,16 +65,7 @@ export function StartActivityRail({
         );
       })}
       {onToggleSidebar ? (
-        <Tooltip content={sidebarOpen ? 'Hide sidebar (Ctrl+B)' : 'Show sidebar (Ctrl+B)'} placement="right">
-          <button
-            type="button"
-            aria-label={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
-            onClick={onToggleSidebar}
-            className="mt-auto mb-1 w-full h-11 flex items-center justify-center text-zinc-600 hover:text-zinc-300"
-          >
-            {sidebarOpen ? <PanelLeftClose size={16} /> : <PanelLeftOpen size={16} />}
-          </button>
-        </Tooltip>
+        <SidebarToggle open={Boolean(sidebarOpen)} onToggle={onToggleSidebar} />
       ) : null}
     </nav>
   );

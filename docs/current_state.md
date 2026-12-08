@@ -830,7 +830,7 @@ The approved control-flow, class, and module/re-import batches are implemented f
 
 **October 3, 2026 batch:** revision-aware serialized saves and recoverable browser folder transactions; shared pure connection rules; dirty-buffer/multi-root native Generate and output conflict protection; Verse input/Bind diagnostic truth; diagnostic-only export preflight; bounded catalog/search and touch-end fixes; registry-based docs artifacts; narrow Python 3.11 Library import with independent CPython evidence. See [development_worklist.md](development_worklist.md) for exact coverage and remaining host/device gates. UE6 implementation is deferred. COA remains off.
 
-This document is the **canonical snapshot** of what exists in the repo today versus what is still planned. Update this file whenever the UI shell or integration boundaries change. Start is a VS Code-like activity rail + collapsible sidebar (Start includes recent; Examples); Library/Roadmap/Docs stay routes. Start main is a concise graph-to-code hero + recent; actions show in the sidebar on wide screens and in the main area on narrow screens. The redundant first-visit welcome overlay was removed. In-project canvas help remains separate.
+This document is the **canonical snapshot** of what exists in the repo today versus what is still planned. Update this file whenever the UI shell or integration boundaries change. Start is a VS Code-like activity rail + collapsible sidebar (Start includes recent; Examples); Library/Roadmap/Docs stay routes. Start main contains the Simple example, documentation link, and recent projects. The Start welcome dialog introduces VVS Web with a screenshot of the real Simple example and opens that example directly. It stays dismissed in that browser, and Start's Help control reopens it. In-project canvas help remains separate.
 
 **Public repository:** Vision, roadmap, origin story, and contribution guide — [history.md](history.md), [vision.md](vision.md), [roadmap.md](roadmap.md), [../CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -892,7 +892,7 @@ Web types re-export from `@vvs/graph-types` (`apps/web/src/types/graph.ts`, `pro
 
 ### App views (TopNav)
 
-On `/`, `/library`, `/roadmap`, and `/docs` the left activity rail is the view switch (Start / Examples / Library / Roadmap / Docs). `StandaloneTopBar` is brand + Contribute (no page-switch cluster). In a loaded project the same cluster (Project / References / Library / Roadmap / Packs / **Docs**) lives on the left activity rail (GraphExplorer sidebar still collapses beside it). File / Edit / View menus, Save, and Generate stay in the in-project TopNav.
+On `/`, `/library`, `/roadmap`, and `/docs` the left activity rail switches views (Start / Examples / Library / Roadmap / Docs). `StandaloneTopBar` is brand + Contribute. In a loaded project the left rail switches Project / References / Library / Roadmap / Packs / **Docs**. Views with a navigation sidebar share the rail toggle and Ctrl+B or Command+B. On narrow screens the browse sidebar opens over the content and starts closed. Desktop browse visibility is remembered separately from the Canvas project sidebar. File / Edit / View menus, Save, and Generate stay in the in-project TopNav. Canvas help opens as a keyboard-accessible dialog and offers Back to canvas on every page.
 
 | View | Purpose |
 |------|---------|
@@ -1043,6 +1043,8 @@ Single pipeline for project-tree symbol focus, canvas tab changes, and CodeMirro
 | Tooltips (U94) | Editor chrome | App-default `Tooltip` (`components/ui/Tooltip.tsx`) — portal tips with Esc dismiss + viewport clamp; native `title=` replaced on left panel, TopNav, status, toolbars, panels, nodes, start screen (section/popover heading `title` props remain) |
 | Selection / modifiers chrome | Hover + select | **Quick Actions** strip above selection (disconnect / duplicate / comment / delete + ⋯ More). Full **Node Actions** on node right-click (S / S S / A, wires, clipboard, extract, Add node…). Spawn catalog on empty-pane right-click. Modifier chips on hover overlay. U102: Open Graph removed from symbol tree/Details |
 | Mouse Back / Forward | Editor navigation | Restores tab / view / selection / **camera viewport** (dwell ~2s after pan/zoom; coalesced unless a graph edit or node-options change intervened). **Not** graph undo — that is Ctrl+Z and Log → History |
+| First graph-tab open | Canvas camera | Waits for visible nodes to be measured, then fits them without animation. Later tab visits restore each tab's pan and zoom for the open project. Explicit node-focus or navigation-history requests take precedence. |
+| Reset welcome panels | Editor App settings | Resets only the two browser-stored dismissal preferences. Each Welcome panel can open again on its next visit or refresh. Start's **Don’t show again** action closes toward the Help button, which can reopen the introduction. |
 
 ### In-page agent (hosted path)
 

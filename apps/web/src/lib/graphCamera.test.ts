@@ -61,6 +61,13 @@ describe('focusGraphNodes / fitAllGraphNodes / openGraphCamera', () => {
     expect(opts?.maxZoom).toBe(GRAPH_CAMERA.openMaxZoom);
   });
 
+  test('openGraphCamera exposes whether the fit actually applied', async () => {
+    const completed = Promise.resolve(false);
+    const fit = openGraphCamera(() => completed);
+    expect(fit).toBe(completed);
+    expect(await fit).toBe(false);
+  });
+
   test('GRAPH_ZOOM.min allows deep mouse zoom-out', () => {
     expect(GRAPH_CAMERA.fitAllMinZoom).toBe(GRAPH_ZOOM.min);
     expect(GRAPH_ZOOM.min).toBeLessThan(0.5);

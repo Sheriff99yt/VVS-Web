@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
   FolderOpen,
   FilePlus,
@@ -13,10 +14,12 @@ import {
   Layers,
 } from 'lucide-react';
 import { StandaloneTopBar } from '@/components/layout/StandaloneTopBar';
+import { StartWelcome } from '@/components/start/StartWelcome';
 import { StartActivityRail } from '@/components/start/StartActivityRail';
 import { ProjectFolderBrowserModal } from '@/components/start/ProjectFolderBrowserModal';
 import { Tooltip } from '@/components/ui/Tooltip';
-import { START_POSITIONING_LINE } from '@/lib/startCopy';
+import { DOCS_HOME_PATH } from '@/lib/docsUrl';
+import { ORIGINAL_VVS_REPOSITORY, START_POSITIONING_LINE } from '@/lib/startCopy';
 import {
   USABILITY_EXAMPLE_TESTS,
   type UsabilityTestLevel,
@@ -98,9 +101,9 @@ export function StartHomeLayout({
         onChange={onImportFile}
       />
 
-      <StandaloneTopBar />
+      <StandaloneTopBar help={<StartWelcome onTrySimple={() => onOpenUsabilityTest('simple')} />} />
 
-      <div className="flex-1 min-h-0 flex overflow-hidden">
+      <div className="relative flex-1 min-h-0 flex overflow-hidden">
         <StartActivityRail
           active={startActivity}
           sidebarOpen={sidebarOpen}
@@ -112,7 +115,7 @@ export function StartHomeLayout({
         />
 
         {sidebarOpen ? (
-          <aside className="hidden sm:flex w-60 shrink-0 border-r border-zinc-800 bg-zinc-950 flex-col min-h-0">
+          <aside className="flex w-60 shrink-0 border-r border-zinc-800 bg-zinc-950 flex-col min-h-0 max-md:absolute max-md:inset-y-0 max-md:left-12 max-md:z-20">
             <div className="h-9 px-3 flex items-center text-[11px] font-semibold uppercase tracking-widest text-zinc-500 border-b border-zinc-800 shrink-0">
               {sidebarTitle}
             </div>
@@ -198,10 +201,7 @@ export function StartHomeLayout({
           <div className="max-w-3xl mx-auto px-4 py-6 sm:px-8 sm:py-8 space-y-8">
             {startActivity === 'start' ? (
               <>
-                <StartHero
-                  compact={recent.length > 0}
-                  onTrySimple={() => onOpenUsabilityTest('simple')}
-                />
+                <StartHero onTrySimple={() => onOpenUsabilityTest('simple')} />
                 <div className={sidebarOpen ? 'sm:hidden' : undefined}>
                   <StartActionButtons
                     folderPickerReady={folderPickerReady}
@@ -220,6 +220,18 @@ export function StartHomeLayout({
                   onOpenProjectDirectory={onOpenProjectDirectory}
                   formatRelative={formatRelative}
                 />
+                <footer className="border-t border-zinc-800 pt-4 text-sm text-zinc-400">
+                  <p>
+                    VVS Web grew out of Vision Visual Scripting (VVS), a graduation project.{' '}
+                    <a
+                      href={ORIGINAL_VVS_REPOSITORY}
+                      className="text-zinc-200 underline underline-offset-4 hover:text-white"
+                    >
+                      Explore the original VVS repository
+                    </a>
+                    .
+                  </p>
+                </footer>
               </>
             ) : null}
 
@@ -241,56 +253,27 @@ export function StartHomeLayout({
   );
 }
 
-function StartHero({
-  compact,
-  onTrySimple,
-}: {
-  compact: boolean;
-  onTrySimple: () => void;
-}) {
-  if (compact) {
-    return (
-      <section className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">{START_POSITIONING_LINE}</p>
-        <button
-          type="button"
-          onClick={onTrySimple}
-          className="inline-flex items-center gap-1 text-sm text-indigo-300 hover:text-indigo-200 transition-colors shrink-0"
-        >
-          Open Simple example
-          <ChevronRight size={14} />
-        </button>
-      </section>
-    );
-  }
-
+function StartHero({ onTrySimple }: { onTrySimple: () => void }) {
   return (
-    <section className="space-y-4 max-w-2xl">
-      <h1 className="text-2xl font-semibold text-zinc-100 tracking-tight leading-snug">
+    <section className="max-w-2xl space-y-3">
+      <h1 className="text-xl font-semibold leading-snug tracking-tight text-zinc-100 sm:text-2xl">
         {START_POSITIONING_LINE}
       </h1>
       <p className="text-sm text-zinc-400 leading-relaxed">
-        Open a sample graph, inspect its nodes, and see the generated source in the Code panel.
+        Development preview. Feature support varies by language.
       </p>
-      <button
-        type="button"
-        onClick={onTrySimple}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400/60 text-sm text-indigo-200 transition-colors"
-      >
-        Open Simple example
-        <ChevronRight size={16} />
-      </button>
-      <div className="rounded-lg border border-zinc-800 bg-zinc-900/40 p-4" aria-label="Example graph and generated code">
-        <p className="text-[11px] uppercase tracking-widest text-zinc-500 mb-3">From graph to code</p>
-        <div className="grid gap-3 sm:grid-cols-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2 text-zinc-300">
-            <span className="rounded border border-indigo-500/30 px-2 py-1.5">Branch · ready</span>
-            <ChevronRight size={14} className="text-zinc-600" aria-hidden="true" />
-            <span className="rounded border border-emerald-500/30 px-2 py-1.5">Print String · Ready</span>
-          </div>
-          <code className="block whitespace-pre-wrap rounded border border-zinc-800 bg-zinc-950 p-2 text-zinc-400">{'if (ready) {\n  console.log("Ready");\n}'}</code>
-        </div>
-        <p className="mt-2 text-[11px] text-zinc-500">Illustrative JavaScript mapping. Open the example to inspect the real graph and output.</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <button
+          type="button"
+          onClick={onTrySimple}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400/60 text-sm text-indigo-200 transition-colors"
+        >
+          Open Simple example
+          <ChevronRight size={16} aria-hidden="true" />
+        </button>
+        <Link href={DOCS_HOME_PATH} className="text-sm text-zinc-300 underline underline-offset-4 hover:text-white">
+          Documentation
+        </Link>
       </div>
     </section>
   );

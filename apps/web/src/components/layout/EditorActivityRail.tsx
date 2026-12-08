@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BookOpen, GitBranch, Layers, Milestone, Package, PanelLeftClose, PanelLeftOpen, PenLine } from 'lucide-react';
+import { BookOpen, GitBranch, Layers, Milestone, Package, PenLine } from 'lucide-react';
+import { SidebarToggle } from './SidebarToggle';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { useEditorNavigation } from '@/contexts/EditorNavigationContext';
 import { useEditorPanels } from '@/contexts/EditorPanelContext';
+import { useSidebarShortcut } from '@/hooks/useNavigationSidebar';
 import { DOCS_BROWSE_PATH } from '@/lib/startExplore';
 import type { EditorViewTab } from '@/types/editorNavigation';
 
@@ -17,11 +19,18 @@ const TABS: { id: EditorViewTab; label: string; Icon: typeof PenLine }[] = [
   { id: 'packs', label: 'Syntax packs', Icon: Layers },
 ];
 
-export function EditorActivityRail({ activeTab }: { activeTab: EditorViewTab }) {
+export function EditorActivityRail({ activeTab, browseSidebar }: {
+  activeTab: EditorViewTab;
+  browseSidebar: { open: boolean; toggle: () => void };
+}) {
   const pathname = usePathname();
   const { navigate } = useEditorNavigation();
   const { graphNavOpen, toggleGraphNav } = useEditorPanels();
+  useSidebarShortcut(toggleGraphNav, activeTab === 'canvas');
   const docsActive = pathname === DOCS_BROWSE_PATH || pathname.startsWith(`${DOCS_BROWSE_PATH}/`);
+  const sidebar = activeTab === 'canvas'
+    ? { open: graphNavOpen, toggle: toggleGraphNav }
+    : activeTab === 'library' || activeTab === 'roadmap' ? browseSidebar : null;
 
   return (
     <nav
@@ -36,7 +45,10 @@ export function EditorActivityRail({ activeTab }: { activeTab: EditorViewTab }) 
               type="button"
               aria-label={label}
               aria-current={selected ? 'page' : undefined}
-              onClick={() => navigate({ editorView: id })}
+              onClick={() => {
+                if (selected && sidebar) sidebar.toggle();
+                else navigate({ editorView: id });
+              }}
               className={`relative w-full h-11 flex items-center justify-center transition-colors ${
                 selected ? 'text-zinc-100' : 'text-zinc-500 hover:text-zinc-200'
               }`}
@@ -64,18 +76,7 @@ export function EditorActivityRail({ activeTab }: { activeTab: EditorViewTab }) 
           <BookOpen size={18} strokeWidth={1.75} />
         </Link>
       </Tooltip>
-      {activeTab === 'canvas' ? (
-        <Tooltip content={graphNavOpen ? 'Hide sidebar (Ctrl+B)' : 'Show sidebar (Ctrl+B)'} placement="right">
-          <button
-            type="button"
-            aria-label={graphNavOpen ? 'Hide sidebar' : 'Show sidebar'}
-            onClick={toggleGraphNav}
-            className="mt-auto mb-1 w-full h-11 flex items-center justify-center text-zinc-600 hover:text-zinc-300"
-          >
-            {graphNavOpen ? <PanelLeftClose size={16} /> : <PanelLeftOpen size={16} />}
-          </button>
-        </Tooltip>
-      ) : null}
+      {sidebar ? <SidebarToggle open={sidebar.open} onToggle={sidebar.toggle} /> : null}
     </nav>
   );
 }

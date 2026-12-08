@@ -68,6 +68,12 @@ The explicit `native-initialization` stage combines pinned compiler contrasts an
 
 ## Close the batch honestly
 
+### Public site releases
+
+- Treat an approved update to the public site as a delivery task. Validate the affected changes, commit only the intended scope, and push through the repository's normal review and merge path to `main`. Continue through the production run and live verification without waiting for a separate deployment reminder. Honor any explicit draft, local-only, or hold instructions.
+- For releases to the public domain, use the [Namecheap GitHub Actions workflow](../.github/workflows/namecheap.yml). It builds the editor and documentation together from `main` and uploads the custom-domain static export to `vvscodes.com` over SFTP. [GitHub Pages](../.github/workflows/pages.yml) serves the preview separately. Keep deployment credentials in the configured GitHub environment and use its pinned SSH host key.
+- Match the production run to the intended commit, follow it through the upload, and then verify the public homepage, documentation, and changed routes or assets. Record the workflow and live checks. A successful build or push alone does not establish that a change is live.
+
 The explicit `native-signatures` stage verifies source-owned scalar function headers across Rust/C++/GDScript against pinned compile-only function-pointer/check-only fixtures. Native-valid unsupported headers remain unresolved; source/header facts do not certify bodies or enable graph admission. The stage is excluded from defaults pending tool provisioning. See [the signature contract](design/native_scalar_signature_contract.md).
 
 The explicit `native-source-expressions` stage consumes the complete matching native-constants report and checks source-derived trees, exact spans/context, native type/value/diagnostic agreement and blocked graph admission. A freshly selected native-constants failure skips it. This parser/analysis-only packet retains unchanged app/Code-panel/browser gates; it does not prove named bindings, dynamic effects or visible mappings. See [the contract](design/native_source_expression_contract.md).

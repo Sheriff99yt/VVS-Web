@@ -39,11 +39,14 @@ describe('graphVirtualization constants', () => {
 });
 
 describe('graphVirtualization canvas wiring', () => {
-  test('each listed canvas source passes GRAPH_ONLY_RENDER_VISIBLE', () => {
+  test('only the editor first-fit measurement can pause viewport culling', () => {
     for (const rel of GRAPH_VIRTUALIZATION_CANVAS_SOURCES) {
       const source = readFileSync(join(APPS_WEB_SRC, rel), 'utf8');
       expect(source).toContain("from '@/lib/graphVirtualization'");
-      expect(source).toContain('onlyRenderVisibleElements={GRAPH_ONLY_RENDER_VISIBLE}');
+      const culling = rel.endsWith('/GraphCanvas.tsx')
+        ? 'GRAPH_ONLY_RENDER_VISIBLE && !framingTab'
+        : 'GRAPH_ONLY_RENDER_VISIBLE';
+      expect(source).toContain(`onlyRenderVisibleElements={${culling}}`);
     }
   });
 });

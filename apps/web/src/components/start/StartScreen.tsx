@@ -40,7 +40,7 @@ import {
 import { promoteBrowserProjectToDisk } from '@/lib/promoteProjectToDisk';
 import { useFolderPickerSupported } from '@/hooks/useFolderPickerSupported';
 import { useUiPreference } from '@/hooks/useUiPreference';
-import { readUiPreference } from '@/lib/uiPreferences';
+import { useNavigationSidebar } from '@/hooks/useNavigationSidebar';
 
 const SourceImportDialog = lazy(() => import('./SourceImportDialog'));
 
@@ -84,20 +84,7 @@ export function StartScreen() {
     projectName: string;
   } | null>(null);
   const [startActivity, setStartActivity] = useUiPreference('startActivity');
-  const [sidebarOpen, setSidebarOpen] = useUiPreference('startSidebarOpen');
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
-        e.preventDefault();
-        setSidebarOpen(!readUiPreference('startSidebarOpen'));
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return function unbind() {
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [setSidebarOpen]);
+  const { open: sidebarOpen, setOpen: setSidebarOpen } = useNavigationSidebar();
 
   useEffect(() => {
     initRecentProjects();

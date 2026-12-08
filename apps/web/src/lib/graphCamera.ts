@@ -76,8 +76,8 @@ export function fitAllGraphNodes(
 }
 
 /** Tab open / canvas init — settle without animating from a junk viewport. */
-export function openGraphCamera(fitView: GraphFitViewFn): void {
-  fitView({
+export function openGraphCamera<T>(fitView: (options: Parameters<GraphFitViewFn>[0]) => T): T {
+  return fitView({
     padding: GRAPH_CAMERA.openPadding,
     duration: GRAPH_CAMERA.openDurationMs,
     minZoom: GRAPH_CAMERA.openMinZoom,

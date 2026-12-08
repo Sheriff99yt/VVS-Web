@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import { useBrowseSidebarOpen } from '@/components/start/BrowseShell';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Search,
@@ -39,6 +40,7 @@ import {
 type LibrarySection = 'templates' | 'git_catalogs' | 'installed';
 
 export function LibraryView({ browseMode = false }: { browseMode?: boolean } = {}) {
+  const sidebarOpen = useBrowseSidebarOpen();
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialSection = searchParams.get('section');
@@ -256,8 +258,8 @@ export function LibraryView({ browseMode = false }: { browseMode?: boolean } = {
   }[section];
 
   return (
-    <div className="flex h-full w-full bg-zinc-950 overflow-hidden text-zinc-300 font-sans">
-      <aside className="hidden sm:flex w-60 shrink-0 border-r border-zinc-800 bg-zinc-950 flex-col min-h-0">
+    <div className="relative flex h-full w-full bg-zinc-950 overflow-hidden text-zinc-300 font-sans">
+      <aside className={`${sidebarOpen ? 'flex' : 'hidden'} w-60 max-w-full shrink-0 border-r border-zinc-800 bg-zinc-950 flex-col min-h-0 max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-20`}>
         <div className="h-9 px-3 flex items-center text-[11px] font-semibold uppercase tracking-widest text-zinc-500 border-b border-zinc-800 shrink-0">
           Library
         </div>
