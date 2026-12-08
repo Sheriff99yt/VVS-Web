@@ -3,7 +3,7 @@ import { ImportFailure, IMPORT_LIMITS, type SourceSpan } from './contracts';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import type { NativeLocalSourceStatement } from './nativeLocalSourceBodies';
 import type { NativeScalarSourceExpression } from './nativeScalarSourceExpression';
-import { materializeNativeRuntimeExpression, nativeRuntimeMaterializationContext } from './nativeRuntimeMaterialize';
+import { materializeNativeReturnOperand, materializeNativeRuntimeExpression, nativeRuntimeMaterializationContext } from './nativeRuntimeMaterialize';
 
 type Endpoint = { id: string; handle: string };
 type Region = { endpoint: Endpoint; terminal: boolean };
@@ -160,6 +160,7 @@ export function materializeNativeControlBody(statements: readonly NativeLocalSou
       }
       const id = nextId('statement');
       if (statement.kind === 'call-statement') {
+        if (statement.style !== 'statement' && (statement.style !== 'rust-unit-tail' || language !== 'rust')) fail(statement, 'CALL_STATEMENT_STYLE');
         const expression = materializeNativeRuntimeExpression(remap(statement.call), language, doc, { ...context, locals: [...visible.values()] }, sourceSha256, nextId('call-statement'), 'statement');
         doc = expression.document;
         const call = doc.nodes.find(node => node.id === expression.rootId)!;
@@ -167,8 +168,23 @@ export function materializeNativeControlBody(statements: readonly NativeLocalSou
         // Keep it there so the next statement reserves a distinct column.
         call.position = { x: (doc.nodes.length - 1) * 260, y: depth * 180 };
         call.data.properties = { ...call.data.properties, sourceOrigin: origin(statement) };
+        if (statement.style === 'rust-unit-tail') call.data.properties = { ...call.data.properties, nativeInvocationStyle: 'rust-unit-tail', nativeInvocationVersion: 1 };
         connect(region.endpoint, expression.rootId, statement);
         region = { endpoint: { id: expression.rootId, handle: 'exec_out' }, terminal: false };
+        continue;
+      }
+      if (statement.kind === 'unit-return' || statement.kind === 'void-conversion-return') {
+        if (context.returnType !== (language === 'rust' ? '()' : 'void')) fail(statement, 'UNIT_RETURN_CONTEXT');
+        const conversion = statement.kind === 'void-conversion-return' ? statement.conversion : undefined;
+        const expression = materializeNativeReturnOperand(remap(statement.call), language, doc, { ...context, locals: [...visible.values()] }, sourceSha256, nextId('unit-invocation'), conversion);
+        doc = expression.document;
+        add(id, statement, { kindId: 'flow_return', label: 'Return', category: 'Flow Control', inlineValues: {},
+          inputs: [...exec, { id: 'unit_call', label: 'Invocation', type: 'unit_invocation', required: true }], outputs: [],
+          properties: { nativeReturnLanguage: language, nativeReturnStyle: 'explicit', nativeInvocationVersion: 1,
+            ...(statement.groupDepth ? { nativeUnitReturnGroupDepth: statement.groupDepth } : {}) } }, depth);
+        doc.edges.push({ id: nextId('unit-owner'), source: expression.rootId, sourceHandle: expression.rootHandle, target: id, targetHandle: 'unit_call', data: { pinType: 'unit_invocation' }, sourceOrigin: origin(conversion ?? statement.call) });
+        connect(region.endpoint, id, statement);
+        region = { endpoint: { id, handle: 'exec_out' }, terminal: true };
         continue;
       }
       if (statement.kind === 'empty' || statement.kind === 'pass' || statement.kind === 'bare-return') {

@@ -9,6 +9,8 @@ export function pinsAreCompatible(
   sourceTypeRef?: TypeRef,
   targetTypeRef?: TypeRef
 ): boolean {
+  // Invocation ownership cannot be erased by wildcard or TypeRef compatibility.
+  if (sourceType === 'unit_invocation' || targetType === 'unit_invocation') return sourceType === 'unit_invocation' && targetType === 'unit_invocation' && !sourceTypeRef && !targetTypeRef;
   if (sourceType === 'execution') return targetType === 'execution';
   if (targetType === 'execution') return false;
 

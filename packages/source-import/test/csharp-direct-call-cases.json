@@ -1,5 +1,23 @@
 [
   {
+    "id": "positional-after-out-of-order-named-argument",
+    "valid": false,
+    "functions": ["Check", "Use"],
+    "source": "public class Sample { public static bool Check(int value, bool flag) { return flag; } public static bool Use() { return Check(flag: true, 1); } }"
+  },
+  {
+    "id": "duplicate-named-argument",
+    "valid": false,
+    "functions": ["Check", "Use"],
+    "source": "public class Sample { public static bool Check(int value, bool flag) { return flag; } public static bool Use() { return Check(flag: true, flag: false); } }"
+  },
+  {
+    "id": "reordered-named-arguments",
+    "valid": true,
+    "functions": ["Step", "Check", "Observe", "Use"],
+    "source": "public class Sample { public static int Step(int value) { return value + 1; } public static bool Check(int value, bool flag) { return flag && value > 0; } public static void Observe(int value, bool flag) { value = value + 1; flag = !flag; } public static bool Use(int input, bool flag) { Observe(flag: flag, value: Step(input)); return Check(flag: !flag, value: Step(value: input)) || Check(value: input, flag); } }"
+  },
+  {
     "id": "browser-module",
     "valid": true,
     "functions": [
@@ -10,7 +28,7 @@
       "Choose",
       "Change"
     ],
-    "source": "public class Sample {\n  public static int Step(int value) { return value + 1; }\n  public static bool Check(bool flag) { return !flag; }\n  public static void Observe(int value, bool flag) { value = value + 1; flag = !flag; }\n  public static bool Compose(int input, bool flag, bool other) {\n    int adjusted = Step(Step(input));\n    var enabled = Check(flag);\n    if (flag && Check(other)) { int step = Step(adjusted); input = Step(step); }\n    else { int step = Step(input); input = Step(step); }\n    enabled = Check(enabled) || Check(other);\n    Observe(Step(input), enabled);\n    Step(input);\n    return enabled && Check(flag) || Check(other);\n  }\n  public static int Choose(int input, bool flag) {\n    if (Check(flag)) { return Step(input); } else { return Step(Step(input)); }\n  }\n  public static void Change() { var first = Check(true); var second = Check(first); Observe(Step(1), second); }\n}"
+    "source": "public class Sample {\n  public static int Step(int value) { return value + 1; }\n  public static bool Check(bool flag) { return !flag; }\n  public static void Observe(int value, bool flag) { value = value + 1; flag = !flag; }\n  public static bool Compose(int input, bool flag, bool other) {\n    int adjusted = Step(Step(input));\n    var enabled = Check(flag);\n    if (flag && Check(other)) { int step = Step(adjusted); input = Step(step); }\n    else { int step = Step(input); input = Step(step); }\n    enabled = Check(enabled) || Check(other);\n    Observe(Step(input), enabled);\n    Observe(flag: enabled, value: Step(input));\n    Step(input);\n    return enabled && Check(flag) || Check(other);\n  }\n  public static int Choose(int input, bool flag) {\n    if (Check(flag)) { return Step(input); } else { return Step(Step(input)); }\n  }\n  public static void Change() { var first = Check(true); var second = Check(first); Observe(Step(1), second); }\n}"
   },
   {
     "id": "forward-call",
@@ -193,7 +211,6 @@
   {
     "id": "unsupported-named-call",
     "valid": true,
-    "supported": false,
     "functions": [
       "Check",
       "Use"

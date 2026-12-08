@@ -278,7 +278,7 @@ export function normalizeNodeData(data: VVSNodeData): VVSNodeData {
   const inlineValues = { ...core.inlineValues };
   const inputs = core.inputs.length > 0 ? core.inputs : def?.inputs ?? core.inputs;
   for (const input of inputs) {
-    if (input.type === 'execution') continue;
+    if (input.type === 'execution' || kindId === 'native_void_conversion') continue;
     if (inlineValues[input.id] === undefined) {
       const fallback = defaultInlineValueForPinType(input.type);
       if (fallback !== undefined) inlineValues[input.id] = fallback;

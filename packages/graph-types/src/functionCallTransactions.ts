@@ -1,12 +1,15 @@
-import type { FunctionSymbol, GraphDocument, VariableSymbol } from './symbols';
+import type { FunctionSymbol, GraphDocument, TargetLanguage, VariableSymbol } from './symbols';
 import { applyFunctionCallBinding } from './functionBindings';
 import { reconcileCSharpScalarInferences } from './csharpScalarInference';
 import { reconcileNativeScalarCallInferences } from './nativeInferenceReconciliation';
+import type { NativeCallPlacement } from './nativeScalarCalls';
+import { NATIVE_INVOCATION_VERSION, supportsNativeUnitReturn, type NativeInvocationStyle } from './nativeUnitInvocation';
 
 export interface FunctionCallEdit {
   functionId?: string;
   overloadId?: string;
-  placement?: 'expression' | 'statement';
+  placement?: NativeCallPlacement;
+  invocationStyle?: NativeInvocationStyle;
 }
 
 /** An explicit call edit changes the selected signature and its positional
@@ -14,11 +17,13 @@ export interface FunctionCallEdit {
  * authored wires and values so analysis can diagnose and the author can recover.
  * Loading/history never invokes this transaction. */
 export function transactFunctionCall<TDocument extends GraphDocument>(input: {
-  functions: FunctionSymbol[]; variables: VariableSymbol[]; documents: Record<string, TDocument>;
+  functions: FunctionSymbol[]; variables: VariableSymbol[]; documents: Record<string, TDocument>; targetLanguage?: TargetLanguage;
 }, nodeId: string, edit: FunctionCallEdit) {
   const matches = Object.entries(input.documents).flatMap(([tabId, doc]) => doc.nodes.filter(node => node.id === nodeId).map(node => ({ tabId, node })));
   if (matches.length !== 1 || matches[0].node.data.kindId !== 'vvs.project.call_function') throw new Error('CALL_EDIT_OWNER');
-  if (edit.placement !== undefined && !['expression', 'statement'].includes(edit.placement)) throw new Error('CALL_EDIT_PLACEMENT');
+  if (Object.keys(edit).some(key => !['functionId', 'overloadId', 'placement', 'invocationStyle'].includes(key))
+    || edit.placement !== undefined && !['expression', 'statement', 'unit-operand'].includes(edit.placement)
+    || edit.invocationStyle !== undefined && !['statement', 'rust-unit-tail'].includes(edit.invocationStyle)) throw new Error('CALL_EDIT_PLACEMENT');
   const { tabId, node } = matches[0];
   const previous = input.functions.find(fn => fn.id === node.data.graphBinding?.symbolId);
   const previousOverload = previous?.overloads.find(overload => overload.id === node.data.graphBinding?.overloadId);
@@ -29,7 +34,20 @@ export function transactFunctionCall<TDocument extends GraphDocument>(input: {
     && definition.data.graphBinding?.symbolId === target.id && definition.data.graphBinding.overloadId === overload.id).length !== 1) throw new Error('CALL_EDIT_TARGET_DEFINE');
   let documents = structuredClone(input.documents);
   const authored = documents[tabId].nodes.find(candidate => candidate.id === nodeId)!;
-  if (edit.placement !== undefined) authored.data.properties = { ...authored.data.properties, callPlacement: edit.placement };
+  const language = input.documents[tabId].metadata?.targetLanguage ?? input.targetLanguage ?? node.data.properties?.nativeCallLanguage;
+  if (edit.placement === 'unit-operand' && !supportsNativeUnitReturn(language)
+    || edit.invocationStyle !== undefined && (language !== 'rust' || (edit.placement ?? authored.data.properties?.callPlacement) !== 'statement')) throw new Error('CALL_EDIT_NATIVE_INVOCATION');
+  authored.data.properties = { ...authored.data.properties,
+    ...(edit.placement !== undefined ? { callPlacement: edit.placement } : {}),
+    ...(edit.placement === 'unit-operand' || edit.invocationStyle === 'rust-unit-tail' ? { nativeCallLanguage: language, nativeInvocationVersion: NATIVE_INVOCATION_VERSION } : {}) };
+  if (edit.placement !== undefined || edit.invocationStyle === 'statement') {
+    delete authored.data.properties.nativeInvocationStyle;
+    if (edit.placement !== 'unit-operand') delete authored.data.properties.nativeInvocationVersion;
+  }
+  if (edit.invocationStyle === 'rust-unit-tail') {
+    authored.data.properties.nativeInvocationStyle = 'rust-unit-tail';
+    authored.data.properties.nativeInvocationVersion = NATIVE_INVOCATION_VERSION;
+  }
   const slots = new Map<string, string>();
   if (authored.data.properties?.nativeArgumentCount === undefined) previousOverload?.parameters.forEach((parameter, index) => {
     const replacement = overload.parameters[index];

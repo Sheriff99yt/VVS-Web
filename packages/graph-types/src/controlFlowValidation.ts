@@ -5,6 +5,7 @@ import { CSHARP_ASSIGNMENT_OPERATORS } from './csharpLocalSemantics';
 import { validateCSharpSignatureBodies } from './csharpSignatureValidation';
 import { validateGoScalarBindings } from './goScalarValidation';
 import { validateExpressionCallOwnership } from './expressionCallValidation';
+import { validateNativeUnitInvocationContracts } from './nativeUnitInvocation';
 import { validateNativeScalarSignatureBodies } from './nativeScalarSignatureValidation';
 import { validateSourceFilePaths } from './sourceFileValidation';
 import { GO_ASSIGN_OPERATORS, GO_SCALAR_PINS, CSHARP_RETURN_PINS, validCSharpBindingName, GO_RESERVED_NAMES, nativeSignature, nativeSignatureProblem, nativeCallBindingProblem } from './nativeSignatures';
@@ -18,7 +19,7 @@ import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 
 /** Native comparison/update variants and structured counted-header ownership. */
 export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagnostic[] {
-  const diagnostics: Diagnostic[] = [...validateFunctionBodyOwnership(input), ...validateSourceVisibleSuites(input), ...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeScalarSignatureBodies(input)];
+  const diagnostics: Diagnostic[] = [...validateFunctionBodyOwnership(input), ...validateSourceVisibleSuites(input), ...validateSourceClassPassOwnership(input), ...validateSourceBindingLexicalSemantics(input), ...validateSourceFilePaths(input), ...validateCSharpSignatureBodies(input), ...validateGoScalarBindings(input), ...validateExpressionCallOwnership(input), ...validateNativeUnitInvocationContracts(input), ...validateNativeScalarSignatureBodies(input)];
   const loopScopes = new Map<string, Set<string>>();
   for (const [tabId, doc] of Object.entries(input.documents)) for (const node of doc.nodes) {
     const language = doc.metadata?.targetLanguage ?? input.targetLanguage ?? 'javascript';
@@ -452,7 +453,7 @@ export function validateControlFlowSemantics(input: AnalyzeProjectInput): Diagno
       native ||= NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]);
       if (['variable_get', 'function_entry', 'flow_for'].includes(node.data.kindId ?? '')) return;
       for (const pin of node.data.inputs.filter(pin => pin.type !== 'execution')) for (const edge of doc.edges.filter(edge => edge.target === id && edge.targetHandle === pin.id)) collect(edge.source, new Set([...path, id]));
-      if (node.data.kindId === 'vvs.project.call_function' && node.data.properties?.callPlacement !== 'expression') calls.push(id);
+      if (node.data.kindId === 'vvs.project.call_function' && !['expression', 'unit-operand'].includes(String(node.data.properties?.callPlacement))) calls.push(id);
     };
     for (const pin of owner.data.inputs.filter(pin => pin.type !== 'execution')) for (const edge of doc.edges.filter(edge => edge.target === owner.id && edge.targetHandle === pin.id)) collect(edge.source);
     if ((!native && owner.data.kindId !== 'source_binding_group') || !calls.length) continue;

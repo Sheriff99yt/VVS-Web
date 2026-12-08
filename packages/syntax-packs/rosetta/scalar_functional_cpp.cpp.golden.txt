@@ -1,0 +1,15 @@
+bool test(int input) {
+        return bool(input);
+    }
+int update(bool input) {
+        return int(input);
+    }
+unsigned int widen(int input) {
+        return (unsigned)input;
+    }
+long widenLong(int input) {
+        return static_cast<long int>(input);
+    }
+unsigned int widenFunction(int input) {
+        return unsigned(input);
+    }

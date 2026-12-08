@@ -15,4 +15,15 @@ describe('normalizeNodeData', () => {
     expect(data.properties?.variableName).toBe('Score');
     expect(data.label).toBe('Get Score');
   });
+
+  test('void conversion inputs require a wire without hiding an existing malformed inline value', () => {
+    const data = normalizeNodeData({
+      kindId: 'native_void_conversion', label: 'Convert number to void', category: 'Expression',
+      inputs: [{ id: 'value', label: 'Value', type: 'data_number', required: true }],
+      outputs: [{ id: 'unit_out', label: 'Invocation', type: 'unit_invocation' }], inlineValues: {},
+      properties: { nativeCallLanguage: 'cpp', nativeInvocationVersion: 1 },
+    });
+    expect(data.inlineValues).toEqual({});
+    expect(normalizeNodeData({ ...data, inlineValues: { value: 0 } }).inlineValues).toEqual({ value: 0 });
+  });
 });

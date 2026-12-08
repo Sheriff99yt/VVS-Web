@@ -1,0 +1,13 @@
+fn step(input: i32) -> i32 {
+        (input + 1)
+    }
+fn touch(input: i32) {
+        return;
+    }
+fn update(input: i32, flag: bool) -> i32 {
+        if flag
+        {
+            touch(input)
+        }
+        step(input)
+    }

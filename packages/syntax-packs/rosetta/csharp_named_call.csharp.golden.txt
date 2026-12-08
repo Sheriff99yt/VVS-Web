@@ -1,0 +1,8 @@
+public class Sample {
+    public static bool Check(int value, bool flag) {
+        return (flag && (value > 0));
+    }
+    public static bool Use(int input, bool flag) {
+        return Check(flag: flag, value: input);
+    }
+}

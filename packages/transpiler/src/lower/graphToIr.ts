@@ -1,6 +1,6 @@
 import type { GraphNode, GraphEdge, ProjectEventDefinition, ClassSymbol, FunctionSymbol, TargetLanguage } from '@vvs/graph-types';
 import { isModifierInteractive } from '@vvs/language-profiles';
-import { MAIN_CLASS_ID, MAIN_GRAPH_CONTAINER_ID } from '@vvs/graph-types';
+import { isNativeVoidConversion, isUnitReturnGroupDepth, MAIN_CLASS_ID, MAIN_GRAPH_CONTAINER_ID, NATIVE_INVOCATION_VERSION, supportsNativeUnitReturn } from '@vvs/graph-types';
 import { nativeScalarDeclarationGroup, sourceBindingGroup, defineNodeSymbolId } from '@vvs/graph-types';
 import { NATIVE_EXPRESSION_KINDS, nativeExpressionProblem, nativeExpressionSettings, validateControlFlowSemantics, validateSourceClassPassOwnership } from '@vvs/graph-types';
 import { buildExecutionOrder, findAllExecutionHeads } from '../analyze/graphOrder';
@@ -305,6 +305,8 @@ function resolveNodeOutputExpr(
   }
 
   if (isCallFunctionNode(node, kindId)) {
+    if (pinId === 'unit_out' || node.data.properties?.callPlacement === 'unit-operand'
+      || node.data.outputs.some(pin => pin.id === pinId && pin.type === 'unit_invocation')) throw new Error('NATIVE_UNIT_INVOCATION_NOT_A_VALUE');
     const fields = lowerCallFields(node, ctx, depth);
     if (fields) {
       return { kind: 'CallExpr', ...fields };
@@ -773,6 +775,7 @@ function lowerStatement(
   }
 
   if (isCallFunctionNode(node, kindId)) {
+    if (node.data.properties?.callPlacement === 'unit-operand') return null;
     if (callReturnIsConsumed(node, edges)) {
       // Return pin is an expression (e.g. Print) — do not also emit a bare call statement.
       return null;
@@ -784,6 +787,7 @@ function lowerStatement(
     return {
       kind: 'CallFunction',
       ...fields,
+      ...(node.data.properties?.nativeInvocationStyle === 'rust-unit-tail' ? { nativeStyle: 'rust-unit-tail' as const } : {}),
     };
   }
 
@@ -862,6 +866,30 @@ function lowerStatement(
   }
 
   if (kindId === 'flow_return' || kindId === 'action_return') {
+    if (node.data.inputs.some(pin => pin.type === 'unit_invocation')) {
+      const p = node.data.properties ?? {};
+      const edge = edges.filter(edge => edge.target === node.id && edge.targetHandle === 'unit_call');
+      const operand = edge.length === 1 ? nodes.find(candidate => candidate.id === edge[0].source) : undefined;
+      const conversion = operand && isNativeVoidConversion(operand.data, ctx.targetLanguage) ? operand : undefined;
+      const valueEdges = conversion ? edges.filter(candidate => candidate.target === conversion.id) : [];
+      const call = conversion
+        ? valueEdges.length === 1 && valueEdges[0].targetHandle === 'value' && valueEdges[0].sourceHandle === 'return_val'
+          ? nodes.find(candidate => candidate.id === valueEdges[0].source) : undefined
+        : operand;
+      const groupDepth = p.nativeUnitReturnGroupDepth === undefined ? 0 : p.nativeUnitReturnGroupDepth;
+      if (!supportsNativeUnitReturn(ctx.targetLanguage) || p.nativeInvocationVersion !== NATIVE_INVOCATION_VERSION
+        || !isUnitReturnGroupDepth(groupDepth)
+        || p.nativeReturnLanguage !== ctx.targetLanguage || p.nativeReturnStyle !== 'explicit'
+        || edge.length !== 1 || edge[0].sourceHandle !== 'unit_out' || edge[0].data?.pinType !== 'unit_invocation'
+        || call?.data.properties?.callPlacement !== (conversion ? 'expression' : 'unit-operand')
+        || !conversion && call.data.properties.nativeInvocationVersion !== NATIVE_INVOCATION_VERSION
+        || call.data.properties.nativeCallLanguage !== ctx.targetLanguage) throw new Error('NATIVE_UNIT_RETURN_OWNERSHIP');
+      const fields = lowerCallFields(call, ctx);
+      if (!fields) throw new Error('NATIVE_UNIT_RETURN_BINDING');
+      return { kind: 'Return', sourceGraphNodeId: node.id,
+        unitInvocation: { kind: 'UnitInvocation', ...fields, nativeLanguage: ctx.targetLanguage,
+          ...(groupDepth ? { groupDepth } : {}), ...(conversion ? { voidConversionNodeId: conversion.id } : {}) } };
+    }
     const dataPins = (node.data.inputs ?? []).filter((p) => p.type !== 'execution');
     if (dataPins.length > 1) {
       const exprValues: IrExpr[] = [];
@@ -923,7 +951,7 @@ function lowerStatement(
   }
 
 
-  if (kindId.startsWith('expr_native_') || kindId === 'variable_get' || kindId === 'expr_compare' || kindId.startsWith('math_') || kindId === 'string_concat' || isConvertKindId(kindId)) return null;
+  if (kindId.startsWith('expr_native_') || kindId === 'native_void_conversion' || kindId === 'variable_get' || kindId === 'expr_compare' || kindId.startsWith('math_') || kindId === 'string_concat' || isConvertKindId(kindId)) return null;
 
   if (kindId === 'flow_branch') {
     const condition = resolvePinValueExpr(node, 'condition', ctx, 0);
@@ -1488,7 +1516,7 @@ export function graphToIr(ctx: CodegenContext, filePath: string): IrModule {
     const errors = validateSourceClassPassOwnership({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }
-  if (String(ctx.targetLanguage) !== 'json' && Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.metadata?.gdscriptSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.properties?.sourceFunctionDefinitionVersion !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined || node.data.properties?.callPlacement === 'expression' || node.data.properties?.nativeCallLanguage !== undefined))) {
+  if (String(ctx.targetLanguage) !== 'json' && Object.values(rawDocuments).some(doc => doc.metadata?.pythonSuiteVersion !== undefined || doc.metadata?.gdscriptSuiteVersion !== undefined || doc.nodes.some(node => NATIVE_EXPRESSION_KINDS.includes(node.data.kindId as typeof NATIVE_EXPRESSION_KINDS[number]) || node.data.kindId === 'source_binding_group' || node.data.kindId === 'source_pass' || node.data.properties?.sourcePassLanguage !== undefined || node.data.properties?.sourcePassPlacement !== undefined || node.data.properties?.sourceClassOwnershipVersion !== undefined || node.data.properties?.sourceClassLanguage !== undefined || node.data.properties?.sourceBodyLanguage !== undefined || node.data.properties?.sourceSuiteLanguage !== undefined || node.data.properties?.sourceFunctionDefinitionVersion !== undefined || node.data.kindId === 'source_package' || node.data.properties?.sourceReturnForm !== undefined || node.data.properties?.sourceReturnLanguage !== undefined || node.data.properties?.nativeParameters !== undefined || node.data.properties?.nativeArgumentCount !== undefined || ['expression', 'unit-operand'].includes(String(node.data.properties?.callPlacement)) || node.data.properties?.nativeCallLanguage !== undefined || node.data.properties?.nativeInvocationVersion !== undefined || node.data.properties?.nativeInvocationStyle !== undefined || [...node.data.inputs, ...node.data.outputs].some(pin => pin.type === 'unit_invocation')))) {
     const errors = validateControlFlowSemantics({ documents: rawDocuments, projectDetails: { extendsType: ctx.extendsType ?? '' }, functions: ctx.functions ?? [], events: ctx.projectEvents ?? [], variables: ctx.variables ?? [], classes: ctx.classes ?? [], targetLanguage: ctx.targetLanguage }).filter(diagnostic => diagnostic.level === 'error');
     if (errors.length) throw new Error(errors.map(diagnostic => `${diagnostic.code}: ${diagnostic.message}`).join('; '));
   }

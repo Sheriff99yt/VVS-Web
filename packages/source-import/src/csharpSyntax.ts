@@ -26,8 +26,12 @@ export function normalizedCSharpSyntax(source: string): string {
         const callee = field(node, 'function');
         if (callee.type !== 'identifier') return fail(callee);
         const arguments_ = children(field(node, 'arguments'));
-        if (arguments_.some(argument => argument.type !== 'argument' || children(argument).length !== 1 || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type)))) return fail(node);
-        return ['call', identifier(callee), arguments_.map(argument => expression(children(argument)[0]))];
+        return ['call', identifier(callee), arguments_.map(argument => {
+          const name = argument.childForFieldName('name'), values = children(argument);
+          if (argument.type !== 'argument' || values.length !== (name ? 2 : 1) || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type))) return fail(argument);
+          const value = expression(values.at(-1)!);
+          return name ? ['named-argument', identifier(name), value] : value;
+        })];
       }
       case 'identifier': return ['identifier', identifier(node)];
       case 'parenthesized_expression': return parts.length === 1 ? expression(parts[0]) : fail(node);

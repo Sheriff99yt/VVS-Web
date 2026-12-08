@@ -1,4 +1,4 @@
-import { canonicalNativeScalarSignatureType, NativeRuntimeTypeFailure, type NativeRuntimeTypeFact } from '@vvs/graph-types';
+import { canonicalNativeScalarSignatureType, MAX_UNIT_RETURN_GROUP_DEPTH, NativeRuntimeTypeFailure, type NativeRuntimeTypeFact } from '@vvs/graph-types';
 import type { Node as SyntaxNode } from 'web-tree-sitter';
 import { ImportFailure, IMPORT_LIMITS, type SourceSpan } from './contracts';
 import { analyzeNativeSourceSignatures } from './nativeSourceSignatures';
@@ -7,7 +7,7 @@ import { analyzeNativeInitialization } from './nativeInitialization';
 import { parseNativeTree } from './nativeParser';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import { createNativeScalarSourceExpressionReader, inferNativeScalarSourceExpression, inferNativeScalarSourceCallArguments, type NativeScalarSourceExpression, type NativeSourceReference } from './nativeScalarSourceExpression';
-import { nativeScalarSourceCallSyntax } from './nativeScalarSourceCalls';
+import { cppVoidReturnCallOperand, nativeScalarSourceCallSyntax } from './nativeScalarSourceCalls';
 import { nativeConditionalSyntax } from './nativeControlSyntax';
 import { inferNativeLocalInitializer } from './nativeLocalInference';
 
@@ -20,7 +20,9 @@ export type NativeLocalSourceStatement = Readonly<SourceSpan & (
   | { kind: 'empty' }
   | { kind: 'pass' }
   | { kind: 'bare-return'; style: 'explicit' }
-  | { kind: 'call-statement'; call: Extract<NativeScalarSourceExpression, { kind: 'call' }>; style: 'statement' }
+  | { kind: 'call-statement'; call: Extract<NativeScalarSourceExpression, { kind: 'call' }>; style: 'statement' | 'rust-unit-tail' }
+  | { kind: 'unit-return'; style: 'explicit'; groupDepth?: number; call: Extract<NativeScalarSourceExpression, { kind: 'call' }> }
+  | { kind: 'void-conversion-return'; conversion: Readonly<SourceSpan>; groupDepth: number; call: Extract<NativeScalarSourceExpression, { kind: 'call' }> }
   | { kind: 'return'; style: 'explicit' | 'rust-tail'; value: NativeScalarSourceExpression; fact: Readonly<NativeRuntimeTypeFact> }
 )>;
 const comments = new Set(['comment', 'line_comment', 'block_comment']);
@@ -31,17 +33,17 @@ const span = (node: SyntaxNode): SourceSpan => ({ start: node.startIndex, end: n
  * Arguments stay in their call and conditional operands stay in their tree. */
 export function nativeScalarSourceCallSites(statements: readonly NativeLocalSourceStatement[]) {
   type Call = Extract<NativeScalarSourceExpression, { kind: 'call' }>;
-  const sites: Readonly<{ call: Call; placement: 'expression' | 'statement' }>[] = [];
+  const sites: Readonly<{ call: Call; placement: 'expression' | 'statement' | 'unit-operand'; groupDepth?: number }>[] = [];
   let count = 0;
   const active = new Set<object>();
   const guard = (node: SourceSpan, object: object, depth: number) => {
     if (depth > IMPORT_LIMITS.depth || ++count > IMPORT_LIMITS.nodes || active.has(object)) throw new ImportFailure('NATIVE_SOURCE_CALL_TRAVERSAL_BUDGET', 'Source call traversal exceeded its occurrence budget.', node);
     active.add(object);
   };
-  const expression = (node: NativeScalarSourceExpression, depth: number, placement: 'expression' | 'statement' = 'expression'): void => {
+  const expression = (node: NativeScalarSourceExpression, depth: number, placement: 'expression' | 'statement' | 'unit-operand' = 'expression', groupDepth?: number): void => {
     guard(node, node, depth);
     try {
-      if (node.kind === 'call') { sites.push(Object.freeze({ call: node, placement })); for (const arg of node.args) expression(arg, depth + 1); }
+      if (node.kind === 'call') { sites.push(Object.freeze({ call: node, placement, ...(groupDepth ? { groupDepth } : {}) })); for (const arg of node.args) expression(arg, depth + 1); }
       else if (node.kind === 'binary') { expression(node.left, depth + 1); expression(node.right, depth + 1); }
       else if (node.kind === 'group' || node.kind === 'convert' || node.kind === 'unary') expression(node.operand, depth + 1);
     } finally { active.delete(node); }
@@ -55,6 +57,8 @@ export function nativeScalarSourceCallSites(statements: readonly NativeLocalSour
         if (node.alternative) statement(node.alternative, depth + 1);
       } else if (node.kind === 'declaration') expression(node.initializer, depth + 1);
       else if (node.kind === 'call-statement') expression(node.call, depth + 1, 'statement');
+      else if (node.kind === 'unit-return') expression(node.call, depth + 1, 'unit-operand', node.groupDepth);
+      else if (node.kind === 'void-conversion-return') expression(node.call, depth + 1);
       else if (node.kind === 'assignment' || node.kind === 'parameter-assignment' || node.kind === 'return') expression(node.value, depth + 1);
     } finally { active.delete(node); }
   };
@@ -82,7 +86,7 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
         const localTypes = new Map<string, string>(), declared = new Set<string>();
         const unit = signature.nativeReturnType === (language === 'rust' ? '()' : 'void');
         let statementCount = 0;
-        const complete = (statement: NativeLocalSourceStatement | undefined): boolean => statement?.kind === 'return' || statement?.kind === 'bare-return' || (statement?.kind === 'block' || statement?.kind === 'branch') && statement.completes;
+        const complete = (statement: NativeLocalSourceStatement | undefined): boolean => statement?.kind === 'return' || statement?.kind === 'unit-return' || statement?.kind === 'void-conversion-return' || statement?.kind === 'bare-return' || (statement?.kind === 'block' || statement?.kind === 'branch') && statement.completes;
         const read = createNativeScalarSourceExpressionReader<NativeSourceReference>(source, language, node => {
           const reference = bindings.references.find(ref => ref.start === node.startIndex && ref.end === node.endIndex && ref.access === 'read');
           const binding = reference && bindings.bindings.find(binding => binding.id === reference.bindingId);
@@ -116,7 +120,11 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
             }
             if (++statementCount > IMPORT_LIMITS.nodes) fail(span(original), 'STATEMENT_BUDGET');
             if (options.controlBodies && complete(statements.at(-1))) fail(span(original), 'UNREACHABLE_MAPPING_REQUIRED');
-            const tail = language === 'rust' && tailContext && index === sourceStatements.length - 1 && !original.text.trimEnd().endsWith(';');
+            // A naked invocation finishes its actual region, even when that
+            // region is a nonterminal Scope/Branch in a scalar function. Its
+            // spelling does not inherit the enclosing function's result type.
+            const regionTail = language === 'rust' && index === sourceStatements.length - 1 && !original.text.trimEnd().endsWith(';');
+            const tail = regionTail && tailContext;
             const blockStatement = (owner: SyntaxNode, nativeTail: boolean): NativeLocalSourceStatement => {
               const block = sequence(owner, nativeTail, depth + 1);
               const scope = bindings.scopes.find(item => item.start === owner.startIndex && item.end === owner.endIndex);
@@ -183,12 +191,22 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
               continue;
             }
             const explicit = ['return_statement', 'return_expression'].includes(node.type);
-            if (!explicit && nativeScalarSourceCallSyntax(node, language) && !tail) {
+            if (!explicit && nativeScalarSourceCallSyntax(node, language)) {
               const call = read(node);
               if (call.kind !== 'call') fail(span(node), 'CALL_STATEMENT_CONTEXT');
-              inferNativeScalarSourceCallArguments(call as Extract<NativeScalarSourceExpression, { kind: 'call' }>, language);
-              statements.push(Object.freeze({ ...span(original), kind: 'call-statement', call: call as Extract<NativeScalarSourceExpression, { kind: 'call' }>, style: 'statement' }));
-              continue;
+              const direct = call as Extract<NativeScalarSourceExpression, { kind: 'call' }>;
+              const unitCall = direct.callee.nativeReturnType === (language === 'rust' ? '()' : 'void');
+              if (regionTail && (unit || !tailContext)) {
+                if (!unitCall) fail(span(node), 'UNIT_RETURN_CALLEE');
+                inferNativeScalarSourceCallArguments(direct, language);
+                statements.push(Object.freeze({ ...span(original), kind: 'call-statement', call: direct, style: 'rust-unit-tail' }));
+                continue;
+              }
+              if (!tail) {
+                inferNativeScalarSourceCallArguments(direct, language);
+                statements.push(Object.freeze({ ...span(original), kind: 'call-statement', call: direct, style: 'statement' }));
+                continue;
+              }
             }
             if (!options.controlBodies && index !== sourceStatements.length - 1 || !explicit && (!tailContext || language !== 'rust') || !explicit && original.type === 'expression_statement' && original.text.trimEnd().endsWith(';')) fail(span(original), 'RETURN_CONTEXT');
             const value = explicit ? children(node)[0] : node;
@@ -197,6 +215,30 @@ export async function analyzeNativeLocalSourceBodies(source: string, language: N
               continue;
             }
             if (!value) fail(span(node), 'RETURN_VALUE_REQUIRED');
+            if (unit) {
+              let operand = value!, groupDepth = 0;
+              while (operand.type === 'parenthesized_expression') {
+                const items = children(operand);
+                if (items.length !== 1 || ++groupDepth > MAX_UNIT_RETURN_GROUP_DEPTH) fail(span(operand), 'UNIT_RETURN_OPERAND_SHAPE');
+                operand = items[0];
+              }
+              const discardedCall = cppVoidReturnCallOperand(operand, language);
+              if (discardedCall && explicit) {
+                const call = read(discardedCall);
+                if (call.kind !== 'call' || !canonicalNativeScalarSignatureType(call.callee.nativeReturnType, language)) fail(span(discardedCall), 'VOID_CONVERSION_SCALAR_CALL');
+                const typedCall = call as Extract<NativeScalarSourceExpression, { kind: 'call' }>;
+                inferNativeScalarSourceCallArguments(typedCall, language);
+                statements.push(Object.freeze({ ...span(original), kind: 'void-conversion-return', conversion: Object.freeze(span(operand)), groupDepth, call: typedCall }));
+                continue;
+              }
+              if (!nativeScalarSourceCallSyntax(operand, language)) fail(span(value!), 'UNIT_RETURN_OPERAND_SHAPE');
+              const call = read(operand);
+              if (call.kind !== 'call' || call.callee.nativeReturnType !== (language === 'rust' ? '()' : 'void')) fail(span(value!), 'UNIT_RETURN_CALLEE');
+              inferNativeScalarSourceCallArguments(call as Extract<NativeScalarSourceExpression, { kind: 'call' }>, language);
+              if (!explicit) fail(span(original), 'UNIT_RETURN_OPERAND_SHAPE');
+              statements.push(Object.freeze({ ...span(original), kind: 'unit-return', style: 'explicit', ...(groupDepth ? { groupDepth } : {}), call: call as Extract<NativeScalarSourceExpression, { kind: 'call' }> }));
+              continue;
+            }
             const inferred = typed(value!, signature.nativeReturnType);
             statements.push(Object.freeze({ ...span(original), kind: 'return', style: explicit ? 'explicit' : 'rust-tail', value: inferred.expression, fact: inferred.fact }));
           }

@@ -1112,7 +1112,7 @@ function GraphCanvasInner() {
       }
 
       const defaultInlineValues: Record<string, string | number | boolean> = {};
-      if (template.inputs) {
+      if (template.inputs && template.type !== 'native_void_conversion') {
         template.inputs.forEach((input) => {
           if (input.type === 'data_string' || input.type === 'data_any') defaultInlineValues[input.id] = '';
           if (input.type === 'data_number') defaultInlineValues[input.id] = 0;

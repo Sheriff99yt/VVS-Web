@@ -188,7 +188,22 @@ def _target_edits(page, language, project_id, baseline, tab, expression, entry_i
     if language in ['javascript', 'python']:
         compatible = (expression, 'gate')
     elif language == 'csharp':
-        compatible = (next(node for node in document['nodes'] if node['data']['kindId'] == _CALL_KIND and _properties(node)['callPlacement'] == 'statement' and _properties(node)['functionName'] == 'Observe'), 'Choose')
+        observe = [node for node in document['nodes'] if node['data']['kindId'] == _CALL_KIND and _properties(node)['callPlacement'] == 'statement' and _properties(node)['functionName'] == 'Observe']
+        named_call = next(node for node in observe if _properties(node).get('nativeArgumentNames'))
+        alternate = next(fn for fn in baseline['functions'] if fn['name'] == 'Choose')
+        set_stage('named-argument-target-rebind-invalid-reload-recovery')
+        _call_selection(page, baseline, tab, named_call['id'], entry_id)
+        _choice(page, 'Function target', 'Choose')
+        draft = _invalid_target_reload(page, project_id, baseline, tab, named_call['id'], alternate['id'])
+        assert _properties(_find_node(draft, tab, named_call['id']))['nativeArgumentNames'] == ['flag', 'value']
+        _call_selection(page, draft, tab, named_call['id'], entry_id)
+        _choice(page, 'Function target', 'Observe')
+        _valid(page)
+        restored = _save_when(page, project_id,
+            '(p, tab, id) => p.documents[tab].nodes.some(n => n.id === id && n.data.properties.functionName === "Observe")', tab, named_call['id'])
+        _assert_preserved(baseline, restored)
+        baseline = restored
+        compatible = (next(node for node in observe if not _properties(node).get('nativeArgumentNames')), 'Choose')
     elif language in ['cpp', 'rust', 'gdscript']:
         compatible = (next(node for node in document['nodes'] if node['data']['kindId'] == _CALL_KIND and _properties(node)['callPlacement'] == 'statement' and _properties(node)['functionName'] == 'bump'), 'touch')
     # The frozen Go module has no second int -> int target. Its independently
@@ -393,6 +408,10 @@ def _workflow(page, language, source, fixture, file_name, set_stage):
     saved = page.evaluate("language => Object.keys(localStorage).filter(key => key.startsWith('vvs_project_')).map(key => JSON.parse(localStorage.getItem(key))).find(p => p.targetLanguage === language)", language)
     project_id = saved['projectId']
     assert [fn['name'] for fn in saved['functions']] == fixture['functions']
+    if language == 'csharp':
+        named_call = next(node for doc in saved['documents'].values() for node in doc['nodes']
+                          if node['data'].get('properties', {}).get('nativeArgumentNames') == ['flag', 'value'])
+        assert [pin['label'] for pin in named_call['data']['inputs'] if pin['type'] != 'execution'] == ['flag', 'value']
     assert any(_properties(node).get('sourceImport', {}).get('fileName') == file_name and _properties(node)['sourceImport']['source'] == source for doc in saved['documents'].values() for node in doc['nodes']), 'The actual worker/library import must retain the original source receipt'
     assert all(_properties(node).get('sourceOrigin') for doc in saved['documents'].values() for node in doc['nodes'])
     caller_name = 'Compose' if language == 'csharp' else 'update' if language in ['cpp', 'rust', 'gdscript'] else 'compose'

@@ -1,0 +1,803 @@
+{
+  "name": "csharp_named_call",
+  "description": "C# named arguments retain authored order and explicit labels in the saved graph",
+  "families": [
+    "csharp"
+  ],
+  "moduleName": "Sample",
+  "nodes": [],
+  "edges": [],
+  "goldenExtract": "full",
+  "project": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "Sample",
+      "extendsType": "",
+      "description": "Imported from Calls.cs"
+    },
+    "variables": [],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "csharp-method-0",
+        "name": "Check",
+        "classId": "main-class",
+        "binding": "static",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "csharp-method-0-parameter-0",
+                "label": "value",
+                "type": "data_number"
+              },
+              {
+                "id": "csharp-method-0-parameter-1",
+                "label": "flag",
+                "type": "data_boolean"
+              }
+            ],
+            "returnType": "data_boolean",
+            "graphTabId": "csharp-method-0"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "csharp-method-1",
+        "name": "Use",
+        "classId": "main-class",
+        "binding": "static",
+        "visibility": "public",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "csharp-method-1-parameter-0",
+                "label": "input",
+                "type": "data_number"
+              },
+              {
+                "id": "csharp-method-1-parameter-1",
+                "label": "flag",
+                "type": "data_boolean"
+              }
+            ],
+            "returnType": "data_boolean",
+            "graphTabId": "csharp-method-1"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "Sample"
+      },
+      {
+        "id": "csharp-method-0",
+        "type": "function",
+        "name": "Function: Check"
+      },
+      {
+        "id": "csharp-method-1",
+        "type": "function",
+        "name": "Function: Use"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "csharp",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "import-node-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "class_define",
+              "kindVersion": 1,
+              "label": "Declare Sample",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "symbolId": "main-class",
+                "classId": "main-class",
+                "name": "Sample",
+                "extendsType": "",
+                "visibility": "public"
+              }
+            }
+          },
+          {
+            "id": "import-node-3",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 760,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define Check",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "symbolId": "csharp-method-0",
+                "name": "Check",
+                "graphTabId": "csharp-method-0",
+                "isStatic": true,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "csharp",
+                "nativeReturnType": "bool",
+                "nativeParameters": [
+                  {
+                    "id": "csharp-method-0-parameter-0",
+                    "name": "value",
+                    "mode": "positional",
+                    "nativeType": "int"
+                  },
+                  {
+                    "id": "csharp-method-0-parameter-1",
+                    "name": "flag",
+                    "mode": "positional",
+                    "nativeType": "bool"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "csharp-method-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-0",
+                "overloadId": "o1"
+              }
+            }
+          },
+          {
+            "id": "import-node-10",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1280,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "kindVersion": 1,
+              "label": "Define Use",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "symbolId": "csharp-method-1",
+                "name": "Use",
+                "graphTabId": "csharp-method-1",
+                "isStatic": true,
+                "isExported": false,
+                "role": "function",
+                "nativeSignatureLanguage": "csharp",
+                "nativeReturnType": "bool",
+                "nativeParameters": [
+                  {
+                    "id": "csharp-method-1-parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "int"
+                  },
+                  {
+                    "id": "csharp-method-1-parameter-1",
+                    "name": "flag",
+                    "mode": "positional",
+                    "nativeType": "bool"
+                  }
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "csharp-method-1",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-1",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-1-import-node-2",
+            "source": "import-node-1",
+            "target": "import-node-3",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-3-import-node-9",
+            "source": "import-node-3",
+            "target": "import-node-10",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Sample",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "csharp",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          }
+        }
+      },
+      "csharp-method-0": {
+        "nodes": [
+          {
+            "id": "import-node-4",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "Check",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "csharp-method-0-parameter-0",
+                  "label": "value",
+                  "type": "data_number"
+                },
+                {
+                  "id": "csharp-method-0-parameter-1",
+                  "label": "flag",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "functionId": "csharp-method-0",
+                "symbolId": "csharp-method-0",
+                "name": "Check",
+                "overloadId": "o1",
+                "nativeSignatureLanguage": "csharp"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-0",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-5",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_boolean"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "functionId": "csharp-method-0",
+                "symbolId": "csharp-method-0",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-0",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-6",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 160
+            },
+            "data": {
+              "kindId": "expr_native_operator",
+              "kindVersion": 1,
+              "label": "Native Operator",
+              "category": "Native Values",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Value",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "csharp",
+                "nativeForm": "binary",
+                "nativeDomain": "csharp-bool",
+                "payload": "",
+                "memberName": "",
+                "operator": "&&",
+                "operandCount": 2
+              }
+            }
+          },
+          {
+            "id": "import-node-7",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 720,
+              "y": 320
+            },
+            "data": {
+              "kindId": "expr_native_operator",
+              "kindVersion": 1,
+              "label": "Native Operator",
+              "category": "Native Values",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Value",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "csharp",
+                "nativeForm": "binary",
+                "nativeDomain": "csharp-bool",
+                "payload": "",
+                "memberName": "",
+                "operator": ">",
+                "operandCount": 2
+              }
+            }
+          },
+          {
+            "id": "import-node-8",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 960,
+              "y": 480
+            },
+            "data": {
+              "kindId": "expr_native_literal",
+              "kindVersion": 1,
+              "label": "Native Literal",
+              "category": "Native Values",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Value",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "csharp",
+                "nativeForm": "scalar",
+                "nativeDomain": "csharp-integer",
+                "payload": "0",
+                "memberName": "",
+                "operator": "",
+                "operandCount": 0
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-4-import-node-6",
+            "source": "import-node-4",
+            "target": "import-node-6",
+            "sourceHandle": "csharp-method-0-parameter-1",
+            "targetHandle": "operand-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-4-import-node-7",
+            "source": "import-node-4",
+            "target": "import-node-7",
+            "sourceHandle": "csharp-method-0-parameter-0",
+            "targetHandle": "operand-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-8-import-node-7",
+            "source": "import-node-8",
+            "target": "import-node-7",
+            "sourceHandle": "result",
+            "targetHandle": "operand-1",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-7-import-node-6",
+            "source": "import-node-7",
+            "target": "import-node-6",
+            "sourceHandle": "result",
+            "targetHandle": "operand-1",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "import-edge-4-import-node-6-import-node-5",
+            "source": "import-node-6",
+            "target": "import-node-5",
+            "sourceHandle": "result",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "import-edge-5-import-node-4-import-node-5",
+            "source": "import-node-4",
+            "target": "import-node-5",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Check",
+          "extendsType": "",
+          "description": ""
+        }
+      },
+      "csharp-method-1": {
+        "nodes": [
+          {
+            "id": "import-node-11",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "kindVersion": 1,
+              "label": "Use",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "csharp-method-1-parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                },
+                {
+                  "id": "csharp-method-1-parameter-1",
+                  "label": "flag",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "functionId": "csharp-method-1",
+                "symbolId": "csharp-method-1",
+                "name": "Use",
+                "overloadId": "o1",
+                "nativeSignatureLanguage": "csharp"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-1",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-12",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 240,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "kindVersion": 1,
+              "label": "Return",
+              "category": "Flow Control",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_boolean"
+                }
+              ],
+              "outputs": [],
+              "inlineValues": {},
+              "properties": {
+                "functionId": "csharp-method-1",
+                "symbolId": "csharp-method-1",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-1",
+                "overloadId": "o1"
+              },
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "import-node-13",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 480,
+              "y": 160
+            },
+            "data": {
+              "kindId": "vvs.project.call_function",
+              "kindVersion": 1,
+              "label": "Call Check (expression)",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "arg-0",
+                  "label": "flag",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "arg-1",
+                  "label": "value",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "callPlacement": "expression",
+                "nativeCallLanguage": "csharp",
+                "functionId": "csharp-method-0",
+                "functionName": "Check",
+                "overloadId": "o1",
+                "isSuper": false,
+                "isSuperConstructor": false,
+                "nativeArgumentCount": 2,
+                "nativeArgumentNames": [
+                  "flag",
+                  "value"
+                ]
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "csharp-method-0",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "csharp-method-0",
+                "overloadId": "o1"
+              }
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "import-edge-0-import-node-11-import-node-13",
+            "source": "import-node-11",
+            "target": "import-node-13",
+            "sourceHandle": "csharp-method-1-parameter-1",
+            "targetHandle": "arg-0",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "import-edge-1-import-node-11-import-node-13",
+            "source": "import-node-11",
+            "target": "import-node-13",
+            "sourceHandle": "csharp-method-1-parameter-0",
+            "targetHandle": "arg-1",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "import-edge-2-import-node-13-import-node-12",
+            "source": "import-node-13",
+            "target": "import-node-12",
+            "sourceHandle": "return_val",
+            "targetHandle": "return_val",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "import-edge-3-import-node-11-import-node-12",
+            "source": "import-node-11",
+            "target": "import-node-12",
+            "sourceHandle": "exec_out",
+            "targetHandle": "exec_in",
+            "type": "vvs_standard_edge",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Use",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "main-class",
+        "name": "Sample",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": false
+      },
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "main-class",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "Sample"
+      }
+    ]
+  }
+}

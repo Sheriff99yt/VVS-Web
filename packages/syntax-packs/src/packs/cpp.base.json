@@ -250,6 +250,12 @@
     "NativeNumericConversion": {
       "quasi": "static_cast<{target}>({value})"
     },
+    "NativeCStyleConversion": {
+      "quasi": "({target}){value}"
+    },
+    "NativeFunctionalConversion": {
+      "quasi": "{target}({value})"
+    },
     "NativeScalarDeclarator": {
       "quasi": "{name} = {value}"
     },

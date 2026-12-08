@@ -35,7 +35,7 @@ export function NodePinRow({
   const isWired = usePinWired(nodeId, pin.id, direction);
   const isExecution = pin.type === 'execution';
   const showInline =
-    direction === 'input' && !isExecution && !isWired && onInlineChange !== undefined;
+    direction === 'input' && !isExecution && pin.type !== 'unit_invocation' && !isWired && onInlineChange !== undefined;
 
   return (
     <div className={styles.pinRow}>

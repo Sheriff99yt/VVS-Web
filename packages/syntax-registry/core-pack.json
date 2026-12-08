@@ -1710,9 +1710,10 @@
           "default": "statement",
           "enumValues": [
             "statement",
-            "expression"
+            "expression",
+            "unit-operand"
           ],
-          "description": "Expression calls belong to one value-expression path and have no execution pins. Use a visible local to reuse a result."
+          "description": "Expression calls belong to one value-expression path. C++/Rust/GDScript unit operands belong to one Return invocation input. Neither placement has execution pins. Use a visible local to reuse a scalar result."
         }
       ]
     },
@@ -2481,6 +2482,13 @@
           "description": "Explicit native numeric conversion; preserves runtime conversion and checks constant representability."
         },
         {
+          "key": "nativeConversionStyle",
+          "label": "Cast syntax",
+          "type": "enum",
+          "enumValues": ["static-cast", "c-style", "functional"],
+          "when": { "nativeLanguage": "cpp", "nativeForm": "conversion" }
+        },
+        {
           "key": "payload",
           "label": "Overflow context",
           "type": "enum",
@@ -2792,6 +2800,15 @@
           "when": { "nativeControlLanguage": "rust" }
         }
       ]
+    },
+    {
+      "kindId": "native_void_conversion",
+      "kindVersion": 1,
+      "category": "Expression",
+      "title": "Convert to void",
+      "semantics": "expression.convert",
+      "inputs": [{ "id": "value", "label": "Value", "type": "data_number", "required": true }],
+      "outputs": [{ "id": "unit_out", "label": "Invocation", "type": "unit_invocation" }]
     },
     {
       "kindId": "native_empty",

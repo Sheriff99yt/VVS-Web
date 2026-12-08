@@ -1,4 +1,4 @@
-import { analyzeNativeRuntimeGraph, analyzeNativeConstantGraph, nativeScalarSignaturePin, canonicalNativeScalarSignatureType, applyFunctionCallBinding, nativeSignature, readDirectScalarCall, type GraphDocument, type NativeRuntimeGraphContext } from '@vvs/graph-types';
+import { analyzeNativeRuntimeGraph, analyzeNativeConstantGraph, nativeScalarSignaturePin, canonicalNativeScalarSignatureType, applyFunctionCallBinding, nativeSignature, readDirectScalarCall, NATIVE_INVOCATION_VERSION, UNIT_INVOCATION_OUTPUT, type GraphDocument, type NativeRuntimeGraphContext } from '@vvs/graph-types';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import type { NativeScalarSourceExpression as NativeRuntimeSourceTree } from './nativeScalarSourceExpression';
 import { ImportFailure, type SourceSpan } from './contracts';
@@ -17,7 +17,7 @@ export function nativeRuntimeMaterializationContext(context: NativeRuntimeGraphC
 }
 
 /** Build visible constructs from a source-owned tree; context and graph are rechecked. */
-export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree, language: NativeInventoryLanguage, entryDocument: GraphDocument, context: NativeRuntimeGraphContext, sourceSha256: string, prefix = 'native-runtime', rootPlacement: 'expression' | 'statement' = 'expression') {
+export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree, language: NativeInventoryLanguage, entryDocument: GraphDocument, context: NativeRuntimeGraphContext, sourceSha256: string, prefix = 'native-runtime', rootPlacement: 'expression' | 'statement' | 'unit-operand' = 'expression') {
   const doc = structuredClone(entryDocument);
   const active = new Set<object>();
   const fail = (node: NativeRuntimeSourceTree, code: string): never => { throw new ImportFailure(`NATIVE_RUNTIME_MATERIALIZE_${code}`, 'This expression needs its visible native source/graph contract.', node); };
@@ -38,7 +38,7 @@ export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree
     return ['==', '!=', '<', '<=', '>', '>=', '&&', '||', 'and', 'or'].includes(node.operator) || language === 'rust' && ['&', '|', '^'].includes(node.operator) && domain(node.left) === 'native-bool' && domain(node.right) === 'native-bool' ? 'native-bool' : 'native-integer';
   };
   const origin = (node: SourceSpan) => ({ start: node.start, end: node.end, sourceSha256, mappingId: `${language}.runtime-scalar`, mappingVersion: 1 });
-  const add = (node: NativeRuntimeSourceTree, depth: number, placement: 'expression' | 'statement' = 'expression'): { id: string; handle: string } => {
+  const add = (node: NativeRuntimeSourceTree, depth: number, placement: 'expression' | 'statement' | 'unit-operand' = 'expression'): { id: string; handle: string } => {
     if (depth > 128 || doc.nodes.length >= 4096 || active.has(node)) return fail(node, 'BUDGET_OR_CYCLE');
     if (node.kind === 'parameter') {
       const parameter = context.parameters[node.slot];
@@ -77,7 +77,7 @@ export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree
         const id = `${prefix}-${doc.nodes.length}`;
         if (doc.nodes.some(item => item.id === id)) return fail(node, 'ID_COLLISION');
         const data = applyFunctionCallBinding({ label: '', category: 'Functions', inputs: [], outputs: [], inlineValues: {},
-          properties: { callPlacement: placement, nativeCallLanguage: language, sourceOrigin: origin(node), sourceCalleeOrigin: origin(node.calleeSpan), sourceCalleeDeclarationOrigin: origin(node.callee), sourceArgumentOrigins: node.args.map(origin) } }, target, overload.id);
+          properties: { callPlacement: placement, nativeCallLanguage: language, ...(placement === 'unit-operand' ? { nativeInvocationVersion: 1 } : {}), sourceOrigin: origin(node), sourceCalleeOrigin: origin(node.calleeSpan), sourceCalleeDeclarationOrigin: origin(node.callee), sourceArgumentOrigins: node.args.map(origin) } }, target, overload.id);
         doc.nodes.push({ id, type: 'vvs_standard_node', position: { x: doc.nodes.length * 260, y: 180 }, data });
         for (const [index, arg] of args.entries()) {
           const pinType = doc.nodes.find(candidate => candidate.id === arg.id)?.data.outputs.find(pin => pin.id === arg.handle)?.type;
@@ -85,11 +85,12 @@ export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree
           doc.edges.push({ id: `${prefix}-edge-${doc.edges.length}`, source: arg.id, sourceHandle: arg.handle, target: id, targetHandle: overload.parameters[index].id, data: { pinType }, sourceOrigin: origin(node.args[index]) });
         }
         readDirectScalarCall(doc, id, language, environment, placement);
-        return { id, handle: data.outputs.some(pin => pin.id === 'return_val') ? 'return_val' : 'exec_out' };
+        return { id, handle: placement === 'unit-operand' ? 'unit_out' : data.outputs.some(pin => pin.id === 'return_val') ? 'return_val' : 'exec_out' };
       } finally { active.delete(node); }
     }
     if (language === 'gdscript' && node.kind === 'unary' && node.operator === '!' && node.spelling !== 'not') return fail(node, 'OPERATOR_SPELLING');
-    if (node.kind === 'convert' && node.spelling !== node.nativeType) return fail(node, 'CONVERSION_SPELLING');
+    if (node.kind === 'convert' && (typeof node.spelling !== 'string' || !/^[a-z0-9]+(?: +[a-z0-9]+)*$/.test(node.spelling)
+      || canonicalNativeScalarSignatureType(node.spelling, language) !== node.nativeType)) return fail(node, 'CONVERSION_SPELLING');
     active.add(node);
     try {
       const operands = node.kind === 'binary' ? [node.left, node.right] : node.kind === 'literal' ? [] : [node.operand];
@@ -103,7 +104,11 @@ export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree
         inputs: inputs.map((_, i) => ({ id: `operand-${i}`, label: `Operand ${i + 1}`, type: 'data_any', required: true })),
         outputs: [{ id: 'result', label: 'Result', type: nativeDomain === 'native-bool' ? 'data_boolean' : 'data_number' }], inlineValues: {},
         properties: { nativeLanguage: language, nativeForm, nativeDomain, operandCount: inputs.length, sourceOrigin: origin(node),
-          ...(node.kind === 'literal' ? { payload: node.token } : {}), ...(node.kind === 'convert' ? { nativeTargetType: node.nativeType } : {}), ...('operator' in node ? { operator: node.operator } : {}) },
+          ...(node.kind === 'literal' ? { payload: node.token } : {}),
+          ...(node.kind === 'convert' ? { nativeTargetType: node.nativeType,
+            ...(node.spelling !== node.nativeType ? { nativeAuthoredConversionType: node.spelling } : {}),
+            ...(node.conversionStyle ? { nativeConversionStyle: node.conversionStyle } : {}) } : {}),
+          ...('operator' in node ? { operator: node.operator } : {}) },
       } });
       inputs.forEach((input, index) => {
         const pinType = doc.nodes.find(item => item.id === input.id)?.data.outputs.find(pin => pin.id === input.handle)?.type;
@@ -115,9 +120,10 @@ export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree
       return { id, handle: 'result' };
     } finally { active.delete(node); }
   };
-  if (rootPlacement === 'statement' && tree.kind !== 'call') return fail(tree, 'CALL_STATEMENT_CONTEXT');
+  if (rootPlacement !== 'expression' && tree.kind !== 'call') return fail(tree, 'CALL_STATEMENT_CONTEXT');
+  if (rootPlacement === 'unit-operand' && (tree.kind !== 'call' || tree.callee.nativeReturnType !== (language === 'rust' ? '()' : 'void'))) return fail(tree, 'UNIT_OPERAND_CONTEXT');
   const root = add(tree, 0, rootPlacement);
-  if (rootPlacement === 'statement') return { document: doc, rootId: root.id, rootHandle: root.handle, graphAdmission: 'blocked' as const };
+  if (rootPlacement !== 'expression') return { document: doc, rootId: root.id, rootHandle: root.handle, graphAdmission: 'blocked' as const };
   if (root.id === context.entryId) {
     const parameter = context.parameters.find(parameter => parameter.id === root.handle)!;
     if (!nativeScalarSignaturePin(parameter.nativeType, language)) fail(tree, 'PARAMETER_TYPE');
@@ -127,4 +133,23 @@ export function materializeNativeRuntimeExpression(tree: NativeRuntimeSourceTree
   if (dynamic(tree)) analyzeNativeRuntimeGraph(doc, root.id, language, nativeRuntimeMaterializationContext(context, doc));
   else analyzeNativeConstantGraph(doc, root.id, language, context.returnType);
   return { document: doc, rootId: root.id, rootHandle: root.handle, graphAdmission: 'blocked' as const };
+}
+
+export function materializeNativeReturnOperand(call: NativeRuntimeSourceTree, language: NativeInventoryLanguage, document: GraphDocument,
+  context: NativeRuntimeGraphContext, sourceSha256: string, prefix: string, conversion?: SourceSpan) {
+  if (!conversion) return materializeNativeRuntimeExpression(call, language, document, context, sourceSha256, prefix, 'unit-operand');
+  const nativeType = call.kind === 'call' ? call.callee.nativeReturnType : '';
+  const type = nativeScalarSignaturePin(nativeType, language);
+  const id = `${prefix}-void-conversion`;
+  if (language !== 'cpp' || context.returnType !== 'void' || !type || document.nodes.some(node => node.id === id))
+    throw new ImportFailure('NATIVE_VOID_CONVERSION_OWNER', 'A C++ void conversion needs a visible scalar operand.', conversion);
+  const result = materializeNativeRuntimeExpression(call, language, document, { ...context, returnType: nativeType }, sourceSha256, prefix);
+  result.document.nodes.push({ id, type: 'vvs_standard_node', position: { x: result.document.nodes.length * 260, y: 0 }, data: {
+    kindId: 'native_void_conversion', label: 'Convert to void', category: 'Expression',
+    inputs: [{ id: 'value', label: 'Value', type, required: true }], outputs: [{ ...UNIT_INVOCATION_OUTPUT }], inlineValues: {},
+    properties: { nativeCallLanguage: language, nativeInvocationVersion: NATIVE_INVOCATION_VERSION,
+      sourceOrigin: { ...conversion, sourceSha256, mappingId: 'cpp.runtime-scalar', mappingVersion: 1 } },
+  } });
+  result.document.edges.push({ id: `${id}-value`, source: result.rootId, sourceHandle: result.rootHandle, target: id, targetHandle: 'value', data: { pinType: type } });
+  return { ...result, rootId: id, rootHandle: UNIT_INVOCATION_OUTPUT.id };
 }

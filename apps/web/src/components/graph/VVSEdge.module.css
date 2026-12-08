@@ -16,6 +16,7 @@
 .edgeBase[data-pintype="data_boolean"] { stroke: var(--vvs-pin-data_boolean); }
 .edgeBase[data-pintype="data_object"] { stroke: var(--vvs-pin-data_object); }
 .edgeBase[data-pintype="data_any"] { stroke: var(--vvs-pin-data_any); }
+.edgeBase[data-pintype="unit_invocation"] { stroke: #a78bfa; }
 
 /* Apply static dash pattern to non-execution lines for data flow (no animation) */
 .edgeBase:not([data-pintype="execution"]) {

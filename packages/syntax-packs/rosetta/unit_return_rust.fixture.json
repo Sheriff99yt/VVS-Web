@@ -1,0 +1,889 @@
+{
+  "name": "unit_return_rust",
+  "description": "Current visible native rust explicit-return graph; provenance-free full file",
+  "families": [
+    "rust"
+  ],
+  "moduleName": "UnitInvocations",
+  "nodes": [],
+  "edges": [],
+  "goldenExtract": "full",
+  "project": {
+    "version": 3,
+    "savedAt": "",
+    "targetLanguage": "rust",
+    "autoCompile": true,
+    "autoSave": false,
+    "installedLibrary": [],
+    "projectDetails": {
+      "moduleName": "UnitInvocations",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-41d05630668f1f6b66370876",
+        "name": "step",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-41d05630668f1f6b66370876"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "native-077ae45a20f497f99228cb82",
+        "name": "touch",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "void",
+            "graphTabId": "native-077ae45a20f497f99228cb82"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "native-7c4988352ef4c6dd2b8b9f14",
+        "name": "update",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "void",
+            "graphTabId": "native-7c4988352ef4c6dd2b8b9f14"
+          }
+        ]
+      }
+    ],
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "UnitInvocations"
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "UnitInvocations"
+      },
+      {
+        "id": "native-41d05630668f1f6b66370876",
+        "type": "function",
+        "name": "step"
+      },
+      {
+        "id": "native-077ae45a20f497f99228cb82",
+        "type": "function",
+        "name": "touch"
+      },
+      {
+        "id": "native-7c4988352ef4c6dd2b8b9f14",
+        "type": "function",
+        "name": "update"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-41d05630668f1f6b66370876-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define step",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "rust",
+                "functionName": "step",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "i32",
+                    "authoredType": "i32",
+                    "mutable": false
+                  }
+                ],
+                "nativeReturnType": "i32",
+                "nativeAuthoredReturnType": "i32",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "symbolId": "native-41d05630668f1f6b66370876",
+                "name": "step",
+                "graphTabId": "native-41d05630668f1f6b66370876"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-41d05630668f1f6b66370876",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-41d05630668f1f6b66370876",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-077ae45a20f497f99228cb82-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define touch",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "rust",
+                "functionName": "touch",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "i32",
+                    "authoredType": "i32",
+                    "mutable": false
+                  }
+                ],
+                "nativeReturnType": "()",
+                "nativeAuthoredReturnType": "()",
+                "nativeExplicitUnitReturn": false,
+                "nativeModifiers": [],
+                "symbolId": "native-077ae45a20f497f99228cb82",
+                "name": "touch",
+                "graphTabId": "native-077ae45a20f497f99228cb82"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-077ae45a20f497f99228cb82",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-077ae45a20f497f99228cb82",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define update",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "rust",
+                "functionName": "update",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "i32",
+                    "authoredType": "i32",
+                    "mutable": false
+                  }
+                ],
+                "nativeReturnType": "()",
+                "nativeAuthoredReturnType": "()",
+                "nativeExplicitUnitReturn": false,
+                "nativeModifiers": [],
+                "symbolId": "native-7c4988352ef4c6dd2b8b9f14",
+                "name": "update",
+                "graphTabId": "native-7c4988352ef4c6dd2b8b9f14"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-7c4988352ef4c6dd2b8b9f14",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-7c4988352ef4c6dd2b8b9f14",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-077ae45a20f497f99228cb82-member",
+            "source": "native-41d05630668f1f6b66370876-define",
+            "sourceHandle": "exec_out",
+            "target": "native-077ae45a20f497f99228cb82-define",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-member",
+            "source": "native-077ae45a20f497f99228cb82-define",
+            "sourceHandle": "exec_out",
+            "target": "native-7c4988352ef4c6dd2b8b9f14-define",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "UnitInvocations",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "rust",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "UnitInvocations.rs"
+        }
+      },
+      "native-41d05630668f1f6b66370876": {
+        "nodes": [
+          {
+            "id": "native-41d05630668f1f6b66370876-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "step",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "rust",
+                "functionId": "native-41d05630668f1f6b66370876",
+                "symbolId": "native-41d05630668f1f6b66370876",
+                "name": "step",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-41d05630668f1f6b66370876",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-41d05630668f1f6b66370876-expression-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "scalar",
+              "category": "Native Values",
+              "kindId": "expr_native_literal",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "rust",
+                "nativeForm": "scalar",
+                "nativeDomain": "native-integer",
+                "operandCount": 0,
+                "payload": "1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-41d05630668f1f6b66370876-expression-1-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 180
+            },
+            "data": {
+              "label": "binary",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                },
+                {
+                  "id": "operand-1",
+                  "label": "Operand 2",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "rust",
+                "nativeForm": "binary",
+                "nativeDomain": "native-integer",
+                "operandCount": 2,
+                "operator": "+"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-41d05630668f1f6b66370876-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "rust",
+                "nativeReturnStyle": "rust-tail"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-41d05630668f1f6b66370876-expression-1-edge-0",
+            "source": "native-41d05630668f1f6b66370876-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-41d05630668f1f6b66370876-expression-1-2",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 29,
+              "end": 34,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-41d05630668f1f6b66370876-expression-1-edge-1",
+            "source": "native-41d05630668f1f6b66370876-expression-1-1",
+            "sourceHandle": "result",
+            "target": "native-41d05630668f1f6b66370876-expression-1-2",
+            "targetHandle": "operand-1",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 37,
+              "end": 38,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-41d05630668f1f6b66370876-value-2",
+            "source": "native-41d05630668f1f6b66370876-expression-1-2",
+            "sourceHandle": "result",
+            "target": "native-41d05630668f1f6b66370876-statement-0",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 29,
+              "end": 38,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-41d05630668f1f6b66370876-flow-3",
+            "source": "native-41d05630668f1f6b66370876-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-41d05630668f1f6b66370876-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 29,
+              "end": 38,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ]
+      },
+      "native-077ae45a20f497f99228cb82": {
+        "nodes": [
+          {
+            "id": "native-077ae45a20f497f99228cb82-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "touch",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "rust",
+                "functionId": "native-077ae45a20f497f99228cb82",
+                "symbolId": "native-077ae45a20f497f99228cb82",
+                "name": "touch",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-077ae45a20f497f99228cb82",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-077ae45a20f497f99228cb82-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "rust",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-077ae45a20f497f99228cb82-flow-1",
+            "source": "native-077ae45a20f497f99228cb82-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-077ae45a20f497f99228cb82-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 64,
+              "end": 71,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ]
+      },
+      "native-7c4988352ef4c6dd2b8b9f14": {
+        "nodes": [
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "update",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "rust",
+                "functionId": "native-7c4988352ef4c6dd2b8b9f14",
+                "symbolId": "native-7c4988352ef4c6dd2b8b9f14",
+                "name": "update",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-7c4988352ef4c6dd2b8b9f14",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "Call step (expression)",
+              "category": "Functions",
+              "inputs": [
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "return_val",
+                  "label": "Return",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "callPlacement": "expression",
+                "nativeCallLanguage": "rust",
+                "functionId": "native-41d05630668f1f6b66370876",
+                "functionName": "step",
+                "overloadId": "o1"
+              },
+              "kindId": "vvs.project.call_function",
+              "linkKind": "call_function",
+              "linkedGraphId": "native-41d05630668f1f6b66370876",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-41d05630668f1f6b66370876",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-2",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 180
+            },
+            "data": {
+              "label": "Call touch (Return operand)",
+              "category": "Functions",
+              "inputs": [
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "unit_out",
+                  "label": "Invocation",
+                  "type": "unit_invocation"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "callPlacement": "unit-operand",
+                "nativeCallLanguage": "rust",
+                "nativeInvocationVersion": 1,
+                "functionId": "native-077ae45a20f497f99228cb82",
+                "functionName": "touch",
+                "overloadId": "o1"
+              },
+              "kindId": "vvs.project.call_function",
+              "linkKind": "call_function",
+              "linkedGraphId": "native-077ae45a20f497f99228cb82",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-077ae45a20f497f99228cb82",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "unit_call",
+                  "label": "Invocation",
+                  "type": "unit_invocation",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "rust",
+                "nativeReturnStyle": "explicit",
+                "nativeInvocationVersion": 1
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-edge-0",
+            "source": "native-7c4988352ef4c6dd2b8b9f14-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-1",
+            "targetHandle": "parameter-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 116,
+              "end": 121,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-edge-1",
+            "source": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-1",
+            "sourceHandle": "return_val",
+            "target": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-2",
+            "targetHandle": "parameter-0",
+            "data": {
+              "pinType": "data_number"
+            },
+            "sourceOrigin": {
+              "start": 111,
+              "end": 122,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.runtime-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-unit-owner-2",
+            "source": "native-7c4988352ef4c6dd2b8b9f14-unit-invocation-1-2",
+            "sourceHandle": "unit_out",
+            "target": "native-7c4988352ef4c6dd2b8b9f14-statement-0",
+            "targetHandle": "unit_call",
+            "data": {
+              "pinType": "unit_invocation"
+            },
+            "sourceOrigin": {
+              "start": 105,
+              "end": 123,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.local-scalar",
+              "mappingVersion": 1
+            }
+          },
+          {
+            "id": "native-7c4988352ef4c6dd2b8b9f14-flow-3",
+            "source": "native-7c4988352ef4c6dd2b8b9f14-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-7c4988352ef4c6dd2b8b9f14-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            },
+            "sourceOrigin": {
+              "start": 98,
+              "end": 124,
+              "sourceSha256": "fd86dff10881dd5e4714b5a05cc01094bd3e96255594270b8264a18e9db7aed5",
+              "mappingId": "rust.local-scalar",
+              "mappingVersion": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

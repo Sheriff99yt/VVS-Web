@@ -42,6 +42,7 @@ const steps: [string, string[]][] = [
   ['native-control-admission', ['bun', 'apps/web/scripts/validate_native_control_admission.ts']],
   ['binding-write-native', ['bun', 'apps/web/scripts/validate_binding_writes.ts']],
   ['direct-call-native', ['bun', 'apps/web/scripts/validate_direct_calls.ts']],
+  ['unit-invocation-native', ['bun', 'apps/web/scripts/validate_unit_invocations.ts']],
   ['native-control-source', ['bun', 'packages/source-import/scripts/validate-native-control-source.ts', '--write']],
   ['native-local-source', ['bun', 'packages/source-import/scripts/validate-native-local-source.ts']],
   ['native-constant-graphs', ['bun', 'apps/web/scripts/validate_native_constant_graphs.ts']],
@@ -58,6 +59,7 @@ const steps: [string, string[]][] = [
   ['native-control-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--native-controls-only']],
   ['binding-write-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--binding-writes-only']],
   ['direct-call-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--direct-calls-only']],
+  ['unit-invocation-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--unit-invocations-only']],
   ['native-group-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--groups-only']],
   ['native-inference-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--inference-only']],
   ['native-local-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-browser.py', '--locals-only']],
@@ -73,6 +75,7 @@ const steps: [string, string[]][] = [
   ['native-control-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--native-controls-only']],
   ['binding-write-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--binding-writes-only']],
   ['direct-call-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--direct-calls-only']],
+  ['unit-invocation-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--unit-invocations-only']],
   ['native-group-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--groups-only']],
   ['native-inference-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--inference-only']],
   ['csharp-branch-pages-browser', ['python', '-u', 'apps/web/scripts/verify-native-scalar-export.py', '--csharp-branches-only']],
@@ -92,6 +95,14 @@ if (testManifestPath) {
   }
 }
 const directCallRetry = process.argv.find(argument => argument.startsWith('--retry-direct-calls='))?.slice('--retry-direct-calls='.length);
+const unitInvocationRetry = process.argv.find(argument => argument.startsWith('--retry-unit-invocations='))?.slice('--retry-unit-invocations='.length);
+if (unitInvocationRetry !== undefined) steps.find(step => step[0] === 'unit-invocation-native')![1].push(`--retry-native=${unitInvocationRetry}`);
+const unitInvocationLanguages = process.argv.find(argument => argument.startsWith('--unit-invocation-languages='));
+for (const [name, flag] of [['unit-invocation-browser', '--unit-invocation-production-languages='], ['unit-invocation-pages-browser', '--unit-invocation-pages-languages=']]) {
+  const specific = process.argv.find(argument => argument.startsWith(flag));
+  const selection = specific ? `--unit-invocation-languages=${specific.slice(flag.length)}` : unitInvocationLanguages;
+  if (selection) steps.find(step => step[0] === name)![1].push(selection);
+}
 if (directCallRetry !== undefined) steps.find(step => step[0] === 'direct-call-native')![1].push(`--retry-native=${directCallRetry}`);
 const directCallLanguages = process.argv.find(argument => argument.startsWith('--direct-call-languages='));
 for (const [name, flag] of [['direct-call-browser', '--direct-call-production-languages='], ['direct-call-pages-browser', '--direct-call-pages-languages=']]) {
@@ -163,7 +174,7 @@ if (signatureRetry) steps.find(step => step[0] === 'native-signatures')![1].push
 if (selectedNames?.some(name => !steps.some(step => step[0] === name))) throw new Error('Unknown validation stage');
 // Pages overwrites .next with export/base-path configuration. A partial production
 // browser retry must restore the normal artifact before starting Next's server.
-if (selectedNames?.some(name => ['direct-call-browser', 'binding-write-browser', 'native-control-browser', 'csharp-branch-browser', 'class-pass-browser', 'binding-group-browser', 'browser-import', 'csharp-browser', 'native-browser', 'native-runtime-browser', 'native-local-browser', 'native-group-browser', 'native-inference-browser'].includes(name)) && !selectedNames.includes('build')) {
+if (selectedNames?.some(name => ['unit-invocation-browser', 'direct-call-browser', 'binding-write-browser', 'native-control-browser', 'csharp-branch-browser', 'class-pass-browser', 'binding-group-browser', 'browser-import', 'csharp-browser', 'native-browser', 'native-runtime-browser', 'native-local-browser', 'native-group-browser', 'native-inference-browser'].includes(name)) && !selectedNames.includes('build')) {
   const artifact = join(import.meta.dir, '../apps/web/.next/required-server-files.json');
   const config = existsSync(artifact) ? JSON.parse(readFileSync(artifact, 'utf8')).config : undefined;
   if (!config || config.output === 'export' || config.env?.NEXT_PUBLIC_SITE_BASE_PATH) {
@@ -177,6 +188,11 @@ const results = previous.filter(result => !selectedNames?.includes(result.name))
 // contracts or artifact preparation already failed. Only fresh selected gates
 // are prerequisites; retained historical failures describe different evidence.
 const prerequisites: Record<string, string[]> = {
+  packages: ['source-import-types'],
+  web: ['source-import-types'],
+  'unit-invocation-native': ['source-import-types'],
+  'unit-invocation-browser': ['unit-invocation-native', 'packages', 'web', 'lint', 'source-import-types', 'build'],
+  'unit-invocation-pages-browser': ['unit-invocation-native', 'packages', 'web', 'lint', 'source-import-types', 'pages-build', 'unit-invocation-browser'],
   'direct-call-native': ['source-import-types'],
   'direct-call-browser': ['direct-call-native', 'packages', 'web', 'lint', 'source-import-types', 'build'],
   'direct-call-pages-browser': ['direct-call-native', 'packages', 'web', 'lint', 'source-import-types', 'pages-build', 'direct-call-browser'],
@@ -208,7 +224,7 @@ const prerequisites: Record<string, string[]> = {
   'native-scalar-names': ['packages', 'source-import-types'],
   'native-source-expressions': ['native-constants'],
   'native-bindings': ['native-readiness'],
-  build: ['direct-call-native', 'binding-write-units', 'binding-write-native', 'native-control-admission-units', 'native-control-admission', 'csharp-branch-units', 'csharp-branch-native', 'packages', 'web', 'lint', 'source-import-types', 'native-types', 'csharp-native', 'go-native', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'],
+  build: ['unit-invocation-native', 'direct-call-native', 'binding-write-units', 'binding-write-native', 'native-control-admission-units', 'native-control-admission', 'csharp-branch-units', 'csharp-branch-native', 'packages', 'web', 'lint', 'source-import-types', 'native-types', 'csharp-native', 'go-native', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'],
   'browser-import': ['build', 'csharp-native', 'packages', 'web'],
   'native-browser': ['build', 'packages', 'web', 'native-source-graphs'],
   'native-runtime-browser': ['build', 'packages', 'web', 'native-source-graphs'],
@@ -219,11 +235,11 @@ const prerequisites: Record<string, string[]> = {
   'native-group-pages-browser': ['pages-build', 'packages', 'web', 'native-source-graphs'],
   'native-local-pages-browser': ['pages-build', 'packages', 'web', 'native-source-graphs'],
   'csharp-browser': ['build', 'csharp-native', 'packages', 'web'],
-  'pages-build': ['direct-call-native', 'direct-call-browser', 'binding-write-browser', 'binding-write-units', 'binding-write-native', 'native-control-admission-units', 'native-control-admission', 'source-import-types', 'csharp-branch-units', 'csharp-branch-native', 'docs-source', 'build', 'csharp-native', 'packages', 'web', 'lint'],
+  'pages-build': ['unit-invocation-native', 'unit-invocation-browser', 'direct-call-native', 'direct-call-browser', 'binding-write-browser', 'binding-write-units', 'binding-write-native', 'native-control-admission-units', 'native-control-admission', 'source-import-types', 'csharp-branch-units', 'csharp-branch-native', 'docs-source', 'build', 'csharp-native', 'packages', 'web', 'lint'],
   'docs-artifacts': ['pages-build'],
 };
 const freshResults = new Map<string, number>();
-for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['direct-call-native', 'direct-call-browser', 'direct-call-pages-browser', 'binding-write-units', 'binding-write-native', 'binding-write-browser', 'binding-write-pages-browser', 'native-control-admission-units', 'native-control-admission', 'native-control-browser', 'native-control-pages-browser', 'native-control-emit', 'native-control-emit-units', 'native-control-graph-native', 'native-control-graph-units', 'native-control-retained', 'native-control-units', 'native-control-source', 'csharp-branch-units', 'csharp-branch-native', 'csharp-branch-browser', 'csharp-branch-pages-browser', 'class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
+for (const [name, command] of steps.filter(step => selectedNames ? selectedNames.includes(step[0]) : !['unit-invocation-native', 'unit-invocation-browser', 'unit-invocation-pages-browser', 'direct-call-native', 'direct-call-browser', 'direct-call-pages-browser', 'binding-write-units', 'binding-write-native', 'binding-write-browser', 'binding-write-pages-browser', 'native-control-admission-units', 'native-control-admission', 'native-control-browser', 'native-control-pages-browser', 'native-control-emit', 'native-control-emit-units', 'native-control-graph-native', 'native-control-graph-units', 'native-control-retained', 'native-control-units', 'native-control-source', 'csharp-branch-units', 'csharp-branch-native', 'csharp-branch-browser', 'csharp-branch-pages-browser', 'class-pass-browser', 'class-pass-pages-browser', 'binding-group-browser', 'binding-group-pages-browser', 'csharp-browser', 'native-browser', 'native-pages-browser', 'native-runtime-browser', 'native-runtime-pages-browser', 'native-inference-browser', 'native-inference-pages-browser', 'native-local-browser', 'native-local-pages-browser', 'native-group-browser', 'native-group-pages-browser', 'native-readiness', 'native-bindings', 'native-initialization', 'native-scalars', 'native-constants', 'native-source-expressions', 'native-signatures', 'native-signature-print', 'native-scalar-graphs', 'native-source-graphs', 'native-runtime-types', 'native-local-source', 'native-local-inference', 'native-constant-graphs', 'native-scalar-names', 'native-grammar-build'].includes(step[0]))) {
   const failed = (prerequisites[name] ?? []).filter(required => freshResults.has(required) && freshResults.get(required) !== 0);
   if (failed.length) {
     writeFileSync(join(directory, `${name}.log`), `Skipped: failed batch prerequisites ${failed.join(', ')}.\n`);
@@ -237,7 +253,7 @@ for (const [name, command] of steps.filter(step => selectedNames ? selectedNames
   let server: ReturnType<typeof Bun.spawn> | undefined;
   let exitCode = 1;
   try {
-    if (name === 'direct-call-browser' || name === 'binding-write-browser' || name === 'native-control-browser' || name === 'csharp-branch-browser' || name === 'class-pass-browser' || name === 'binding-group-browser' || name === 'browser-import' || name === 'csharp-browser' || name === 'native-browser' || name === 'native-runtime-browser' || name === 'native-local-browser' || name === 'native-group-browser' || name === 'native-inference-browser') {
+    if (name === 'unit-invocation-browser' || name === 'direct-call-browser' || name === 'binding-write-browser' || name === 'native-control-browser' || name === 'csharp-branch-browser' || name === 'class-pass-browser' || name === 'binding-group-browser' || name === 'browser-import' || name === 'csharp-browser' || name === 'native-browser' || name === 'native-runtime-browser' || name === 'native-local-browser' || name === 'native-group-browser' || name === 'native-inference-browser') {
       writeFileSync(join(directory, 'browser-server.log'), '');
       server = Bun.spawn(['node', 'node_modules/next/dist/bin/next', 'start', '-p', '3137'], { cwd: join(import.meta.dir, '../apps/web'), stdout: Bun.file(join(directory, 'browser-server.log')), stderr: Bun.file(join(directory, 'browser-server.log')) });
       let ready = false;

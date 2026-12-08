@@ -68,6 +68,7 @@ export * from './nativeScalarSignatureEdits';
 export * from './nativeRuntimeTypes';
 export * from './nativeRuntimeGraphs';
 export * from './nativeScalarCalls';
+export * from './nativeUnitInvocation';
 export * from './functionCallTransactions';
 export * from './nativeScalarLocalBindings';
 export * from './nativeScalarSignatureTransactions';

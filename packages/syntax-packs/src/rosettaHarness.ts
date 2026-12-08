@@ -1,7 +1,7 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath } from 'url';
-import { transpileGraph, withTestEntryGraph } from '@vvs/transpiler';
+import { transpileGraph, transpileProject, withTestEntryGraph } from '@vvs/transpiler';
 import {
   resolveNodeKindId,
   type GraphEdge,
@@ -10,6 +10,7 @@ import {
   type ProjectEventDefinition,
   type FunctionSymbol,
   type VariableSymbol,
+  type ProjectSnapshot,
 } from '@vvs/graph-types';
 
 export type { LanguageFamily };
@@ -42,7 +43,9 @@ export interface RosettaFixture {
   /** When set, load environment manifest for env-native fixtures. */
   environmentId?: string;
   /** Golden extraction mode — default on_start handler body. */
-  goldenExtract?: 'on_start' | 'imports';
+  goldenExtract?: 'on_start' | 'imports' | 'full';
+  /** Source-owned native fixtures include their actual Defines and body documents. */
+  project?: ProjectSnapshot;
 }
 
 export function rosettaDir(): string {
@@ -166,8 +169,9 @@ export function extractImports(content: string, family: LanguageFamily): string 
 export function extractGoldenBody(
   content: string,
   family: LanguageFamily,
-  mode: 'on_start' | 'imports' = 'on_start'
+  mode: 'on_start' | 'imports' | 'full' = 'on_start'
 ): string {
+  if (mode === 'full') return content;
   if (mode === 'imports') return extractImports(content, family);
   return extractOnStartBody(content, family);
 }
@@ -190,6 +194,7 @@ function stripLegacyOnStart(
 }
 
 export function transpileRosettaFixture(fixture: RosettaFixture, family: LanguageFamily) {
+  if (fixture.project) return transpileProject({ ...fixture.project, targetLanguage: family, projectEvents: fixture.project.events });
   const { nodes, edges, flowTargetId } = stripLegacyOnStart(fixture.nodes, fixture.edges);
   const base = {
     moduleName: fixture.moduleName,

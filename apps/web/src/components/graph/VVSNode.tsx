@@ -165,7 +165,7 @@ function VVSNodeBody({ id, data, selected }: VVSNodeBodyProps) {
                 pin={input}
                 direction="input"
                 inlineValue={data.inlineValues?.[input.id]}
-                onInlineChange={handleInlineChange}
+                onInlineChange={data.kindId === 'native_void_conversion' ? undefined : handleInlineChange}
               />
             ))}
           </div>

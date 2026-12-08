@@ -63,8 +63,10 @@ export async function planCSharpIntegralClass(source: string, fileName: string):
             const functionId = binding && methodIds.get(binding.methodId);
             if (!binding || !functionId || binding.placement !== (statementCall ? 'statement' : 'expression') || binding.resultType === 'void' && !statementCall) return fail('CALL_BINDING', node);
             const arguments_ = children(node.childForFieldName('arguments')!);
-            if (arguments_.length !== binding.arguments.length || arguments_.some(argument => argument.type !== 'argument' || children(argument).length !== 1 || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type)))) return fail('CALL_ARGUMENTS', node);
-            return { ...span(node), kind: 'call', functionId, args: arguments_.map(argument => visit(children(argument)[0])), valueType: binding.resultType === 'void' ? 'unknown' : binding.resultType === 'bool' ? 'boolean' : 'number' };
+            const names = arguments_.map(argument => argument.childForFieldName('name')?.text ?? '');
+            if (arguments_.length !== binding.arguments.length || arguments_.some((argument, index) => argument.type !== 'argument' || children(argument).length !== (names[index] ? 2 : 1) || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type)))) return fail('CALL_ARGUMENTS', node);
+            return { ...span(node), kind: 'call', functionId, args: arguments_.map(argument => visit(children(argument).at(-1)!)),
+              ...(names.some(Boolean) ? { nativeArguments: true, nativeArgumentNames: names } : {}), valueType: binding.resultType === 'void' ? 'unknown' : binding.resultType === 'bool' ? 'boolean' : 'number' };
           }
           case 'identifier': {
             const local = locals.get(name(node).replace(/^@/, ''));

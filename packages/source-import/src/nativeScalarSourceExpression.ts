@@ -1,4 +1,4 @@
-import { nativeRuntimeOperatorType, nativeRustConstantContext, canonicalNativeScalarSignatureType, type NativeConstantExpression, type NativeRuntimeTypeFact } from '@vvs/graph-types';
+import { CPP_FUNCTIONAL_SCALAR_CAST_TYPES, nativeRuntimeOperatorType, nativeRustConstantContext, canonicalNativeScalarSignatureType, type NativeConstantExpression, type NativeRuntimeTypeFact } from '@vvs/graph-types';
 import type { Node as SyntaxNode } from 'web-tree-sitter';
 import { ImportFailure, IMPORT_LIMITS, type SourceSpan } from './contracts';
 import { evaluateNativeConstant } from './nativeConstantExpressions';
@@ -12,7 +12,7 @@ export type NativeSourceReference = NativeSourceParameterReference | NativeSourc
 export type NativeScalarSourceExpression<R extends NativeSourceReference = NativeSourceReference> = Readonly<SourceSpan & { syntaxKind: string; spelling?: string } & (
   R | { kind: 'literal'; token: string }
   | { kind: 'group'; operand: NativeScalarSourceExpression<R> }
-  | { kind: 'convert'; nativeType: string; operand: NativeScalarSourceExpression<R> }
+  | { kind: 'convert'; nativeType: string; conversionStyle?: 'c-style' | 'functional'; operand: NativeScalarSourceExpression<R> }
   | { kind: 'unary'; operator: string; operand: NativeScalarSourceExpression<R>; directLiteral: boolean }
   | { kind: 'binary'; operator: string; left: NativeScalarSourceExpression<R>; right: NativeScalarSourceExpression<R> }
   | { kind: 'call'; callee: Readonly<NativeSourceSignature>; calleeSpan: Readonly<SourceSpan>; args: readonly NativeScalarSourceExpression<R>[] }
@@ -23,6 +23,9 @@ const span = (node: SyntaxNode): SourceSpan => ({ start: node.startIndex, end: n
 /** Reviewed conversions only; arbitrary calls never acquire a conversion contract. */
 export function nativeScalarSourceConversion(node: SyntaxNode, language: NativeInventoryLanguage) {
   let operand: SyntaxNode | undefined, type: string | undefined;
+  const cStyle = language === 'cpp' && node.type === 'cast_expression';
+  let functional = false;
+  if (cStyle) { operand = node.childForFieldName('value') ?? undefined; type = node.childForFieldName('type')?.text; }
   if (language === 'rust' && node.type === 'type_cast_expression') { operand = node.childForFieldName('value') ?? undefined; type = node.childForFieldName('type')?.text; }
   if (language === 'gdscript' && node.type === 'call') {
     const name = children(node).find(child => child.type === 'identifier')?.text, args = node.childForFieldName('arguments');
@@ -30,10 +33,12 @@ export function nativeScalarSourceConversion(node: SyntaxNode, language: NativeI
   }
   if (language === 'cpp' && node.type === 'call_expression') {
     const callee = node.childForFieldName('function'), args = node.childForFieldName('arguments'), types = callee?.childForFieldName('arguments');
+    if (callee && CPP_FUNCTIONAL_SCALAR_CAST_TYPES.includes(callee.text) && args && children(args).length === 1) { operand = children(args)[0]; type = callee.text; functional = true; }
     if (callee?.type === 'template_function' && callee.childForFieldName('name')?.text === 'static_cast' && args && types && children(args).length === 1 && children(types).length === 1) { operand = children(args)[0]; type = children(types)[0].text; }
   }
   const nativeType = type && canonicalNativeScalarSignatureType(type, language);
-  return operand && nativeType ? { operand, nativeType, authoredType: type! } : undefined;
+  const conversionStyle = cStyle ? 'c-style' as const : functional ? 'functional' as const : undefined;
+  return operand && nativeType ? { operand, nativeType, authoredType: type!, conversionStyle } : undefined;
 }
 
 /** One reviewed AST decoder; references are supplied by the exact owning binding inventory. */
@@ -63,7 +68,8 @@ export function createNativeScalarSourceExpressionReader<R extends NativeSourceR
       return Object.freeze({ ...base, kind: 'binary', operator: spelling, spelling, left: read(left, depth + 1), right: read(right, depth + 1) });
     }
     const conversion = nativeScalarSourceConversion(node, language);
-    if (conversion) return Object.freeze({ ...base, kind: 'convert', nativeType: conversion.nativeType, spelling: conversion.authoredType, operand: read(conversion.operand, depth + 1) });
+    if (conversion) return Object.freeze({ ...base, kind: 'convert', nativeType: conversion.nativeType, spelling: conversion.authoredType,
+      ...(conversion.conversionStyle ? { conversionStyle: conversion.conversionStyle } : {}), operand: read(conversion.operand, depth + 1) });
     if (calls && node.type === (language === 'gdscript' ? 'call' : 'call_expression')) {
       const target = resolveNativeScalarSourceCall(node, language, calls.signatures, calls.shadowed);
       return Object.freeze({ ...base, kind: 'call', callee: target.declaration, calleeSpan: Object.freeze(span(target.callee)), args: Object.freeze(target.args.map(arg => read(arg, depth + 1))) });

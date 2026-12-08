@@ -165,7 +165,7 @@ function walkCSharpLocals(doc: GraphDocument, signature: NativeParameter[], entr
       const call = readDirectScalarCall(doc, id, 'csharp', regionEnvironment, 'statement');
       for (const [index, argument] of call.args.entries()) {
         const fact = inferCSharpGraphValueExpression(doc, signature, entryId, argument.source, argument.sourceHandle!, context, visited, new Set(), bindings, reachable, derive, derivedFacts, regionEnvironment);
-        csharpScalarAssignable(fact, call.parameters[index].nativeType as CSharpScalarType);
+        csharpScalarAssignable(fact, call.argumentParameters[index].nativeType as CSharpScalarType);
       }
       active.add(id); statements.push(id); visited.add(id); current = id; output = 'exec_out';
       continue;

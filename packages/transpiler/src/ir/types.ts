@@ -9,7 +9,7 @@ import type {
 } from '@vvs/graph-types';
 
 /** Structured IR schema version (semver major). */
-export const IR_VERSION = 26;
+export const IR_VERSION = 27;
 
 export type IrStmtKind =
   | 'DeclareLocal'
@@ -149,6 +149,14 @@ export interface IrCallExpr extends IrExprBase {
   parentClassName?: string;
 }
 
+/** Actual unit invocation ownership; never a scalar value or IrExpr. */
+export interface IrUnitInvocation extends Omit<IrCallExpr, 'kind'> {
+  kind: 'UnitInvocation';
+  nativeLanguage: import('@vvs/graph-types').NativeScalarLanguage;
+  groupDepth?: number;
+  voidConversionNodeId?: string;
+}
+
 export type IrExpr =
   | IrNativeExpression
   | IrLiteral
@@ -173,6 +181,8 @@ export interface IrNativeExpression extends IrExprBase {
 
 export interface IrCallFunction extends IrBase {
   kind: 'CallFunction';
+  /** Authored final unit call spelling in its actual Rust region. */
+  nativeStyle?: 'rust-unit-tail';
   calleeName: string;
   args?: IrExpr[];
   argumentNames?: string[];
@@ -388,12 +398,10 @@ export interface IrCallNative extends IrBase {
   argExprs: Record<string, IrExpr>;
 }
 
-export interface IrReturn extends IrBase {
-  kind: 'Return';
-  nativeStyle?: 'rust-tail';
-  value?: IrExpr;
-  values?: IrExpr[];
-}
+export type IrReturn = IrBase & { kind: 'Return' } & (
+  | { unitInvocation: IrUnitInvocation; nativeStyle?: never; value?: never; values?: never }
+  | { unitInvocation?: never; nativeStyle?: 'rust-tail'; value?: IrExpr; values?: IrExpr[] }
+);
 
 export interface IrBreak extends IrBase {
   kind: 'Break';

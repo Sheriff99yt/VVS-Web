@@ -4,6 +4,8 @@ export type {
   IrArrayPush,
   IrBase,
   IrCallFunction,
+  IrUnitInvocation,
+  IrReturn,
   IrCallNative,
   IrDispatchEvent,
   IrEmitEvent,

@@ -8,7 +8,7 @@ export function validateExpressionCallOwnership(input: AnalyzeProjectInput): Dia
   for (const [tabId, doc] of Object.entries(input.documents)) for (const call of doc.nodes.filter(node => node.data.kindId === 'vvs.project.call_function')) {
     const mode = call.data.properties?.callPlacement;
     const error = (message: string) => diagnostics.push({ level: 'error', source: 'semantic', code: 'NATIVE_CALL_OWNERSHIP', message, tabId, nodeId: call.id });
-    if (mode !== undefined && mode !== 'statement' && mode !== 'expression') { error('Unreviewed call placement.'); continue; }
+    if (mode !== undefined && mode !== 'statement' && mode !== 'expression' && mode !== 'unit-operand') { error('Unreviewed call placement.'); continue; }
     if (mode === undefined) continue;
     // Generic catalog calls already default to statement placement. Only an
     // explicitly reviewed native statement adopts this stronger contract.
@@ -34,6 +34,12 @@ export function validateExpressionCallOwnership(input: AnalyzeProjectInput): Dia
     }
     if (mode === 'statement') {
       if (!reachable.has(call.id) || doc.edges.filter(edge => edge.target === call.id && edge.data?.pinType === 'execution').length !== 1) error('Statement calls require their actual reachable execution position and cannot substitute for a value occurrence.');
+      continue;
+    }
+    if (mode === 'unit-operand') {
+      const consumers = doc.edges.filter(edge => edge.source === call.id), owner = doc.nodes.find(node => node.id === consumers[0]?.target);
+      if (consumers.length !== 1 || consumers[0].sourceHandle !== 'unit_out' || consumers[0].targetHandle !== 'unit_call'
+        || consumers[0].data?.pinType !== 'unit_invocation' || owner?.data.kindId !== 'flow_return' || !reachable.has(owner.id)) error('Unit invocation operands require one actual reachable Return owner.');
       continue;
     }
     if ([...call.data.inputs, ...call.data.outputs].some(pin => pin.type === 'execution') || doc.edges.some(edge => (edge.source === call.id || edge.target === call.id) && (edge.data?.pinType === 'execution' || ['exec_in', 'exec_out'].includes(String(edge.source === call.id ? edge.sourceHandle : edge.targetHandle))))) error('Expression calls cannot belong to an execution chain.');

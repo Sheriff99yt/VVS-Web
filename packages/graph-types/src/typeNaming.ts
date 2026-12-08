@@ -21,6 +21,11 @@ const PIN_DISPLAY: Record<PinType, LogicalTypeDisplay> = {
     shortLabel: 'flow',
     description: 'Execution sequence between nodes (visual scripting only — not a Python/C++ value type).',
   },
+  unit_invocation: {
+    label: 'invocation',
+    shortLabel: 'invocation',
+    description: 'Owns a native unit Call in its Return operand; it is not a scalar value.',
+  },
   data_string: {
     label: 'str',
     shortLabel: 'str',
@@ -69,7 +74,7 @@ export function pinTypeDescription(type: PinType): string {
 /** Python `None` — function return / no value. */
 export const PYTHON_NONE_LABEL = 'None';
 
-export type DataPinType = Exclude<PinType, 'execution'>;
+export type DataPinType = Exclude<PinType, 'execution' | 'unit_invocation'>;
 
 export const DATA_PIN_TYPE_OPTIONS: { value: DataPinType; label: string }[] = [
   'data_string',

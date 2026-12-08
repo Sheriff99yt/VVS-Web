@@ -5,6 +5,7 @@ import { nativeScalarSignaturePin, nativeScalarFunctionSignatureProblem } from '
 import { applyFunctionImplementBinding, applyFunctionEntryBinding, applyFunctionCallBinding, applyParameterSetBinding } from './functionBindings';
 import { nativeSignature } from './nativeSignatures';
 import { inspectNativeScalarFunctionFlow } from './nativeScalarFunctionGraphs';
+import { UNIT_INVOCATION_INPUT } from './nativeUnitInvocation';
 
 /** One immutable declaration/symbol/body edit. Retain incompatible wiring for diagnostics. */
 export function transactNativeScalarSignature<TDocument extends GraphDocument>(input: { functions: FunctionSymbol[]; documents: Record<string, TDocument> }, definitionId: string, edited: VVSNodeData) {
@@ -53,7 +54,9 @@ export function transactNativeScalarSignature<TDocument extends GraphDocument>(i
       else if (tabId === bodyId && node.data.kindId === 'parameter_set') {
         node.data = applyParameterSetBinding(node.data, nextFunction, overload!.id, edited);
       }
-      if (tabId === bodyId && node.data.kindId === 'flow_return') node.data = { ...node.data, inputs: [{ id: 'exec_in', label: '', type: 'execution' }, ...(!unit ? [{ id: 'val', label: 'Value', type: nativeScalarSignaturePin(returnType, profile!.language)! }] : [])] };
+      if (tabId === bodyId && node.data.kindId === 'flow_return') node.data = { ...node.data, inputs: [{ id: 'exec_in', label: '', type: 'execution' },
+        ...(node.data.properties?.nativeInvocationVersion !== undefined || node.data.inputs.some(pin => pin.type === 'unit_invocation') ? [{ ...UNIT_INVOCATION_INPUT }]
+          : !unit ? [{ id: 'val', label: 'Value', type: nativeScalarSignaturePin(returnType, profile!.language)! }] : [])] };
     }
     for (const edge of doc.edges) {
       const source = doc.nodes.find(node => node.id === edge.source)?.data.outputs.find(pin => pin.id === edge.sourceHandle);

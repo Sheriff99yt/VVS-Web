@@ -25,7 +25,10 @@ export function printNativeExpression(expr: IrNativeExpression, ctx: PrintContex
   }
   if (s.form === 'parentheses') return emit('NativeParentheses', { value: args[0] });
   if (s.form === 'overflow') return emit(s.payload === 'checked' ? 'NativeChecked' : 'NativeUnchecked', { value: args[0] });
-  if (s.form === 'conversion') return emit('NativeNumericConversion', { target: text(s.targetType!), value: args[0] });
+  if (s.form === 'conversion') {
+    const key = s.conversionStyle === 'c-style' ? 'NativeCStyleConversion' : s.conversionStyle === 'functional' ? 'NativeFunctionalConversion' : 'NativeNumericConversion';
+    return emit(key, { target: text(s.authoredConversionType ?? s.targetType!), value: args[0] });
+  }
   if (s.form === 'binary') return emit('NativeOperatorBinary', { left: args[0], operator: text(s.operator), right: args[1] });
   if (s.form === 'unary') return s.language === 'gdscript' && s.operator === '!' ? emit('NativeLogicalNot', { value: args[0] }) : emit(['cpp', 'rust', 'gdscript'].includes(s.language) && ['+', '-'].includes(s.operator) && args[0].text.startsWith(s.operator) ? 'NativeUnarySeparated' : 'NativeUnary', { operator: text(s.operator), value: args[0] });
   if (s.form === 'slice') {

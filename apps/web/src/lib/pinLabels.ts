@@ -6,6 +6,11 @@ export function pinTypeLabel(type: PinType): string {
 }
 
 export function pinRoleHint(pin: PinDefinition, direction: 'input' | 'output'): string {
+  if (pin.type === 'unit_invocation') {
+    return direction === 'input'
+      ? 'Owns one resultless Call as this Return operand. Wire its invocation pin; no inline value is available.'
+      : 'This resultless Call belongs to one Return operand. It does not produce a scalar value.';
+  }
   if (pin.type === 'execution') {
     return direction === 'input'
       ? 'Single flow in — a new wire replaces the previous upstream link.'

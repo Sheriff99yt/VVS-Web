@@ -19,6 +19,9 @@
     }
   },
   "templates": {
+    "NativeNamedArgument": {
+      "quasi": "{name}: {value}"
+    },
     "NativeScalar": {
       "quasi": "{value}"
     },

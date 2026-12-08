@@ -1,5 +1,6 @@
 'use client';
-import { nativeControlEditorProfile } from '@vvs/graph-types';
+import { nativeControlEditorProfile, nativeUnitInvocationEditorProfile } from '@vvs/graph-types';
+import { NativeUnitInvocationPanel } from './RightSidebar/NativeUnitInvocationPanel';
 import { SourceBindingGroupPanel, SourceBindingChildPanel } from './RightSidebar/SourceBindingGroupPanel';
 import { SourcePassPanel } from './RightSidebar/SourcePassPanel';
 import { SourceReturnPanel } from './RightSidebar/SourceReturnPanel';
@@ -129,7 +130,7 @@ function GraphFloatingDetailsPanel() {
     updateCSharpLocalInitializer,
     renameFunction,
     updateNativeScalarSignature, updateNativeScalarExpression, updateCSharpScalarSignature, updateCSharpScalarLocal, updateCSharpScalarExpression,
-    updateNativeControl, updateFunctionCall,
+    updateNativeControl, updateFunctionCall, updateNativeUnitReturn,
     updateNativeScalarLocal,
     updateNativeScalarGroup,
     renameEvent,
@@ -429,13 +430,13 @@ function GraphFloatingDetailsPanel() {
     }
     if (['expr_native_literal', 'expr_native_operator'].includes(nodeKindId ?? '')
       && ['cpp', 'rust', 'gdscript'].includes(String(nodeData.data.properties?.nativeLanguage))
-      && ['payload', 'operator', 'nativeTargetType'].includes(key)) {
+      && ['payload', 'operator', 'nativeTargetType', 'nativeConversionStyle'].includes(key)) {
       try { const diagnostics = updateNativeScalarExpression(selectedNodeId, key, value); setLocalStyleError(diagnostics[0] ?? null); }
       catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
       return;
     }
     if (nodeData.data.kindId === 'vvs.project.call_function' && key === 'callPlacement') {
-      try { setLocalStyleError(updateFunctionCall(selectedNodeId, { placement: value as 'expression' | 'statement' })[0] ?? null); }
+      try { setLocalStyleError(updateFunctionCall(selectedNodeId, { placement: value as 'expression' | 'statement' | 'unit-operand' })[0] ?? null); }
       catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
       return;
     }
@@ -565,7 +566,10 @@ function GraphFloatingDetailsPanel() {
     nodeKindId === 'vvs.project.import_module' ||
     nodeData?.data.linkKind === 'import_module';
 
+  const unitInvocationProfile = selectedNodeId && graphDocuments
+    ? nativeUnitInvocationEditorProfile({ functions, variables, documents: graphDocuments, targetLanguage }, selectedNodeId) : undefined;
   const filteredPropertySchema = filterDetailsPropertySchema(nodeKindDef?.propertySchema, nodeKindId)
+    .filter(field => !unitInvocationProfile || !['callPlacement', 'nativeInvocationStyle', 'nativeInvocationVersion'].includes(field.key))
     .filter(field => field.key !== 'nativeScopeTail' || nativeControlProfile?.fields.includes('scopeTail'))
     .filter(field => field.key !== 'nativeScopeStyle' || nativeControlProfile?.fields.includes('scopeStyle'))
     .filter(field => field.key !== 'nativeControlStyle' || nativeControlProfile?.fields.includes('branchStyle'))
@@ -858,6 +862,16 @@ function GraphFloatingDetailsPanel() {
               } : undefined}
             />
           ) : null}
+
+          {unitInvocationProfile ? <NativeUnitInvocationPanel data={nodeData.data} profile={unitInvocationProfile}
+            onCallEdit={edit => {
+              try { setLocalStyleError(updateFunctionCall(selectedNodeId, edit)[0] ?? null); }
+              catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+            }}
+            onReturnEdit={edit => {
+              try { setLocalStyleError(updateNativeUnitReturn(selectedNodeId, edit)[0] ?? null); }
+              catch (error) { setLocalStyleError(error instanceof Error ? error.message : String(error)); }
+            }} /> : null}
 
           {isImportTargetNode && nodeData && selectedNodeId ? (
             <ImportGraphTargetPanel

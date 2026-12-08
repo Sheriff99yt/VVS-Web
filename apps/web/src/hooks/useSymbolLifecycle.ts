@@ -38,7 +38,7 @@ import { openGraphContainerTab } from '@/lib/graphTabs';
 import { editSourcePassPlacement, type SourcePassPlacementEdit, editSourceReturn, type SourceReturnEdit, editSourceDeclarationGroup, editCSharpDeclarationGroup, editCSharpLocalInitializer, type CSharpScalarType, type CSharpLocalStyle, transactCSharpScalarLocal, transactCSharpScalarSignature, transactCSharpScalarExpressionProperty, reconcileCSharpScalarInferences } from '@vvs/graph-types';
 import { reconcileNativeInferenceDocumentEdit, reconcileNativeScalarCallInferences, transactNativeScalarExpressionProperty, transactNativeScalarSignature, transactNativeScalarLocal, transactNativeScalarDeclarationMode, type NativeScalarDeclarationModeEdit, transactNativeScalarDeclarationGroup, type NativeScalarGroupEdit, type NativeScalarLocalEdit, type VVSNodeData } from '@vvs/graph-types';
 import { transactNativeControl, type NativeControlEdit } from '@vvs/graph-types';
-import { transactFunctionCall, type FunctionCallEdit } from '@vvs/graph-types';
+import { transactFunctionCall, transactNativeUnitReturn, type FunctionCallEdit, type NativeUnitReturnEdit } from '@vvs/graph-types';
 
 export function useSymbolLifecycle() {
   const {
@@ -549,12 +549,22 @@ export function useSymbolLifecycle() {
   const updateFunctionCall = useCallback((nodeId: string, edit: FunctionCallEdit) => {
     const documents = getDocuments();
     if (!documents) throw new Error('CALL_EDIT_DOCUMENTS');
-    const next = transactFunctionCall({ functions, variables, documents }, nodeId, edit);
+    const next = transactFunctionCall({ functions, variables, documents, targetLanguage }, nodeId, edit);
     recordSymbolHistory('Edit function call');
     setVariables(next.variables);
     applyDocuments(next.documents, { preserveHistory: true, selectedNodeId: nodeId, viewTabId: activeGraphTab });
     return next.diagnostics;
-  }, [functions, variables, getDocuments, recordSymbolHistory, setVariables, applyDocuments, activeGraphTab]);
+  }, [functions, variables, targetLanguage, getDocuments, recordSymbolHistory, setVariables, applyDocuments, activeGraphTab]);
+
+  const updateNativeUnitReturn = useCallback((nodeId: string, edit: NativeUnitReturnEdit) => {
+    const documents = getDocuments();
+    if (!documents) throw new Error('NATIVE_UNIT_RETURN_DOCUMENTS');
+    const next = transactNativeUnitReturn({ functions, variables, documents, targetLanguage }, nodeId, edit);
+    recordSymbolHistory('Edit Return invocation');
+    setVariables(next.variables);
+    applyDocuments(next.documents, { preserveHistory: true, selectedNodeId: nodeId, viewTabId: activeGraphTab });
+    return next.diagnostics;
+  }, [functions, variables, targetLanguage, getDocuments, recordSymbolHistory, setVariables, applyDocuments, activeGraphTab]);
 
   const updateNativeScalarSignature = useCallback((definitionId: string, edited: VVSNodeData) => {
     const documents = getDocuments();
@@ -655,6 +665,7 @@ export function useSymbolLifecycle() {
     updateCSharpLocalInitializer,
     renameFunction,
     updateFunctionCall,
+    updateNativeUnitReturn,
     updateNativeScalarSignature,
     updateCSharpScalarSignature,
     updateCSharpScalarLocal,

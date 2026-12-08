@@ -1,7 +1,14 @@
 import { describe, expect, test } from 'bun:test';
-import { pinInlineWidgetKind } from './pinInlineWidget';
+import { pinInlineWidgetKind, defaultInlineValueForPinType, coerceInlineValue } from './pinInlineWidget';
 
 describe('pinInlineWidgetKind', () => {
+  test('unit invocation ownership pins never acquire inline values or scalar defaults', () => {
+    const pin = { id: 'unit_call', label: 'Invocation', type: 'unit_invocation' as const };
+    expect(pinInlineWidgetKind(pin)).toBe('none');
+    expect(defaultInlineValueForPinType(pin.type)).toBeUndefined();
+    expect(() => coerceInlineValue(pin, '')).toThrow();
+    expect(() => coerceInlineValue(pin, 0)).toThrow();
+  });
   test('boolean condition pin uses checkbox widget', () => {
     expect(
       pinInlineWidgetKind({

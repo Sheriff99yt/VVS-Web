@@ -26,6 +26,7 @@ If a relevant skill exists in `.agents/skills/`, read its `SKILL.md` before star
 Follow [the shared agentic batch workflow](../docs/agentic_batch_workflow.md) for all project work. This replaces older one-slice-per-session or per-edit validation instructions; their architecture, fidelity and required evidence still apply.
 
 1. Plan related items, dependencies, complete edit scope and acceptance criteria together.
+   Prefer larger reviewable dependency groups that share contracts and validation setup; include their package, editor, persistence, example and documentation work together.
 2. Implement and review the whole dependency batch, including meaningful fixtures and planned docs, before expensive validation.
 3. Run a deduplicated set of affected gates once through the combined runner. Do not repeat standalone tests already covered by a batch stage or build/browser checks after each small edit.
 4. Diagnose failures from logs and saved state, then retry only affected checks and their necessary prerequisites. Broaden only for changed behavior or a concrete unresolved risk.

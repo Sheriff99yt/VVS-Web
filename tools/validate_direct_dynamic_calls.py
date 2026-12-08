@@ -10,7 +10,7 @@ import symtable
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORY = ROOT / 'scratch/direct-calls'
+DIRECTORY = ROOT / next((arg.split('=', 1)[1] for arg in sys.argv if arg.startswith('--output-directory=')), 'scratch/direct-calls')
 PINS = json.loads((ROOT / 'tools/direct_call_tool_pins.json').read_text(encoding='utf-8'))
 
 

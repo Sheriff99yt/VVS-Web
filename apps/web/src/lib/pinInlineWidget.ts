@@ -1,10 +1,13 @@
 import type { PinDefinition, PinType } from '@/types/graph';
 
-export type PinInlineWidgetKind = 'checkbox' | 'number' | 'text';
+export type PinInlineWidgetKind = 'checkbox' | 'number' | 'text' | 'none';
 
 /** Maps logical pin types to on-node inline editor widgets. */
 export function pinInlineWidgetKind(pin: PinDefinition): PinInlineWidgetKind {
   switch (pin.type) {
+    case 'unit_invocation':
+    case 'execution':
+      return 'none';
     case 'data_boolean':
       return 'checkbox';
     case 'data_number':
@@ -42,6 +45,7 @@ export function coerceInlineValue(
   raw: string | number | boolean
 ): string | number | boolean {
   const kind = pinInlineWidgetKind(pin);
+  if (kind === 'none') throw new Error('This ownership pin cannot contain an inline value.');
   if (kind === 'checkbox') return Boolean(raw);
   if (kind === 'number') {
     if (typeof raw === 'number') return raw;

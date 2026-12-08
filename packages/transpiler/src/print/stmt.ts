@@ -1,4 +1,4 @@
-import { GO_SCALAR_PINS, CSHARP_SCALAR_PINS, canonicalNativeScalarSignatureType, nativeScalarInferenceSpelling } from '@vvs/graph-types';
+import { GO_SCALAR_PINS, CSHARP_SCALAR_PINS, canonicalNativeScalarSignatureType, isUnitReturnGroupDepth, nativeScalarInferenceSpelling, supportsNativeUnitReturn } from '@vvs/graph-types';
 import type {
   IrAssignVariable,
   IrAwaitWait,
@@ -56,6 +56,10 @@ export function createStmtPrinters(
       if (stmt.kind !== 'CallFunction') return null;
       const s = stmt as IrCallFunction;
       const printed = printCallInvocation(s, ctx, printExpr);
+      if (s.nativeStyle !== undefined) {
+        if (s.nativeStyle !== 'rust-unit-tail' || ctx.family !== 'rust') throw new Error('NATIVE_UNIT_TAIL_CONTEXT');
+        return printFromTemplate(ctx, 'NativeTailReturn', { value: printed });
+      }
       const suffix = printed.text.endsWith(';') || !['javascript', 'cpp', 'csharp', 'rust'].includes(ctx.family)
         ? ''
         : ';';
@@ -75,6 +79,21 @@ export function createStmtPrinters(
     Return: (stmt, ctx) => {
       if (stmt.kind !== 'Return') return null;
       const s = stmt as IrReturn;
+      if (s.unitInvocation) {
+        const depth = s.unitInvocation.groupDepth === undefined ? 0 : s.unitInvocation.groupDepth;
+        const conversion = s.unitInvocation.voidConversionNodeId;
+        if (s.unitInvocation.kind !== 'UnitInvocation' || !supportsNativeUnitReturn(ctx.family) || s.unitInvocation.nativeLanguage !== ctx.family
+          || !isUnitReturnGroupDepth(depth) || conversion !== undefined && (!conversion || ctx.family !== 'cpp')
+          || s.value !== undefined || s.values !== undefined || s.nativeStyle !== undefined) throw new Error('NATIVE_UNIT_RETURN_CONTEXT');
+        const invocation = printCallInvocation(s.unitInvocation, ctx, printExpr);
+        const castPrefix = conversion ? '(void)' : '';
+        const offset = depth + castPrefix.length;
+        return printFromTemplate(ctx, 'ReturnVal', { value: {
+          text: '('.repeat(depth) + castPrefix + invocation.text + ')'.repeat(depth),
+          spans: [...invocation.spans.map(span => ({ ...span, start: span.start + offset, end: span.end + offset })),
+            ...(conversion ? [{ nodeId: conversion, start: depth, end: offset + invocation.text.length }] : [])],
+        } });
+      }
       if (s.nativeStyle === 'rust-tail') {
         if (ctx.family !== 'rust' || !s.value || s.values?.length) throw new Error('NATIVE_RETURN_STYLE');
         return printFromTemplate(ctx, 'NativeTailReturn', { value: printExpr(s.value, ctx) });

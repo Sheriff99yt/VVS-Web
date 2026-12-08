@@ -1,0 +1,7 @@
+void touch(int input) {
+        input = (input + 1);
+        return;
+    }
+void update(int input) {
+        return touch(input);
+    }

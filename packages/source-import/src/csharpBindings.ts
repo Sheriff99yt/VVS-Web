@@ -4,6 +4,7 @@ import { ImportFailure, IMPORT_LIMITS, type SourceSpan, type ImportDiagnostic } 
 import { checkSourceBudget } from './parser';
 import { loadCSharpParser, parseCSharpTree } from './nativeParser';
 import { csharpIntegerComparison, csharpBooleanBinary, csharpBooleanUnary, type CSharpBooleanFact, type CSharpComparisonOperator } from '@vvs/graph-types';
+import { resolveNativeCallArgumentSlots } from '@vvs/graph-types';
 
 export interface CSharpIntegralBinding extends SourceSpan {
   id: string; name: string; scopeId: string; type: CSharpScalarType; isConst: boolean;
@@ -13,7 +14,7 @@ export interface CSharpBoundCall extends SourceSpan {
   methodId: string; name: string; parameterTypes: CSharpScalarType[];
   resultType: CSharpScalarType | 'void'; placement: 'expression' | 'statement';
   callee: SourceSpan & { declaration: SourceSpan; ownerStart: number };
-  arguments: (SourceSpan & { parameterName: string; parameterType: CSharpScalarType; expressionType: CSharpScalarType })[];
+  arguments: (SourceSpan & { parameterName: string; parameterIndex: number; parameterType: CSharpScalarType; expressionType: CSharpScalarType })[];
 }
 /** Lexical ownership is source evidence, never an editable graph or receipt. */
 export interface CSharpIntegralScope extends SourceSpan {
@@ -169,26 +170,33 @@ export async function analyzeCSharpIntegralBindings(source: string): Promise<CSh
         const name = identifier(callee);
         if (visibleBinding(env, name) || hasReserved(env, name)) return invalid('CALL_LOCAL', 'A local value is not a native method binding.', callee);
         if (unavailable.has(`${signature.owner}:${name}`)) return unsupported('OVERLOAD_CONTEXT', callee);
+        const argumentNames: string[] = [];
         const argumentNodes = children(node.childForFieldName('arguments')!).map(argument => {
-          if (argument.type !== 'argument' || argument.childForFieldName('name') || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type))) return unsupported('ARGUMENT_MODE', argument);
-          return children(argument)[0];
+          const label = argument.childForFieldName('name'), values = children(argument);
+          if (argument.type !== 'argument' || values.length !== (label ? 2 : 1) || argument.children.some(child => ['ref', 'out', 'in'].includes(child.type))) return unsupported('ARGUMENT_MODE', argument);
+          argumentNames.push(label?.text ?? '');
+          return values.at(-1)!;
         });
         const args = argumentNodes.map(argument => expression(argument, env, context));
         const named = signatures.filter(candidate => candidate.owner === signature.owner && candidate.name === name);
         if (!named.length) return unsupported('CALL_BINDING', callee);
-        const candidates = named.filter(candidate => candidate.parameters.length === args.length && candidate.parameters.every((parameter, index) => canAssign(args[index], parameter.type)));
+        const candidates = named.flatMap(candidate => {
+          const binding = resolveNativeCallArgumentSlots(candidate.parameters.map((parameter, index) => ({ id: String(index), name: parameter.name, mode: 'positional' as const })), args.length, argumentNames, 'csharp');
+          if ('problem' in binding || !binding.slots.every((slot, index) => canAssign(args[index], candidate.parameters[slot].type))) return [];
+          return [{ candidate, slots: binding.slots, parameters: binding.slots.map(slot => candidate.parameters[slot]) }];
+        });
         const best = candidates.filter(candidate => candidates.every(other => {
           if (candidate === other) return true;
           const comparisons = args.map((arg, index) => betterTarget(arg, candidate.parameters[index].type, other.parameters[index].type));
           return comparisons.every(value => value >= 0) && comparisons.some(value => value > 0);
         }));
         if (best.length !== 1) return invalid('OVERLOAD_RESOLUTION', 'A unique applicable native method is required.', node);
-        const target = best[0];
+        const { candidate: target, parameters, slots } = best[0];
         if (target.returns === 'object') return unsupported('CALL_VALUE', node);
         if (target.returns === 'void' && placement !== 'statement') return invalid('CALL_UNIT_VALUE', 'A void invocation cannot supply a value.', node);
         const call: CSharpBoundCall = { ...span(node), methodId: target.id, name, parameterTypes: target.parameters.map(parameter => parameter.type), resultType: target.returns, placement,
           callee: { ...span(callee), declaration: span(target.node.childForFieldName('name')!), ownerStart: target.owner },
-          arguments: argumentNodes.map((argument, index) => ({ ...span(argument), parameterName: target.parameters[index].name, parameterType: target.parameters[index].type, expressionType: args[index].type })) };
+          arguments: argumentNodes.map((argument, index) => ({ ...span(argument), parameterName: parameters[index].name, parameterIndex: slots[index], parameterType: parameters[index].type, expressionType: args[index].type })) };
         calls.push(call); report.calls.push(call);
         return target.returns === 'void' ? undefined : { type: target.returns } as CSharpScalarFact;
       }

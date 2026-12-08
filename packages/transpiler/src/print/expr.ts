@@ -4,6 +4,7 @@ import { printNativeExpression } from './nativeExpr';
 import type { IrCallExpr, IrExpr } from '../ir/types';
 import type { ExprPrinter, PrintContext, PrintedExpr } from './types';
 import { isPackDrivenFamily, printFromTemplate } from './template';
+import { validCSharpBindingName } from '@vvs/graph-types';
 
 function mergeArgs(args: PrintedExpr[]): { text: string; spans: import('../codeExpr').ExprSpan[] } {
   const spans: import('../codeExpr').ExprSpan[] = [];
@@ -178,7 +179,7 @@ export function printCallInvocation(
     const value = printExpr(expr, ctx);
     const name = s.argumentNames?.[index];
     if (!name) return value;
-    if (ctx.family !== 'python' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) throw new Error('NATIVE_CALL_ARGUMENT_NAME');
+    if (!(ctx.family === 'python' && /^[A-Za-z_][A-Za-z0-9_]*$/.test(name) || ctx.family === 'csharp' && validCSharpBindingName(name))) throw new Error('NATIVE_CALL_ARGUMENT_NAME');
     const printed = printFromTemplate(ctx, 'NativeNamedArgument', { name, value }, { noIndent: true });
     return { text: printed.text, spans: printed.expressionSpans ?? [] };
   });

@@ -2,6 +2,8 @@ import type { TypeRef } from './typeRef';
 
 export type PinType =
   | 'execution'
+  /** Owns an authored native unit invocation; never a scalar value or exec flow. */
+  | 'unit_invocation'
   | 'data_string'
   | 'data_number'
   | 'data_boolean'

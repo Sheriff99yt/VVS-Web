@@ -17,6 +17,16 @@ export function nativeScalarSourceCallSyntax(node: SyntaxNode, language: NativeI
   return { callee, args: children(argumentsNode) };
 }
 
+/** The C-style void conversion is explicit and evaluates its direct Call once. */
+export function cppVoidReturnCallOperand(node: SyntaxNode, language: NativeInventoryLanguage) {
+  if (language !== 'cpp' || node.type !== 'cast_expression' || node.childForFieldName('type')?.text !== 'void') return;
+  let owner = node.parent;
+  while (owner?.type === 'parenthesized_expression') owner = owner.parent;
+  if (owner?.type !== 'return_statement') return;
+  const operand = node.childForFieldName('value');
+  if (operand && nativeScalarSourceCallSyntax(operand, language)) return operand;
+}
+
 /** Source identity is not graph authority. Materialization subsequently proves
  * this declaration against an actual same-home Define and signature index. */
 export function resolveNativeScalarSourceCall(node: SyntaxNode, language: NativeInventoryLanguage,

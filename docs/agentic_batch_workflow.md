@@ -22,6 +22,8 @@ Use `--test-file-manifest=<json-path>` to select explicit affected `packages` an
 
 Group related roadmap items that share contracts, modules, fixtures or build prerequisites. For each batch record:
 
+Prefer a larger complete dependency group when related items can share a contract and validation setup. Include source admission, saved graphs, editing, emission, persistence/reimport, examples and planned documentation together where they belong to the same feature. Do not split these into separate validation cycles just because they touch different packages. Select affected checks once, retain unchanged passing results, and run failed or materially changed checks together after the repair batch.
+
 For reverse-import work, apply [the eight-language feature-wave plan](design/reverse_import_cross_language_batches.md): combine shared fixes and ready native implementations across languages, with explicit prerequisites for every remaining adapter. Do not complete languages serially by default or infer one language's semantics from another's passing tests.
 
 At each feature batch, consider all eight languages together. Use a feature-by-language matrix to distinguish ready implementation, retained verified behavior and missing prerequisites. Compare equivalent authored examples before editing shared code, patch common infrastructure once, and include every ready language-specific correction in the same batch. A missing validator or contract for one language must not hold up independent ready work in the others. This is coordinated scope, not permission to run conflicting edits or artifact builds simultaneously.

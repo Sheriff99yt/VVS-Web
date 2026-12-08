@@ -50,7 +50,7 @@ export function inferCSharpGraphValueExpression(doc: GraphDocument, signature: N
     try {
       call.args.forEach((argument, index) => {
         const fact = inferCSharpGraphValueExpression(doc, signature, entryId, argument.source, argument.sourceHandle!, context, visited, active, locals, reachable, derive, derivedFacts, environment);
-        csharpScalarAssignable(fact, call.parameters[index].nativeType as CSharpScalarType);
+        csharpScalarAssignable(fact, call.argumentParameters[index].nativeType as CSharpScalarType);
       });
       const fact = { type: call.nativeReturnType as CSharpScalarType } as CSharpGraphValueFact;
       derivedFacts?.set(nodeId, fact);

@@ -1,6 +1,7 @@
 import type { PinDefinition, PinType, FunctionSymbol, GraphBinding, TargetLanguage, ProjectEventDefinition, VariableSymbol } from '@vvs/graph-types';
 import type { ProjectEnvironmentManifest } from '@vvs/environment-templates';
 import { expandEnvironmentSymbols as expandEnvSymbols } from '@vvs/environment-templates';
+import { NATIVE_INVOCATION_VERSION, UNIT_INVOCATION_INPUT, UNIT_INVOCATION_OUTPUT } from '@vvs/graph-types';
 import corePack from '../core-pack.json';
 
 export type NodeSemantics =
@@ -153,6 +154,7 @@ export interface ListRegistryOptions {
 
 function pinsMatchFilter(pin: PinDefinition, filter?: PinDefinition): boolean {
   if (!filter) return true;
+  if (filter.type === 'unit_invocation' || pin.type === 'unit_invocation') return pin.type === 'unit_invocation' && filter.type === 'unit_invocation' && !pin.typeRef && !filter.typeRef;
   if (filter.type === 'execution') return pin.type === 'execution';
   if (pin.type === 'execution') return false;
   if (filter.type === 'data_any' || pin.type === 'data_any') return true;
@@ -552,10 +554,39 @@ function functionDeclareIsSpawnable(
 export function list(options: ListRegistryOptions): LibraryCategory[] {
   const coreByCategory = new Map<string, SpawnNodeTemplate[]>();
   const { namingConvention, targetLanguage } = options;
+  const nativeInvocation = options.nativeControlLanguage === targetLanguage && ['cpp', 'rust', 'gdscript'].includes(String(targetLanguage));
+  if (nativeInvocation && options.filterPin?.type === 'unit_invocation') {
+    const rows: SpawnNodeTemplate[] = [];
+    for (const fn of options.functions.filter(fn => fn.binding === 'module' && fn.overloads.length === 1 && fn.overloads[0].returnType === 'void')) {
+      const overload = fn.overloads[0];
+      rows.push({ type: 'vvs.project.call_function', kindId: 'vvs.project.call_function', kindVersion: 1, label: `Call ${fn.name} (Return operand)`, category: 'Call',
+        inputs: overload.parameters.map(parameter => ({ id: parameter.id, label: parameter.label, type: parameter.type })), outputs: [{ ...UNIT_INVOCATION_OUTPUT }],
+        graphBinding: { kind: 'call_function', symbolId: fn.id, overloadId: overload.id }, linkedGraphId: fn.id, linkKind: 'call_function',
+        properties: { functionId: fn.id, functionName: fn.name, overloadId: overload.id, callPlacement: 'unit-operand', nativeCallLanguage: targetLanguage, nativeInvocationVersion: 1 } });
+    }
+    if (rows.length) coreByCategory.set('Call', rows);
+    if (options.functions.some(fn => fn.binding === 'module' && fn.overloads.some(overload => (overload.graphTabId ?? fn.id) === options.currentGraphId && overload.returnType === 'void'))) {
+      coreByCategory.set('Flow Control', [{ type: 'flow_return', kindId: 'flow_return', kindVersion: 1, label: 'Return invocation', category: 'Flow Control',
+        inputs: [EXEC_IN, { ...UNIT_INVOCATION_INPUT }], outputs: [], properties: { nativeReturnLanguage: targetLanguage, nativeReturnStyle: 'explicit', nativeInvocationVersion: 1 } }]);
+    }
+  }
 
   for (const kind of listCoreKinds()) {
     if (kind.kindId === 'native_scope' && (options.nativeControlLanguage !== targetLanguage || !['cpp', 'rust'].includes(String(targetLanguage)))) continue;
     if (kind.kindId === 'native_empty' && (targetLanguage !== 'cpp' || options.nativeControlLanguage !== 'cpp')) continue;
+    if (kind.kindId === 'native_void_conversion') {
+      if (targetLanguage === 'cpp' && nativeInvocation) {
+        const category = spawnCatalogCategory(kind), items = coreByCategory.get(category) ?? [];
+        for (const [type, label] of [['data_number', 'Convert number to void'], ['data_boolean', 'Convert Boolean to void']] as const) {
+          const template = kindToSpawnTemplate(kind, namingConvention, targetLanguage);
+          const inputs = [{ id: 'value', label: 'Value', type, required: true }];
+          if (options.filterPin && ![...inputs, ...template.outputs].some(pin => pinsMatchFilter(pin, options.filterPin!))) continue;
+          items.push({ ...template, label, inputs, properties: { nativeCallLanguage: 'cpp', nativeInvocationVersion: NATIVE_INVOCATION_VERSION } });
+        }
+        if (items.length) coreByCategory.set(category, items);
+      }
+      continue;
+    }
     if (kind.kindId === 'parameter_set') continue; // Bound rows are supplied by the owning signature.
     if (kind.kindId === 'function_define' && !functionDeclareIsSpawnable(targetLanguage)) {
       continue;
@@ -616,11 +647,13 @@ export function list(options: ListRegistryOptions): LibraryCategory[] {
     items,
   }));
 
-  return sortCatalogCategories([
+  const categories = sortCatalogCategories([
     ...coreCategories,
     ...expandProjectSymbols(options),
     ...expandEnvironmentCategories(options),
   ]);
+  return options.filterPin?.type === 'unit_invocation' ? categories.map(category => ({ ...category,
+    items: category.items.filter(item => [...item.inputs, ...item.outputs].some(pin => pinsMatchFilter(pin, options.filterPin))) })).filter(category => category.items.length) : categories;
 }
 
 function expandEnvironmentCategories(options: ListRegistryOptions): LibraryCategory[] {

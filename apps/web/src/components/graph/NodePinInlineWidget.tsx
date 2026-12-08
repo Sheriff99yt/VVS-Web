@@ -25,6 +25,7 @@ interface NodePinInlineWidgetProps {
 
 export function NodePinInlineWidget({ pin, value, onChange }: NodePinInlineWidgetProps) {
   const kind = pinInlineWidgetKind(pin);
+  if (kind === 'none') return null;
   const display = inlineValueForDisplay(pin, value);
 
   if (kind === 'checkbox') {

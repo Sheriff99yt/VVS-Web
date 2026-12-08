@@ -476,6 +476,14 @@
 }
 
 /* Handle colors */
+.handle[data-pintype="unit_invocation"] {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 65% 35%, 65% 100%, 35% 100%, 35% 35%, 0 35%);
+  width: 13px !important;
+  height: 13px !important;
+  background-color: #a78bfa !important;
+  border: none !important;
+}
 .handle[data-pintype="execution"] { background-color: var(--vvs-pin-execution) !important; }
 .handle[data-pintype="data_string"] { background-color: var(--vvs-pin-data_string) !important; }
 .handle[data-pintype="data_number"] { background-color: var(--vvs-pin-data_number) !important; }

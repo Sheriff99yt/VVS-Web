@@ -85,7 +85,7 @@ function PinRow({
   onInlineChange?: (value: string | number | boolean) => void;
 }) {
   const isExec = pin.type === 'execution';
-  const showInline = direction === 'input' && !isExec && onInlineChange;
+  const showInline = direction === 'input' && !isExec && pin.type !== 'unit_invocation' && onInlineChange;
 
   return (
     <Tooltip content={pinRoleHint(pin, direction)} placement="left" className="block w-full min-w-0">
@@ -163,7 +163,7 @@ export function NodePinsPanel({
               pin={pin}
               direction="input"
               inlineValue={inlineValues[pin.id]}
-              onInlineChange={(value) => onInputChange(pin.id, value)}
+              onInlineChange={nodeData.data.kindId === 'native_void_conversion' ? undefined : (value) => onInputChange(pin.id, value)}
             />
           ))}
         </div>

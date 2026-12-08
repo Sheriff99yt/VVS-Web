@@ -1,0 +1,10 @@
+bool test(int input) {
+        return (bool)input;
+    }
+int update(bool input) {
+        int value = (int)input;
+        return (int)((value + 1));
+    }
+int constant() {
+        return (int)true;
+    }

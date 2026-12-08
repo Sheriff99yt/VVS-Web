@@ -46,26 +46,38 @@ export function nativeSignatureProblem(data: VVSNodeData, language: string): str
 }
 
 /** Resolve supplied arguments in source order without filling omitted defaults. */
-export function nativeCallBindingProblem(parameters: NativeParameter[], count: number, names: unknown, language: string): string | undefined {
-  if (!Number.isSafeInteger(count) || count < 0 || count > 32) return 'Invalid supplied argument count.';
+export function resolveNativeCallArgumentSlots(parameters: readonly NativeParameter[], count: number, names: unknown, language: string): { slots: number[] } | { problem: string } {
+  const fail = (problem: string) => ({ problem });
+  if (!Number.isSafeInteger(count) || count < 0 || count > 32) return fail('Invalid supplied argument count.');
   const arguments_ = names === undefined ? Array.from({ length: count }, () => '') : names;
-  if (!Array.isArray(arguments_) || arguments_.length !== count || arguments_.some(name => typeof name !== 'string' || (name && !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)))) return 'Invalid supplied argument names.';
-  if (arguments_.some(Boolean) && language !== 'python') return 'Named arguments require Python.';
-  const bound = new Set<string>(); let positional = 0; let named = false;
-  for (const name of arguments_) {
+  if (!Array.isArray(arguments_) || arguments_.length !== count || arguments_.some(name => typeof name !== 'string' || (name && !(language === 'csharp' ? validCSharpBindingName(name) : /^[A-Za-z_][A-Za-z0-9_]*$/.test(name))))) return fail('Invalid supplied argument names.');
+  if (arguments_.some(Boolean) && !['python', 'csharp'].includes(language)) return fail('Named arguments require Python or C#.');
+  const slots: number[] = [], bound = new Set<number>();
+  const rest = parameters.findIndex(parameter => parameter.mode === 'rest');
+  const identity = (name: string) => language === 'csharp' ? name.replace(/^@/, '') : name;
+  let positional = 0, named = false;
+  for (const [index, name] of arguments_.entries()) {
     if (name) {
-      named = true;
-      const parameter = parameters.find(parameter => parameter.name === name && parameter.mode === 'positional');
-      if (!parameter || bound.has(parameter.id)) return 'Unknown or duplicate named argument.';
-      bound.add(parameter.id);
+      const slot = parameters.findIndex(parameter => identity(parameter.name) === identity(name) && parameter.mode === 'positional');
+      if (slot < 0 || bound.has(slot)) return fail('Unknown or duplicate named argument.');
+      if (language === 'csharp' && slot === index) positional = index + 1;
+      else named = true;
+      slots.push(slot);
+      bound.add(slot);
     } else {
-      if (named) return 'Positional arguments cannot follow named arguments.';
-      const parameter = parameters[positional++];
-      if (parameter?.mode === 'positional') bound.add(parameter.id);
-      else if (!parameters.some(parameter => parameter.mode === 'rest')) return 'Too many positional arguments.';
+      if (named) return fail('Positional arguments cannot follow named arguments.');
+      if (parameters[positional]?.mode === 'positional') { slots.push(positional); bound.add(positional++); }
+      else if (rest < 0) return fail('Too many positional arguments.');
+      else slots.push(rest);
     }
   }
-  if (parameters.some(parameter => parameter.mode === 'positional' && !parameter.defaultPin && !bound.has(parameter.id))) return 'Missing required argument.';
+  if (parameters.some((parameter, slot) => parameter.mode === 'positional' && !parameter.defaultPin && !bound.has(slot))) return fail('Missing required argument.');
+  return { slots };
+}
+
+export function nativeCallBindingProblem(parameters: NativeParameter[], count: number, names: unknown, language: string): string | undefined {
+  const binding = resolveNativeCallArgumentSlots(parameters, count, names, language);
+  return 'problem' in binding ? binding.problem : undefined;
 }
 
 export function withNativeParameters(data: VVSNodeData, parameters: NativeParameter[]): VVSNodeData {

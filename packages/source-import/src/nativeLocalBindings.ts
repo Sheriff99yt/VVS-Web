@@ -5,7 +5,8 @@ import { loadNativeParser, parseNativeTree } from './nativeParser';
 import { nativeConditionalSyntax } from './nativeControlSyntax';
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import { analyzeNativeSourceSignatures } from './nativeSourceSignatures';
-import { nativeScalarSourceCallSyntax, resolveNativeScalarSourceCall } from './nativeScalarSourceCalls';
+import { cppVoidReturnCallOperand, nativeScalarSourceCallSyntax, resolveNativeScalarSourceCall } from './nativeScalarSourceCalls';
+import { nativeScalarSourceConversion } from './nativeScalarSourceExpression';
 
 export interface NativeLocalBinding extends SourceSpan {
   id: string; methodId: string; scopeId: string; name: string;
@@ -79,14 +80,21 @@ export async function analyzeNativeLocalBindings(source: string, language: Nativ
     budget(node);
     if (node.type === 'identifier') { reference(node, environment, access); return; }
     if (literals.has(node.type)) return;
+    const discardedCall = cppVoidReturnCallOperand(node, language);
+    if (discardedCall) { expression(discardedCall, environment); return; }
+    if (language === 'cpp' && node.type === 'cast_expression') {
+      const cast = nativeScalarSourceConversion(node, language);
+      if (!cast) return fail(node, 'UNSUPPORTED_NATIVE_CAST');
+      expression(cast.operand, environment); return;
+    }
     if (language === 'rust' && node.type === 'type_cast_expression') {
       const operand = field(node, 'value');
       if (!operand) return fail(node, 'UNSUPPORTED_NATIVE_CAST');
       expression(operand, environment); return;
     }
     if (language === 'cpp' && node.type === 'call_expression') {
-      const callee = field(node, 'function'), argumentsNode = field(node, 'arguments'), types = callee && field(callee, 'arguments');
-      if (callee?.type === 'template_function' && field(callee, 'name')?.text === 'static_cast' && argumentsNode && types && children(argumentsNode).length === 1 && children(types).length === 1) { expression(children(argumentsNode)[0], environment); return; }
+      const cast = nativeScalarSourceConversion(node, language);
+      if (cast) { expression(cast.operand, environment); return; }
     }
     if (language === 'gdscript' && node.type === 'call') {
       const callee = children(node).find(child => child.type === 'identifier'), argumentsNode = field(node, 'arguments');

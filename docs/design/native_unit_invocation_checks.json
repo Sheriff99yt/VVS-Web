@@ -1,0 +1,37 @@
+{
+  "packages": [
+    "packages/source-import/src/nativeUnitInvocation.test.ts",
+    "packages/source-import/src/nativeDirectCalls.test.ts",
+    "packages/source-import/src/nativeControlSourceBodies.test.ts",
+    "packages/source-import/src/nativeRuntimeMaterialize.test.ts",
+    "packages/source-import/src/nativeLocalMaterialize.test.ts",
+    "packages/source-import/src/nativeControlMaterialize.test.ts",
+    "packages/graph-types/src/nativeUnitInvocation.test.ts",
+    "packages/graph-types/src/nativeScalarCalls.test.ts",
+    "packages/graph-types/src/nativeScalarSignatureEdits.test.ts",
+    "packages/graph-types/src/nativeControlFunctionGraphs.test.ts",
+    "packages/graph-types/src/nativeControlEdits.test.ts",
+    "packages/graph-types/src/nativeControlCreation.test.ts",
+    "packages/graph-types/src/pinCompatibility.test.ts",
+    "packages/graph-types/src/graphCommands.test.ts",
+    "packages/syntax-registry/src/nativeUnitInvocationCatalog.test.ts",
+    "packages/syntax-registry/src/nativeControlCatalog.test.ts",
+    "packages/syntax-packs/src/rosetta.test.ts",
+    "packages/syntax-packs/src/fidelity.test.ts",
+    "packages/transpiler/src/nativeUnitInvocationPrint.test.ts",
+    "packages/transpiler/src/nativeScalarEmit.test.ts",
+    "packages/transpiler/src/csharpLocalGraphs.test.ts",
+    "packages/transpiler/src/controlFlow.test.ts",
+    "packages/transpiler/src/emit/members.test.ts"
+  ],
+  "web": [
+    "apps/web/src/lib/nativeUnitInvocationCodePanel.test.ts",
+    "apps/web/src/lib/nodeKind.test.ts",
+    "apps/web/src/lib/pinInlineWidget.test.ts",
+    "apps/web/src/lib/nativeDirectCallCodePanel.test.ts",
+    "apps/web/src/lib/nativeScalarSignatureTransactions.test.ts",
+    "apps/web/src/lib/nativeControlWorker.test.ts",
+    "apps/web/src/lib/nativeControlCodePanel.test.ts",
+    "apps/web/src/lib/functionOverloadSync.test.ts"
+  ]
+}

@@ -7,6 +7,7 @@ import { analyzeNativeConstantGraph } from './nativeConstantGraphs';
 import { nativeScalarDeclarationGroup } from './nativeScalarDeclarationGroups';
 import { fixedNativeRustInitializer } from './nativeInferredExpressions';
 import { readDirectScalarCall } from './nativeScalarCalls';
+import { readNativeUnitReturnInvocation } from './nativeUnitInvocation';
 
 export interface NativeLocalBodyAnalysis {
   readonly statementIds: readonly string[];
@@ -139,7 +140,20 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
   let previous = context.entryId, returned = false, valueType: string | undefined;
   const statementCall = (node: GraphDocument['nodes'][number]) => {
     const call = readDirectScalarCall(doc, node.id, language, context.callEnvironment && { ...context.callEnvironment, shadowedNames: [...parameterNames, ...visible.keys()] }, 'statement');
+    const p = node.data.properties ?? {};
+    if (p.nativeInvocationStyle !== undefined || p.nativeInvocationVersion !== undefined) {
+      if (language !== 'rust' || p.nativeCallLanguage !== language || p.nativeInvocationStyle !== 'rust-unit-tail'
+        || p.nativeInvocationVersion !== 1 || call.nativeReturnType !== '()'
+        || execution.some(edge => edge.source === node.id)) return fail('UNIT_TAIL_CONTEXT', node.id);
+    }
     for (const parameter of call.parameters) expression(node.id, parameter.id, parameter.nativeType!);
+  };
+  const unitReturn = (node: GraphDocument['nodes'][number]) => {
+    const call = readNativeUnitReturnInvocation(doc, node.id, language,
+      context.callEnvironment && { ...context.callEnvironment, shadowedNames: [...parameterNames, ...visible.keys()] }, signature.nativeReturnType, editing);
+    for (const parameter of call.parameters) expression(call.callId, parameter.id, parameter.nativeType!);
+    used.add(call.callId);
+    if (call.conversionId) used.add(call.conversionId);
   };
   const parameterAssignment = (node: GraphDocument['nodes'][number]) => {
     const data = node.data, p = data.properties ?? {}, ref = data.graphBinding;
@@ -284,9 +298,12 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
             const style = p.nativeReturnStyle;
             if (p.nativeReturnLanguage !== language || !['explicit', 'rust-tail'].includes(String(style))
               || style === 'rust-tail' && (language !== 'rust' || unit || !tailContext)) return fail('CONTROL_RETURN_CONTEXT', node.id);
-            ports(node, [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])], [], 'RETURN_PORTS');
-            if (valueEdges.length !== (unit ? 0 : 1) || !unit && valueEdges[0].targetHandle !== 'val') return fail('RETURN_PORTS', node.id);
-            if (!unit) { const actual = expression(node.id, 'val', signature.nativeReturnType); if (!editing) valueType = actual; }
+            if (p.nativeInvocationVersion !== undefined || data.inputs.some(pin => pin.type === 'unit_invocation')) unitReturn(node);
+            else {
+              ports(node, [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])], [], 'RETURN_PORTS');
+              if (valueEdges.length !== (unit ? 0 : 1) || !unit && valueEdges[0].targetHandle !== 'val') return fail('RETURN_PORTS', node.id);
+              if (!unit) { const actual = expression(node.id, 'val', signature.nativeReturnType); if (!editing) valueType = actual; }
+            }
             terminal = true;
           } else if (data.kindId === 'source_pass' || data.kindId === 'native_empty') {
             if (data.kindId === 'source_pass' ? language !== 'gdscript' || p.sourcePassLanguage !== language
@@ -346,10 +363,13 @@ function readNativeLocalFunctionBody(doc: GraphDocument, language: NativeScalarL
     } else if (data.kindId === 'parameter_set') parameterAssignment(node);
     else if (data.kindId === 'vvs.project.call_function') statementCall(node);
     else if (data.kindId === 'flow_return') {
-      const expected = [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])];
-      if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify(expected) || data.outputs.length || data.graphBinding
-        || valueEdges.length !== (unit ? 0 : 1) || execution.some(edge => edge.source === node.id)) return fail('RETURN_PORTS', node.id);
-      if (!unit) { const actual = expression(node.id, 'val', signature.nativeReturnType); if (!editing) valueType = actual; }
+      if (p.nativeInvocationVersion !== undefined || data.inputs.some(pin => pin.type === 'unit_invocation')) unitReturn(node);
+      else {
+        const expected = [['exec_in', 'execution'], ...(!unit ? [['val', nativeScalarSignaturePin(signature.nativeReturnType, language)]] : [])];
+        if (JSON.stringify(data.inputs.map(port => [port.id, port.type])) !== JSON.stringify(expected) || data.outputs.length || data.graphBinding
+          || valueEdges.length !== (unit ? 0 : 1) || execution.some(edge => edge.source === node.id)) return fail('RETURN_PORTS', node.id);
+        if (!unit) { const actual = expression(node.id, 'val', signature.nativeReturnType); if (!editing) valueType = actual; }
+      }
       returned = true;
     } else return fail('STATEMENT_KIND', node.id);
     if (!used.has(node.id)) { used.add(node.id); statements.push(node.id); }

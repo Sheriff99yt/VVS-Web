@@ -35,7 +35,7 @@ for (const spec of CSHARP_DIRECT_CALL_CASES) test(`C# direct scalar call source/
     for (const call of report.calls) {
       expect(spec.source.slice(call.callee.start, call.callee.end).replace(/^@/, '')).toBe(call.name);
       expect(spec.source.slice(call.callee.declaration.start, call.callee.declaration.end).replace(/^@/, '')).toBe(call.name);
-      expect(call.arguments.map(argument => argument.parameterType)).toEqual(call.parameterTypes);
+      expect(call.arguments.every(argument => call.parameterTypes[argument.parameterIndex] === argument.parameterType)).toBe(true);
       expect(call.arguments.every(argument => argument.start >= call.start && argument.end <= call.end)).toBe(true);
       expect(Object.isFrozen(call.callee)).toBe(true); expect(Object.isFrozen(call.arguments)).toBe(true);
     }
@@ -54,6 +54,7 @@ for (const spec of CSHARP_DIRECT_CALL_CASES) test(`C# direct scalar call source/
     const target = plan.methods.find(method => method.id === site.call.functionId)!;
     expect(target.name.replace(/^@/, '')).toBe(bound.name);
     expect(target.parameters.map(parameter => parameter.nativeType)).toEqual(bound.parameterTypes);
+    expect(bound.arguments.map(argument => target.parameters[argument.parameterIndex].name.replace(/^@/, ''))).toEqual(bound.arguments.map(argument => argument.parameterName));
     expect(site.call.args.map(argument => [argument.start, argument.end])).toEqual(bound.arguments.map(argument => [argument.start, argument.end]));
     expect(site.call.valueType).toBe(bound.resultType === 'void' ? 'unknown' : bound.resultType === 'bool' ? 'boolean' : 'number');
   }

@@ -160,13 +160,15 @@ export function transactNativeScalarExpressionProperty<TDocument extends GraphDo
   const p = node.data.properties ?? {};
   if (!['cpp', 'rust', 'gdscript'].includes(String(p.nativeLanguage))
     || !(node.data.kindId === 'expr_native_literal' && key === 'payload'
-      || node.data.kindId === 'expr_native_operator' && (key === 'operator' || key === 'nativeTargetType'))) throw new Error('NATIVE_EXPRESSION_EDIT_PROPERTY');
+      || node.data.kindId === 'expr_native_operator' && (key === 'operator' || key === 'nativeTargetType'
+        || key === 'nativeConversionStyle' && p.nativeLanguage === 'cpp' && p.nativeForm === 'conversion' && ['c-style', 'static-cast', 'functional'].includes(value)))) throw new Error('NATIVE_EXPRESSION_EDIT_PROPERTY');
   const entry = input.documents[tabId].nodes.find(node => node.data.kindId === 'function_entry');
   const definition = Object.values(input.documents).flatMap(doc => doc.nodes).find(node => node.data.kindId === 'function_implement' && node.data.graphBinding?.symbolId === entry?.data.graphBinding?.symbolId);
   if (!definition || definition.data.properties?.nativeSignatureLanguage !== p.nativeLanguage) throw new Error('NATIVE_EXPRESSION_EDIT_OWNER');
   const documents = structuredClone(input.documents);
   const edited = documents[tabId].nodes.find(node => node.id === nodeId)!;
   edited.data.properties = { ...edited.data.properties, [key]: value };
+  if (key === 'nativeTargetType' && value !== p.nativeTargetType) delete edited.data.properties.nativeAuthoredConversionType;
   return reconcileNativeScalarInferences({ ...input, documents }, definition.id);
 }
 

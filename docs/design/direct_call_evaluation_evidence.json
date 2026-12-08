@@ -367,9 +367,36 @@
     },
     {
       "language": "csharp",
+      "id": "positional-after-out-of-order-named-argument",
+      "nativeValid": false,
+      "graphAdmission": "blocked"
+    },
+    {
+      "language": "csharp",
+      "id": "duplicate-named-argument",
+      "nativeValid": false,
+      "graphAdmission": "blocked"
+    },
+    {
+      "language": "csharp",
+      "id": "reordered-named-arguments",
+      "originalSha256": "a48589360fc6d67010acb146542bbee7a2a92a63d49f014c80741e18f85b2cd2",
+      "generatedSha256": "edef8fc7b4ddf858ca5cea2538c6ec63f51955c3eb1c784956b12cc26fec0f84",
+      "functions": [
+        "Step",
+        "Check",
+        "Observe",
+        "Use"
+      ],
+      "calls": 5,
+      "expressionOccurrences": 4,
+      "statementCalls": 1
+    },
+    {
+      "language": "csharp",
       "id": "browser-module",
-      "originalSha256": "896f36340a67707f4dbabea2e94ae14167330391a470d15e14d00b63a2efe72d",
-      "generatedSha256": "01f0807c6be6e08016662c60bce9fb8593e440e10c65ea2b1e29f27ae93311e7",
+      "originalSha256": "25f9db322fa75212efd307c2634b11b77ced74410c740927a8df475730e3a8a6",
+      "generatedSha256": "3e54b49bd61657f7858f52c3cdca5f92d31e5d76f6ef93f157b95d8f607bf40b",
       "functions": [
         "Step",
         "Check",
@@ -378,9 +405,9 @@
         "Choose",
         "Change"
       ],
-      "calls": 23,
-      "expressionOccurrences": 20,
-      "statementCalls": 3
+      "calls": 25,
+      "expressionOccurrences": 21,
+      "statementCalls": 4
     },
     {
       "language": "csharp",
@@ -549,8 +576,15 @@
     {
       "language": "csharp",
       "id": "unsupported-named-call",
-      "nativeValid": true,
-      "graphAdmission": "blocked"
+      "originalSha256": "616b3a4a2c483532b730f5f6fd974a230b28fdf9ef39e2d58d628692e8c8042b",
+      "generatedSha256": "373608c1f9df624a58ae41fc7f000b5b0279e9e9b7dddb9898a2961dd1b1b5db",
+      "functions": [
+        "Check",
+        "Use"
+      ],
+      "calls": 1,
+      "expressionOccurrences": 1,
+      "statementCalls": 0
     },
     {
       "language": "csharp",
@@ -843,6 +877,21 @@
       "blocking": true
     },
     {
+      "id": "csharp-reordered-named-arguments-eager-draft",
+      "persisted": true,
+      "blocking": true
+    },
+    {
+      "id": "csharp-reordered-named-arguments-shared-occurrence",
+      "persisted": true,
+      "blocking": true
+    },
+    {
+      "id": "csharp-reordered-named-arguments-forged-target",
+      "persisted": true,
+      "blocking": true
+    },
+    {
       "id": "csharp-browser-module-eager-draft",
       "persisted": true,
       "blocking": true
@@ -946,9 +995,24 @@
       "id": "csharp-dead-call-is-not-folded-forged-target",
       "persisted": true,
       "blocking": true
+    },
+    {
+      "id": "csharp-unsupported-named-call-eager-draft",
+      "persisted": true,
+      "blocking": true
+    },
+    {
+      "id": "csharp-unsupported-named-call-shared-occurrence",
+      "persisted": true,
+      "blocking": true
+    },
+    {
+      "id": "csharp-unsupported-named-call-forged-target",
+      "persisted": true,
+      "blocking": true
     }
   ],
-  "inputCount": 88,
+  "inputCount": 93,
   "native": {
     "scope": "Pinned Clang syntax/type plus resolved AST calls; Rust type/MIR targets; Godot check-only plus actual Script method metadata. No fixture instances or target calls execute.",
     "toolchainHashes": {
@@ -7761,8 +7825,8 @@
             "path": "Calls.cs",
             "name": "input",
             "kind": "Parameter",
-            "start": 680,
-            "end": 685,
+            "start": 728,
+            "end": 733,
             "nativeType": "int",
             "isConst": false,
             "ordinal": 0
@@ -7771,8 +7835,8 @@
             "path": "Calls.cs",
             "name": "flag",
             "kind": "Parameter",
-            "start": 692,
-            "end": 696,
+            "start": 740,
+            "end": 744,
             "nativeType": "bool",
             "isConst": false,
             "ordinal": 1
@@ -7781,8 +7845,8 @@
             "path": "Calls.cs",
             "name": "first",
             "kind": "Local",
-            "start": 820,
-            "end": 825,
+            "start": 868,
+            "end": 873,
             "nativeType": "bool",
             "isConst": false,
             "ordinal": null
@@ -7791,8 +7855,8 @@
             "path": "Calls.cs",
             "name": "second",
             "kind": "Local",
-            "start": 845,
-            "end": 851,
+            "start": 893,
+            "end": 899,
             "nativeType": "bool",
             "isConst": false,
             "ordinal": null
@@ -8000,17 +8064,17 @@
           },
           {
             "path": "Calls.cs",
-            "start": 586,
-            "end": 591,
+            "start": 589,
+            "end": 593,
             "declarationPath": "Calls.cs",
-            "declarationStart": 257,
-            "declarationEnd": 262,
+            "declarationStart": 181,
+            "declarationEnd": 185,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 605,
-            "end": 612,
+            "start": 595,
+            "end": 602,
             "declarationPath": "Calls.cs",
             "declarationStart": 335,
             "declarationEnd": 342,
@@ -8018,8 +8082,44 @@
           },
           {
             "path": "Calls.cs",
-            "start": 622,
-            "end": 626,
+            "start": 604,
+            "end": 609,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 169,
+            "declarationEnd": 174,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 616,
+            "end": 621,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 257,
+            "declarationEnd": 262,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 634,
+            "end": 639,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 257,
+            "declarationEnd": 262,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 653,
+            "end": 660,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 335,
+            "declarationEnd": 342,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 670,
+            "end": 674,
             "declarationPath": "Calls.cs",
             "declarationStart": 269,
             "declarationEnd": 273,
@@ -8027,8 +8127,8 @@
           },
           {
             "path": "Calls.cs",
-            "start": 637,
-            "end": 642,
+            "start": 685,
+            "end": 690,
             "declarationPath": "Calls.cs",
             "declarationStart": 280,
             "declarationEnd": 285,
@@ -8036,47 +8136,47 @@
           },
           {
             "path": "Calls.cs",
-            "start": 714,
-            "end": 718,
+            "start": 762,
+            "end": 766,
             "declarationPath": "Calls.cs",
-            "declarationStart": 692,
-            "declarationEnd": 696,
+            "declarationStart": 740,
+            "declarationEnd": 744,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 735,
-            "end": 740,
+            "start": 783,
+            "end": 788,
             "declarationPath": "Calls.cs",
-            "declarationStart": 680,
-            "declarationEnd": 685,
+            "declarationStart": 728,
+            "declarationEnd": 733,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 769,
-            "end": 774,
+            "start": 817,
+            "end": 822,
             "declarationPath": "Calls.cs",
-            "declarationStart": 680,
-            "declarationEnd": 685,
+            "declarationStart": 728,
+            "declarationEnd": 733,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 860,
-            "end": 865,
+            "start": 908,
+            "end": 913,
             "declarationPath": "Calls.cs",
-            "declarationStart": 820,
-            "declarationEnd": 825,
+            "declarationStart": 868,
+            "declarationEnd": 873,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 885,
-            "end": 891,
+            "start": 933,
+            "end": 939,
             "declarationPath": "Calls.cs",
-            "declarationStart": 845,
-            "declarationEnd": 851,
+            "declarationStart": 893,
+            "declarationEnd": 899,
             "access": "read"
           },
           {
@@ -8514,350 +8614,43 @@
           },
           {
             "path": "Calls.cs",
+            "start": 611,
+            "end": 622,
+            "calleeStart": 611,
+            "calleeEnd": 615,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 42,
+            "declarationEnd": 46,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 616,
+                "end": 621,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
             "start": 581,
-            "end": 592,
+            "end": 623,
             "calleeStart": 581,
-            "calleeEnd": 585,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 42,
-            "declarationEnd": 46,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 586,
-                "end": 591,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 616,
-            "end": 627,
-            "calleeStart": 616,
-            "calleeEnd": 621,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 101,
-            "declarationEnd": 106,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [
-              "if-true"
-            ],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 622,
-                "end": 626,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 631,
-            "end": 643,
-            "calleeStart": 631,
-            "calleeEnd": 636,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 101,
-            "declarationEnd": 106,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [
-              "if-false"
-            ],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 637,
-                "end": 642,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 708,
-            "end": 719,
-            "calleeStart": 708,
-            "calleeEnd": 713,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 101,
-            "declarationEnd": 106,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 714,
-                "end": 718,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 730,
-            "end": 741,
-            "calleeStart": 730,
-            "calleeEnd": 734,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 42,
-            "declarationEnd": 46,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [
-              "if-true"
-            ],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 735,
-                "end": 740,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 764,
-            "end": 775,
-            "calleeStart": 764,
-            "calleeEnd": 768,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 42,
-            "declarationEnd": 46,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [
-              "if-false"
-            ],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 769,
-                "end": 774,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 759,
-            "end": 776,
-            "calleeStart": 759,
-            "calleeEnd": 763,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 42,
-            "declarationEnd": 46,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [
-              "if-false"
-            ],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 764,
-                "end": 775,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 828,
-            "end": 839,
-            "calleeStart": 828,
-            "calleeEnd": 833,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 101,
-            "declarationEnd": 106,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 834,
-                "end": 838,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 854,
-            "end": 866,
-            "calleeStart": 854,
-            "calleeEnd": 859,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 101,
-            "declarationEnd": 106,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 860,
-                "end": 865,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 876,
-            "end": 883,
-            "calleeStart": 876,
-            "calleeEnd": 880,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 42,
-            "declarationEnd": 46,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 881,
-                "end": 882,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 868,
-            "end": 892,
-            "calleeStart": 868,
-            "calleeEnd": 875,
+            "calleeEnd": 588,
             "target": "Observe",
             "owner": "Sample",
             "declarationPath": "Calls.cs",
@@ -8883,16 +8676,403 @@
             "arguments": [
               {
                 "index": 0,
-                "start": 876,
-                "end": 883,
+                "start": 595,
+                "end": 602,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              },
+              {
+                "index": 1,
+                "start": 611,
+                "end": 622,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 629,
+            "end": 640,
+            "calleeStart": 629,
+            "calleeEnd": 633,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 42,
+            "declarationEnd": 46,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 634,
+                "end": 639,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 664,
+            "end": 675,
+            "calleeStart": 664,
+            "calleeEnd": 669,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 101,
+            "declarationEnd": 106,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [
+              "if-true"
+            ],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 670,
+                "end": 674,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 679,
+            "end": 691,
+            "calleeStart": 679,
+            "calleeEnd": 684,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 101,
+            "declarationEnd": 106,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 685,
+                "end": 690,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 756,
+            "end": 767,
+            "calleeStart": 756,
+            "calleeEnd": 761,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 101,
+            "declarationEnd": 106,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 762,
+                "end": 766,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 778,
+            "end": 789,
+            "calleeStart": 778,
+            "calleeEnd": 782,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 42,
+            "declarationEnd": 46,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [
+              "if-true"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 783,
+                "end": 788,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 812,
+            "end": 823,
+            "calleeStart": 812,
+            "calleeEnd": 816,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 42,
+            "declarationEnd": 46,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 817,
+                "end": 822,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 807,
+            "end": 824,
+            "calleeStart": 807,
+            "calleeEnd": 811,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 42,
+            "declarationEnd": 46,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 812,
+                "end": 823,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 876,
+            "end": 887,
+            "calleeStart": 876,
+            "calleeEnd": 881,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 101,
+            "declarationEnd": 106,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 882,
+                "end": 886,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 902,
+            "end": 914,
+            "calleeStart": 902,
+            "calleeEnd": 907,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 101,
+            "declarationEnd": 106,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 908,
+                "end": 913,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 924,
+            "end": 931,
+            "calleeStart": 924,
+            "calleeEnd": 928,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 42,
+            "declarationEnd": 46,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 929,
+                "end": 930,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 916,
+            "end": 940,
+            "calleeStart": 916,
+            "calleeEnd": 923,
+            "target": "Observe",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 157,
+            "declarationEnd": 164,
+            "isStatic": true,
+            "nativeReturnType": "void",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 924,
+                "end": 931,
                 "nativeType": "int",
                 "convertedType": "int",
                 "parameterOrdinal": 0
               },
               {
                 "index": 1,
-                "start": 885,
-                "end": 891,
+                "start": 933,
+                "end": 939,
                 "nativeType": "bool",
                 "convertedType": "bool",
                 "parameterOrdinal": 1
@@ -9038,8 +9218,8 @@
             "path": "Calls.cs",
             "name": "input",
             "kind": "Parameter",
-            "start": 912,
-            "end": 917,
+            "start": 964,
+            "end": 969,
             "nativeType": "int",
             "isConst": false,
             "ordinal": 0
@@ -9048,8 +9228,8 @@
             "path": "Calls.cs",
             "name": "flag",
             "kind": "Parameter",
-            "start": 924,
-            "end": 928,
+            "start": 976,
+            "end": 980,
             "nativeType": "bool",
             "isConst": false,
             "ordinal": 1
@@ -9058,8 +9238,8 @@
             "path": "Calls.cs",
             "name": "first",
             "kind": "Local",
-            "start": 1172,
-            "end": 1177,
+            "start": 1224,
+            "end": 1229,
             "nativeType": "bool",
             "isConst": false,
             "ordinal": null
@@ -9068,8 +9248,8 @@
             "path": "Calls.cs",
             "name": "second",
             "kind": "Local",
-            "start": 1205,
-            "end": 1211,
+            "start": 1257,
+            "end": 1263,
             "nativeType": "bool",
             "isConst": false,
             "ordinal": null
@@ -9277,17 +9457,17 @@
           },
           {
             "path": "Calls.cs",
-            "start": 806,
-            "end": 811,
+            "start": 809,
+            "end": 813,
             "declarationPath": "Calls.cs",
-            "declarationStart": 317,
-            "declarationEnd": 322,
+            "declarationStart": 215,
+            "declarationEnd": 219,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 831,
-            "end": 838,
+            "start": 815,
+            "end": 822,
             "declarationPath": "Calls.cs",
             "declarationStart": 403,
             "declarationEnd": 410,
@@ -9295,8 +9475,44 @@
           },
           {
             "path": "Calls.cs",
-            "start": 848,
-            "end": 852,
+            "start": 824,
+            "end": 829,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 203,
+            "declarationEnd": 208,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 836,
+            "end": 841,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 317,
+            "declarationEnd": 322,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 858,
+            "end": 863,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 317,
+            "declarationEnd": 322,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 883,
+            "end": 890,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 403,
+            "declarationEnd": 410,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 900,
+            "end": 904,
             "declarationPath": "Calls.cs",
             "declarationStart": 329,
             "declarationEnd": 333,
@@ -9304,8 +9520,8 @@
           },
           {
             "path": "Calls.cs",
-            "start": 864,
-            "end": 869,
+            "start": 916,
+            "end": 921,
             "declarationPath": "Calls.cs",
             "declarationStart": 340,
             "declarationEnd": 345,
@@ -9313,47 +9529,47 @@
           },
           {
             "path": "Calls.cs",
-            "start": 950,
-            "end": 954,
-            "declarationPath": "Calls.cs",
-            "declarationStart": 924,
-            "declarationEnd": 928,
-            "access": "read"
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1001,
+            "start": 1002,
             "end": 1006,
             "declarationPath": "Calls.cs",
-            "declarationStart": 912,
-            "declarationEnd": 917,
+            "declarationStart": 976,
+            "declarationEnd": 980,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 1087,
-            "end": 1092,
+            "start": 1053,
+            "end": 1058,
             "declarationPath": "Calls.cs",
-            "declarationStart": 912,
-            "declarationEnd": 917,
+            "declarationStart": 964,
+            "declarationEnd": 969,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 1220,
-            "end": 1225,
+            "start": 1139,
+            "end": 1144,
             "declarationPath": "Calls.cs",
-            "declarationStart": 1172,
-            "declarationEnd": 1177,
+            "declarationStart": 964,
+            "declarationEnd": 969,
             "access": "read"
           },
           {
             "path": "Calls.cs",
-            "start": 1253,
-            "end": 1259,
+            "start": 1272,
+            "end": 1277,
             "declarationPath": "Calls.cs",
-            "declarationStart": 1205,
-            "declarationEnd": 1211,
+            "declarationStart": 1224,
+            "declarationEnd": 1229,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1305,
+            "end": 1311,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 1257,
+            "declarationEnd": 1263,
             "access": "read"
           },
           {
@@ -9791,350 +10007,43 @@
           },
           {
             "path": "Calls.cs",
+            "start": 831,
+            "end": 842,
+            "calleeStart": 831,
+            "calleeEnd": 835,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 836,
+                "end": 841,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
             "start": 801,
-            "end": 812,
+            "end": 843,
             "calleeStart": 801,
-            "calleeEnd": 805,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 44,
-            "declarationEnd": 48,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 806,
-                "end": 811,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 842,
-            "end": 853,
-            "calleeStart": 842,
-            "calleeEnd": 847,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 119,
-            "declarationEnd": 124,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [
-              "if-true"
-            ],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 848,
-                "end": 852,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 858,
-            "end": 870,
-            "calleeStart": 858,
-            "calleeEnd": 863,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 119,
-            "declarationEnd": 124,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [
-              "if-false"
-            ],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 864,
-                "end": 869,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 944,
-            "end": 955,
-            "calleeStart": 944,
-            "calleeEnd": 949,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 119,
-            "declarationEnd": 124,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 950,
-                "end": 954,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 996,
-            "end": 1007,
-            "calleeStart": 996,
-            "calleeEnd": 1000,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 44,
-            "declarationEnd": 48,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [
-              "if-true"
-            ],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 1001,
-                "end": 1006,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1082,
-            "end": 1093,
-            "calleeStart": 1082,
-            "calleeEnd": 1086,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 44,
-            "declarationEnd": 48,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [
-              "if-false"
-            ],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 1087,
-                "end": 1092,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1077,
-            "end": 1094,
-            "calleeStart": 1077,
-            "calleeEnd": 1081,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 44,
-            "declarationEnd": 48,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [
-              "if-false"
-            ],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 1082,
-                "end": 1093,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1180,
-            "end": 1191,
-            "calleeStart": 1180,
-            "calleeEnd": 1185,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 119,
-            "declarationEnd": 124,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 1186,
-                "end": 1190,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1214,
-            "end": 1226,
-            "calleeStart": 1214,
-            "calleeEnd": 1219,
-            "target": "Check",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 119,
-            "declarationEnd": 124,
-            "isStatic": true,
-            "nativeReturnType": "bool",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "flag",
-                "ordinal": 0,
-                "nativeType": "bool",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 1220,
-                "end": 1225,
-                "nativeType": "bool",
-                "convertedType": "bool",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1244,
-            "end": 1251,
-            "calleeStart": 1244,
-            "calleeEnd": 1248,
-            "target": "Step",
-            "owner": "Sample",
-            "declarationPath": "Calls.cs",
-            "declarationStart": 44,
-            "declarationEnd": 48,
-            "isStatic": true,
-            "nativeReturnType": "int",
-            "guards": [],
-            "parameters": [
-              {
-                "name": "value",
-                "ordinal": 0,
-                "nativeType": "int",
-                "refKind": "None"
-              }
-            ],
-            "arguments": [
-              {
-                "index": 0,
-                "start": 1249,
-                "end": 1250,
-                "nativeType": "int",
-                "convertedType": "int",
-                "parameterOrdinal": 0
-              }
-            ]
-          },
-          {
-            "path": "Calls.cs",
-            "start": 1236,
-            "end": 1260,
-            "calleeStart": 1236,
-            "calleeEnd": 1243,
+            "calleeEnd": 808,
             "target": "Observe",
             "owner": "Sample",
             "declarationPath": "Calls.cs",
@@ -10160,16 +10069,1555 @@
             "arguments": [
               {
                 "index": 0,
-                "start": 1244,
-                "end": 1251,
+                "start": 815,
+                "end": 822,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              },
+              {
+                "index": 1,
+                "start": 831,
+                "end": 842,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 853,
+            "end": 864,
+            "calleeStart": 853,
+            "calleeEnd": 857,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 858,
+                "end": 863,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 894,
+            "end": 905,
+            "calleeStart": 894,
+            "calleeEnd": 899,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [
+              "if-true"
+            ],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 900,
+                "end": 904,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 910,
+            "end": 922,
+            "calleeStart": 910,
+            "calleeEnd": 915,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 916,
+                "end": 921,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 996,
+            "end": 1007,
+            "calleeStart": 996,
+            "calleeEnd": 1001,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1002,
+                "end": 1006,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1048,
+            "end": 1059,
+            "calleeStart": 1048,
+            "calleeEnd": 1052,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [
+              "if-true"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1053,
+                "end": 1058,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1134,
+            "end": 1145,
+            "calleeStart": 1134,
+            "calleeEnd": 1138,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1139,
+                "end": 1144,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1129,
+            "end": 1146,
+            "calleeStart": 1129,
+            "calleeEnd": 1133,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1134,
+                "end": 1145,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1232,
+            "end": 1243,
+            "calleeStart": 1232,
+            "calleeEnd": 1237,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1238,
+                "end": 1242,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1266,
+            "end": 1278,
+            "calleeStart": 1266,
+            "calleeEnd": 1271,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1272,
+                "end": 1277,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1296,
+            "end": 1303,
+            "calleeStart": 1296,
+            "calleeEnd": 1300,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1301,
+                "end": 1302,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 1288,
+            "end": 1312,
+            "calleeStart": 1288,
+            "calleeEnd": 1295,
+            "target": "Observe",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 191,
+            "declarationEnd": 198,
+            "isStatic": true,
+            "nativeReturnType": "void",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 1296,
+                "end": 1303,
                 "nativeType": "int",
                 "convertedType": "int",
                 "parameterOrdinal": 0
               },
               {
                 "index": 1,
-                "start": 1253,
-                "end": 1259,
+                "start": 1305,
+                "end": 1311,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              }
+            ]
+          }
+        ],
+        "conversion": {
+          "implicitConversion": true,
+          "userDefined": false,
+          "method": null
+        },
+        "warnings": []
+      },
+      {
+        "id": "positional-after-out-of-order-named-argument-original",
+        "ok": false,
+        "errors": [
+          "CS8323"
+        ],
+        "syntaxErrors": [],
+        "expressionType": "int",
+        "convertedType": "int",
+        "declaredType": "int",
+        "nullableAnnotation": "NotAnnotated",
+        "nullableFlow": "NotNull",
+        "constantAvailable": true,
+        "constantKind": "Int32",
+        "constant": "1",
+        "operation": "Literal",
+        "calls": [],
+        "effects": [],
+        "bindings": [
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 51,
+            "end": 56,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 63,
+            "end": 67,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "name": "observed",
+            "kind": "Local",
+            "start": 66,
+            "end": 74,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": null
+          }
+        ],
+        "referencesByBinding": [
+          {
+            "path": "Calls.cs",
+            "start": 78,
+            "end": 82,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 63,
+            "declarationEnd": 67,
+            "access": "read"
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "start": 87,
+            "end": 95,
+            "declarationPath": "TrustedWitness.cs",
+            "declarationStart": 66,
+            "declarationEnd": 74,
+            "access": "read"
+          }
+        ],
+        "sourceInvocations": [],
+        "conversion": {
+          "implicitConversion": true,
+          "userDefined": false,
+          "method": null
+        },
+        "warnings": []
+      },
+      {
+        "id": "duplicate-named-argument-original",
+        "ok": false,
+        "errors": [
+          "CS7036"
+        ],
+        "syntaxErrors": [],
+        "expressionType": "int",
+        "convertedType": "int",
+        "declaredType": "int",
+        "nullableAnnotation": "NotAnnotated",
+        "nullableFlow": "NotNull",
+        "constantAvailable": true,
+        "constantKind": "Int32",
+        "constant": "1",
+        "operation": "Literal",
+        "calls": [],
+        "effects": [],
+        "bindings": [
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 51,
+            "end": 56,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 63,
+            "end": 67,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "name": "observed",
+            "kind": "Local",
+            "start": 66,
+            "end": 74,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": null
+          }
+        ],
+        "referencesByBinding": [
+          {
+            "path": "Calls.cs",
+            "start": 78,
+            "end": 82,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 63,
+            "declarationEnd": 67,
+            "access": "read"
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "start": 87,
+            "end": 95,
+            "declarationPath": "TrustedWitness.cs",
+            "declarationStart": 66,
+            "declarationEnd": 74,
+            "access": "read"
+          }
+        ],
+        "sourceInvocations": [],
+        "conversion": {
+          "implicitConversion": true,
+          "userDefined": false,
+          "method": null
+        },
+        "warnings": []
+      },
+      {
+        "id": "reordered-named-arguments-original",
+        "ok": true,
+        "errors": [],
+        "syntaxErrors": [],
+        "expressionType": "int",
+        "convertedType": "int",
+        "declaredType": "int",
+        "nullableAnnotation": "NotAnnotated",
+        "nullableFlow": "NotNull",
+        "constantAvailable": true,
+        "constantKind": "Int32",
+        "constant": "1",
+        "operation": "Literal",
+        "calls": [],
+        "effects": [],
+        "bindings": [
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 49,
+            "end": 54,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 107,
+            "end": 112,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 119,
+            "end": 123,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 186,
+            "end": 191,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 198,
+            "end": 202,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "Calls.cs",
+            "name": "input",
+            "kind": "Parameter",
+            "start": 268,
+            "end": 273,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 280,
+            "end": 284,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "name": "observed",
+            "kind": "Local",
+            "start": 66,
+            "end": 74,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": null
+          }
+        ],
+        "referencesByBinding": [
+          {
+            "path": "Calls.cs",
+            "start": 65,
+            "end": 70,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 49,
+            "declarationEnd": 54,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 134,
+            "end": 138,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 123,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 142,
+            "end": 147,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 107,
+            "declarationEnd": 112,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 206,
+            "end": 211,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 186,
+            "declarationEnd": 191,
+            "access": "write"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 214,
+            "end": 219,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 186,
+            "declarationEnd": 191,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 225,
+            "end": 229,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 198,
+            "declarationEnd": 202,
+            "access": "write"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 233,
+            "end": 237,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 198,
+            "declarationEnd": 202,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 296,
+            "end": 300,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 198,
+            "declarationEnd": 202,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 302,
+            "end": 306,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 280,
+            "declarationEnd": 284,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 308,
+            "end": 313,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 186,
+            "declarationEnd": 191,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 320,
+            "end": 325,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 268,
+            "declarationEnd": 273,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 342,
+            "end": 346,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 123,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 349,
+            "end": 353,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 280,
+            "declarationEnd": 284,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 355,
+            "end": 360,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 107,
+            "declarationEnd": 112,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 367,
+            "end": 372,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 49,
+            "declarationEnd": 54,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 374,
+            "end": 379,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 268,
+            "declarationEnd": 273,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 391,
+            "end": 396,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 107,
+            "declarationEnd": 112,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 398,
+            "end": 403,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 268,
+            "declarationEnd": 273,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 405,
+            "end": 409,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 280,
+            "declarationEnd": 284,
+            "access": "read"
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "start": 87,
+            "end": 95,
+            "declarationPath": "TrustedWitness.cs",
+            "declarationStart": 66,
+            "declarationEnd": 74,
+            "access": "read"
+          }
+        ],
+        "sourceInvocations": [
+          {
+            "path": "Calls.cs",
+            "start": 315,
+            "end": 326,
+            "calleeStart": 315,
+            "calleeEnd": 319,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 40,
+            "declarationEnd": 44,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 320,
+                "end": 325,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 288,
+            "end": 327,
+            "calleeStart": 288,
+            "calleeEnd": 295,
+            "target": "Observe",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 174,
+            "declarationEnd": 181,
+            "isStatic": true,
+            "nativeReturnType": "void",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 302,
+                "end": 306,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              },
+              {
+                "index": 1,
+                "start": 315,
+                "end": 326,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 362,
+            "end": 380,
+            "calleeStart": 362,
+            "calleeEnd": 366,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 40,
+            "declarationEnd": 44,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 374,
+                "end": 379,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 336,
+            "end": 381,
+            "calleeStart": 336,
+            "calleeEnd": 341,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 97,
+            "declarationEnd": 102,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 348,
+                "end": 353,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              },
+              {
+                "index": 1,
+                "start": 362,
+                "end": 380,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 385,
+            "end": 410,
+            "calleeStart": 385,
+            "calleeEnd": 390,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 97,
+            "declarationEnd": 102,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 398,
+                "end": 403,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              },
+              {
+                "index": 1,
+                "start": 405,
+                "end": 409,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              }
+            ]
+          }
+        ],
+        "conversion": {
+          "implicitConversion": true,
+          "userDefined": false,
+          "method": null
+        },
+        "warnings": []
+      },
+      {
+        "id": "reordered-named-arguments-generated",
+        "ok": true,
+        "errors": [],
+        "syntaxErrors": [],
+        "expressionType": "int",
+        "convertedType": "int",
+        "declaredType": "int",
+        "nullableAnnotation": "NotAnnotated",
+        "nullableFlow": "NotNull",
+        "constantAvailable": true,
+        "constantKind": "Int32",
+        "constant": "1",
+        "operation": "Literal",
+        "calls": [],
+        "effects": [],
+        "bindings": [
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 53,
+            "end": 58,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 129,
+            "end": 134,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 141,
+            "end": 145,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "Calls.cs",
+            "name": "value",
+            "kind": "Parameter",
+            "start": 228,
+            "end": 233,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 240,
+            "end": 244,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "Calls.cs",
+            "name": "input",
+            "kind": "Parameter",
+            "start": 338,
+            "end": 343,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 350,
+            "end": 354,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 1
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "name": "observed",
+            "kind": "Local",
+            "start": 66,
+            "end": 74,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": null
+          }
+        ],
+        "referencesByBinding": [
+          {
+            "path": "Calls.cs",
+            "start": 78,
+            "end": 83,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 53,
+            "declarationEnd": 58,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 165,
+            "end": 169,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 141,
+            "declarationEnd": 145,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 174,
+            "end": 179,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 129,
+            "declarationEnd": 134,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 256,
+            "end": 261,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 228,
+            "declarationEnd": 233,
+            "access": "write"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 265,
+            "end": 270,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 228,
+            "declarationEnd": 233,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 285,
+            "end": 289,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 240,
+            "declarationEnd": 244,
+            "access": "write"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 294,
+            "end": 298,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 240,
+            "declarationEnd": 244,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 374,
+            "end": 378,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 240,
+            "declarationEnd": 244,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 380,
+            "end": 384,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 350,
+            "declarationEnd": 354,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 386,
+            "end": 391,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 228,
+            "declarationEnd": 233,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 398,
+            "end": 403,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 338,
+            "declarationEnd": 343,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 429,
+            "end": 433,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 141,
+            "declarationEnd": 145,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 437,
+            "end": 441,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 350,
+            "declarationEnd": 354,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 444,
+            "end": 449,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 129,
+            "declarationEnd": 134,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 456,
+            "end": 461,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 53,
+            "declarationEnd": 58,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 463,
+            "end": 468,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 338,
+            "declarationEnd": 343,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 480,
+            "end": 485,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 129,
+            "declarationEnd": 134,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 487,
+            "end": 492,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 338,
+            "declarationEnd": 343,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 494,
+            "end": 498,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 350,
+            "declarationEnd": 354,
+            "access": "read"
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "start": 87,
+            "end": 95,
+            "declarationPath": "TrustedWitness.cs",
+            "declarationStart": 66,
+            "declarationEnd": 74,
+            "access": "read"
+          }
+        ],
+        "sourceInvocations": [
+          {
+            "path": "Calls.cs",
+            "start": 393,
+            "end": 404,
+            "calleeStart": 393,
+            "calleeEnd": 397,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 398,
+                "end": 403,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 366,
+            "end": 405,
+            "calleeStart": 366,
+            "calleeEnd": 373,
+            "target": "Observe",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 216,
+            "declarationEnd": 223,
+            "isStatic": true,
+            "nativeReturnType": "void",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 380,
+                "end": 384,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              },
+              {
+                "index": 1,
+                "start": 393,
+                "end": 404,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 451,
+            "end": 469,
+            "calleeStart": 451,
+            "calleeEnd": 455,
+            "target": "Step",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 44,
+            "declarationEnd": 48,
+            "isStatic": true,
+            "nativeReturnType": "int",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 463,
+                "end": 468,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 423,
+            "end": 470,
+            "calleeStart": 423,
+            "calleeEnd": 428,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 435,
+                "end": 442,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 1
+              },
+              {
+                "index": 1,
+                "start": 451,
+                "end": 469,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              }
+            ]
+          },
+          {
+            "path": "Calls.cs",
+            "start": 474,
+            "end": 499,
+            "calleeStart": 474,
+            "calleeEnd": 479,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 119,
+            "declarationEnd": 124,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [
+              "if-false"
+            ],
+            "parameters": [
+              {
+                "name": "value",
+                "ordinal": 0,
+                "nativeType": "int",
+                "refKind": "None"
+              },
+              {
+                "name": "flag",
+                "ordinal": 1,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 487,
+                "end": 492,
+                "nativeType": "int",
+                "convertedType": "int",
+                "parameterOrdinal": 0
+              },
+              {
+                "index": 1,
+                "start": 494,
+                "end": 498,
                 "nativeType": "bool",
                 "convertedType": "bool",
                 "parameterOrdinal": 1
@@ -11434,7 +12882,7 @@
                 "end": 223,
                 "nativeType": "int",
                 "convertedType": "int",
-                "parameterOrdinal": null
+                "parameterOrdinal": 0
               },
               {
                 "index": 1,
@@ -13647,6 +15095,134 @@
         "warnings": []
       },
       {
+        "id": "unsupported-named-call-generated",
+        "ok": true,
+        "errors": [],
+        "syntaxErrors": [],
+        "expressionType": "int",
+        "convertedType": "int",
+        "declaredType": "int",
+        "nullableAnnotation": "NotAnnotated",
+        "nullableFlow": "NotNull",
+        "constantAvailable": true,
+        "constantKind": "Int32",
+        "constant": "1",
+        "operation": "Literal",
+        "calls": [],
+        "effects": [],
+        "bindings": [
+          {
+            "path": "Calls.cs",
+            "name": "flag",
+            "kind": "Parameter",
+            "start": 56,
+            "end": 60,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "Calls.cs",
+            "name": "input",
+            "kind": "Parameter",
+            "start": 123,
+            "end": 128,
+            "nativeType": "bool",
+            "isConst": false,
+            "ordinal": 0
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "name": "observed",
+            "kind": "Local",
+            "start": 66,
+            "end": 74,
+            "nativeType": "int",
+            "isConst": false,
+            "ordinal": null
+          }
+        ],
+        "referencesByBinding": [
+          {
+            "path": "Calls.cs",
+            "start": 79,
+            "end": 83,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 56,
+            "declarationEnd": 60,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 153,
+            "end": 157,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 56,
+            "declarationEnd": 60,
+            "access": "read"
+          },
+          {
+            "path": "Calls.cs",
+            "start": 159,
+            "end": 164,
+            "declarationPath": "Calls.cs",
+            "declarationStart": 123,
+            "declarationEnd": 128,
+            "access": "read"
+          },
+          {
+            "path": "TrustedWitness.cs",
+            "start": 87,
+            "end": 95,
+            "declarationPath": "TrustedWitness.cs",
+            "declarationStart": 66,
+            "declarationEnd": 74,
+            "access": "read"
+          }
+        ],
+        "sourceInvocations": [
+          {
+            "path": "Calls.cs",
+            "start": 147,
+            "end": 165,
+            "calleeStart": 147,
+            "calleeEnd": 152,
+            "target": "Check",
+            "owner": "Sample",
+            "declarationPath": "Calls.cs",
+            "declarationStart": 45,
+            "declarationEnd": 50,
+            "isStatic": true,
+            "nativeReturnType": "bool",
+            "guards": [],
+            "parameters": [
+              {
+                "name": "flag",
+                "ordinal": 0,
+                "nativeType": "bool",
+                "refKind": "None"
+              }
+            ],
+            "arguments": [
+              {
+                "index": 0,
+                "start": 159,
+                "end": 164,
+                "nativeType": "bool",
+                "convertedType": "bool",
+                "parameterOrdinal": 0
+              }
+            ]
+          }
+        ],
+        "conversion": {
+          "implicitConversion": true,
+          "userDefined": false,
+          "method": null
+        },
+        "warnings": []
+      },
+      {
         "id": "unsupported-generic-call-original",
         "ok": true,
         "errors": [],
@@ -13964,244 +15540,5 @@
     "Godot compiler-valid same-spelling local/method shadow contrast lacks authoritative resolved invocation identity",
     "C# legal parenthesized Boolean call/cast grammar ambiguity needs coordinated parser/binding/planning",
     "native whole-module comments, Boolean compounds/casts/conversions and wider loop/class/environment-parent contracts"
-  ],
-  "batchClosure": {
-    "status": "verified-bounded-dependency-group",
-    "recordedAt": "2026-10-08T06:39:34.472Z",
-    "fullGoalCompletion": "incomplete",
-    "readiness": {
-      "implementedLanguages": [
-        "javascript",
-        "python",
-        "go",
-        "csharp",
-        "cpp",
-        "rust",
-        "gdscript"
-      ],
-      "verse": "authoritative host/version/validator access unresolved"
-    },
-    "units": {
-      "distinctPassingCases": 1761,
-      "packages": 1126,
-      "web": 635,
-      "initialGreenRetained": 1705,
-      "firstFocusedPassing": 44,
-      "secondFocusedPassing": 5,
-      "finalNewFirstChecks": 7,
-      "manifest": "docs/design/direct_call_evaluation_checks.json"
-    },
-    "native": {
-      "inputRecords": 88,
-      "finalFreshChecked": 1,
-      "finalExactRetained": 87,
-      "targetProgramsExecuted": false,
-      "reviewedOutcomes": 58,
-      "mappedImports": 29,
-      "functions": 75,
-      "callOccurrences": 124,
-      "savedMutations": 75
-    },
-    "builds": {
-      "production": 2,
-      "pages": 1,
-      "productionReason": "Initial artifact plus one rebuilt artifact after the ready Go-preview/layout product corrections",
-      "finalArtifact": "Pages export"
-    },
-    "retainedGates": [
-      "public source API types",
-      "lint (99 existing warnings)",
-      "canonical disk-loaded goldens and Code-panel extraction"
-    ],
-    "browserWorkflows": [
-      {
-        "language": "javascript",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\direct-call-evaluation-cases.json",
-        "sourceSha256": "000529cadce3ef70c13cc2a49c9711bee6a4d1fd76d3694dcc3ee48d177e0ff2",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:29:16.960820+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": false
-      },
-      {
-        "language": "python",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\direct-call-evaluation-cases.json",
-        "sourceSha256": "ea562698162ba38d1ada8a1ad2d47c5d49e7bffa2f3a853a17084b7ca8241214",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:29:50.175869+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": false
-      },
-      {
-        "language": "go",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\direct-call-evaluation-cases.json",
-        "sourceSha256": "51e8445766a7bf765ca1fe4e7431dee974279f2d0931935da22dc5b508d438ac",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:30:18.542267+00:00",
-        "compatibleTargetRebind": false,
-        "compatibleTargetReason": "The frozen Go fixture has no second scalar callee with compatible argument/result types; its gate(bool) provides the independent invalid contrast.",
-        "calleeSignatureTypeEdit": false
-      },
-      {
-        "language": "csharp",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\csharp-direct-call-cases.json",
-        "sourceSha256": "896f36340a67707f4dbabea2e94ae14167330391a470d15e14d00b63a2efe72d",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:31:06.994284+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "cpp",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\native-direct-call-cases.json",
-        "sourceSha256": "16b8102de143f9e26fa3cef2710f0bf6428fab691ea97d0caf6b3a3c48ea34c5",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:31:54.572505+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "rust",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\native-direct-call-cases.json",
-        "sourceSha256": "6206c030ab3cbcd855b1eb4d99d2c5f22b8e9dc6a40cd063ceb0bc223a493629",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:32:42.507341+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "gdscript",
-        "profile": "production",
-        "baseUrl": "http://localhost:3137",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\native-direct-call-cases.json",
-        "sourceSha256": "5c2133e28584f829b48cb84f7640794749dce4812a8c55cc0e9f61cf1510b03f",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:33:29.821663+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "javascript",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\direct-call-evaluation-cases.json",
-        "sourceSha256": "000529cadce3ef70c13cc2a49c9711bee6a4d1fd76d3694dcc3ee48d177e0ff2",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:34:29.532636+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": false
-      },
-      {
-        "language": "python",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\direct-call-evaluation-cases.json",
-        "sourceSha256": "ea562698162ba38d1ada8a1ad2d47c5d49e7bffa2f3a853a17084b7ca8241214",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:35:02.747994+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": false
-      },
-      {
-        "language": "go",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\direct-call-evaluation-cases.json",
-        "sourceSha256": "51e8445766a7bf765ca1fe4e7431dee974279f2d0931935da22dc5b508d438ac",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:35:30.145907+00:00",
-        "compatibleTargetRebind": false,
-        "compatibleTargetReason": "The frozen Go fixture has no second scalar callee with compatible argument/result types; its gate(bool) provides the independent invalid contrast.",
-        "calleeSignatureTypeEdit": false
-      },
-      {
-        "language": "csharp",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\csharp-direct-call-cases.json",
-        "sourceSha256": "896f36340a67707f4dbabea2e94ae14167330391a470d15e14d00b63a2efe72d",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:36:17.613661+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "cpp",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\native-direct-call-cases.json",
-        "sourceSha256": "16b8102de143f9e26fa3cef2710f0bf6428fab691ea97d0caf6b3a3c48ea34c5",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:37:02.792623+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "rust",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\native-direct-call-cases.json",
-        "sourceSha256": "6206c030ab3cbcd855b1eb4d99d2c5f22b8e9dc6a40cd063ceb0bc223a493629",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:37:46.757586+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      },
-      {
-        "language": "gdscript",
-        "profile": "pages",
-        "baseUrl": "http://127.0.0.1:63666/VVS-Web",
-        "status": "passed",
-        "stage": "complete",
-        "fixturePath": "S:\\Projects\\VVS Web\\packages\\source-import\\test\\native-direct-call-cases.json",
-        "sourceSha256": "5c2133e28584f829b48cb84f7640794749dce4812a8c55cc0e9f61cf1510b03f",
-        "harnessSha256": "9e6475d0346e49441cffa362ae8f11418fce272ae92ee5fbd7070597460069e9",
-        "completedAt": "2026-10-08T06:38:29.906119+00:00",
-        "compatibleTargetRebind": true,
-        "calleeSignatureTypeEdit": true
-      }
-    ],
-    "historicalFailuresStillUncertified": [
-      "broader browser-import",
-      "docs-artifacts"
-    ]
-  }
+  ]
 }

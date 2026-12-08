@@ -3,13 +3,14 @@ import { goFloatLiteral } from './goRationalSemantics';
 import { GO_INTEGER_TYPES, goIntegerLiteral } from './goIntegerSemantics';
 import type { VVSNodeData } from './nodes';
 import type { PinDefinition } from './pins';
-import { NATIVE_SCALAR_SIGNATURE_TYPES } from './nativeScalarSignatures';
+import { canonicalNativeScalarSignatureType, NATIVE_SCALAR_SIGNATURE_TYPES } from './nativeScalarSignatures';
 
 export const NATIVE_EXPRESSION_KINDS = ['expr_native_literal', 'expr_native_collection', 'expr_native_access', 'expr_native_operator'] as const;
+export const CPP_FUNCTIONAL_SCALAR_CAST_TYPES: readonly string[] = ['bool', 'short', 'int', 'long', 'signed', 'unsigned'];
 export const NATIVE_FORMS = ['scalar', 'array', 'object', 'list', 'tuple', 'set', 'dict', 'named-entry', 'quoted-entry', 'computed-entry', 'dict-entry', 'shorthand-entry', 'spread', 'dict-spread', 'hole', 'index', 'member', 'binary', 'unary', 'slice', 'conversion', 'parentheses', 'overflow'] as const;
 export interface NativeExpressionSettings {
   language: 'javascript' | 'python' | 'go' | 'csharp' | 'cpp' | 'rust' | 'gdscript'; form: typeof NATIVE_FORMS[number]; count: number;
-  domain: string; payload: string; name: string; operator: string; targetType?: string;
+  domain: string; payload: string; name: string; operator: string; targetType?: string; conversionStyle?: string; authoredConversionType?: string;
 }
 export const NATIVE_OPERATORS = {
   csharp: ['+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>', '>>>', '==', '!=', '<', '<=', '>', '>=', '&&', '||'],
@@ -22,7 +23,9 @@ export const NATIVE_OPERATORS = {
 };
 export function nativeExpressionSettings(data: VVSNodeData): NativeExpressionSettings {
   const p = data.properties ?? {};
-  return { language: p.nativeLanguage as NativeExpressionSettings['language'], form: p.nativeForm as NativeExpressionSettings['form'], count: Number(p.operandCount), domain: String(p.nativeDomain ?? ''), payload: String(p.payload ?? ''), name: String(p.memberName ?? ''), operator: String(p.operator ?? ''), targetType: String(p.nativeTargetType ?? '') };
+  return { language: p.nativeLanguage as NativeExpressionSettings['language'], form: p.nativeForm as NativeExpressionSettings['form'], count: Number(p.operandCount), domain: String(p.nativeDomain ?? ''), payload: String(p.payload ?? ''), name: String(p.memberName ?? ''), operator: String(p.operator ?? ''), targetType: String(p.nativeTargetType ?? ''),
+    ...(typeof p.nativeConversionStyle === 'string' ? { conversionStyle: p.nativeConversionStyle } : {}),
+    ...(typeof p.nativeAuthoredConversionType === 'string' ? { authoredConversionType: p.nativeAuthoredConversionType } : {}) };
 }
 export function nativeExpressionPins(settings: NativeExpressionSettings): PinDefinition[] {
   const count = settings.form === 'slice' ? 1 + [...settings.payload].filter(bit => bit === '1').length : ['scalar', 'hole'].includes(settings.form) ? 0 : ['parentheses', 'overflow', 'conversion', 'unary', 'member', 'spread', 'dict-spread', 'shorthand-entry'].includes(settings.form) ? 1 : ['named-entry'].includes(settings.form) ? 1 : ['index', 'binary', 'quoted-entry', 'computed-entry', 'dict-entry'].includes(settings.form) ? 2 : settings.count;
@@ -44,6 +47,11 @@ export function nativeExpressionOutputType(s: NativeExpressionSettings): PinDefi
 }
 export function nativeExpressionProblem(data: VVSNodeData, language: string): string | undefined {
   const s = nativeExpressionSettings(data);
+  if (data.properties?.nativeConversionStyle !== undefined && (s.language !== 'cpp' || s.form !== 'conversion' || !['c-style', 'static-cast', 'functional'].includes(s.conversionStyle ?? ''))) return 'Unreviewed native conversion spelling.';
+  if (data.properties?.nativeAuthoredConversionType !== undefined && (s.language !== 'cpp' || s.form !== 'conversion'
+    || !s.authoredConversionType || !/^[a-z]+(?: +[a-z]+)*$/.test(s.authoredConversionType)
+    || canonicalNativeScalarSignatureType(s.authoredConversionType, 'cpp') !== s.targetType)) return 'Authored conversion type must match its native target.';
+  if (s.conversionStyle === 'functional' && !CPP_FUNCTIONAL_SCALAR_CAST_TYPES.includes(s.authoredConversionType ?? s.targetType ?? '')) return 'Function-style conversion requires a single supported C++ type keyword.';
   if (['cpp', 'rust', 'gdscript'].includes(s.language)) {
     if (language !== s.language) return 'Native constants require their declared target.';
     if (!['scalar', 'binary', 'unary', 'parentheses', 'conversion'].includes(s.form) || !['native-integer', 'native-bool'].includes(s.domain)) return 'Native constants require their reviewed form and result domain.';

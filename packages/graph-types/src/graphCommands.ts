@@ -4,6 +4,7 @@ import type { GraphNode, GraphEdge } from './nodes';
 import type { PinType } from './pins';
 import type { TypeRef } from './typeRef';
 import { pinsAreCompatible } from './pinCompatibility';
+import { isNativeVoidConversion } from './nativeUnitInvocation';
 
 export interface WirePolicy { allowMultipleExecToInput?: boolean }
 
@@ -118,6 +119,17 @@ export function evaluateWireConnection(
   const target = resolveNodePin(targetNode, connection.targetHandle, 'target');
   if (!source || !target) {
     return { ok: false, reason: 'missing_pin' };
+  }
+  if (source.pinType === 'unit_invocation' || target.pinType === 'unit_invocation') {
+    const from = sourceNode.data, to = targetNode.data, language = from.properties?.nativeCallLanguage;
+    const nativeOwnership = source.pinType === 'unit_invocation' && target.pinType === 'unit_invocation'
+      && sourceNode.type === 'vvs_standard_node' && targetNode.type === 'vvs_standard_node'
+      && (from.kindId === 'vvs.project.call_function' && from.properties?.callPlacement === 'unit-operand'
+        && ['cpp', 'rust', 'gdscript'].includes(String(language)) && from.properties.nativeInvocationVersion === 1 || isNativeVoidConversion(from, language))
+      && to.kindId === 'flow_return' && to.properties?.nativeReturnLanguage === language && to.properties?.nativeReturnStyle === 'explicit'
+      && to.properties?.nativeInvocationVersion === 1 && source.pinId === 'unit_out' && target.pinId === 'unit_call'
+      && !edges.some(edge => edge.source === sourceNode.id && (edge.target !== targetNode.id || edge.targetHandle !== target.pinId));
+    if (!nativeOwnership) return { ok: false, reason: 'incompatible_type' };
   }
 
   if (

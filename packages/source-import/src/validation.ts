@@ -402,7 +402,7 @@ export async function reviewSourceReimport(current: ProjectSnapshot, source: str
     const sourceChanged = normalize(incomingCode) !== normalize(baselineCode);
     const conflict = graphChanged && sourceChanged && normalize(currentCode) !== normalize(incomingCode);
     const review: SourceReimportReview = { baseline: baselineCode, current: currentCode, incoming: incomingCode, conflicts: conflict ? [`${fileName}: source and graph both changed from the imported baseline`] : [], diagnostics: [], nodeCount: next.nodeCount };
-    reimportReviews.set(review, { current: JSON.stringify(current), source, incoming: JSON.stringify(incomingSnapshot), defaultKeep: graphChanged && !sourceChanged, conflict, review: JSON.stringify(review) });
+    reimportReviews.set(review, { current: JSON.stringify(current), source, incoming: JSON.stringify(incomingSnapshot), defaultKeep: source === original.source || graphChanged && !sourceChanged, conflict, review: JSON.stringify(review) });
     return review;
   } catch (error) { return failed(error instanceof Error ? error.message : String(error)); }
 }

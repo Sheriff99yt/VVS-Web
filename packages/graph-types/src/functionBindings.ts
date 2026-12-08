@@ -5,6 +5,7 @@ import type { VVSNodeData } from './nodes';
 import { overloadReturnParameters } from './symbols';
 import { canonicalNativeScalarSignatureType, nativeScalarSignaturePin } from './nativeScalarSignatures';
 import { nativeScalarSignatureEditorProfile } from './nativeScalarSignatureEdits';
+import { UNIT_INVOCATION_INPUT, UNIT_INVOCATION_OUTPUT } from './nativeUnitInvocation';
 
 const EXEC_IN: PinDefinition = { id: 'exec_in', label: '', type: 'execution' };
 const EXEC_OUT: PinDefinition = { id: 'exec_out', label: '', type: 'execution' };
@@ -146,7 +147,8 @@ export function applyFunctionReturnBinding(
       symbolId: func.id,
       overloadId: overload.id,
     },
-    inputs: data.properties?.sourceReturnForm === 'bare' && ['javascript', 'python'].includes(String(data.properties?.sourceReturnLanguage)) ? [EXEC_IN] : returnNodeInputs(func, overload.id),
+    inputs: data.properties?.nativeInvocationVersion !== undefined || data.inputs.some(pin => pin.id === 'unit_call' && pin.type === 'unit_invocation') ? [EXEC_IN, { ...UNIT_INVOCATION_INPUT }]
+      : data.properties?.sourceReturnForm === 'bare' && ['javascript', 'python'].includes(String(data.properties?.sourceReturnLanguage)) ? [EXEC_IN] : returnNodeInputs(func, overload.id),
     outputs: [],
   };
 }
@@ -298,7 +300,7 @@ export function applyFunctionCallBinding(
   const overload = resolveOverloadForCall(func, overloadId ?? data.graphBinding?.overloadId);
   return {
     ...data,
-    label: `Call ${func.name}${data.properties?.callPlacement === 'expression' ? ' (expression)' : ''}`,
+    label: `Call ${func.name}${data.properties?.callPlacement === 'expression' ? ' (expression)' : data.properties?.callPlacement === 'unit-operand' ? ' (Return operand)' : ''}`,
     kindId: 'vvs.project.call_function',
     linkKind: 'call_function',
     linkedGraphId: func.id,
@@ -315,7 +317,8 @@ export function applyFunctionCallBinding(
     },
     inputs: (data.properties?.nativeArgumentCount !== undefined
       ? [...callNodeInputs(func, overload.id).filter(pin => pin.type === 'execution'), ...data.inputs.filter(pin => pin.type !== 'execution')]
-      : callNodeInputs(func, overload.id)).filter(pin => data.properties?.callPlacement !== 'expression' || pin.type !== 'execution'),
-    outputs: callNodeOutputs(func, overload.id).filter(pin => data.properties?.callPlacement !== 'expression' || pin.type !== 'execution'),
+      : callNodeInputs(func, overload.id)).filter(pin => !['expression', 'unit-operand'].includes(String(data.properties?.callPlacement)) || pin.type !== 'execution'),
+    outputs: data.properties?.callPlacement === 'unit-operand' ? [{ ...UNIT_INVOCATION_OUTPUT }]
+      : callNodeOutputs(func, overload.id).filter(pin => data.properties?.callPlacement !== 'expression' || pin.type !== 'execution'),
   };
 }

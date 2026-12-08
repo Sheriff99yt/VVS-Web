@@ -2,7 +2,7 @@ import { analyzeNativeScalarFunctionGraph, nativeScalarLocalBinding, nativeScala
 import type { NativeInventoryLanguage } from './nativeSyntaxInventory';
 import type { NativeLocalSourceStatement } from './nativeLocalSourceBodies';
 import type { NativeScalarSourceExpression } from './nativeScalarSourceExpression';
-import { materializeNativeRuntimeExpression, nativeRuntimeMaterializationContext } from './nativeRuntimeMaterialize';
+import { materializeNativeReturnOperand, materializeNativeRuntimeExpression, nativeRuntimeMaterializationContext } from './nativeRuntimeMaterialize';
 import { ImportFailure, type SourceSpan } from './contracts';
 import { materializeNativeControlBody } from './nativeControlMaterialize';
 
@@ -61,13 +61,34 @@ export function materializeNativeLocalBody(statements: readonly NativeLocalSourc
       continue;
     }
     if (statement.kind === 'call-statement') {
+      if (statement.style !== 'statement' && (statement.style !== 'rust-unit-tail' || language !== 'rust')) fail(statement, 'CALL_STATEMENT_STYLE');
       const graph = materializeNativeRuntimeExpression(remap(statement.call), language, doc, { ...context, locals: [...new Map(locals.map(binding => [binding.name, binding])).values()] }, sourceSha256, `${context.symbolId}-call-statement-${index}`, 'statement');
       doc = graph.document;
       const call = doc.nodes.find(node => node.id === graph.rootId)!;
       call.position = { x: (doc.nodes.length - 1) * 260, y: 0 };
       call.data.properties = { ...call.data.properties, sourceOrigin: origin(statement) };
+      if (statement.style === 'rust-unit-tail') call.data.properties = { ...call.data.properties, nativeInvocationStyle: 'rust-unit-tail', nativeInvocationVersion: 1 };
       doc.edges.push({ id: `${graph.rootId}-flow`, source: previous, sourceHandle: flowHandle, target: graph.rootId, targetHandle: 'exec_in', data: { pinType: 'execution' }, sourceOrigin: origin(statement) });
       previous = graph.rootId;
+      continue;
+    }
+    if (statement.kind === 'unit-return' || statement.kind === 'void-conversion-return') {
+      if (context.returnType !== (language === 'rust' ? '()' : 'void') || index !== statements.length - 1) fail(statement, 'UNIT_RETURN_CONTEXT');
+      const conversion = statement.kind === 'void-conversion-return' ? statement.conversion : undefined;
+      const graph = materializeNativeReturnOperand(remap(statement.call), language, doc, { ...context, locals: [...new Map(locals.map(binding => [binding.name, binding])).values()] }, sourceSha256, `${context.symbolId}-unit-invocation-${index}`, conversion);
+      doc = graph.document;
+      const id = `${context.symbolId}-statement-${index}`;
+      const node: GraphNode = { id, type: 'vvs_standard_node', position: { x: doc.nodes.length * 260, y: 0 }, data: {
+        kindId: 'flow_return', label: 'Return', category: 'Flow', inlineValues: {},
+        inputs: [{ id: 'exec_in', label: '', type: 'execution' }, { id: 'unit_call', label: 'Invocation', type: 'unit_invocation', required: true }], outputs: [],
+        properties: { sourceOrigin: origin(statement), nativeReturnLanguage: language, nativeReturnStyle: 'explicit', nativeInvocationVersion: 1,
+          ...(statement.groupDepth ? { nativeUnitReturnGroupDepth: statement.groupDepth } : {}) }
+      } };
+      if (doc.nodes.some(node => node.id === id)) fail(statement, 'ID_COLLISION');
+      doc.nodes.push(node);
+      doc.edges.push({ id: `${id}-unit-owner`, source: graph.rootId, sourceHandle: graph.rootHandle, target: id, targetHandle: 'unit_call', data: { pinType: 'unit_invocation' }, sourceOrigin: origin(conversion ?? statement.call) });
+      doc.edges.push({ id: `${id}-flow`, source: previous, sourceHandle: flowHandle, target: id, targetHandle: 'exec_in', data: { pinType: 'execution' }, sourceOrigin: origin(statement) });
+      previous = id;
       continue;
     }
     const tree = remap(statement.kind === 'declaration' ? statement.initializer : statement.value);

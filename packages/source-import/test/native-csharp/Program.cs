@@ -126,7 +126,9 @@ static void ObserveInvocations(IOperation? operation, string[] guards, SemanticM
             index, start = argument.Expression.Span.Start, end = argument.Expression.Span.End,
             nativeType = TypeName(model.GetTypeInfo(argument.Expression).Type),
             convertedType = TypeName(model.GetTypeInfo(argument.Expression).ConvertedType),
-            parameterOrdinal = invocation.Arguments.FirstOrDefault(value => value.Syntax == argument)?.Parameter?.Ordinal
+            parameterOrdinal = invocation.Arguments.SingleOrDefault(value => !value.IsImplicit && value.Syntax == argument)?.Parameter?.Ordinal
+                ?? invocation.Arguments.SingleOrDefault(value => value.Syntax.SyntaxTree == argument.SyntaxTree
+                    && argument.Expression.Span.Contains(value.Value.Syntax.Span))?.Parameter?.Ordinal
         }).ToArray()
     });
 }

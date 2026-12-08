@@ -1,0 +1,1320 @@
+{
+  "name": "scalar_functional_cpp",
+  "description": "C++ function-style casts and explicit type aliases in saved visible graphs",
+  "families": [
+    "cpp"
+  ],
+  "moduleName": "Units",
+  "nodes": [],
+  "edges": [],
+  "goldenExtract": "full",
+  "project": {
+    "savedAt": "",
+    "projectDetails": {
+      "moduleName": "Units",
+      "extendsType": "",
+      "description": ""
+    },
+    "variables": [],
+    "events": [],
+    "functions": [
+      {
+        "kind": "function",
+        "id": "native-b32e620a367fb8e0998f3fb9",
+        "name": "test",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_boolean",
+            "graphTabId": "native-b32e620a367fb8e0998f3fb9"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "native-7cd5fdf095e8a5c12adeff41",
+        "name": "update",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_boolean"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-7cd5fdf095e8a5c12adeff41"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "native-4e95f4d33538a1e77f6087ca",
+        "name": "widen",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-4e95f4d33538a1e77f6087ca"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "native-74c6dbe5b613e254ce1f0efe",
+        "name": "widenLong",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-74c6dbe5b613e254ce1f0efe"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "id": "native-9a60cf4dbd7e5c400dcff9af",
+        "name": "widenFunction",
+        "classId": "global-main-graph",
+        "visibility": "public",
+        "binding": "module",
+        "overloads": [
+          {
+            "id": "o1",
+            "parameters": [
+              {
+                "id": "parameter-0",
+                "label": "input",
+                "type": "data_number"
+              }
+            ],
+            "returnType": "data_number",
+            "graphTabId": "native-9a60cf4dbd7e5c400dcff9af"
+          }
+        ]
+      }
+    ],
+    "openTabs": [
+      {
+        "id": "main-graph",
+        "type": "container",
+        "name": "Overview"
+      }
+    ],
+    "activeGraphTab": "main-graph",
+    "targetLanguage": "cpp",
+    "autoCompile": true,
+    "autoSave": false,
+    "documents": {
+      "main-graph": {
+        "nodes": [
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define test",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionName": "test",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "bool",
+                "nativeAuthoredReturnType": "bool",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "symbolId": "native-b32e620a367fb8e0998f3fb9",
+                "name": "test",
+                "graphTabId": "native-b32e620a367fb8e0998f3fb9"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-b32e620a367fb8e0998f3fb9",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-b32e620a367fb8e0998f3fb9",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define update",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionName": "update",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "bool",
+                    "authoredType": "bool",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "int",
+                "nativeAuthoredReturnType": "int",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "symbolId": "native-7cd5fdf095e8a5c12adeff41",
+                "name": "update",
+                "graphTabId": "native-7cd5fdf095e8a5c12adeff41"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-7cd5fdf095e8a5c12adeff41",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-7cd5fdf095e8a5c12adeff41",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define widen",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionName": "widen",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "unsigned int",
+                "nativeAuthoredReturnType": "unsigned int",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "symbolId": "native-4e95f4d33538a1e77f6087ca",
+                "name": "widen",
+                "graphTabId": "native-4e95f4d33538a1e77f6087ca"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-4e95f4d33538a1e77f6087ca",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-4e95f4d33538a1e77f6087ca",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 780,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define widenLong",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionName": "widenLong",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "long",
+                "nativeAuthoredReturnType": "long",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "symbolId": "native-74c6dbe5b613e254ce1f0efe",
+                "name": "widenLong",
+                "graphTabId": "native-74c6dbe5b613e254ce1f0efe"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-74c6dbe5b613e254ce1f0efe",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-74c6dbe5b613e254ce1f0efe",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-define",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 1040,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_implement",
+              "label": "Define widenFunction",
+              "category": "Project",
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionName": "widenFunction",
+                "nativeParameters": [
+                  {
+                    "id": "parameter-0",
+                    "name": "input",
+                    "mode": "positional",
+                    "nativeType": "int",
+                    "authoredType": "int",
+                    "mutable": true
+                  }
+                ],
+                "nativeReturnType": "unsigned int",
+                "nativeAuthoredReturnType": "unsigned int",
+                "nativeExplicitUnitReturn": true,
+                "nativeModifiers": [],
+                "symbolId": "native-9a60cf4dbd7e5c400dcff9af",
+                "name": "widenFunction",
+                "graphTabId": "native-9a60cf4dbd7e5c400dcff9af"
+              },
+              "linkKind": "call_function",
+              "linkedGraphId": "native-9a60cf4dbd7e5c400dcff9af",
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-9a60cf4dbd7e5c400dcff9af",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-member",
+            "source": "native-b32e620a367fb8e0998f3fb9-define",
+            "sourceHandle": "exec_out",
+            "target": "native-7cd5fdf095e8a5c12adeff41-define",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-member",
+            "source": "native-7cd5fdf095e8a5c12adeff41-define",
+            "sourceHandle": "exec_out",
+            "target": "native-4e95f4d33538a1e77f6087ca-define",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-member",
+            "source": "native-4e95f4d33538a1e77f6087ca-define",
+            "sourceHandle": "exec_out",
+            "target": "native-74c6dbe5b613e254ce1f0efe-define",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          },
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-member",
+            "source": "native-74c6dbe5b613e254ce1f0efe-define",
+            "sourceHandle": "exec_out",
+            "target": "native-9a60cf4dbd7e5c400dcff9af-define",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "Units",
+          "extendsType": "",
+          "description": "",
+          "targetLanguage": "cpp",
+          "compilationUnit": {
+            "version": 1,
+            "entryPolicy": "library"
+          },
+          "sourceFileName": "Units.cpp"
+        }
+      },
+      "native-b32e620a367fb8e0998f3fb9": {
+        "nodes": [
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "test",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionId": "native-b32e620a367fb8e0998f3fb9",
+                "symbolId": "native-b32e620a367fb8e0998f3fb9",
+                "name": "test",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-b32e620a367fb8e0998f3fb9",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-expression-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "conversion",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "cpp",
+                "nativeForm": "conversion",
+                "nativeDomain": "native-bool",
+                "operandCount": 1,
+                "nativeTargetType": "bool",
+                "nativeConversionStyle": "functional"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_boolean",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "cpp",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-expression-1-edge-0",
+            "source": "native-b32e620a367fb8e0998f3fb9-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-b32e620a367fb8e0998f3fb9-expression-1-1",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-value-2",
+            "source": "native-b32e620a367fb8e0998f3fb9-expression-1-1",
+            "sourceHandle": "result",
+            "target": "native-b32e620a367fb8e0998f3fb9-statement-0",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "native-b32e620a367fb8e0998f3fb9-flow-3",
+            "source": "native-b32e620a367fb8e0998f3fb9-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-b32e620a367fb8e0998f3fb9-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-b32e620a367fb8e0998f3fb9",
+          "extendsType": "",
+          "description": ""
+        }
+      },
+      "native-7cd5fdf095e8a5c12adeff41": {
+        "nodes": [
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "update",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_boolean"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionId": "native-7cd5fdf095e8a5c12adeff41",
+                "symbolId": "native-7cd5fdf095e8a5c12adeff41",
+                "name": "update",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-7cd5fdf095e8a5c12adeff41",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-expression-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "conversion",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "cpp",
+                "nativeForm": "conversion",
+                "nativeDomain": "native-integer",
+                "operandCount": 1,
+                "nativeTargetType": "int",
+                "nativeConversionStyle": "functional"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "cpp",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-expression-1-edge-0",
+            "source": "native-7cd5fdf095e8a5c12adeff41-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-7cd5fdf095e8a5c12adeff41-expression-1-1",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_boolean"
+            }
+          },
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-value-2",
+            "source": "native-7cd5fdf095e8a5c12adeff41-expression-1-1",
+            "sourceHandle": "result",
+            "target": "native-7cd5fdf095e8a5c12adeff41-statement-0",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-7cd5fdf095e8a5c12adeff41-flow-3",
+            "source": "native-7cd5fdf095e8a5c12adeff41-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-7cd5fdf095e8a5c12adeff41-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-7cd5fdf095e8a5c12adeff41",
+          "extendsType": "",
+          "description": ""
+        }
+      },
+      "native-4e95f4d33538a1e77f6087ca": {
+        "nodes": [
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "widen",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionId": "native-4e95f4d33538a1e77f6087ca",
+                "symbolId": "native-4e95f4d33538a1e77f6087ca",
+                "name": "widen",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-4e95f4d33538a1e77f6087ca",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-expression-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "conversion",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "cpp",
+                "nativeForm": "conversion",
+                "nativeDomain": "native-integer",
+                "operandCount": 1,
+                "nativeTargetType": "unsigned int",
+                "nativeAuthoredConversionType": "unsigned",
+                "nativeConversionStyle": "c-style"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "cpp",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-expression-1-edge-0",
+            "source": "native-4e95f4d33538a1e77f6087ca-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-4e95f4d33538a1e77f6087ca-expression-1-1",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-value-2",
+            "source": "native-4e95f4d33538a1e77f6087ca-expression-1-1",
+            "sourceHandle": "result",
+            "target": "native-4e95f4d33538a1e77f6087ca-statement-0",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-4e95f4d33538a1e77f6087ca-flow-3",
+            "source": "native-4e95f4d33538a1e77f6087ca-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-4e95f4d33538a1e77f6087ca-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-4e95f4d33538a1e77f6087ca",
+          "extendsType": "",
+          "description": ""
+        }
+      },
+      "native-74c6dbe5b613e254ce1f0efe": {
+        "nodes": [
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "widenLong",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionId": "native-74c6dbe5b613e254ce1f0efe",
+                "symbolId": "native-74c6dbe5b613e254ce1f0efe",
+                "name": "widenLong",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-74c6dbe5b613e254ce1f0efe",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-expression-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "conversion",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "cpp",
+                "nativeForm": "conversion",
+                "nativeDomain": "native-integer",
+                "operandCount": 1,
+                "nativeTargetType": "long",
+                "nativeAuthoredConversionType": "long int"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "cpp",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-expression-1-edge-0",
+            "source": "native-74c6dbe5b613e254ce1f0efe-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-74c6dbe5b613e254ce1f0efe-expression-1-1",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-value-2",
+            "source": "native-74c6dbe5b613e254ce1f0efe-expression-1-1",
+            "sourceHandle": "result",
+            "target": "native-74c6dbe5b613e254ce1f0efe-statement-0",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-74c6dbe5b613e254ce1f0efe-flow-3",
+            "source": "native-74c6dbe5b613e254ce1f0efe-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-74c6dbe5b613e254ce1f0efe-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-74c6dbe5b613e254ce1f0efe",
+          "extendsType": "",
+          "description": ""
+        }
+      },
+      "native-9a60cf4dbd7e5c400dcff9af": {
+        "nodes": [
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-entry",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 0,
+              "y": 0
+            },
+            "data": {
+              "kindId": "function_entry",
+              "label": "widenFunction",
+              "category": "Events",
+              "inputs": [],
+              "outputs": [
+                {
+                  "id": "exec_out",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "parameter-0",
+                  "label": "input",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeSignatureLanguage": "cpp",
+                "functionId": "native-9a60cf4dbd7e5c400dcff9af",
+                "symbolId": "native-9a60cf4dbd7e5c400dcff9af",
+                "name": "widenFunction",
+                "overloadId": "o1"
+              },
+              "graphBinding": {
+                "kind": "call_function",
+                "symbolId": "native-9a60cf4dbd7e5c400dcff9af",
+                "overloadId": "o1"
+              },
+              "kindVersion": 1,
+              "linkKind": "call_function"
+            }
+          },
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-expression-1-1",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 260,
+              "y": 180
+            },
+            "data": {
+              "label": "conversion",
+              "category": "Native Values",
+              "kindId": "expr_native_operator",
+              "inputs": [
+                {
+                  "id": "operand-0",
+                  "label": "Operand 1",
+                  "type": "data_any",
+                  "required": true
+                }
+              ],
+              "outputs": [
+                {
+                  "id": "result",
+                  "label": "Result",
+                  "type": "data_number"
+                }
+              ],
+              "inlineValues": {},
+              "properties": {
+                "nativeLanguage": "cpp",
+                "nativeForm": "conversion",
+                "nativeDomain": "native-integer",
+                "operandCount": 1,
+                "nativeTargetType": "unsigned int",
+                "nativeAuthoredConversionType": "unsigned",
+                "nativeConversionStyle": "functional"
+              },
+              "kindVersion": 1
+            }
+          },
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-statement-0",
+            "type": "vvs_standard_node",
+            "position": {
+              "x": 520,
+              "y": 0
+            },
+            "data": {
+              "kindId": "flow_return",
+              "label": "Return",
+              "category": "Flow Control",
+              "inlineValues": {},
+              "inputs": [
+                {
+                  "id": "exec_in",
+                  "label": "",
+                  "type": "execution"
+                },
+                {
+                  "id": "val",
+                  "label": "Value",
+                  "type": "data_number",
+                  "required": true
+                }
+              ],
+              "outputs": [],
+              "properties": {
+                "nativeReturnLanguage": "cpp",
+                "nativeReturnStyle": "explicit"
+              },
+              "kindVersion": 1
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-expression-1-edge-0",
+            "source": "native-9a60cf4dbd7e5c400dcff9af-entry",
+            "sourceHandle": "parameter-0",
+            "target": "native-9a60cf4dbd7e5c400dcff9af-expression-1-1",
+            "targetHandle": "operand-0",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-value-2",
+            "source": "native-9a60cf4dbd7e5c400dcff9af-expression-1-1",
+            "sourceHandle": "result",
+            "target": "native-9a60cf4dbd7e5c400dcff9af-statement-0",
+            "targetHandle": "val",
+            "data": {
+              "pinType": "data_number"
+            }
+          },
+          {
+            "id": "native-9a60cf4dbd7e5c400dcff9af-flow-3",
+            "source": "native-9a60cf4dbd7e5c400dcff9af-entry",
+            "sourceHandle": "exec_out",
+            "target": "native-9a60cf4dbd7e5c400dcff9af-statement-0",
+            "targetHandle": "exec_in",
+            "data": {
+              "pinType": "execution"
+            }
+          }
+        ],
+        "metadata": {
+          "moduleName": "native-9a60cf4dbd7e5c400dcff9af",
+          "extendsType": "",
+          "description": ""
+        }
+      }
+    },
+    "installedLibrary": [],
+    "integration": {
+      "emit": {
+        "python": {
+          "moduleDir": "src",
+          "moduleFile": "Units.py",
+          "functionDir": "src"
+        },
+        "javascript": {
+          "moduleDir": "src",
+          "moduleFile": "Units.js",
+          "functionDir": "src"
+        },
+        "cpp": {
+          "moduleDir": "src",
+          "moduleFile": "Units.cpp",
+          "functionDir": "src"
+        },
+        "csharp": {
+          "moduleDir": "src",
+          "moduleFile": "Units.cs",
+          "functionDir": "src"
+        },
+        "rust": {
+          "moduleDir": "src",
+          "moduleFile": "Units.rs",
+          "functionDir": "src"
+        },
+        "gdscript": {
+          "moduleDir": "src",
+          "moduleFile": "Units.gd",
+          "functionDir": "src"
+        },
+        "verse": {
+          "moduleDir": "src",
+          "moduleFile": "Units.verse",
+          "functionDir": "src"
+        },
+        "go": {
+          "moduleDir": "src",
+          "moduleFile": "Units.go",
+          "functionDir": "src"
+        }
+      },
+      "hostFiles": {}
+    },
+    "targetFileExtensions": {},
+    "version": 3,
+    "classes": [
+      {
+        "kind": "class",
+        "id": "global-main-graph",
+        "name": "Global",
+        "containerId": "main-graph",
+        "visibility": "public",
+        "isGlobalScope": true
+      }
+    ],
+    "activeClassId": "global-main-graph",
+    "graphContainers": [
+      {
+        "id": "main-graph",
+        "name": "Units"
+      }
+    ]
+  }
+}

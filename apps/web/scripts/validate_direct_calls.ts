@@ -177,7 +177,7 @@ for (const item of csharpInput) {
   if (fact.ok !== item.valid) { failures.push(`csharp/${item.id}: native validity differs`); continue; }
   const binding = csharpBindings.get(item.id);
   if (!binding || !item.valid) continue;
-  const actual = (fact.sourceInvocations as { path: string; start: number; end: number; calleeStart: number; calleeEnd: number; target: string; declarationStart: number; declarationEnd: number; nativeReturnType: string; parameters: { nativeType: string }[]; arguments: { start: number; end: number; nativeType: string; convertedType: string }[] }[]).filter(call => call.path === 'Calls.cs');
+  const actual = (fact.sourceInvocations as { path: string; start: number; end: number; calleeStart: number; calleeEnd: number; target: string; declarationStart: number; declarationEnd: number; nativeReturnType: string; parameters: { nativeType: string }[]; arguments: { start: number; end: number; nativeType: string; convertedType: string; parameterOrdinal: number }[] }[]).filter(call => call.path === 'Calls.cs');
   try {
     require(actual.length === binding.calls.length, `${item.id}: Roslyn call occurrence count drift`);
     for (const call of binding.calls) {
@@ -186,7 +186,7 @@ for (const item of csharpInput) {
         && observed.declarationStart === call.callee.declaration.start && observed.declarationEnd === call.callee.declaration.end && observed.nativeReturnType === call.resultType
         && JSON.stringify(observed.parameters.map(parameter => parameter.nativeType)) === JSON.stringify(call.parameterTypes), `${item.id}: Roslyn actual callee/result differs ${call.start}`);
       require(observed!.arguments.length === call.arguments.length && call.arguments.every((argument, index) => {
-        const value = observed!.arguments[index]; return value.start === argument.start && value.end === argument.end && value.nativeType === argument.expressionType && value.convertedType === argument.parameterType;
+        const value = observed!.arguments[index]; return value.start === argument.start && value.end === argument.end && value.nativeType === argument.expressionType && value.convertedType === argument.parameterType && value.parameterOrdinal === argument.parameterIndex;
       }), `${item.id}: Roslyn actual supplied argument types/spans differ`);
     }
   } catch (error) { failures.push(String(error)); }

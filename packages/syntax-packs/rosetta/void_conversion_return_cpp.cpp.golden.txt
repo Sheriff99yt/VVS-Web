@@ -1,0 +1,6 @@
+int step(int input) {
+        return (input + 1);
+    }
+void update(int input) {
+        return (void)step(input);
+    }

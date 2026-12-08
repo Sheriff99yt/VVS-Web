@@ -61,10 +61,12 @@ const SPAN_EXPECTATIONS: Record<string, { sourceMapIds: string[]; contentAnchors
 
 describe('Rosetta span invariants', () => {
   for (const fixtureName of fixtures) {
-    test(`${fixtureName} behavioral nodes appear in sourceMap`, () => {
-      const fixture = loadRosettaFixture(fixtureName);
+    const fixture = loadRosettaFixture(fixtureName);
+    for (const family of fixture.families ?? ['python'] as const) {
+    if (fixture.expectedErrors?.[family]) continue;
+    test(`${fixtureName} × ${family} behavioral nodes appear in sourceMap`, () => {
       const expected = SPAN_EXPECTATIONS[fixtureName] ?? { sourceMapIds: [], contentAnchors: [] };
-      const result = transpileRosettaFixture(fixture, 'python');
+      const result = transpileRosettaFixture(fixture, family);
       const content = result.files[0]!.content;
       for (const nodeId of expected.sourceMapIds) {
         expect(result.sourceMap[nodeId]).toBeDefined();
@@ -72,7 +74,16 @@ describe('Rosetta span invariants', () => {
       for (const anchor of expected.contentAnchors) {
         expect(content).toContain(anchor);
       }
+      for (const node of Object.values(fixture.project?.documents ?? {}).flatMap(document => document.nodes).filter(node => node.data.kindId !== 'function_entry')) {
+        expect(result.sourceMap[node.id]?.length).toBeGreaterThan(0);
+        if (node.data.kindId !== 'vvs.project.call_function') continue;
+        const ranges = result.sourceMap[node.id];
+        const lines = content.split('\n');
+        const callee = fixture.project!.functions.find(fn => fn.id === node.data.graphBinding?.symbolId)!;
+        expect(ranges.some(range => range.startLine === range.endLine && lines[range.startLine - 1]?.slice(range.startCol - 1, range.endCol - 1).includes(`${callee.name}(`))).toBe(true);
+      }
     });
+    }
   }
 });
 
@@ -87,15 +98,19 @@ describe('pack resolver', () => {
 
 describe('fidelity linter on Rosetta output', () => {
   for (const fixtureName of fixtures) {
-    test(`${fixtureName} passes fidelity lint`, () => {
-      const fixture = loadRosettaFixture(fixtureName);
-      const result = transpileRosettaFixture(fixture, 'python');
+    const fixture = loadRosettaFixture(fixtureName);
+    for (const family of fixture.families ?? ['python'] as const) {
+    if (fixture.expectedErrors?.[family]) continue;
+    test(`${fixtureName} × ${family} passes fidelity lint`, () => {
+      const result = transpileRosettaFixture(fixture, family);
+      const owners = fixture.project ? Object.values(fixture.project.documents).flatMap(document => document.nodes).filter(node => node.data.kindId !== 'function_entry').map(node => node.id) : Object.keys(result.sourceMap);
       const violations = lintFidelity({
-        statements: Object.keys(result.sourceMap).map((nodeId) => ({ sourceGraphNodeId: nodeId })),
+        statements: owners.map((nodeId) => ({ sourceGraphNodeId: nodeId })),
         sourceMap: result.sourceMap,
       });
       expect(violations).toEqual([]);
     });
+    }
   }
 });
 
